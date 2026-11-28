@@ -104,21 +104,43 @@
   align-items: start;
 }
 .faq-intro { top: 112px; }
-.faq-intro h2 { max-width: 600px; margin-bottom: 22px; }
+.faq-intro h2 { max-width: 600px; margin-bottom: 22px; overflow-wrap: anywhere; }
 .faq-item summary {
   grid-template-columns: 34px minmax(0, 1fr) 25px;
   align-items: center;
   gap: 14px;
   padding: 22px 0 24px;
 }
+.faq-list,
+.faq-intro {
+  min-width: 0;
+}
+.faq-toggle {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
 .faq-question {
   max-width: 660px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .faq-answer {
   grid-template-columns: 34px minmax(0, 1fr) 25px;
   gap: 14px;
 }
-.faq-answer p { max-width: 680px; line-height: 1.72; }
+.faq-answer p { max-width: 680px; min-width: 0; line-height: 1.72; overflow-wrap: anywhere; }
+.faq-answer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}
+.faq-answer a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
 
 /* Home CTA: Vento-inspired capsule and rising diagonal arrow. */
 .contact-prompt {
@@ -533,7 +555,7 @@
     --empv-space-row: clamp(28px, 4vw, 36px);
   }
   :is(.people, .work, .labs) .section-head { grid-template-columns: 1fr; gap: 22px; }
-  .faq-layout { grid-template-columns: 1fr; gap: 35px; }
+  .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 35px; }
   .faq-intro { position: static; }
   .contact-prompt-main { grid-template-columns: 1fr; gap: 20px; }
   .people .people-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -575,6 +597,7 @@
   .lab-evidence { grid-template-columns: 1fr; gap: 12px; }
   .faq-item summary { grid-template-columns: 27px minmax(0, 1fr) 20px; gap: 11px; }
   .faq-answer { grid-template-columns: 27px minmax(0, 1fr) 20px; gap: 11px; }
+  .faq-toggle { width: 16px; height: 16px; font-size: 1rem; }
   .notes-index-hero { min-height: 340px; padding-top: 105px; padding-bottom: 48px; }
   .research-note-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 12px; padding-block: 31px; }
   .research-note-index { grid-column: 1; }

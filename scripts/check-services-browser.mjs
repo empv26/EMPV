@@ -79,6 +79,34 @@ try {
       for (const rect of layout.serviceCards) {
         assert.ok(rect.left >= -3 && rect.right <= width + 3 && rect.width > 200, lang + "/" + width + ": service card clipped " + JSON.stringify(rect));
       }
+      const rejectAnalytics = page.locator(".empv-cookie-consent").getByRole("button", { name: lang === "it" ? "Rifiuta" : "Reject", exact: true });
+      if (await rejectAnalytics.isVisible()) await rejectAnalytics.click();
+      const faq = page.locator("#faq");
+      assert.equal(await faq.locator("details.faq-item").count(), 10, lang + "/" + width + ": FAQ count");
+      for (const item of await faq.locator("details.faq-item").all()) {
+        const summary = item.locator("summary");
+        await summary.click();
+        assert.ok(await item.locator(".faq-answer").isVisible(), lang + "/" + width + ": answer opens");
+        assert.ok(await item.locator(".faq-answer a").isVisible(), lang + "/" + width + ": link visible");
+        assert.ok(await item.locator(".faq-answer a").evaluate(node => getComputedStyle(node).textDecorationLine.includes("underline")), "FAQ link must be visually recognizable");
+        const bounds = await item.evaluate(node => {
+          const r = node.getBoundingClientRect();
+          const texts = [...node.querySelectorAll(".faq-question, .faq-answer p, .faq-answer a")].flatMap(el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => ({ left: rect.left, right: rect.right }));
+          });
+          const toggle = node.querySelector(".faq-toggle").getBoundingClientRect();
+          return { left: r.left, right: r.right, scroll: node.scrollWidth, client: node.clientWidth, texts, toggle: {left: toggle.left, right: toggle.right} };
+        });
+        assert.ok(bounds.left >= -3 && bounds.right <= width + 3, lang + "/" + width + ": FAQ row outside viewport " + JSON.stringify(bounds));
+        assert.ok(bounds.texts.length > 0 && bounds.texts.every(r => r.left >= bounds.left - 2 && r.right <= bounds.right + 2), lang + "/" + width + ": FAQ text clipping " + JSON.stringify(bounds));
+        assert.ok(bounds.toggle.left >= -3 && bounds.toggle.right <= width + 3, lang + "/" + width + ": FAQ toggle clipping " + JSON.stringify(bounds));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3 && document.body.scrollWidth <= innerWidth + 3), lang + "/" + width + ": open FAQ page overflow");
+        await summary.click();
+      }
+      await faq.scrollIntoViewIfNeeded();
+      await page.screenshot({path: join(folder, lang + "-" + width + "-faq-home.png")});
       await page.locator("#services").scrollIntoViewIfNeeded();
       await page.screenshot({ path: join(folder, lang + "-" + width + "-services-home.png") });
 
@@ -123,6 +151,7 @@ try {
     assert.ok(await page.locator(".mobile-nav-panel a[href$='/lab/']").isVisible(), lang + ": AI Lab must remain accessible on mobile");
     await page.goto(base + "/" + lang + "/lab/", { waitUntil: "networkidle" });
     assert.ok((await page.locator("body").innerText()).includes("System Twin"), lang + ": original AI Lab page available");
+    assert.equal(await page.locator("#lab-faq details.faq-item").count(), 2, lang + ": moved Lab FAQs");
     await page.goto(base + "/" + lang + "/lab/local-ai/", { waitUntil: "networkidle" });
     assert.ok((await page.locator("body").innerText()).includes("Local AI"), lang + ": Lab detail available");
     await page.close();

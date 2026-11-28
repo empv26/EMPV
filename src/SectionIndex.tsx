@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import SiteFooter from "./SiteFooter";
 import ContactPrompt from "./ContactPrompt";
 import ProjectGlassCard from "./ProjectGlassCard";
-import { labs, selected, type Lang, type Project } from "./homeContent";
+import { labFaqs, labs, selected, type Lang, type Project } from "./homeContent";
 import { siteHref, type SectionKind } from "./seo";
 import type { SiteLang } from "./detailContent";
 
@@ -89,6 +89,28 @@ export default function SectionIndex({ section, initialLang }: SectionIndexProps
             )}
           </div>
         </section>
+        {!isProjects && (
+          <section className="faq section-pad" id="lab-faq">
+            <div className="faq-layout">
+              <div className="faq-intro">
+                <div className="eyebrow">EMPV / AI LAB</div>
+                <h2>{lang === "it" ? "Ricerca e collaborazioni." : "Research and collaborations."}</h2>
+              </div>
+              <div className="faq-list">
+                {labFaqs[lang].map((item, index) => (
+                  <details className="faq-item" key={item.question}>
+                    <summary>
+                      <span className="faq-index">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="faq-question">{item.question}</span>
+                      <span className="faq-toggle" aria-hidden="true">+</span>
+                    </summary>
+                    <div className="faq-answer"><p>{item.answer}</p></div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
         {isProjects && <ContactPrompt lang={lang} placement="projects_index" />}
       </main>
 
