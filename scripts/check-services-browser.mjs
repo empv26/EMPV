@@ -57,6 +57,23 @@ try {
       const home = await page.goto(base + "/" + lang + "/", { waitUntil: "networkidle" });
       assert.equal(home.status(), 200);
       await page.evaluate(() => document.fonts.ready);
+      assert.deepEqual(await page.locator("main > section[id]").evaluateAll(nodes => nodes.map(n => n.id)), ["top", "people", "services", "work", "faq"], lang + "/" + width + ": homepage section order");
+      const desktopNav = page.locator(".desktop-nav");
+      const serviceNav = desktopNav.locator('a[href="#services"]');
+      const serviceLabel = lang === "it" ? "Cosa facciamo" : "What we do";
+      assert.equal(await serviceNav.innerText(), serviceLabel);
+      assert.equal(await desktopNav.locator("a").count(), 6);
+      if (await desktopNav.isVisible()) {
+        const navBounds = await page.evaluate(() => {
+          const rect = s => { const r = document.querySelector(s).getBoundingClientRect(); return {left:r.left,right:r.right}; };
+          return { logo:rect(".wordmark"), nav:rect(".desktop-nav"), actions:rect(".topbar-actions"), header:rect(".topbar") };
+        });
+        assert.ok(navBounds.nav.left >= navBounds.logo.right - 1 && navBounds.nav.right <= navBounds.actions.left + 1, lang + "/" + width + ": navigation overlap " + JSON.stringify(navBounds));
+        await serviceNav.click();
+        await page.waitForFunction(() => location.hash === "#services" && document.querySelector('.desktop-nav a[href="#services"]').classList.contains("is-active"));
+        const serviceTop = await page.locator("#services").evaluate(el => el.getBoundingClientRect().top);
+        assert.ok(serviceTop >= 0 && serviceTop < 220, lang + "/" + width + ": services anchor position " + serviceTop);
+      }
       assert.equal(await page.locator("#services a.empv-glass-card").count(), 6, lang + "/" + width + ": services count");
       assert.equal(await page.locator("#work a.empv-glass-card").count(), 4, lang + "/" + width + ": project count");
       assert.equal(await page.locator("#services .empv-card-title").first().innerText(), "EMPV Discovery");
@@ -149,6 +166,14 @@ try {
     assert.ok(await menu.isVisible(), lang + ": touch mobile toggle must be visible");
     await menu.click();
     assert.ok(await page.locator(".mobile-nav-panel a[href$='/lab/']").isVisible(), lang + ": AI Lab must remain accessible on mobile");
+    const mobileNav = page.locator(".mobile-nav-panel");
+    assert.equal(await mobileNav.locator("a").count(), 6);
+    assert.equal(await mobileNav.locator('a[href="#services"] strong').innerText(), lang === "it" ? "Cosa facciamo" : "What we do");
+    await mobileNav.locator('a[href="#services"]').click();
+    await page.waitForFunction(() => location.hash === "#services");
+    await mobileNav.waitFor({state:"hidden"});
+    assert.equal(await menu.getAttribute("aria-expanded"), "false");
+    assert.ok(await page.locator("#services").evaluate(el => { const r=el.getBoundingClientRect(); return r.top >= 0 && r.top < 240; }), lang + ": mobile services anchor position");
     await page.goto(base + "/" + lang + "/lab/", { waitUntil: "networkidle" });
     assert.ok((await page.locator("body").innerText()).includes("System Twin"), lang + ": original AI Lab page available");
     assert.equal(await page.locator("#lab-faq details.faq-item").count(), 2, lang + ": moved Lab FAQs");

@@ -18,7 +18,7 @@ export type Project = {
 
 export const copy = {
   it: {
-    nav: { work: "Progetti", labs: "AI Lab", faq: "FAQ", people: "Chi siamo", notes: "Research Notes" },
+    nav: { work: "Progetti", labs: "AI Lab", faq: "FAQ", people: "Chi siamo", services: "Cosa facciamo", notes: "Research Notes" },
     heroEyebrow: "Enrico Peruffo × Michele Valleri · Bergamo",
     heroTitleA: "La tua azienda.",
     heroTitleB: "Prima mappata. Poi evoluta.",
@@ -29,11 +29,11 @@ export const copy = {
     scroll: "Esplora i progetti",
     manifesto:
       "Non partiamo da una tecnologia da utilizzare. Partiamo da come viene svolto il lavoro: chi fa cosa, dove si ripetono le informazioni, cosa rallenta il processo e quali decisioni devono restare alle persone. Da lì decidiamo cosa costruire.",
-    selectedLabel: "01 / Progetti",
+    selectedLabel: "02 / Progetti",
     selectedTitle: "Progetti realizzati",
     selectedIntro:
       "Ogni progetto parte da un processo esistente. Il risultato non è uno stack tecnologico: è un modo diverso di lavorare.",
-    servicesLabel: "02 / Cosa facciamo",
+    servicesLabel: "01 / Cosa facciamo",
     servicesTitle: "Dall'analisi dei processi ai sistemi che li supportano.",
     servicesIntro:
       "Analizziamo il lavoro, sviluppiamo software su misura, colleghiamo strumenti esistenti e valutiamo dove l'intelligenza artificiale può essere utile. Non tutto deve essere ricostruito da zero.",
@@ -58,7 +58,7 @@ export const copy = {
     language: "EN",
   },
   en: {
-    nav: { work: "Projects", labs: "AI Lab", faq: "FAQ", people: "Who we are", notes: "Research Notes" },
+    nav: { work: "Projects", labs: "AI Lab", faq: "FAQ", people: "Who we are", services: "What we do", notes: "Research Notes" },
     heroEyebrow: "Enrico Peruffo × Michele Valleri · Bergamo",
     heroTitleA: "Your company.",
     heroTitleB: "First mapped. Then evolved.",
@@ -69,11 +69,11 @@ export const copy = {
     scroll: "Explore projects",
     manifesto:
       "We do not start with a technology to deploy. We start with the workflow: who does what, where information is repeated, what slows the process down and which decisions should remain human. From there, we decide what to build.",
-    selectedLabel: "01 / Projects",
+    selectedLabel: "02 / Projects",
     selectedTitle: "Projects delivered",
     selectedIntro:
       "Every project starts from an existing process. The outcome is not a technology stack: it is a different way of working.",
-    servicesLabel: "02 / What we do",
+    servicesLabel: "01 / What we do",
     servicesTitle: "From understanding workflows to building the systems that support them.",
     servicesIntro:
       "We analyze how work gets done, build custom software, connect existing tools and assess where AI can add value. Not everything needs to be rebuilt from scratch.",

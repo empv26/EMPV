@@ -127,3 +127,20 @@ for (const [lang, home, lab] of [["it", itHome, itLab], ["en", enHome, enLab]]) 
   assert.doesNotMatch(section, /startup\?|startups\?|partnership o investimenti\?|partnerships or investment\?/i);
 }
 console.log("FAQ static checks PASS: 10 questions, answer parity, 10 localized links and 2 preserved AI Lab FAQs per language.");
+
+for (const [lang, home] of [["it", itHome], ["en", enHome]]) {
+  const sectionOrder = [...home.matchAll(/<section class="[^"]+" id="(top|people|services|work|faq)">/g)].map(m => m[1]);
+  assert.deepEqual(sectionOrder, ["top", "people", "services", "work", "faq"], lang + ": homepage section order");
+  const nav = home.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav, lang + ": prerendered navigation");
+  const items = [...nav.matchAll(/<a href="([^"]+)"><span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], m[2]]);
+  assert.equal(items.length, 6, lang + ": six navigation entries");
+  assert.deepEqual(items.slice(0, 2), [["#people", lang === "it" ? "Chi siamo" : "Who we are"], ["#services", lang === "it" ? "Cosa facciamo" : "What we do"]]);
+  assert.match(items[2][0], lang === "it" ? /\/it\/progetti\/$/ : /\/en\/projects\/$/);
+  assert.match(items[3][0], /\/lab\/$/);
+  assert.equal(items[4][0], "#faq");
+  assert.match(items[5][0], /\/research-notes\/$/);
+  assert.ok(home.includes(lang === "it" ? "01 / Cosa facciamo" : "01 / What we do"));
+  assert.ok(home.includes(lang === "it" ? "02 / Progetti" : "02 / Projects"));
+}
+console.log("Homepage order and services navigation IT/EN — PASS");

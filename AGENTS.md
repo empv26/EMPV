@@ -4,7 +4,7 @@ EMPV is a bilingual editorial/creative/technology portfolio for Enrico Peruffo a
 
 ## Product direction
 - EMPV is a portfolio, not an AI agency website.
-- People first, then selected work, then six clearly explained services under «Cosa facciamo» / «What we do» on the homepage. Preserve the AI Lab index and all research details at their original IT/EN URLs, reachable from the homepage header (desktop and mobile); do not restore the AI Lab card grid to the homepage.
+- People first, then six clearly explained services under «Cosa facciamo» / «What we do», then selected work on the homepage. Include a localized services link to #services immediately after the people link in both desktop and mobile homepage navigation. Preserve the AI Lab index and all research details at their original IT/EN URLs, reachable from the homepage header (desktop and mobile); do not restore the AI Lab card grid to the homepage.
 - The first service is «EMPV Discovery»: a workflow mapping/needs-discovery method, not sales prospecting. The other services are custom software, automation/integrations, applied AI and local/private AI; preserve the distinction between AI use cases and AI deployment. The sixth service is AI Act consulting and compliance support, with its own bilingual page; do not promise certification or guaranteed compliance.
 - Keep copy concise, specific and evidence-led.
 - Avoid generic AI hype, generic SaaS visuals, conversion-funnel language and excessive CTAs.
