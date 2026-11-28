@@ -9,6 +9,7 @@ import {
 } from "motion/react";
 import AnalyticsConsent from "./AnalyticsConsent";
 import ContactPrompt from "./ContactPrompt";
+import TechnologyNetwork from "./TechnologyNetwork";
 import BackgroundLab from "./BackgroundLab";
 import BusinessCard from "./BusinessCard";
 import BackgroundEffect, {
@@ -30,7 +31,7 @@ import SectionIndex from "./SectionIndex";
 import SiteFooter from "./SiteFooter";
 import { SeoHead, parseCurrentRoute, siteAssetHref, siteHref, type SiteRoute } from "./seo";
 import type { SiteLang } from "./detailContent";
-import { copy, faqs, selected, type Lang, type Project } from "./homeContent";
+import { copy, faqs, type Lang } from "./homeContent";
 import { services, type ServiceCard } from "./servicesContent";
 
 function GlobalCursor() {
@@ -91,10 +92,6 @@ function GlobalCursor() {
       aria-hidden="true"
     />
   );
-}
-
-function ProjectRow({ project, href, lang }: { project: Project; href: string; lang: Lang }) {
-  return <ProjectGlassCard project={project} href={href} lang={lang} kind="project" />;
 }
 
 function ServiceRow({ service, href, lang }: { service: ServiceCard; href: string; lang: Lang }) {
@@ -459,7 +456,6 @@ function PortfolioApp({
   const [activeSection, setActiveSection] = useState("");
   const reduceMotion = useReducedMotion();
   const c = copy[lang];
-  const projectList = useMemo(() => selected[lang], [lang]);
   const serviceList = useMemo(() => services[lang], [lang]);
   const { scrollYProgress } = useScroll();
   const heroY = useTransform(scrollYProgress, [0, 0.22], [0, reduceMotion ? 0 : -90]);
@@ -470,7 +466,7 @@ function PortfolioApp({
   }, [lang]);
 
   useEffect(() => {
-    const sections = ["people", "services", "work", "faq"]
+    const sections = ["people", "services", "faq"]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => Boolean(section));
 
@@ -638,7 +634,7 @@ function PortfolioApp({
                   <ArrowUpRight size={18} strokeWidth={1.4} aria-hidden="true" />
                 </a>
               </div>
-              <a href="#work" className="scroll-cue">
+              <a href={siteHref({ kind: "sectionIndex", lang, section: "projects" })} className="scroll-cue">
                 {c.scroll}
                 <ArrowDownRight size={20} strokeWidth={1.3} />
               </a>
@@ -700,25 +696,7 @@ function PortfolioApp({
 
         <ContactPrompt lang={lang} placement="home_projects" />
 
-        <section className="work section-pad" id="work">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">{c.selectedLabel}</div>
-              <h2>{c.selectedTitle}</h2>
-            </div>
-            <p>{c.selectedIntro}</p>
-          </div>
-          <div className="project-list empv-card-grid">
-            {projectList.map((project) => (
-              <ProjectRow
-                key={project.name}
-                project={project}
-                lang={lang}
-                href={siteHref({ kind: "detail", lang, detailKind: "project", slug: project.slug })}
-              />
-            ))}
-          </div>
-        </section>
+        <TechnologyNetwork lang={lang} />
 
         <section className="faq section-pad" id="faq">
           <div className="faq-layout">
