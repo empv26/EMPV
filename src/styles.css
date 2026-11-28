@@ -498,7 +498,10 @@ footer {
   left: 14px;
   right: 14px;
   z-index: 49;
-  overflow: hidden;
+  max-height: calc(100dvh - 92px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px;
   border: 1px solid var(--hairline);
   border-radius: 26px;
@@ -2798,6 +2801,7 @@ footer {
 
 /* Fixed-nav anchor safety */
 #people,
+#services,
 #work,
 #labs,
 #faq {
@@ -2810,6 +2814,7 @@ footer {
   }
 
   #people,
+  #services,
   #work,
   #labs,
   #faq {

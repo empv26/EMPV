@@ -470,7 +470,7 @@ function PortfolioApp({
   }, [lang]);
 
   useEffect(() => {
-    const sections = ["people", "work", "services", "faq"]
+    const sections = ["people", "services", "work", "faq"]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => Boolean(section));
 
@@ -504,6 +504,9 @@ function PortfolioApp({
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a className={activeSection === "people" ? "is-active" : ""} href="#people">
             <span>{c.nav.people}</span>
+          </a>
+          <a className={activeSection === "services" ? "is-active" : ""} href="#services">
+            <span>{c.nav.services}</span>
           </a>
           <a
             className={activeSection === "work" ? "is-active" : ""}
@@ -555,9 +558,10 @@ function PortfolioApp({
           >
             {[
               ["00", "people", c.nav.people, "#people"],
-              ["01", "work", c.nav.work, siteHref({ kind: "sectionIndex", lang, section: "projects" })],
-              ["02", "labs", c.nav.labs, siteHref({ kind: "sectionIndex", lang, section: "lab" })],
-              ["03", "faq", c.nav.faq, "#faq"],
+              ["01", "services", c.nav.services, "#services"],
+              ["02", "work", c.nav.work, siteHref({ kind: "sectionIndex", lang, section: "projects" })],
+              ["03", "labs", c.nav.labs, siteHref({ kind: "sectionIndex", lang, section: "lab" })],
+              ["04", "faq", c.nav.faq, "#faq"],
             ].map(([index, id, label, href]) => (
               <a
                 key={id}
@@ -574,7 +578,7 @@ function PortfolioApp({
               href={siteHref({ kind: "notesIndex", lang })}
               onClick={() => setMenuOpen(false)}
             >
-              <span className="mobile-nav-index">04</span>
+              <span className="mobile-nav-index">05</span>
               <strong>{c.nav.notes}</strong>
               <ArrowUpRight size={20} strokeWidth={1.35} />
             </a>
@@ -673,6 +677,27 @@ function PortfolioApp({
           </div>
         </section>
 
+        <section className="labs section-pad" id="services">
+          <div className="section-head labs-head">
+            <div>
+              <div className="eyebrow">{c.servicesLabel}</div>
+              <h2>{c.servicesTitle}</h2>
+            </div>
+            <p>{c.servicesIntro}</p>
+          </div>
+
+          <div className="lab-list empv-card-grid">
+            {serviceList.map((service) => (
+              <ServiceRow
+                key={service.slug}
+                service={service}
+                lang={lang}
+                href={service.slug === "consulenza-ai-act" ? siteHref({ kind: "aiActPage", lang }) : siteHref({ kind: "servicesPage", lang }) + "#" + service.slug}
+              />
+            ))}
+          </div>
+        </section>
+
         <section className="work section-pad" id="work">
           <div className="section-head">
             <div>
@@ -694,27 +719,6 @@ function PortfolioApp({
         </section>
 
         <ContactPrompt lang={lang} placement="home_projects" />
-
-        <section className="labs section-pad" id="services">
-          <div className="section-head labs-head">
-            <div>
-              <div className="eyebrow">{c.servicesLabel}</div>
-              <h2>{c.servicesTitle}</h2>
-            </div>
-            <p>{c.servicesIntro}</p>
-          </div>
-
-          <div className="lab-list empv-card-grid">
-            {serviceList.map((service) => (
-              <ServiceRow
-                key={service.slug}
-                service={service}
-                lang={lang}
-                href={service.slug === "consulenza-ai-act" ? siteHref({ kind: "aiActPage", lang }) : siteHref({ kind: "servicesPage", lang }) + "#" + service.slug}
-              />
-            ))}
-          </div>
-        </section>
 
         <section className="faq section-pad" id="faq">
           <div className="faq-layout">
