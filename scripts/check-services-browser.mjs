@@ -91,9 +91,18 @@ try {
         assert.ok(await item.locator(".faq-answer a").evaluate(node => getComputedStyle(node).textDecorationLine.includes("underline")), "FAQ link must be visually recognizable");
         const bounds = await item.evaluate(node => {
           const r = node.getBoundingClientRect();
-          return { left: r.left, right: r.right, scroll: node.scrollWidth, client: node.clientWidth };
+          const texts = [...node.querySelectorAll(".faq-question, .faq-answer p, .faq-answer a")].flatMap(el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => ({ left: rect.left, right: rect.right }));
+          });
+          const toggle = node.querySelector(".faq-toggle").getBoundingClientRect();
+          return { left: r.left, right: r.right, scroll: node.scrollWidth, client: node.clientWidth, texts, toggle: {left: toggle.left, right: toggle.right} };
         });
-        assert.ok(bounds.left >= -3 && bounds.right <= width + 3 && bounds.scroll <= bounds.client + 3, lang + "/" + width + ": FAQ clipping " + JSON.stringify(bounds) + " " + await summary.innerText());
+        assert.ok(bounds.left >= -3 && bounds.right <= width + 3, lang + "/" + width + ": FAQ row outside viewport " + JSON.stringify(bounds));
+        assert.ok(bounds.texts.length > 0 && bounds.texts.every(r => r.left >= bounds.left - 2 && r.right <= bounds.right + 2), lang + "/" + width + ": FAQ text clipping " + JSON.stringify(bounds));
+        assert.ok(bounds.toggle.left >= -3 && bounds.toggle.right <= width + 3, lang + "/" + width + ": FAQ toggle clipping " + JSON.stringify(bounds));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3 && document.body.scrollWidth <= innerWidth + 3), lang + "/" + width + ": open FAQ page overflow");
         await summary.click();
       }
       await faq.scrollIntoViewIfNeeded();

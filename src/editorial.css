@@ -115,6 +115,13 @@
 .faq-intro {
   min-width: 0;
 }
+.faq-toggle {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
 .faq-question {
   max-width: 660px;
   min-width: 0;
@@ -590,6 +597,7 @@
   .lab-evidence { grid-template-columns: 1fr; gap: 12px; }
   .faq-item summary { grid-template-columns: 27px minmax(0, 1fr) 20px; gap: 11px; }
   .faq-answer { grid-template-columns: 27px minmax(0, 1fr) 20px; gap: 11px; }
+  .faq-toggle { width: 16px; height: 16px; font-size: 1rem; }
   .notes-index-hero { min-height: 340px; padding-top: 105px; padding-bottom: 48px; }
   .research-note-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 12px; padding-block: 31px; }
   .research-note-index { grid-column: 1; }
