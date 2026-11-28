@@ -91,6 +91,13 @@ try {
       assert.equal(await network.locator(".tech-node").count(),10);
       assert.equal(await network.locator(".tech-eyebrow,.tech-legend,.tech-details").count(),0);
       assert.equal(await network.locator(".tech-status").evaluate(el=>el.getBoundingClientRect().width),1);
+      assert.equal(await network.locator(".tech-pause").evaluate(el=>el.getBoundingClientRect().width),1);
+      const divider = await network.evaluate(el=>{
+        const c=getComputedStyle(el),f=getComputedStyle(document.querySelector("#faq"));
+        return {width:c.borderTopWidth,style:c.borderTopStyle,color:c.borderTopColor,faqWidth:f.borderTopWidth,faqStyle:f.borderTopStyle,faqColor:f.borderTopColor};
+      });
+      assert.equal(divider.width,"1px",lang+"/"+width+": CTA to technologies divider");
+      assert.deepEqual([divider.width,divider.style,divider.color],[divider.faqWidth,divider.faqStyle,divider.faqColor],lang+"/"+width+": divider matches FAQ");
       const alignment=await page.evaluate(()=>{
         const sectionSelectors=["#people","#services",".contact-prompt","#technologies","#faq"];
         const sections=sectionSelectors.map(s=>{
