@@ -95,3 +95,35 @@ assert.equal(logo.height, 192, "Organization logo height");
 assert.equal(logo.format, "png", "Organization logo encoding");
 
 console.log("Services SEO regression checks: IT/EN homepage, Glass cards, links, AI Lab preservation, static routes, JSON-LD, sitemap and llms.txt — PASS");
+
+for (const [lang, home, lab] of [["it", itHome, itLab], ["en", enHome, enLab]]) {
+  const section = home.match(/<section class="faq section-pad" id="faq">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section, lang + ": FAQ section missing");
+  const questions = [...section.matchAll(/<span class="faq-question">([\s\S]*?)<\/span>/g)].map(m => m[1]);
+  assert.equal(questions.length, 10, lang + ": ten commercial FAQ questions");
+  assert.equal((section.match(/class="faq-answer"/g) || []).length, 10);
+  const links = [...section.matchAll(/<a href="([^"]+)">/g)].map(m => m[1]);
+  assert.equal(links.length, 10, lang + ": contextual FAQ links");
+  for (const href of links) {
+    const [path, fragment] = href.split("#");
+    const localized = path.slice(path.indexOf("/" + lang + "/") + 1);
+    assert.ok(localized.startsWith(lang + "/"), lang + ": localized FAQ link " + href);
+    const target = await read(localized + "index.html");
+    if (fragment) assert.ok(target.includes('id="' + fragment + '"'), "Missing FAQ target: " + href);
+  }
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+  const faq = graph.find(node => node["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity.length, 10, lang + ": structured FAQ parity");
+  assert.equal(new Set(faq.mainEntity.map(q => q.name)).size, 10, lang + ": duplicate FAQ");
+  for (const q of faq.mainEntity) {
+    const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    const normalized = s => s.replace(/&#(?:39|x27);|&apos;/gi, "'");
+    assert.ok(questions.some(text => normalized(text) === normalized(escape(q.name))), lang + ": question markup/JSON-LD parity");
+    assert.ok(normalized(section).includes(normalized(escape(q.acceptedAnswer.text))), lang + ": answer markup/JSON-LD parity");
+  }
+  const labSection = lab.match(/<section class="faq section-pad" id="lab-faq">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(labSection, lang + ": moved lab FAQ section missing");
+  assert.equal((labSection.match(/class="faq-item"/g) || []).length, 2, lang + ": preserved lab FAQ");
+  assert.doesNotMatch(section, /startup\?|startups\?|partnership o investimenti\?|partnerships or investment\?/i);
+}
+console.log("FAQ static checks PASS: 10 questions, answer parity, 10 localized links and 2 preserved AI Lab FAQs per language.");

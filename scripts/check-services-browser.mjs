@@ -79,6 +79,22 @@ try {
       for (const rect of layout.serviceCards) {
         assert.ok(rect.left >= -3 && rect.right <= width + 3 && rect.width > 200, lang + "/" + width + ": service card clipped " + JSON.stringify(rect));
       }
+      const faq = page.locator("#faq");
+      assert.equal(await faq.locator("details.faq-item").count(), 10, lang + "/" + width + ": FAQ count");
+      for (const item of await faq.locator("details.faq-item").all()) {
+        const summary = item.locator("summary");
+        await summary.click();
+        assert.ok(await item.locator(".faq-answer").isVisible(), lang + "/" + width + ": answer opens");
+        assert.ok(await item.locator(".faq-answer a").isVisible(), lang + "/" + width + ": link visible");
+        const bounds = await item.evaluate(node => {
+          const r = node.getBoundingClientRect();
+          return { left: r.left, right: r.right, scroll: node.scrollWidth, client: node.clientWidth };
+        });
+        assert.ok(bounds.left >= -3 && bounds.right <= width + 3 && bounds.scroll <= bounds.client + 3, lang + "/" + width + ": FAQ clipping");
+        await summary.click();
+      }
+      await faq.scrollIntoViewIfNeeded();
+      await page.screenshot({path: join(folder, lang + "-" + width + "-faq-home.png")});
       await page.locator("#services").scrollIntoViewIfNeeded();
       await page.screenshot({ path: join(folder, lang + "-" + width + "-services-home.png") });
 
@@ -123,6 +139,7 @@ try {
     assert.ok(await page.locator(".mobile-nav-panel a[href$='/lab/']").isVisible(), lang + ": AI Lab must remain accessible on mobile");
     await page.goto(base + "/" + lang + "/lab/", { waitUntil: "networkidle" });
     assert.ok((await page.locator("body").innerText()).includes("System Twin"), lang + ": original AI Lab page available");
+    assert.equal(await page.locator("#lab-faq details.faq-item").count(), 2, lang + ": moved Lab FAQs");
     await page.goto(base + "/" + lang + "/lab/local-ai/", { waitUntil: "networkidle" });
     assert.ok((await page.locator("body").innerText()).includes("Local AI"), lang + ": Lab detail available");
     await page.close();

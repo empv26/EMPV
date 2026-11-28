@@ -1,4 +1,5 @@
 import type { SiteLang } from "./detailContent";
+import type { SiteRoute } from "./seo";
 
 export type Lang = SiteLang;
 
@@ -41,7 +42,7 @@ export const copy = {
     faqLabel: "03 / FAQ",
     faqTitle: "Domande prima di iniziare.",
     faqIntro:
-      "Prima di aggiungere tecnologia, definiamo quale cambiamento serve, cosa conviene costruire e quali limiti devono restare espliciti.",
+      "Intelligenza artificiale, automazione e software su misura: le risposte alle domande più comuni delle aziende.",
     peopleLabel: "00 / Chi siamo",
     peopleTitle: "Scopri il team",
     peopleIntro: "",
@@ -81,7 +82,7 @@ export const copy = {
     faqLabel: "03 / FAQ",
     faqTitle: "Questions before we start.",
     faqIntro:
-      "Before adding technology, we define the change that is needed, what should be built and which boundaries should remain explicit.",
+      "Artificial intelligence, automation and custom software: answers to the most common questions from businesses.",
     peopleLabel: "00 / Who we are",
     peopleTitle: "Meet the team",
     peopleIntro: "",
@@ -186,33 +187,141 @@ export const selected: Record<Lang, Project[]> = {
 };
 
 
-export const faqs: Record<Lang, { question: string; answer: string }[]> = {
+export type Faq = {
+  question: string;
+  answer: string;
+  link?: { label: string; route: SiteRoute; fragment?: string };
+};
+
+export const faqs: Record<Lang, Faq[]> = {
   it: [
     {
-      question: "Che tipo di problemi affrontate?",
+      question: "Come si può introdurre l'intelligenza artificiale in azienda?",
       answer:
-        "Situazioni in cui il lavoro dipende da passaggi manuali, informazioni disperse, strumenti che non comunicano o decisioni che richiedono troppo contesto ricostruito ogni volta. Prima di proporre una soluzione individuiamo dove nasce l'attrito operativo.",
+        "EMPV analizza i reparti e i processi aziendali per individuare dove l'intelligenza artificiale può ridurre tempi, costi ed errori. L'analisi permette di stabilire quali attività automatizzare, quali strumenti integrare e quali interventi hanno una concreta utilità per l'impresa.",
+      link: { label: "EMPV Discovery: analisi dei processi", route: {"kind":"servicesPage","lang":"it"}, fragment: "empv-discovery" },
     },
     {
-      question: "Partite sempre dall'AI?",
+      question: "Quali processi aziendali si possono automatizzare con l'AI?",
       answer:
-        "No. L'AI è una possibilità, non il punto di partenza. Se un problema si risolve meglio con software tradizionale, integrazioni o automazioni deterministiche, preferiamo la soluzione più semplice. Usiamo AI solo quando abilita qualcosa che software e regole deterministiche gestiscono male.",
+        "L'intelligenza artificiale può supportare la gestione delle richieste di offerta, la preparazione dei preventivi, l'elaborazione dei documenti, la ricerca di informazioni aziendali e lo scambio di dati tra reparti. EMPV valuta ogni processo per individuare la soluzione più adatta, anche attraverso automazioni tradizionali.",
+      link: { label: "Automazione dei processi aziendali", route: {"kind":"processPage","lang":"it"} },
     },
     {
-      question: "Costruite tutto da zero?",
+      question: "Si può integrare l'intelligenza artificiale nel gestionale che utilizziamo già?",
       answer:
-        "Quasi mai per principio. Valutiamo prima ciò che esiste già, preserviamo gli strumenti specialistici che funzionano e costruiamo il layer mancante. Riscriviamo solo ciò che impedisce al sistema complessivo di funzionare bene.",
+        "Sì, quando il gestionale offre modalità di integrazione tecnicamente accessibili. EMPV sviluppa collegamenti tra sistemi ERP, CRM, database e applicazioni aziendali, permettendo di introdurre nuove funzionalità senza necessariamente sostituire i software esistenti.",
+      link: { label: "Automazioni e integrazioni", route: {"kind":"servicesPage","lang":"it"}, fragment: "automazioni-integrazioni" },
     },
     {
-      question: "Potete lavorare con dati che devono restare in azienda?",
+      question: "Sviluppate software e gestionali personalizzati per aziende?",
       answer:
-        "Sì. Quando privacy, proprietà del dato, latenza o controllo lo richiedono, progettiamo anche architetture locali o on-premise e flussi in cui i dati non devono uscire dall'organizzazione. Il cloud resta uno strumento, non un requisito.",
+        "EMPV sviluppa software su misura per le imprese, progettati intorno alle loro esigenze operative. Le applicazioni possono gestire commesse, preventivi, documenti, attività, clienti e flussi di lavoro, integrandosi con gli strumenti già utilizzati in azienda.",
+      link: { label: "Software su misura", route: {"kind":"servicesPage","lang":"it"}, fragment: "software-su-misura" },
     },
     {
-      question: "Come inizia un progetto?",
+      question: "È possibile utilizzare l'intelligenza artificiale senza inviare i dati nel cloud?",
       answer:
-        "Mappiamo il processo: persone, passaggi, strumenti, dati, vincoli e decisioni. Poi interveniamo su uno dei passaggi più ripetitivi o costosi, misuriamo il risultato e solo dopo estendiamo il sistema.",
+        "Sì. EMPV progetta soluzioni di intelligenza artificiale locale, installabili su infrastrutture aziendali dedicate. Queste architetture possono elaborare documenti e informazioni all'interno dell'organizzazione, senza ricorrere a servizi AI esterni per le elaborazioni previste dal sistema.",
+      link: { label: "AI locale e privata", route: {"kind":"servicesPage","lang":"it"}, fragment: "ai-locale-privata" },
     },
+    {
+      question: "Cosa sono gli agenti AI e come possono essere utilizzati in azienda?",
+      answer:
+        "Gli agenti AI sono sistemi software che utilizzano modelli di intelligenza artificiale e strumenti informatici per svolgere attività specifiche. Possono consultare documenti, recuperare informazioni dai gestionali, preparare preventivi e gestire operazioni ripetitive entro i permessi e i controlli definiti dall'azienda.",
+      link: { label: "AI per le aziende", route: {"kind":"servicesPage","lang":"it"}, fragment: "ai-per-le-aziende" },
+    },
+    {
+      question: "Quanto costa implementare l'intelligenza artificiale in una PMI?",
+      answer:
+        "Il costo dipende dal processo da automatizzare, dai software da integrare, dall'infrastruttura necessaria e dalla complessità del progetto. EMPV parte dall'analisi delle esigenze aziendali per definire gli interventi, stimare l'investimento e valutare la possibilità di procedere per fasi.",
+      link: { label: "Analisi iniziale con EMPV Discovery", route: {"kind":"servicesPage","lang":"it"}, fragment: "empv-discovery" },
+    },
+    {
+      question: "Come si misura il risparmio ottenuto con l'intelligenza artificiale?",
+      answer:
+        "Si confrontano le condizioni operative prima e dopo l'intervento, considerando il tempo impiegato per svolgere le attività, il numero di operazioni manuali, gli errori e i costi di gestione. Le metriche vengono individuate in funzione del processo analizzato.",
+      link: { label: "Progetti realizzati", route: {"kind":"sectionIndex","lang":"it","section":"projects"} },
+    },
+    {
+      question: "Offrite consulenza AI Act per le aziende?",
+      answer:
+        "Sì. EMPV supporta le imprese nell'analisi degli strumenti AI utilizzati, nella valutazione dei rischi, nella predisposizione della documentazione, nella definizione delle regole interne e nella formazione del personale, in relazione agli obblighi applicabili dell'AI Act.",
+      link: { label: "Consulenza AI Act", route: {"kind":"aiActPage","lang":"it"} },
+    },
+    {
+      question: "EMPV offre consulenza e sviluppo AI a Bergamo?",
+      answer:
+        "EMPV opera da Bergamo e affianca le imprese del territorio nello sviluppo di software personalizzati, nell'automazione dei processi, nell'integrazione dell'intelligenza artificiale e nella consulenza AI Act. Le attività possono prevedere incontri presso la sede del cliente e collaborazione da remoto.",
+      link: { label: "Cosa facciamo", route: {"kind":"servicesPage","lang":"it"} },
+    },
+  ],
+  en: [
+    {
+      question: "How can a business introduce artificial intelligence?",
+      answer:
+        "EMPV assesses business departments and workflows to identify where artificial intelligence can reduce time, costs and errors. This analysis helps determine which tasks to automate, which tools to integrate and which improvements would be useful to the business.",
+      link: { label: "EMPV Discovery: workflow assessment", route: {"kind":"servicesPage","lang":"en"}, fragment: "empv-discovery" },
+    },
+    {
+      question: "Which business processes can be automated with AI?",
+      answer:
+        "Artificial intelligence can support handling requests for quotations, preparing quotes, processing documents, finding business information and exchanging data between departments. EMPV assesses each workflow to identify the most appropriate solution, including traditional automation.",
+      link: { label: "Business process automation", route: {"kind":"processPage","lang":"en"} },
+    },
+    {
+      question: "Can AI be integrated into the business software we already use?",
+      answer:
+        "Yes, when the existing software provides technically accessible integration methods. EMPV connects ERP and CRM systems, databases and business applications, making it possible to introduce new capabilities without necessarily replacing existing software.",
+      link: { label: "Automation and integrations", route: {"kind":"servicesPage","lang":"en"}, fragment: "automazioni-integrazioni" },
+    },
+    {
+      question: "Do you build custom software and business management systems?",
+      answer:
+        "EMPV develops custom software for businesses around their operational needs. Applications can manage jobs, quotes, documents, tasks, customers and workflows while integrating with tools already used by the business.",
+      link: { label: "Custom software", route: {"kind":"servicesPage","lang":"en"}, fragment: "software-su-misura" },
+    },
+    {
+      question: "Can artificial intelligence be used without sending data to the cloud?",
+      answer:
+        "Yes. EMPV designs local AI solutions that can be installed on dedicated company infrastructure. These architectures can process documents and information within the organization, without relying on external AI services for the processing covered by the system.",
+      link: { label: "Private and on-premise AI", route: {"kind":"servicesPage","lang":"en"}, fragment: "ai-locale-privata" },
+    },
+    {
+      question: "What are AI agents and how can businesses use them?",
+      answer:
+        "AI agents are software systems that use artificial intelligence models and digital tools to perform specific tasks. They can consult documents, retrieve information from business systems, prepare quotes and handle repetitive operations within the permissions and controls defined by the business.",
+      link: { label: "AI for business", route: {"kind":"servicesPage","lang":"en"}, fragment: "ai-per-le-aziende" },
+    },
+    {
+      question: "How much does it cost to implement artificial intelligence in an SME?",
+      answer:
+        "The cost depends on the workflow to automate, the software to integrate, the infrastructure required and the project's complexity. EMPV starts by assessing business needs to define the work, estimate the investment and consider a phased approach.",
+      link: { label: "Initial assessment with EMPV Discovery", route: {"kind":"servicesPage","lang":"en"}, fragment: "empv-discovery" },
+    },
+    {
+      question: "How do you measure savings achieved with artificial intelligence?",
+      answer:
+        "Operating conditions are compared before and after the change, considering time spent on tasks, manual operations, errors and operating costs. Metrics are selected according to the workflow being assessed.",
+      link: { label: "Projects delivered", route: {"kind":"sectionIndex","lang":"en","section":"projects"} },
+    },
+    {
+      question: "Do you offer AI Act consulting for businesses?",
+      answer:
+        "Yes. EMPV supports businesses in reviewing their AI tools, assessing risks, preparing documentation, defining internal policies and training staff in relation to the applicable obligations of the AI Act.",
+      link: { label: "AI Act consulting", route: {"kind":"aiActPage","lang":"en"} },
+    },
+    {
+      question: "Does EMPV offer AI consulting and development in Bergamo?",
+      answer:
+        "EMPV operates from Bergamo and supports local businesses with custom software development, process automation, artificial intelligence integration and AI Act consulting. Work may include meetings at the client's premises and remote collaboration.",
+      link: { label: "What we do", route: {"kind":"servicesPage","lang":"en"} },
+    },
+  ],
+};
+
+export const labFaqs: Record<Lang, Faq[]> = {
+  it: [
     {
       question: "I progetti dell'AI Lab possono diventare startup?",
       answer:
@@ -225,31 +334,6 @@ export const faqs: Record<Lang, { question: string; answer: string }[]> = {
     },
   ],
   en: [
-    {
-      question: "What kind of problems do you work on?",
-      answer:
-        "Situations where work depends on manual handoffs, scattered information, disconnected tools or decisions that require people to reconstruct context over and over. Before proposing a solution, we identify where the operational friction starts.",
-    },
-    {
-      question: "Do you always start with AI?",
-      answer:
-        "No. AI is an option, not the starting point. If traditional software, integrations or deterministic automation solve the problem better, we prefer the simpler system. We use AI only where it enables something deterministic software handles poorly.",
-    },
-    {
-      question: "Do you build everything from scratch?",
-      answer:
-        "Almost never by principle. We first assess what already works, preserve mature specialist tools and build the missing layer around them. We rewrite only what prevents the overall system from working well.",
-    },
-    {
-      question: "Can you work with data that needs to stay inside the company?",
-      answer:
-        "Yes. When privacy, data ownership, latency or control justify it, we design local or on-premise architectures and workflows where data does not need to leave the organization. Cloud remains a tool, not a requirement.",
-    },
-    {
-      question: "How does a project start?",
-      answer:
-        "We map the process: people, handoffs, tools, data, constraints and decisions. Then we change one of the most repetitive or costly handoffs, measure the result and only then expand the system.",
-    },
     {
       question: "Can AI Lab projects become startups?",
       answer:

@@ -733,7 +733,7 @@ function PortfolioApp({
                     <span className="faq-toggle" aria-hidden="true">+</span>
                   </summary>
                   <div className="faq-answer">
-                    <p>{item.answer}</p>
+                    <p>{item.answer}{item.link && <> <a href={siteHref(item.link.route) + (item.link.fragment ? "#" + item.link.fragment : "")}>{item.link.label}</a></>}</p>
                   </div>
                 </details>
               ))}

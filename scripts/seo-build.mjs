@@ -32,6 +32,7 @@ const businessCardContent = await loadTypeScriptModule("../src/businessCardData.
 const copy = homeContent.copy;
 const selected = homeContent.selected;
 const faqs = homeContent.faqs;
+const labFaqs = homeContent.labFaqs;
 const labs = homeContent.labs;
 const services = servicesContent.services;
 const servicesPageCopy = servicesContent.servicesPageCopy;
@@ -987,13 +988,7 @@ function homeMarkup(lang) {
   const projects = selected[lang].map(project => glassCardMarkup(project, lang, "project")).join("");
   const serviceItems = services[lang].map(item => glassCardMarkup(item, lang, "service")).join("");
 
-  const faqItems = faqs[lang].map((item, index) => [
-    '<details class="faq-item"><summary>',
-    '<span class="faq-index">', String(index + 1).padStart(2,"0"), '</span>',
-    '<span class="faq-question">', esc(item.question), '</span>',
-    '<span class="faq-toggle" aria-hidden="true">+</span></summary>',
-    '<div class="faq-answer"><p>', esc(item.answer), '</p></div></details>'
-  ].join("")).join("");
+  const faqItems = faqItemsMarkup(faqs[lang]);
 
   return [
     '<div class="site-shell" data-prerendered="true">',
@@ -1114,6 +1109,18 @@ function detailMarkup(route) {
 }
 
 
+function faqItemsMarkup(items) {
+  return items.map((item, index) => [
+    '<details class="faq-item"><summary>',
+    '<span class="faq-index">', String(index + 1).padStart(2,"0"), '</span>',
+    '<span class="faq-question">', esc(item.question), '</span>',
+    '<span class="faq-toggle" aria-hidden="true">+</span></summary>',
+    '<div class="faq-answer"><p>', esc(item.answer),
+    item.link ? ' <a href="' + esc(hrefFor(item.link.route) + (item.link.fragment ? "#" + item.link.fragment : "")) + '">' + esc(item.link.label) + '</a>' : "",
+    '</p></div></details>'
+  ].join("")).join("");
+}
+
 function sectionIndexMarkup(route) {
   const lang = route.lang;
   const isProjects = route.section === "projects";
@@ -1146,7 +1153,9 @@ function sectionIndexMarkup(route) {
     '</div></section>',
     '<section class="', isProjects ? "work" : "labs", ' section-pad"><div class="', isProjects ? "project-list empv-card-grid" : "lab-list empv-card-grid", '">',
     rows,
-    '</div></section></main>',
+    '</div></section>',
+    isProjects ? "" : '<section class="faq section-pad" id="lab-faq"><div class="faq-layout"><div class="faq-intro"><div class="eyebrow">EMPV / AI LAB</div><h2>' + (lang === "it" ? "Ricerca e collaborazioni." : "Research and collaborations.") + '</h2></div><div class="faq-list">' + faqItemsMarkup(labFaqs[lang]) + '</div></div></section>',
+    '</main>',
     footerMarkup(lang),
     '</div>'
   ].join("");
