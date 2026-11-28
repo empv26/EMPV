@@ -104,21 +104,27 @@
   align-items: start;
 }
 .faq-intro { top: 112px; }
-.faq-intro h2 { max-width: 600px; margin-bottom: 22px; }
+.faq-intro h2 { max-width: 600px; margin-bottom: 22px; overflow-wrap: anywhere; }
 .faq-item summary {
   grid-template-columns: 34px minmax(0, 1fr) 25px;
   align-items: center;
   gap: 14px;
   padding: 22px 0 24px;
 }
+.faq-list,
+.faq-intro {
+  min-width: 0;
+}
 .faq-question {
   max-width: 660px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .faq-answer {
   grid-template-columns: 34px minmax(0, 1fr) 25px;
   gap: 14px;
 }
-.faq-answer p { max-width: 680px; line-height: 1.72; }
+.faq-answer p { max-width: 680px; min-width: 0; line-height: 1.72; overflow-wrap: anywhere; }
 .faq-answer a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -542,7 +548,7 @@
     --empv-space-row: clamp(28px, 4vw, 36px);
   }
   :is(.people, .work, .labs) .section-head { grid-template-columns: 1fr; gap: 22px; }
-  .faq-layout { grid-template-columns: 1fr; gap: 35px; }
+  .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 35px; }
   .faq-intro { position: static; }
   .contact-prompt-main { grid-template-columns: 1fr; gap: 20px; }
   .people .people-grid { grid-template-columns: 1fr; gap: 22px; }

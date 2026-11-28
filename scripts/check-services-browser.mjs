@@ -93,7 +93,7 @@ try {
           const r = node.getBoundingClientRect();
           return { left: r.left, right: r.right, scroll: node.scrollWidth, client: node.clientWidth };
         });
-        assert.ok(bounds.left >= -3 && bounds.right <= width + 3 && bounds.scroll <= bounds.client + 3, lang + "/" + width + ": FAQ clipping");
+        assert.ok(bounds.left >= -3 && bounds.right <= width + 3 && bounds.scroll <= bounds.client + 3, lang + "/" + width + ": FAQ clipping " + JSON.stringify(bounds) + " " + await summary.innerText());
         await summary.click();
       }
       await faq.scrollIntoViewIfNeeded();
