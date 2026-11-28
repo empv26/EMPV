@@ -33,7 +33,10 @@
 .technology-network .tech-hub {display:grid;place-content:center;grid-template-columns:minmax(0,1fr);padding:16px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:126px;height:110px;border-radius:26px;background:var(--ink);border:1px solid color-mix(in oklch,var(--tech-accent) 35%,transparent);box-shadow:0 16px 40px color-mix(in oklch,var(--tech-accent) 24%,transparent),0 0 0 9px color-mix(in oklch,var(--tech-accent) 5%,transparent);z-index:1}
 .technology-network .tech-hub svg {display:block;width:100%;height:auto;overflow:visible}
 .technology-network .tech-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
-.technology-network .tech-pause {display:block;margin:16px auto 0;border:1px solid var(--tech-line);border-radius:999px;background:transparent;padding:7px 12px;font:inherit;font-size:var(--empv-type-meta);color:var(--tech-muted);cursor:pointer}
+/* Keep the motion control available to keyboard and assistive-technology users
+   without adding a permanent caption or button below the approved composition. */
+.technology-network .tech-pause {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+.technology-network .tech-pause:focus-visible {width:auto;height:auto;clip-path:none;overflow:visible;margin:0;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;border:1px solid var(--tech-line);border-radius:999px;background:var(--paper);padding:7px 12px;font:inherit;font-size:var(--empv-type-meta);color:var(--ink);cursor:pointer}
 .technology-network[data-paused="true"] .tech-beam,.technology-network[data-visible="false"] .tech-beam {animation-play-state:paused}
 .technology-network[data-paused="true"] .tech-surface {transform:none}
 @container (min-width:681px) and (max-width:900px){.technology-network .tech-scene{--tile:66px}}

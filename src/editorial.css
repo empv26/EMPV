@@ -636,6 +636,8 @@
 }
 /* People already meets the services section's top divider: avoid a double line. */
 .site-shell > main > #people {border-bottom:0}
+/* Single separator at the CTA / technology boundary, matching the FAQ divider. */
+.site-shell > main > #technologies {border-top:1px solid var(--hairline)}
 .site-shell > footer.empv-glass-footer {
   padding-inline: var(--empv-home-gutter);
   padding-top: var(--empv-home-space);
