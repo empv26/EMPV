@@ -129,11 +129,11 @@ for (const [lang, home, lab] of [["it", itHome, itLab], ["en", enHome, enLab]]) 
 console.log("FAQ static checks PASS: 10 questions, answer parity, 10 localized links and 2 preserved AI Lab FAQs per language.");
 
 for (const [lang, home] of [["it", itHome], ["en", enHome]]) {
-  const sectionOrder = [...home.matchAll(/<section class="[^"]+" id="(top|people|services|work|faq)">/g)].map(m => m[1]);
-  assert.deepEqual(sectionOrder, ["top", "people", "services", "work", "faq"], lang + ": homepage section order");
+  const sectionOrder = [...home.matchAll(/<section class="[^"]+" id="(top|people|services|work|technologies|faq)"(?: [^>]*)?>/g)].map(m => m[1]);
+  assert.deepEqual(sectionOrder, ["top", "people", "services", "technologies", "faq"], lang + ": homepage section order");
   const contactMarker = '<section class="contact-prompt section-pad">';
   assert.equal(home.split(contactMarker).length - 1, 1, lang + ": a single homepage contact prompt");
-  assert.ok(home.indexOf('id="services"') < home.indexOf(contactMarker) && home.indexOf(contactMarker) < home.indexOf('id="work"'), lang + ": contact prompt between services and projects");
+  assert.ok(home.indexOf('id="services"') < home.indexOf(contactMarker) && home.indexOf(contactMarker) < home.indexOf('id="technologies"'), lang + ": contact prompt before technologies");
   const contact = home.split(contactMarker)[1].split("</section>")[0];
   assert.ok(contact.includes(lang === "it" ? "Da quale processo partiamo?" : "Which process should we start with?"));
   assert.match(contact, /mailto:hello@empv\.it/);
@@ -148,6 +148,16 @@ for (const [lang, home] of [["it", itHome], ["en", enHome]]) {
   assert.equal(items[4][0], "#faq");
   assert.match(items[5][0], /\/research-notes\/$/);
   assert.ok(home.includes(lang === "it" ? "01 / Cosa facciamo" : "01 / What we do"));
-  assert.ok(home.includes(lang === "it" ? "02 / Progetti" : "02 / Projects"));
+  assert.ok(!home.includes('id="work"'), lang + ": no homepage projects grid");
+  const section = home.match(/<section class="technology-network section-pad"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section, lang + ": static technologies section");
+  assert.ok(section.includes(lang === "it" ? "Le tecnologie con cui lavoriamo." : "The technologies we work with."));
+  assert.equal((section.match(/class="tech-node"/g)||[]).length,10);
+  for (const brand of ["OpenAI","Anthropic","Gemini","Python","Docker","NVIDIA","n8n","WhatsApp","Mistral AI","Hostinger"]) assert.ok(section.includes('class="tech-label">'+brand+"</span>"),lang+": "+brand);
+  assert.match(section,/class="tech-hub"/);
+  assert.doesNotMatch(section,/Frappe|GitHub/);
+  const projects = await read(lang + (lang === "it" ? "/progetti/" : "/projects/") + "index.html");
+  assert.equal((projects.match(/class="empv-glass-card empv-glass-card--project"/g)||[]).length,4,lang+": preserved projects index");
+
 }
 console.log("Homepage order and services navigation IT/EN — PASS");

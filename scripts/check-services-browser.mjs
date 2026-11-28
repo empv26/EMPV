@@ -57,7 +57,7 @@ try {
       const home = await page.goto(base + "/" + lang + "/", { waitUntil: "networkidle" });
       assert.equal(home.status(), 200);
       await page.evaluate(() => document.fonts.ready);
-      assert.deepEqual(await page.locator("main > section").evaluateAll(nodes => nodes.map(n => n.classList.contains("contact-prompt") ? "contact" : n.id)), ["top", "people", "services", "contact", "work", "faq"], lang + "/" + width + ": homepage section order including contact");
+      assert.deepEqual(await page.locator("main > section").evaluateAll(nodes => nodes.map(n => n.classList.contains("contact-prompt") ? "contact" : n.id)), ["top", "people", "services", "contact", "technologies", "faq"], lang + "/" + width + ": homepage section order including contact");
       const contactPrompt = page.locator("main > .contact-prompt");
       assert.equal(await contactPrompt.count(), 1);
       assert.equal(await contactPrompt.locator("h2").innerText(), lang === "it" ? "Da quale processo partiamo?" : "Which process should we start with?");
@@ -82,7 +82,25 @@ try {
         assert.ok(serviceTop >= 0 && serviceTop < 220, lang + "/" + width + ": services anchor position " + serviceTop);
       }
       assert.equal(await page.locator("#services a.empv-glass-card").count(), 6, lang + "/" + width + ": services count");
-      assert.equal(await page.locator("#work a.empv-glass-card").count(), 4, lang + "/" + width + ": project count");
+      assert.equal(await page.locator("#work").count(),0,lang+": projects removed from home");
+      const projectPath = "/" + lang + (lang === "it" ? "/progetti/" : "/projects/");
+      assert.equal(await page.locator(".scroll-cue").getAttribute("href"),projectPath);
+      assert.equal(await page.locator(".desktop-nav a[href$='"+projectPath+"']").count(),1);
+      const network = page.locator("#technologies");
+      assert.equal(await network.locator("h2").innerText(),lang==="it"?"Le tecnologie con cui lavoriamo.":"The technologies we work with.");
+      assert.equal(await network.locator(".tech-node").count(),10);
+      assert.equal(await network.locator(".tech-hub svg path").count(),1);
+      const techRects = await network.evaluate(el=>{
+        const nodes=[...el.querySelectorAll(".tech-node,.tech-hub")].map(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
+        return {nodes,beamAnimation:getComputedStyle(el.querySelector(".tech-beam")).animationName};
+      });
+      assert.equal(techRects.beamAnimation,"none",lang+": reduced motion honored");
+      assert.ok(techRects.nodes.every(r=>r.left>=-2&&r.right<=width+2),lang+"/"+width+": logo clipping "+JSON.stringify(techRects));
+      for(let i=0;i<techRects.nodes.length;i++)for(let j=i+1;j<techRects.nodes.length;j++){
+        const a=techRects.nodes[i],b=techRects.nodes[j];
+        assert.ok(a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1,lang+"/"+width+": network node overlap "+i+"/"+j);
+      }
+
       assert.equal(await page.locator("#services .empv-card-title").first().innerText(), "EMPV Discovery");
       assert.ok(await page.locator(".desktop-nav a[href$='/lab/']").count(), lang + "/" + width + ": AI Lab header");
       assert.equal(await page.locator("#services .empv-glass-card--lab").count(), 6, lang + "/" + width + ": retained Glass layout");
@@ -105,6 +123,14 @@ try {
       }
       const rejectAnalytics = page.locator(".empv-cookie-consent").getByRole("button", { name: lang === "it" ? "Rifiuta" : "Reject", exact: true });
       if (await rejectAnalytics.isVisible()) await rejectAnalytics.click();
+      const mistral = network.locator('.tech-node').filter({hasText:"Mistral AI"});
+      await mistral.click();
+      assert.equal(await mistral.getAttribute("aria-pressed"),"true");
+      assert.ok((await network.locator(".tech-details").innerText()).includes("Mistral AI"));
+      await mistral.click();
+      assert.equal(await mistral.getAttribute("aria-pressed"),"false");
+      await network.scrollIntoViewIfNeeded();
+      await page.screenshot({path:join(folder,lang+"-"+width+"-technologies.png")});
       const faq = page.locator("#faq");
       assert.equal(await faq.locator("details.faq-item").count(), 10, lang + "/" + width + ": FAQ count");
       for (const item of await faq.locator("details.faq-item").all()) {
@@ -181,6 +207,8 @@ try {
     await mobileNav.waitFor({state:"hidden"});
     assert.equal(await menu.getAttribute("aria-expanded"), "false");
     assert.ok(await page.locator("#services").evaluate(el => { const r=el.getBoundingClientRect(); return r.top >= 0 && r.top < 240; }), lang + ": mobile services anchor position");
+    await page.goto(base + "/" + lang + (lang === "it" ? "/progetti/" : "/projects/"), { waitUntil: "networkidle" });
+    assert.equal(await page.locator("main a.empv-glass-card").count(),4,lang+": projects index preserved");
     await page.goto(base + "/" + lang + "/lab/", { waitUntil: "networkidle" });
     assert.ok((await page.locator("body").innerText()).includes("System Twin"), lang + ": original AI Lab page available");
     assert.equal(await page.locator("#lab-faq details.faq-item").count(), 2, lang + ": moved Lab FAQs");

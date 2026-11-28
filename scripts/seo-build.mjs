@@ -29,6 +29,7 @@ const researchContent = await loadTypeScriptModule("../src/researchNotesContent.
 const processContent = await loadTypeScriptModule("../src/processPageContent.ts");
 const servicesContent = await loadTypeScriptModule("../src/servicesContent.ts");
 const businessCardContent = await loadTypeScriptModule("../src/businessCardData.ts");
+const { networkMarkup } = await loadTypeScriptModule("../src/technologyNetworkContent.ts");
 const copy = homeContent.copy;
 const selected = homeContent.selected;
 const faqs = homeContent.faqs;
@@ -985,7 +986,6 @@ function homeMarkup(lang) {
     '</a></div></article>'
   ].join("");
 
-  const projects = selected[lang].map(project => glassCardMarkup(project, lang, "project")).join("");
   const serviceItems = services[lang].map(item => glassCardMarkup(item, lang, "service")).join("");
 
   const faqItems = faqItemsMarkup(faqs[lang]);
@@ -1025,8 +1025,7 @@ function homeMarkup(lang) {
     '<a class="contact-action contact-action-secondary" href="https://wa.me/393792438705">',
     '<span class="contact-action-label">', it ? "Scrivici su WhatsApp" : "Message us on WhatsApp", '</span>',
     '<span class="contact-action-icon" aria-hidden="true">↗</span></a></div></section>',
-    '<section class="work section-pad" id="work"><div class="section-head"><div><div class="eyebrow">', esc(c.selectedLabel), '</div><h2>', esc(c.selectedTitle), '</h2></div><p>', esc(c.selectedIntro), '</p></div>',
-    '<div class="project-list empv-card-grid">', projects, '</div></section>',
+    '<section class="technology-network section-pad" id="technologies" aria-labelledby="technologies-title">', networkMarkup(lang), '</section>',
     '<section class="faq section-pad" id="faq"><div class="faq-layout"><div class="faq-intro"><div class="eyebrow">', esc(c.faqLabel), '</div><h2>', esc(c.faqTitle), '</h2><p>', esc(c.faqIntro), '</p></div>',
     '<div class="faq-list">', faqItems, '</div></div></section>',
     '</main>',
