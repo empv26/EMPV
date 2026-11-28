@@ -622,3 +622,24 @@
   .contact-action:is(:hover, :focus-visible) { transform: none; }
   .contact-action:is(:hover, :focus-visible) .contact-action-icon { transform: none; }
 }
+
+/* Homepage composition: shared outer alignment and section rhythm.
+   The 1450px measure is the approved Optical Glass panel's existing maximum.
+   The Hero, header, card internals, and all detail routes retain their rules. */
+.site-shell {
+  --empv-home-gutter: max(var(--page-gutter), calc((100% - 1450px) / 2));
+  --empv-home-space: calc(var(--empv-space-section) * .8);
+}
+.site-shell > main > :is(#people, #services, .contact-prompt, #technologies, #faq).section-pad {
+  padding-inline: var(--empv-home-gutter);
+  padding-block: var(--empv-home-space);
+}
+/* People already meets the services section's top divider: avoid a double line. */
+.site-shell > main > #people {border-bottom:0}
+.site-shell > footer.empv-glass-footer {
+  padding-inline: var(--empv-home-gutter);
+  padding-top: var(--empv-home-space);
+}
+@media (max-width:900px) {
+  .site-shell {--empv-home-gutter:18px}
+}

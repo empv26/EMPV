@@ -10,7 +10,7 @@ export default function TechnologyNetwork({lang}:{lang:SiteLang}){
     if(!section)return;
     const c=networkCopy[lang];
     const nodes=Array.from(section.querySelectorAll<HTMLButtonElement>(".tech-node"));
-    const details=section.querySelector<HTMLElement>(".tech-details")!;
+    const details=section.querySelector<HTMLElement>(".tech-status")!;
     const pause=section.querySelector<HTMLButtonElement>(".tech-pause")!;
     const reduce=matchMedia("(prefers-reduced-motion: reduce)");
     let selected:number|null=null,manualPaused=false;

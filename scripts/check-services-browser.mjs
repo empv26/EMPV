@@ -89,6 +89,27 @@ try {
       const network = page.locator("#technologies");
       assert.equal(await network.locator("h2").innerText(),lang==="it"?"Le tecnologie con cui lavoriamo.":"The technologies we work with.");
       assert.equal(await network.locator(".tech-node").count(),10);
+      assert.equal(await network.locator(".tech-eyebrow,.tech-legend,.tech-details").count(),0);
+      assert.equal(await network.locator(".tech-status").evaluate(el=>el.getBoundingClientRect().width),1);
+      const alignment=await page.evaluate(()=>{
+        const sectionSelectors=["#people","#services",".contact-prompt","#technologies","#faq"];
+        const sections=sectionSelectors.map(s=>{
+          const el=document.querySelector(".site-shell > main > "+s),r=el.getBoundingClientRect(),c=getComputedStyle(el);
+          return {id:s,left:r.left+parseFloat(c.paddingLeft),right:r.right-parseFloat(c.paddingRight),top:r.top,bottom:r.bottom,pt:parseFloat(c.paddingTop),pb:parseFloat(c.paddingBottom)};
+        });
+        const footer=document.querySelector(".site-shell > .empv-glass-footer"),panel=footer.querySelector(".empv-glass-panel").getBoundingClientRect();
+        return {sections,footer:{left:panel.left,right:panel.right,pt:parseFloat(getComputedStyle(footer).paddingTop)},peopleBottom:getComputedStyle(document.querySelector("#people")).borderBottomWidth};
+      });
+      const first=alignment.sections[0];
+      for(const row of alignment.sections){
+        assert.ok(Math.abs(row.left-first.left)<=1&&Math.abs(row.right-first.right)<=1,lang+"/"+width+": uneven home gutters "+JSON.stringify(alignment));
+        assert.ok(Math.abs(row.pt-first.pt)<=1&&Math.abs(row.pb-first.pb)<=1,lang+"/"+width+": uneven vertical section spacing "+JSON.stringify(alignment));
+      }
+      assert.ok(Math.abs(alignment.footer.left-first.left)<=1&&Math.abs(alignment.footer.right-first.right)<=1,lang+"/"+width+": footer alignment "+JSON.stringify(alignment));
+      assert.ok(Math.abs(alignment.footer.pt-first.pt)<=1,lang+"/"+width+": footer spacing");
+      assert.equal(alignment.peopleBottom,"0px");
+      for(let i=1;i<alignment.sections.length;i++)assert.ok(Math.abs(alignment.sections[i].top-alignment.sections[i-1].bottom)<=1,lang+"/"+width+": unexpected gap or overlap");
+      console.log("Homepage rhythm "+lang+"/"+width+" gutter="+first.left+" padding="+first.pt);
       assert.equal(await network.locator(".tech-hub svg path").count(),1);
       const techRects = await network.evaluate(el=>{
         const nodes=[...el.querySelectorAll(".tech-node,.tech-hub")].map(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
@@ -126,7 +147,7 @@ try {
       const mistral = network.locator('.tech-node').filter({hasText:"Mistral AI"});
       await mistral.click();
       assert.equal(await mistral.getAttribute("aria-pressed"),"true");
-      assert.ok((await network.locator(".tech-details").innerText()).includes("Mistral AI"));
+      assert.ok((await network.locator(".tech-status").textContent()).includes("Mistral AI"));
       await mistral.click();
       assert.equal(await mistral.getAttribute("aria-pressed"),"false");
       await network.scrollIntoViewIfNeeded();
