@@ -131,6 +131,13 @@ console.log("FAQ static checks PASS: 10 questions, answer parity, 10 localized l
 for (const [lang, home] of [["it", itHome], ["en", enHome]]) {
   const sectionOrder = [...home.matchAll(/<section class="[^"]+" id="(top|people|services|work|faq)">/g)].map(m => m[1]);
   assert.deepEqual(sectionOrder, ["top", "people", "services", "work", "faq"], lang + ": homepage section order");
+  const contactMarker = '<section class="contact-prompt section-pad">';
+  assert.equal(home.split(contactMarker).length - 1, 1, lang + ": a single homepage contact prompt");
+  assert.ok(home.indexOf('id="services"') < home.indexOf(contactMarker) && home.indexOf(contactMarker) < home.indexOf('id="work"'), lang + ": contact prompt between services and projects");
+  const contact = home.split(contactMarker)[1].split("</section>")[0];
+  assert.ok(contact.includes(lang === "it" ? "Da quale processo partiamo?" : "Which process should we start with?"));
+  assert.match(contact, /mailto:hello@empv\.it/);
+  assert.match(contact, /https:\/\/wa\.me\/393792438705/);
   const nav = home.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(nav, lang + ": prerendered navigation");
   const items = [...nav.matchAll(/<a href="([^"]+)"><span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], m[2]]);

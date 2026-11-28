@@ -698,6 +698,8 @@ function PortfolioApp({
           </div>
         </section>
 
+        <ContactPrompt lang={lang} placement="home_projects" />
+
         <section className="work section-pad" id="work">
           <div className="section-head">
             <div>
@@ -717,8 +719,6 @@ function PortfolioApp({
             ))}
           </div>
         </section>
-
-        <ContactPrompt lang={lang} placement="home_projects" />
 
         <section className="faq section-pad" id="faq">
           <div className="faq-layout">

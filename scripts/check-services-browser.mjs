@@ -57,7 +57,14 @@ try {
       const home = await page.goto(base + "/" + lang + "/", { waitUntil: "networkidle" });
       assert.equal(home.status(), 200);
       await page.evaluate(() => document.fonts.ready);
-      assert.deepEqual(await page.locator("main > section[id]").evaluateAll(nodes => nodes.map(n => n.id)), ["top", "people", "services", "work", "faq"], lang + "/" + width + ": homepage section order");
+      assert.deepEqual(await page.locator("main > section").evaluateAll(nodes => nodes.map(n => n.classList.contains("contact-prompt") ? "contact" : n.id)), ["top", "people", "services", "contact", "work", "faq"], lang + "/" + width + ": homepage section order including contact");
+      const contactPrompt = page.locator("main > .contact-prompt");
+      assert.equal(await contactPrompt.count(), 1);
+      assert.equal(await contactPrompt.locator("h2").innerText(), lang === "it" ? "Da quale processo partiamo?" : "Which process should we start with?");
+      assert.equal(await contactPrompt.locator('a[href^="mailto:hello@empv.it"][data-contact-placement="home_projects"]').count(), 1);
+      assert.equal(await contactPrompt.locator('a[href="https://wa.me/393792438705"][data-contact-placement="home_projects"]').count(), 1);
+      const contactRects = await contactPrompt.locator(".contact-action").evaluateAll(nodes => nodes.map(n => { const r=n.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}; }));
+      assert.ok(contactRects.length === 2 && contactRects.every(r => r.left >= -3 && r.right <= width + 3 && r.width > 0), lang + "/" + width + ": contact actions fit viewport");
       const desktopNav = page.locator(".desktop-nav");
       const serviceNav = desktopNav.locator('a[href="#services"]');
       const serviceLabel = lang === "it" ? "Cosa facciamo" : "What we do";
