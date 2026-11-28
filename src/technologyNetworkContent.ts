@@ -77,8 +77,8 @@ const officialWordmark = "M 115.36635 223.61336 l -2.87456,-0.0347 v -16.27593 -
 const desktop = [[.09,.21],[.25,.12],[.12,.51],[.29,.52],[.20,.85],[.91,.21],[.75,.12],[.88,.51],[.71,.52],[.80,.85]];
 const mobile = [[.17,.10],[.50,.10],[.83,.10],[.33,.29],[.67,.29],[.33,.71],[.67,.71],[.17,.90],[.50,.90],[.83,.90]];
 export const networkCopy = {
-  it: { eyebrow:"EMPV / TECNOLOGIE", title:"Le tecnologie con cui lavoriamo.", intro:"Selezioniamo modelli AI, software e infrastrutture in funzione delle esigenze di ogni progetto.", hint:"Passa sui loghi o selezionali per esplorare le tecnologie.", legend:["Modelli AI","Software","Infrastrutture","Integrazioni"], pause:"Pausa animazioni", resume:"Riprendi animazioni", reduced:"Movimento ridotto", logo:"EMPV — logo ufficiale" },
-  en: { eyebrow:"EMPV / TECHNOLOGIES", title:"The technologies we work with.", intro:"We select AI models, software and infrastructure based on the needs of each project.", hint:"Hover over or select a logo to explore the technologies.", legend:["AI models","Software","Infrastructure","Integrations"], pause:"Pause animations", resume:"Resume animations", reduced:"Reduced motion", logo:"EMPV — official logo" },
+  it: { title:"Le tecnologie con cui lavoriamo.", intro:"Selezioniamo modelli AI, software e infrastrutture in funzione delle esigenze di ogni progetto.", hint:"Passa sui loghi o selezionali per esplorare le tecnologie.", pause:"Pausa animazioni", resume:"Riprendi animazioni", reduced:"Movimento ridotto", logo:"EMPV — logo ufficiale" },
+  en: { title:"The technologies we work with.", intro:"We select AI models, software and infrastructure based on the needs of each project.", hint:"Hover over or select a logo to explore the technologies.", pause:"Pause animations", resume:"Resume animations", reduced:"Reduced motion", logo:"EMPV — official logo" },
 };
 export function networkMarkup(lang: "it" | "en") {
   const c = networkCopy[lang];
@@ -90,9 +90,9 @@ export function networkMarkup(lang: "it" | "en") {
       return '<path class="tech-track" d="'+d+'"/><path class="tech-beam" d="'+d+'" style="animation-delay:'+(-i*.48)+'s"/>';
     }).join("")+'</svg>';
   };
-  return '<header class="tech-heading"><div class="eyebrow tech-eyebrow">'+c.eyebrow+'</div><h2 id="technologies-title">'+c.title+'</h2><p>'+c.intro+'</p></header>'+
+  return '<header class="tech-heading"><h2 id="technologies-title">'+c.title+'</h2><p>'+c.intro+'</p></header>'+
     '<div class="tech-stage"><div class="tech-scene">'+wire(desktop,false)+wire(mobile,true)+
     '<div class="tech-hub"><svg viewBox="26.72 190.9 165.62 33.2" role="img" aria-label="'+c.logo+'"><path fill="#fff" d="'+officialWordmark+'"/></svg></div>'+
     technologies.map((t,i)=>'<button type="button" class="tech-node" data-tech="'+i+'" aria-pressed="false" aria-label="'+t.name+' — '+t[lang]+'" style="--dx:'+desktop[i][0]*100+'%;--dy:'+desktop[i][1]*100+'%;--mx:'+mobile[i][0]*100+'%;--my:'+mobile[i][1]*100+'%;--brand:'+t.color+'"><span class="tech-surface"><svg viewBox="0 0 24 24" aria-hidden="true">'+t.paths+'</svg><span class="tech-label">'+t.name+'</span></span></button>').join("")+
-    '</div></div><div class="tech-legend">'+c.legend.map(label=>'<span>'+label+'</span>').join("")+'</div><div class="tech-details" aria-live="polite">'+c.hint+'</div><button type="button" class="tech-pause" aria-pressed="false">'+c.pause+'</button>';
+    '</div></div><div class="tech-status" role="status" aria-live="polite">'+c.hint+'</div><button type="button" class="tech-pause" aria-pressed="false">'+c.pause+'</button>';
 }

@@ -156,6 +156,9 @@ for (const [lang, home] of [["it", itHome], ["en", enHome]]) {
   for (const brand of ["OpenAI","Anthropic","Gemini","Python","Docker","NVIDIA","n8n","WhatsApp","Mistral AI","Hostinger"]) assert.ok(section.includes('class="tech-label">'+brand+"</span>"),lang+": "+brand);
   assert.match(section,/class="tech-hub"/);
   assert.doesNotMatch(section,/Frappe|GitHub/);
+  assert.doesNotMatch(section,/tech-eyebrow|tech-legend|tech-details|EMPV \/ (?:TECNOLOGIE|TECHNOLOGIES)/);
+  assert.match(section,/class="tech-status" role="status"/);
+  assert.match(section,/class="tech-pause"/);
   const projects = await read(lang + (lang === "it" ? "/progetti/" : "/projects/") + "index.html");
   assert.equal((projects.match(/class="empv-glass-card empv-glass-card--project"/g)||[]).length,4,lang+": preserved projects index");
 
