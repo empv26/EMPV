@@ -79,6 +79,8 @@ try {
       for (const rect of layout.serviceCards) {
         assert.ok(rect.left >= -3 && rect.right <= width + 3 && rect.width > 200, lang + "/" + width + ": service card clipped " + JSON.stringify(rect));
       }
+      const rejectAnalytics = page.locator(".empv-cookie-consent").getByRole("button", { name: lang === "it" ? "Rifiuta" : "Reject", exact: true });
+      if (await rejectAnalytics.isVisible()) await rejectAnalytics.click();
       const faq = page.locator("#faq");
       assert.equal(await faq.locator("details.faq-item").count(), 10, lang + "/" + width + ": FAQ count");
       for (const item of await faq.locator("details.faq-item").all()) {
@@ -86,6 +88,7 @@ try {
         await summary.click();
         assert.ok(await item.locator(".faq-answer").isVisible(), lang + "/" + width + ": answer opens");
         assert.ok(await item.locator(".faq-answer a").isVisible(), lang + "/" + width + ": link visible");
+        assert.ok(await item.locator(".faq-answer a").evaluate(node => getComputedStyle(node).textDecorationLine.includes("underline")), "FAQ link must be visually recognizable");
         const bounds = await item.evaluate(node => {
           const r = node.getBoundingClientRect();
           return { left: r.left, right: r.right, scroll: node.scrollWidth, client: node.clientWidth };

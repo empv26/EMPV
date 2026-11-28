@@ -119,6 +119,15 @@
   gap: 14px;
 }
 .faq-answer p { max-width: 680px; line-height: 1.72; }
+.faq-answer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}
+.faq-answer a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
 
 /* Home CTA: Vento-inspired capsule and rising diagonal arrow. */
 .contact-prompt {
