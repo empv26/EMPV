@@ -34,66 +34,6 @@ import type { SiteLang } from "./detailContent";
 import { copy, faqs, type Lang } from "./homeContent";
 import { services, type ServiceCard } from "./servicesContent";
 
-function GlobalCursor() {
-  const reduceMotion = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [interactive, setInteractive] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setEnabled(media.matches && !reduceMotion);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [reduceMotion]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-
-    if (!enabled) {
-      root.classList.remove("empv-custom-cursor-enabled");
-      setVisible(false);
-      return;
-    }
-
-    root.classList.add("empv-custom-cursor-enabled");
-
-    const onPointerMove = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target : null;
-      const formControl = target?.closest("input, textarea, select");
-
-      if (formControl) {
-        setVisible(false);
-        setInteractive(false);
-        return;
-      }
-
-      setVisible(true);
-      setInteractive(Boolean(target?.closest("a, button, summary, [role='button']")));
-    };
-
-    const onPointerLeave = () => setVisible(false);
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.documentElement.addEventListener("mouseleave", onPointerLeave);
-
-    return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      document.documentElement.removeEventListener("mouseleave", onPointerLeave);
-    };
-  }, [enabled]);
-
-  if (!enabled) return null;
-
-  return (
-    <div
-      className={`empv-signal-probe ${visible ? "is-visible" : ""} ${interactive ? "is-interactive" : ""}`}
-      aria-hidden="true"
-    />
-  );
-}
-
 function ServiceRow({ service, href, lang }: { service: ServiceCard; href: string; lang: Lang }) {
   return <ProjectGlassCard project={service} href={href} lang={lang} kind="service" />;
 }
@@ -616,7 +556,7 @@ function PortfolioApp({
           )}
 
           <motion.div className="hero-inner" style={{ y: heroY, opacity: heroOpacity }}>
-            <div className="eyebrow">{c.heroEyebrow}</div>
+            <div className="eyebrow" aria-hidden="true">&nbsp;</div>
             <h1>
               <span>{c.heroTitleA}</span>
               <span className="outline">{c.heroTitleB}</span>
@@ -794,24 +734,6 @@ function App() {
     root.dataset.visualTheme = visualTheme;
     root.dataset.galaxyPalette = galaxyPalette;
 
-    const onPointerMove = (event: PointerEvent) => {
-      root.style.setProperty("--pointer-x", `${event.clientX}px`);
-      root.style.setProperty("--pointer-y", `${event.clientY}px`);
-      root.style.setProperty("--glow-opacity", "1");
-    };
-
-    const onPointerLeave = () => {
-      root.style.setProperty("--glow-opacity", "0");
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.documentElement.addEventListener("mouseleave", onPointerLeave);
-
-    return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      document.documentElement.removeEventListener("mouseleave", onPointerLeave);
-      root.style.setProperty("--glow-opacity", "0");
-    };
   }, [visualTheme, galaxyPalette]);
 
   let page;
@@ -853,8 +775,6 @@ function App() {
   return (
     <>
       {!isBackgroundLab && <SeoHead route={route as SiteRoute} />}
-      <div className="global-pointer-glow" aria-hidden="true" />
-      {!isBackgroundLab && <GlobalCursor />}
       {page}
       {!isBackgroundLab && <AnalyticsConsent lang={initialLang} />}
     </>
