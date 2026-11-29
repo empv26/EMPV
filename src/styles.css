@@ -16,12 +16,7 @@
   --topbar-bg: rgba(236, 235, 229, 0.82);
   --visual-dark: #181816;
   --visual-paper: rgba(236, 235, 229, 0.9);
-  --glow-core: rgba(255, 75, 25, 0.13);
-  --glow-mid: rgba(255, 75, 25, 0.055);
   --ui: "Manrope", Arial, sans-serif;
-  --pointer-x: 50vw;
-  --pointer-y: 50vh;
-  --glow-opacity: 0;
   --page-gutter: clamp(44px, 4vw, 72px);
 }
 
@@ -146,8 +141,6 @@
   --text-muted-strong: color-mix(in oklch, var(--ink) 66%, var(--muted));
   --topbar-bg: color-mix(in oklch, var(--paper) 96%, white 4%);
   --visual-paper: color-mix(in oklch, var(--paper) 94%, white);
-  --glow-core: color-mix(in oklch, var(--galaxy-accent) 23%, transparent);
-  --glow-mid: color-mix(in oklch, var(--galaxy-accent) 9%, transparent);
   --outline-ink: var(--copy-gradient-b);
   --surface-wash: color-mix(in oklch, var(--galaxy-accent) 7%, transparent);
   --surface-wash-soft: color-mix(in oklch, var(--galaxy-accent) 3%, transparent);
@@ -245,69 +238,6 @@ button {
 .detail-shell,
 .background-lab {
   min-height: 100vh;
-}
-
-.global-pointer-glow {
-  position: fixed;
-  inset: 0;
-  z-index: 48;
-  pointer-events: none;
-  opacity: var(--glow-opacity);
-  background: radial-gradient(
-    520px circle at var(--pointer-x) var(--pointer-y),
-    var(--glow-core),
-    var(--glow-mid) 22%,
-    transparent 66%
-  );
-  mix-blend-mode: multiply;
-  transition: opacity 220ms ease;
-}
-
-/* EMPV cursor — minimal signal probe */
-.empv-custom-cursor-enabled,
-.empv-custom-cursor-enabled body,
-.empv-custom-cursor-enabled a,
-.empv-custom-cursor-enabled button,
-.empv-custom-cursor-enabled summary,
-.empv-custom-cursor-enabled [role="button"] {
-  cursor: none !important;
-}
-
-.empv-custom-cursor-enabled input,
-.empv-custom-cursor-enabled textarea,
-.empv-custom-cursor-enabled select {
-  cursor: auto !important;
-}
-
-.empv-signal-probe {
-  position: fixed;
-  left: var(--pointer-x);
-  top: var(--pointer-y);
-  z-index: 20000;
-  width: 4px;
-  height: 4px;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  background: var(--galaxy-accent, var(--signal));
-  box-shadow:
-    0 0 0 1px color-mix(in oklch, var(--paper) 66%, transparent),
-    0 0 9px color-mix(in oklch, var(--galaxy-accent, var(--signal)) 24%, transparent);
-  transition:
-    opacity 120ms ease,
-    width 180ms cubic-bezier(.22,1,.36,1),
-    height 180ms cubic-bezier(.22,1,.36,1),
-    transform 120ms ease;
-}
-
-.empv-signal-probe.is-visible {
-  opacity: 0.9;
-}
-
-.empv-signal-probe.is-interactive {
-  width: 10px;
-  height: 2px;
-  opacity: 1;
 }
 
 main,
@@ -1596,20 +1526,9 @@ footer {
 
 }
 
-@media (hover: none), (pointer: coarse) {
-  .global-pointer-glow,
-  .empv-signal-probe {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .empv-signal-probe {
-    display: none;
   }
 
   *,

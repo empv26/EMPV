@@ -42,12 +42,10 @@ export default function TechnologyNetwork({lang}:{lang:SiteLang}){
       cleanups.push(()=>{node.removeEventListener("pointerenter",enter);node.removeEventListener("pointerleave",leave);node.removeEventListener("focus",enter);node.removeEventListener("blur",leave);node.removeEventListener("click",click);node.removeEventListener("pointermove",move);});
     });
     const toggle=()=>{manualPaused=!manualPaused;sync()};
-    const move=(e:PointerEvent)=>{if(reduce.matches||manualPaused||e.pointerType!=="mouse")return;const r=section.getBoundingClientRect();section.style.setProperty("--px",e.clientX-r.left+"px");section.style.setProperty("--py",e.clientY-r.top+"px");section.style.setProperty("--glow","1");};
-    const leave=()=>section.style.setProperty("--glow","0");
     const observer=new IntersectionObserver(([entry])=>{section.dataset.visible=String(entry.isIntersecting)},{threshold:0});
     observer.observe(section);
-    pause.addEventListener("click",toggle);reduce.addEventListener("change",sync);section.addEventListener("pointermove",move);section.addEventListener("pointerleave",leave);sync();
-    return()=>{observer.disconnect();cleanups.forEach(fn=>fn());pause.removeEventListener("click",toggle);reduce.removeEventListener("change",sync);section.removeEventListener("pointermove",move);section.removeEventListener("pointerleave",leave);};
+    pause.addEventListener("click",toggle);reduce.addEventListener("change",sync);sync();
+    return()=>{observer.disconnect();cleanups.forEach(fn=>fn());pause.removeEventListener("click",toggle);reduce.removeEventListener("change",sync);};
   },[lang]);
   // Only trusted, versioned SVG and bilingual content; no remote markup or user input.
   return <section ref={root} className="technology-network section-pad" id="technologies" aria-labelledby="technologies-title" dangerouslySetInnerHTML={{__html:networkMarkup(lang)}} />;

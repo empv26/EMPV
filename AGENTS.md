@@ -21,6 +21,7 @@ Approved reference sources:
 Use them as selective sources of components/patterns. Do not clone entire upstream repositories by default. Prefer the smallest dependency surface that delivers the intended result.
 
 ## Visual principles
+- Owner decision 29 November: no visible founder/location eyebrow in the homepage Hero (retain its original vertical rhythm with an empty aria-hidden line); native OS/browser cursor throughout the site, no global pointer-following glow or broad Connected Network pointer spotlight. Preserve Scanner/Galaxy, Customize palette, and local card/optical effects. This narrowly authorized exception does not permit other Hero edits.
 - editorial hierarchy
 - one measured, responsive typography scale across Projects, Labs, Research Notes, articles and Process pages; keep the approved homepage Hero as the sole expressive display exception
 - technical motion used sparingly

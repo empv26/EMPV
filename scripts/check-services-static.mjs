@@ -129,6 +129,11 @@ for (const [lang, home, lab] of [["it", itHome, itLab], ["en", enHome, enLab]]) 
 console.log("FAQ static checks PASS: 10 questions, answer parity, 10 localized links and 2 preserved AI Lab FAQs per language.");
 
 for (const [lang, home] of [["it", itHome], ["en", enHome]]) {
+  const hero = home.match(/<section class="hero" id="top">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(hero,lang+": prerendered Hero preserved");
+  assert.doesNotMatch(home,/empv-custom-cursor-enabled|empv-signal-probe|global-pointer-glow/,lang+": no custom cursor bootstrap or global glow");
+  assert.doesNotMatch(hero,/Enrico Peruffo × Michele Valleri|heroEyebrow/);
+  assert.match(hero,/class="eyebrow" aria-hidden="true">&nbsp;<\/div>/);
   const sectionOrder = [...home.matchAll(/<section class="[^"]+" id="(top|people|services|work|technologies|faq)"(?: [^>]*)?>/g)].map(m => m[1]);
   assert.deepEqual(sectionOrder, ["top", "people", "services", "technologies", "faq"], lang + ": homepage section order");
   const contactMarker = '<section class="contact-prompt section-pad">';

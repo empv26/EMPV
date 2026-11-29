@@ -6,11 +6,6 @@
   position:relative; isolation:isolate; overflow:hidden;
   padding-top:var(--empv-space-section); padding-bottom:var(--empv-space-section);
 }
-.technology-network::before {
-  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
-  background:radial-gradient(420px circle at var(--px,50%) var(--py,55%),color-mix(in oklch,var(--tech-accent) 10%,transparent),transparent 80%);
-  opacity:var(--glow,0);transition:opacity .3s;
-}
 .technology-network .tech-heading {text-align:center;max-width:780px;margin:0 auto}
 .technology-network h2 {font-size:var(--empv-type-section-title);line-height:var(--empv-leading-section);letter-spacing:var(--empv-tracking-heading);font-weight:600;margin:0 0 15px;text-wrap:balance}
 .technology-network .tech-heading p {font-size:var(--empv-type-body);line-height:1.68;margin:0 auto;color:var(--tech-muted);max-width:650px;text-wrap:pretty}
@@ -50,7 +45,7 @@
 }
 @container (max-width:300px){.technology-network .tech-scene{--tile:60px}}
 @media(prefers-reduced-motion:reduce){
-  .technology-network::before,.technology-network .tech-surface,.technology-network .tech-surface::before{transition:none;transform:none}
+  .technology-network .tech-surface,.technology-network .tech-surface::before{transition:none;transform:none}
   .technology-network .tech-beam{animation:none;opacity:0}
 }
 

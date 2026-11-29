@@ -1002,7 +1002,7 @@ function homeMarkup(lang) {
     '</nav></header>',
     '<main>',
     '<section class="hero" id="top"><div class="hero-inner">',
-    '<div class="eyebrow">', esc(c.heroEyebrow), '</div>',
+    '<div class="eyebrow" aria-hidden="true">&nbsp;</div>',
     '<h1><span>', esc(c.heroTitleA), '</span> <span class="outline">', esc(c.heroTitleB), '</span></h1>',
     '<div class="hero-bottom"><p>', esc(c.heroBody), '</p></div>',
     '</div></section>',

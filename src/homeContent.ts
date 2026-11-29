@@ -19,7 +19,6 @@ export type Project = {
 export const copy = {
   it: {
     nav: { work: "Progetti", labs: "AI Lab", faq: "FAQ", people: "Chi siamo", services: "Cosa facciamo", notes: "Research Notes" },
-    heroEyebrow: "Enrico Peruffo × Michele Valleri · Bergamo",
     heroTitleA: "La tua azienda.",
     heroTitleB: "Prima mappata. Poi evoluta.",
     heroBody: [
@@ -59,7 +58,6 @@ export const copy = {
   },
   en: {
     nav: { work: "Projects", labs: "AI Lab", faq: "FAQ", people: "Who we are", services: "What we do", notes: "Research Notes" },
-    heroEyebrow: "Enrico Peruffo × Michele Valleri · Bergamo",
     heroTitleA: "Your company.",
     heroTitleB: "First mapped. Then evolved.",
     heroBody: [

@@ -57,6 +57,8 @@ try {
       const home = await page.goto(base + "/" + lang + "/", { waitUntil: "networkidle" });
       assert.equal(home.status(), 200);
       await page.evaluate(() => document.fonts.ready);
+      assert.equal((await page.locator(".hero .eyebrow").textContent()).trim(),"",lang+": Hero eyebrow removed");
+      assert.equal(await page.locator(".global-pointer-glow,.empv-signal-probe").count(),0);
       assert.deepEqual(await page.locator("main > section").evaluateAll(nodes => nodes.map(n => n.classList.contains("contact-prompt") ? "contact" : n.id)), ["top", "people", "services", "contact", "technologies", "faq"], lang + "/" + width + ": homepage section order including contact");
       const contactPrompt = page.locator("main > .contact-prompt");
       assert.equal(await contactPrompt.count(), 1);
@@ -264,6 +266,33 @@ try {
     assert.deepEqual(errors, [], "Root redirect has JavaScript errors for " + from);
     await page.close();
     console.log("PASS root redirect " + from + " -> " + expected);
+  }
+
+  // Exercise an actual fine pointer with motion enabled, not only reduced-motion fixtures.
+  for (const lang of ["it","en"]) {
+    const page=await browser.newPage({viewport:{width:1440,height:920},reducedMotion:"no-preference"});
+    try {
+      await page.goto(base+"/"+lang+"/",{waitUntil:"networkidle"});
+      await page.mouse.move(640,350);
+      const pointer=await page.evaluate(()=>({
+        native:!document.documentElement.classList.contains("empv-custom-cursor-enabled"),
+        cursor:getComputedStyle(document.body).cursor,
+        glow:document.querySelectorAll(".global-pointer-glow,.empv-signal-probe").length,
+        pointerVar:document.documentElement.style.getPropertyValue("--pointer-x"),
+        glowVar:document.documentElement.style.getPropertyValue("--glow-opacity"),
+        palette:document.documentElement.dataset.galaxyPalette,
+        title:document.querySelector(".hero h1").textContent,
+      }));
+      assert.ok(pointer.native && pointer.cursor!=="none" && pointer.glow===0 && !pointer.pointerVar && !pointer.glowVar,lang+": native mouse "+JSON.stringify(pointer));
+      assert.ok(pointer.palette,lang+": Customize palette remains");
+      assert.ok(pointer.title.includes(lang==="it"?"La tua azienda.":"Your company."));
+      await page.locator("#technologies").scrollIntoViewIfNeeded();
+      const bounds=await page.locator(".tech-stage").boundingBox();
+      await page.mouse.move(bounds.x+bounds.width/2,bounds.y+bounds.height/2);
+      assert.equal(await page.locator("#technologies").evaluate(el=>el.style.getPropertyValue("--glow")),"");
+      assert.equal(await page.locator("#technologies").evaluate(el=>getComputedStyle(el,"::before").content),"none");
+      console.log("PASS native cursor and no page-following glow "+lang);
+    } finally {await page.close();}
   }
 
   // Note 027 browser QA: reuse the existing CI browser fixture, without changing production UI.
