@@ -56,3 +56,5 @@ React + TypeScript + Vite. Motion is used for progressive animation. Keep the si
 - Owner refinement (30 November 2026): AI consulting calculator controls must be dark blue/slate with high-contrast labels; AI Act FAQ is compact, with native accessible accordion and plus/minus indicators. Keep both changes scoped to their respective landing sections.
 
 - Owner-approved AI Act credibility graphics: a clearly marked illustrative EMPV assessment dossier beside the service description, and a simplified risk-based overview linked to the European Commission. No real client data, certification, or implied EU endorsement. Maintain IT/EN parity and responsive layout.
+
+- Owner-approved AI Act dossier image replaces the earlier drawn index: use the original mockup PNG, uncropped, lazy-loaded, in IT/EN. Captions clearly disclose AI-generated fictional illustrative content (not a client report or actual regulatory assessment). Preserve the risk overview and all other sections.
