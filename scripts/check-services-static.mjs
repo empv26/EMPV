@@ -72,6 +72,9 @@ for (const [lang, home, page, segment, lab] of [
   assert.match(consulting, /data-prerendered="true"/);
   assert.match(consulting, /id="ai-consulting-steps"/);
   assert.match(consulting, /id="ai-consulting-faq"/);
+  assert.match(consulting, /id="ai-calculator"/);
+  assert.match(consulting, /id="hours-result"/);
+  assert.match(consulting, /data-contact-placement="ai_consulting_hero"/);
   assert.match(consulting, /"@type":"Service"/);
   assert.ok(sitemap.includes("/" + consultingPath));
   assert.ok(llms.includes("/" + consultingPath));
@@ -85,6 +88,9 @@ for (const [lang, home, page, segment, lab] of [
   assert.match(aiPage, /data-prerendered="true"/);
   assert.match(aiPage, /id="ai-act-steps"/);
   assert.match(aiPage, /id="ai-act-faq"/);
+  assert.match(aiPage, /id="act-assessment"/);
+  assert.match(aiPage, /data-contact-placement="ai_act_hero"/);
+  assert.match(aiPage, /digital-strategy\.ec\.europa\.eu/);
   assert.match(aiPage, /"@type":"Service"/);
   assert.ok(sitemap.includes("/" + aiPath));
   assert.ok(llms.includes("/" + aiPath));
