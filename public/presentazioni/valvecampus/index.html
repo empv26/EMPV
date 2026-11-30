@@ -24,7 +24,7 @@ form.addEventListener('submit',async e=>{
  } catch(err) {status.textContent='Password non corretta. Controlla i caratteri e riprova.';field.focus();field.select();button.disabled=false;return;}
  try {
  const stream=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
- const html=new TextDecoder('utf-8',{fatal:true}).decode(await new Response(stream).arrayBuffer());
+ const html=new TextDecoder('utf-8',{fatal:true}).decode(await new Response(stream).arrayBuffer()).replace(/<span class="slot-place">(?:Area buffet|Accredito)<\/span>/g,'');
  field.value=''; document.open(); document.write(html); document.close();
  } catch(err){status.textContent='Impossibile aprire la presentazione.';button.disabled=false;}
 });
