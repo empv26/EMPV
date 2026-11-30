@@ -82,6 +82,29 @@ function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
 
+  if (noteId === "anthropic-rust-api-verification") {
+    // Editorial chart: different measures at the initial stage, not a common pass-rate denominator.
+    const copy = lang === "it"
+      ? { phase: "APRILE 2026 / FASE INIZIALE", tests: "TEST SUPERATI", traffic: "INPUT COINCIDENTI", footer: "FONTE: ANTHROPIC" }
+      : { phase: "APRIL 2026 / EARLY STAGE", tests: "TESTS PASSED", traffic: "MATCHING INPUTS", footer: "SOURCE: ANTHROPIC" };
+    return `
+      <g transform="translate(815 155)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="13" font-weight="700" letter-spacing="1.1" fill="#77746e">${xml(copy.phase)}</text>
+        <path d="M0 19 H300" stroke="#d8d6cf"/>
+        <rect x="0" y="42" width="300" height="270" rx="13" fill="#f7f5ef" stroke="#d8d6cf" stroke-width="1.5"/>
+        <text x="20" y="78" font-size="13" font-weight="700" letter-spacing="1" fill="#696862">${xml(copy.tests)}</text>
+        <text x="20" y="127" font-size="43" font-weight="700" fill="#171715">~98%</text>
+        <rect x="20" y="144" width="260" height="11" rx="5" fill="#dedbd3"/>
+        <rect x="20" y="144" width="254.8" height="11" rx="5" fill="#363532"/>
+        <path d="M20 174 H280" stroke="#d8d6cf"/>
+        <text x="20" y="202" font-size="13" font-weight="700" letter-spacing="1" fill="#696862">${xml(copy.traffic)}</text>
+        <text x="20" y="252" font-size="43" font-weight="700" fill="#ff5a24">~25%</text>
+        <rect x="20" y="269" width="260" height="11" rx="5" fill="#dedbd3"/>
+        <rect x="20" y="269" width="65" height="11" rx="5" fill="#ff5a24"/>
+        <text x="0" y="338" font-size="12" font-weight="700" letter-spacing="1" fill="#77746e">${xml(copy.footer)}</text>
+      </g>`;
+  }
+
   if (noteId === "shared-inference-agent-isolation") {
     // Editorial schematic of shared infrastructure; not an exploit diagram.
     const copy = lang === "it"
@@ -686,7 +709,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "shared-inference-agent-isolation"
+  const lines = note.id === "anthropic-rust-api-verification"
+    ? (lang === "it"
+      ? ["Anthropic: quando scrivere", "software con l’AI diventa", "più facile che verificarlo"]
+      : ["Anthropic: when writing", "software with AI becomes", "easier than verifying it"])
+    : note.id === "shared-inference-agent-isolation"
     ? (lang === "it"
       ? ["AI locale:", "quanto sono isolati", "due agenti che condividono", "lo stesso server?"]
       : ["Local AI: how isolated", "are two agents sharing", "an inference server?"])
