@@ -48,6 +48,7 @@ export default function AiConsultingPage({ lang }: { lang: SiteLang }) {
           <div className="section-head"><h2 id="ai-consulting-faq">{c.faqTitle}</h2></div>
           {c.faq.map(([question, answer]) => <article className="detail-block" key={question}><div className="eyebrow">FAQ</div><div className="detail-block-main"><h3>{question}</h3><p>{answer}</p></div></article>)}
         </section>
+        <section className="process-related section-pad"><div className="process-related-list"><a className="process-related-item" href={siteHref({kind:"commercial",lang,slug:"training"})}><span><strong>{lang==="it"?"Formazione AI aziendale":"AI training for businesses"}</strong></span><ArrowUpRight size={20}/></a></div></section>
         <section className="process-contact section-pad" aria-labelledby="ai-consulting-contact">
           <div className="section-code">EMPV / AI CONSULTING</div><div className="process-contact-main">
             <h2 id="ai-consulting-contact">{c.contactTitle}</h2><p>{c.contact}</p>
