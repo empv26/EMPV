@@ -243,9 +243,9 @@ try {
       assert.equal(await dossierImage.count(),1);
       await dossierImage.scrollIntoViewIfNeeded();
       await dossierImage.evaluate(img=>img.decode());
-      assert.ok(await dossierImage.evaluate(img=>img.complete && img.naturalWidth===1122 && img.naturalHeight===1402));
+      assert.ok(await dossierImage.evaluate(img=>img.complete && img.naturalWidth===1448 && img.naturalHeight===1086));
       assert.ok(await dossierImage.evaluate(img=>img.getBoundingClientRect().width<=img.closest("figure").getBoundingClientRect().width+1));
-      assert.ok((await page.locator(".act-dossier figcaption").innerText()).includes(lang==="it"?"caso aziendale fittizio":"fictional business case"));
+      assert.ok((await page.locator(".act-dossier figcaption").innerText()).includes(lang==="it"?"Esempio di dossier di assessment aziendale AI Act.":"Example of an AI Act business assessment dossier (Italian edition)."));
       assert.equal(await page.locator(".act-risk-level").count(),4);
       assert.ok(await page.locator(".act-dossier").isVisible());
       const actFaq=page.locator("section[aria-labelledby='ai-act-faq']");
