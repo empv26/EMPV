@@ -21,3 +21,18 @@ jobs:
       - run: npm install --no-package-lock
       - run: npm run build
       - run: node scripts/check-commercial-pages.mjs
+      - run: npx --yes --package=@playwright/test playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/empv-preview.log 2>&1 &
+          sleep 5
+          mkdir -p visual-checks
+          for page in it/sviluppo-software-su-misura en/custom-software-development it/intelligenza-artificiale-locale-aziende en/on-premise-ai-business; do
+            name=${page//\//-}
+            for size in 1440,1000 390,844; do
+              npx --yes --package=@playwright/test playwright screenshot --browser chromium --viewport-size "$size" --wait-for-timeout 2000 --full-page "http://127.0.0.1:4173/EMPV/$page/" "visual-checks/$name-$size.png"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commercial-visual-checks
+          path: visual-checks/
