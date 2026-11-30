@@ -239,7 +239,13 @@ try {
       await page.locator("#check-reset").click();
       assert.equal(await page.locator("#checklist input:checked").count(),0);
       assert.equal(await page.locator("section[aria-labelledby='ai-act-faq'] details").count(),4);
-      assert.equal(await page.locator(".act-dossier-paper li").count(),6);
+      const dossierImage=page.locator(".act-dossier-image");
+      assert.equal(await dossierImage.count(),1);
+      await dossierImage.scrollIntoViewIfNeeded();
+      await dossierImage.evaluate(img=>img.decode());
+      assert.ok(await dossierImage.evaluate(img=>img.complete && img.naturalWidth===1122 && img.naturalHeight===1402));
+      assert.ok(await dossierImage.evaluate(img=>img.getBoundingClientRect().width<=img.closest("figure").getBoundingClientRect().width+1));
+      assert.ok((await page.locator(".act-dossier figcaption").innerText()).includes(lang==="it"?"caso aziendale fittizio":"fictional business case"));
       assert.equal(await page.locator(".act-risk-level").count(),4);
       assert.ok(await page.locator(".act-dossier").isVisible());
       const actFaq=page.locator("section[aria-labelledby='ai-act-faq']");
