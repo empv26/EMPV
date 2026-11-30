@@ -89,6 +89,8 @@ for (const [lang, home, page, segment, lab] of [
   assert.match(aiPage, /id="ai-act-steps"/);
   assert.match(aiPage, /id="ai-act-faq"/);
   assert.match(aiPage, /id="act-assessment"/);
+  assert.match(aiPage, /class="act-dossier"/);
+  assert.match(aiPage, /id="act-risk-title"/);
   assert.match(aiPage, /data-contact-placement="ai_act_hero"/);
   assert.match(aiPage, /digital-strategy\.ec\.europa\.eu/);
   assert.match(aiPage, /"@type":"Service"/);

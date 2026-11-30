@@ -207,6 +207,7 @@ try {
       assert.equal(await page.locator("section[aria-labelledby='ai-consulting-steps'] .item").count(),4);
       assert.equal(await page.locator(".empv-consultation .dept").count(),6);
       assert.equal(await page.locator(".empv-consultation .intro a[href^='mailto:']").count(),1);
+      assert.match(await page.locator("#ai-calculator .controls").evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/);
       assert.equal(await page.locator("#hours-result").innerText(),lang==="it"?"1.100":"1,100");
       await page.locator("#people").fill("20");
       assert.equal(await page.locator("#hours-result").innerText(),lang==="it"?"2.200":"2,200");
@@ -238,6 +239,16 @@ try {
       await page.locator("#check-reset").click();
       assert.equal(await page.locator("#checklist input:checked").count(),0);
       assert.equal(await page.locator("section[aria-labelledby='ai-act-faq'] details").count(),4);
+      assert.equal(await page.locator(".act-dossier-paper li").count(),6);
+      assert.equal(await page.locator(".act-risk-level").count(),4);
+      assert.ok(await page.locator(".act-dossier").isVisible());
+      const actFaq=page.locator("section[aria-labelledby='ai-act-faq']");
+      assert.ok(await actFaq.locator(".wrap").evaluate(el=>el.getBoundingClientRect().width<=1161));
+      const firstFaq=actFaq.locator("details").first();
+      await firstFaq.locator("summary").click();
+      assert.equal(await firstFaq.evaluate(el=>el.open),true);
+      await firstFaq.locator("summary").click();
+      assert.equal(await firstFaq.evaluate(el=>el.open),false);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3 && document.body.scrollWidth <= innerWidth + 3), lang + "/" + width + ": AI Act overflow");
       await page.screenshot({path: join(folder, lang + "-" + width + "-ai-act.png")});
       assert.deepEqual(errors, [], lang + "/" + width + ": runtime errors");
