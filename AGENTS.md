@@ -52,3 +52,5 @@ React + TypeScript + Vite. Motion is used for progressive animation. Keep the si
 
 ## Approved consultation landing pages (30 November 2026)
 - The Owner-approved AI consulting and AI Act landing preview replaces the two existing IT/EN routes only. Keep the productivity calculator, AI Act self-assessment, regulatory sources, clear CTA near the top and original footer. The shared `src/consultationMarkup.ts` serves React and SEO prerender; styles are scoped to `.empv-consultation`. Preserve analytics consent; calculator and checklist inputs never leave the browser. Do not promise savings, certification or universal sanctions. The homepage Hero and other approved components remain untouched.
+
+- Owner refinement (30 November 2026): AI consulting calculator controls must be dark blue/slate with high-contrast labels; AI Act FAQ is compact, with native accessible accordion and plus/minus indicators. Keep both changes scoped to their respective landing sections.

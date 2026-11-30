@@ -156,3 +156,64 @@
 
 .empv-consultation{padding-top:88px;min-width:0;background:transparent}.empv-consultation .section{scroll-margin-top:100px}.empv-consultation .field label{flex-wrap:wrap}.empv-consultation .intro-grid>*,.empv-consultation .split>*,.empv-consultation .dept>*,.empv-consultation .item>*{min-width:0}.empv-consultation h1,.empv-consultation h2{overflow-wrap:break-word}.empv-consultation .panel{color:#f3f5f8}.empv-consultation .panel h3,.empv-consultation .panel .big{color:inherit}.empv-consultation .pill{white-space:normal}.empv-consultation .pill.primary{color:var(--paper)}.empv-consultation a.linktile:hover strong{text-decoration:underline}.empv-consultation .linktile small{font-size:.85rem}
 @media(max-width:560px){.empv-consultation{padding-top:70px}.empv-consultation .panel .big{overflow-wrap:anywhere}}
+
+/* Owner-approved landing refinements: only the AI calculator controls and AI Act FAQ. */
+.empv-consultation #ai-calculator .controls {
+  background: linear-gradient(155deg, color-mix(in srgb, #24394f 90%, var(--galaxy-accent, #345e9c)) 0%, #202a39 100%);
+  color: #f3f5f8;
+  border-inline-end: 1px solid rgba(255,255,255,.16);
+}
+.empv-consultation #ai-calculator .controls h3,
+.empv-consultation #ai-calculator .controls label { color: #f3f5f8; }
+.empv-consultation #ai-calculator .controls output,
+.empv-consultation #ai-calculator .controls .reset { color: #c9ddf8; }
+.empv-consultation #ai-calculator .controls input[type=range] { accent-color: #b6d1f6; color-scheme: dark; }
+.empv-consultation #ai-calculator .controls :is(button,input):focus-visible {
+  outline: 2px solid #c9ddf8; outline-offset: 4px;
+}
+.empv-consultation section[aria-labelledby="ai-act-faq"] .wrap {
+  max-width: 1160px;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  column-gap: clamp(24px,4vw,60px);
+}
+.empv-consultation section[aria-labelledby="ai-act-faq"] details {
+  padding: 0;
+  border-color: var(--hairline);
+}
+.empv-consultation section[aria-labelledby="ai-act-faq"] summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 24px;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 13px 0;
+  font-size: var(--empv-type-body);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.empv-consultation section[aria-labelledby="ai-act-faq"] summary::-webkit-details-marker { display:none; }
+.empv-consultation section[aria-labelledby="ai-act-faq"] summary::after {
+  content: "";
+  width: 21px; height: 21px;
+  justify-self: center;
+  background: linear-gradient(currentColor,currentColor) center / 12px 1px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 1px 12px no-repeat;
+  color: var(--ink);
+  opacity: .8;
+}
+.empv-consultation section[aria-labelledby="ai-act-faq"] details[open] summary::after {
+  background: linear-gradient(currentColor,currentColor) center / 12px 1px no-repeat;
+}
+.empv-consultation section[aria-labelledby="ai-act-faq"] details p {
+  margin: 0 30px 17px 0;
+  font-size: var(--empv-type-body);
+  line-height: var(--empv-leading-body);
+}
+@media (max-width:900px) {
+  .empv-consultation section[aria-labelledby="ai-act-faq"] .wrap {grid-template-columns: minmax(0,1fr); gap:24px;}
+}
+@media (max-width:560px) {
+  .empv-consultation #ai-calculator .controls { border-inline-end:0; border-bottom:1px solid rgba(255,255,255,.16); }
+}
