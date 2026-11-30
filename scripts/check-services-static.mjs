@@ -52,11 +52,23 @@ for (const [lang, home, page, segment, lab] of [
   assert.equal((page.match(/"@type":"Service"/g) || []).length, 6, lang + ": expected six structured services");
 
   for (const slug of slugs) {
-    assert.ok(home.includes("/" + lang + "/" + segment + "/#" + slug), lang + ": missing card link " + slug);
+    if (slug !== "empv-discovery") assert.ok(home.includes("/" + lang + "/" + segment + "/#" + slug), lang + ": missing card link " + slug);
     assert.ok(page.includes('id="' + slug + '"'), lang + ": missing service anchor " + slug);
   }
+  const consultingPath = lang === "it" ? "it/consulenza-intelligenza-artificiale/" : "en/ai-consulting/";
+  const consulting = await read(consultingPath + "index.html");
+  assert.ok(home.includes("/" + consultingPath), lang + ": consulting card link");
+  assert.ok(page.includes("/" + consultingPath), lang + ": consulting contextual link");
+  assert.match(consulting, /data-prerendered="true"/);
+  assert.match(consulting, /id="ai-consulting-steps"/);
+  assert.match(consulting, /id="ai-consulting-faq"/);
+  assert.match(consulting, /"@type":"Service"/);
+  assert.ok(sitemap.includes("/" + consultingPath));
+  assert.ok(llms.includes("/" + consultingPath));
+  assert.ok(consulting.includes('hreflang="it"') && consulting.includes('hreflang="en"'));
   const aiPath = lang === "it" ? "it/consulenza-ai-act/" : "en/ai-act-consulting/";
   const aiPage = await read(aiPath + "index.html");
+  assert.ok(consulting.includes("/" + aiPath), lang + ": consulting link to AI Act");
   assert.ok(home.includes("/" + aiPath), lang + ": AI Act card link missing");
   assert.ok(page.includes('id="consulenza-ai-act"'), lang + ": AI Act service anchor missing");
   assert.ok(page.includes("/" + aiPath), lang + ": AI Act contextual link missing");
@@ -74,7 +86,7 @@ for (const [lang, home, page, segment, lab] of [
   assert.match(lab, /System Twin/, lang + ": existing AI Lab page changed unexpectedly");
 }
 
-assert.match(itHome, /EMPV Discovery/, "IT Discovery card missing");
+assert.match(itHome, /Consulenza AI e analisi dei processi/, "IT consulting card missing");
 assert.match(enHome, /Custom software/, "EN software card missing");
 assert.match(itServices, /href="[^"]+\/it\/automazione-processi-aziendali\/"/, "IT related process link missing");
 assert.match(enServices, /href="[^"]+\/en\/business-process-automation\/"/, "EN related process link missing");
@@ -84,7 +96,7 @@ assert.match(itProcess, /Vedi anche i servizi software e automazioni EMPV\./, "I
 assert.match(enProcess, /See also EMPV software and automation services\./, "EN process link copy missing");
 assert.match(sitemap, /\/it\/cosa-facciamo\//, "Italian services missing from sitemap");
 assert.match(sitemap, /\/en\/what-we-do\//, "English services missing from sitemap");
-assert.match(llms, /EMPV Discovery/, "Services missing from llms.txt");
+assert.match(llms, /Consulenza AI e analisi dei processi/, "Consulting service missing from llms.txt");
 for (const [lang, home] of [["it", itHome], ["en", enHome]]) {
   assert.ok(home.includes("https://empv.it/empv-logo-192.png") || home.includes("/empv-logo-192.png"),
     lang + ": Organization logo not referenced");
