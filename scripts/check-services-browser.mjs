@@ -135,7 +135,7 @@ try {
       assert.ok(await page.locator(".desktop-nav a[href$='/lab/']").count(), lang + "/" + width + ": AI Lab header");
       assert.equal(await page.locator("#services .empv-glass-card--lab").count(), 6, lang + "/" + width + ": retained Glass layout");
       assert.equal(await page.locator("#services .empv-card-meta").count(), 6, lang + "/" + width + ": service details");
-      assert.equal(await page.locator("#services a[href*='" + servicePath + "#']").count(), 4, lang + "/" + width + ": real service links");
+      assert.equal(await page.locator("#services a[href*='" + servicePath + "#']").count(), 1, lang + "/" + width + ": real service links");
       const consultingPath = lang === "it" ? "/it/consulenza-intelligenza-artificiale/" : "/en/ai-consulting/";
       assert.equal(await page.locator("#services a[href$='" + consultingPath + "']").count(), 1);
       const aiPath = lang === "it" ? "/it/consulenza-ai-act/" : "/en/ai-act-consulting/";
@@ -213,6 +213,13 @@ try {
       assert.ok(raw.includes('hreflang="it"') && raw.includes('hreflang="en"'));
       assert.ok((await readFile(join(dist,"sitemap.xml"),"utf8")).includes("https://empv.it"+consultingPath));
       await page.screenshot({path:join(folder,lang+"-"+width+"-ai-consulting.png"),fullPage:true});
+      for (const segment of lang==="it"?["sviluppo-software-su-misura","intelligenza-artificiale-locale-aziende","formazione-ai-aziendale"]:["custom-software-development","on-premise-ai-business","ai-training-businesses"]) {
+        const response=await page.goto(base+"/"+lang+"/"+segment+"/",{waitUntil:"networkidle"});
+        assert.equal(response.status(),200);
+        assert.equal(await page.locator("main h1").count(),1);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3 && document.body.scrollWidth<=innerWidth+3),lang+"/"+width+": "+segment+" overflow");
+        await page.screenshot({path:join(folder,lang+"-"+width+"-"+segment+".png"),fullPage:true});
+      }
       const ai = await page.goto(base + aiPath, { waitUntil: "networkidle" });
       assert.equal(ai.status(), 200);
       assert.equal(await page.locator("main h1").count(), 1);

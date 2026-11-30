@@ -26,6 +26,7 @@ import ProcessPage from "./processPage";
 import ServicesPage from "./ServicesPage";
 import AiActPage from "./AiActPage";
 import AiConsultingPage from "./AiConsultingPage";
+import CommercialPage from "./CommercialPage";
 import LegalPage from "./LegalPage";
 import ResearchNotes from "./ResearchNotes";
 import SectionIndex from "./SectionIndex";
@@ -629,7 +630,7 @@ function PortfolioApp({
                 key={service.slug}
                 service={service}
                 lang={lang}
-                href={service.slug === "empv-discovery" ? siteHref({ kind: "aiConsultingPage", lang }) : service.slug === "consulenza-ai-act" ? siteHref({ kind: "aiActPage", lang }) : siteHref({ kind: "servicesPage", lang }) + "#" + service.slug}
+                href={service.slug === "software-su-misura" ? siteHref({kind:"commercial",lang,slug:"software"}) : service.slug === "ai-locale-privata" ? siteHref({kind:"commercial",lang,slug:"local-ai"}) : service.slug === "automazioni-integrazioni" ? siteHref({kind:"processPage",lang}) : service.slug === "empv-discovery" ? siteHref({ kind: "aiConsultingPage", lang }) : service.slug === "consulenza-ai-act" ? siteHref({ kind: "aiActPage", lang }) : siteHref({ kind: "servicesPage", lang }) + "#" + service.slug}
               />
             ))}
           </div>
@@ -748,6 +749,8 @@ function App() {
     page = <ProjectDetail slug={route.slug} initialLang={initialLang} />;
   } else if (route.kind === "processPage") {
     page = <ProcessPage lang={route.lang} />;
+  } else if (route.kind === "commercial") {
+    page = <CommercialPage lang={route.lang} slug={route.slug}/>;
   } else if (route.kind === "aiConsultingPage") {
     page = <AiConsultingPage lang={route.lang} />;
   } else if (route.kind === "aiActPage") {

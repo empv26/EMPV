@@ -31,7 +31,7 @@ export type ProcessPageContent = {
 export const processPageContent: Record<SiteLang, ProcessPageContent> = {
   it: {
     kicker: "Automazione dei processi aziendali · Bergamo",
-    title: "Prima di automatizzare, capiamo dove si perde il lavoro.",
+    title: "Automazione dei processi aziendali: meno attività ripetitive, più tempo per il lavoro importante.",
     lead: "Una richiesta arriva via email. Qualcuno la ricopia in Excel, un'altra persona apre il gestionale e un terzo collega cerca il documento aggiornato. Il problema non è quasi mai un singolo software: sono i passaggi che non si parlano.",
     principleLabel: "Il punto di partenza",
     principle: "Capire il percorso di un'informazione prima di decidere quale parte del lavoro automatizzare.",
@@ -104,7 +104,7 @@ export const processPageContent: Record<SiteLang, ProcessPageContent> = {
   },
   en: {
     kicker: "Business process automation · Bergamo",
-    title: "Before automating, find out where the work gets lost.",
+    title: "Business process automation: less repetitive work, more time for what matters.",
     lead: "A request arrives by email. Someone copies it into a spreadsheet, another person opens the ERP, and a colleague looks for the latest document. The problem is rarely one piece of software. It is the handoffs between tools and people.",
     principleLabel: "Where we start",
     principle: "Follow the information through the entire workflow before deciding which part should be automated.",

@@ -32,6 +32,9 @@ for (const source of officialIdentitySources) {
 const robots = await read("robots.txt");
 const sitemap = await read("sitemap.xml");
 const pairs = [
+  ["/it/sviluppo-software-su-misura/","/en/custom-software-development/"],
+  ["/it/intelligenza-artificiale-locale-aziende/","/en/on-premise-ai-business/"],
+  ["/it/formazione-ai-aziendale/","/en/ai-training-businesses/"],
   ["/it/", "/en/"],
   ["/it/cosa-facciamo/", "/en/what-we-do/"],
   ["/it/consulenza-ai-act/", "/en/ai-act-consulting/"],
