@@ -208,6 +208,16 @@
       }
     },
     "notes": {
+      "anthropic-rust-api-verification": {
+        "it": {
+          "title": "Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo | EMPV",
+          "description": "La migrazione Python-Rust di Anthropic con Claude: test, shadow testing, verifica del software e lezioni per i gestionali aziendali."
+        },
+        "en": {
+          "title": "Anthropic: when writing software with AI becomes easier than verifying it | EMPV",
+          "description": "Anthropic's Python-to-Rust migration with Claude: software testing, shadow traffic, verification and lessons for enterprise software."
+        }
+      },
       "shared-inference-agent-isolation": {
         "it": {
           "title": "AI locale: quanto sono isolati due agenti che condividono lo stesso server? | EMPV",
