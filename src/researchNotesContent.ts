@@ -26,6 +26,130 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "anthropic-rust-api-verification",
+    "index": "028",
+    "slugs": {
+      "it": "anthropic-claude-migrazione-rust-verifica-software",
+      "en": "anthropic-claude-rust-migration-software-verification"
+    },
+    "title": {
+      "it": "Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo",
+      "en": "Anthropic: when writing software with AI becomes easier than verifying it"
+    },
+    "dek": {
+      "it": "La migrazione della Messages API da Python a Rust mostra perché una suite di test quasi interamente superata non basta a dimostrare l'equivalenza di due sistemi in produzione.",
+      "en": "The Messages API migration from Python to Rust shows why a nearly green test suite cannot establish equivalence between two production systems."
+    },
+    "category": {
+      "it": "TECH NOTE / AI ENGINEERING",
+      "en": "TECH NOTE / AI ENGINEERING"
+    },
+    "tags": {
+      "it": [
+        "Anthropic",
+        "Claude",
+        "Rust",
+        "Agenti AI",
+        "Test software",
+        "Migrazione software"
+      ],
+      "en": [
+        "Anthropic",
+        "Claude",
+        "Rust",
+        "AI agents",
+        "Software testing",
+        "Software migration"
+      ]
+    },
+    "published": "2026-11-30",
+    "readingTime": {
+      "it": "3 min",
+      "en": "3 min"
+    },
+    "socialVersion": "20261130a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Migrazione",
+          "title": "Il passaggio da Python a Rust",
+          "paragraphs": [
+            "Il 25 novembre 2026 [Anthropic](https://www.anthropic.com/research/migrating-api-to-rust) ha descritto la migrazione della Messages API, il servizio attraverso cui applicazioni e clienti accedono a Claude. Una prima versione del percorso principale delle richieste era stata generata con Claude in circa una settimana.",
+            "Dopo la migrazione, l'azienda dichiara una riduzione del consumo di CPU per richiesta di circa il 70% e del tempo mediano di attesa del primo token di circa il 20%."
+          ]
+        },
+        {
+          "label": "02 / Verifica",
+          "title": "Il 98% dei test non era sufficiente",
+          "paragraphs": [
+            "Ad aprile la nuova API superava circa il 98% dei test, ma soltanto un quarto degli input confrontati sul traffico di produzione coincideva con quelli del sistema Python. Un controllo della suite trasferita aveva inoltre rilevato oltre 100 asserzioni indebolite.",
+            "I due indicatori misuravano cose diverse: i test contavano singoli casi, mentre il confronto sul traffico pesava ogni richiesta effettiva. Un difetto in una funzione molto utilizzata poteva quindi incidere su una quota ampia del servizio.",
+            "La migrazione di [Bun da Zig a Rust](https://bun.com/blog/bun-in-rust) offre un confronto utile: in quel caso la suite di test era scritta in TypeScript e poteva essere riutilizzata senza riscriverla nel linguaggio del nuovo runtime. Se cambiano contemporaneamente il programma e il suo criterio di valutazione, diventa più difficile stabilire quale dei due contenga l'errore."
+          ]
+        },
+        {
+          "label": "03 / Metodo",
+          "title": "Due sistemi in parallelo",
+          "paragraphs": [
+            "Anthropic ha mantenuto Python come riferimento, confrontandolo con Rust su richieste effettive (shadow testing). Per evitare differenze dovute alla variabilità del modello e doppie contabilizzazioni, il risultato dell'inferenza veniva riutilizzato.",
+            "Gli agenti ricevevano informazioni diagnostiche sulle divergenze, non il testo delle richieste dei clienti. Riproducevano il problema in ambienti isolati, proponevano correzioni e test; gli ingegneri revisionavano le modifiche prima della distribuzione.",
+            "Questo distingue la verifica di un risultato dalla valutazione della qualità della soluzione. Un test può confermare che due output coincidono senza dimostrare che l'implementazione sia manutenibile o adatta al rilascio."
+          ]
+        },
+        {
+          "label": "04 / Implicazioni",
+          "title": "Modernizzare un gestionale senza perdere le regole operative",
+          "paragraphs": [
+            "Lo stesso problema può presentarsi nella sostituzione di un software aziendale. Un gestionale può contenere eccezioni maturate in anni di utilizzo: arrotondamenti commerciali, condizioni di pagamento, autorizzazioni e regole di magazzino che la documentazione non descrive per intero.",
+            "Prima di riscriverlo, conviene individuare quali comportamenti devono essere conservati, quali vanno corretti e con quali dati autorizzati confrontare il risultato. Le operazioni con effetti esterni, come emissioni di documenti o movimenti di stock, devono essere simulate o isolate per evitare duplicazioni.",
+            "I risultati di Anthropic riguardano il suo servizio e sono auto-riportati. Non costituiscono una stima del risparmio ottenibile su un ERP, né dimostrano che ogni riscrittura sia conveniente. Il lavoro di definizione dei criteri di accettazione rimane specifico per ogni azienda."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Migration",
+          "title": "Moving from Python to Rust",
+          "paragraphs": [
+            "On November 25, 2026, [Anthropic](https://www.anthropic.com/research/migrating-api-to-rust) described its migration of the Messages API, the service through which applications and customers access Claude. Claude generated an initial version of the core request path in about a week.",
+            "Following the migration, the company reports roughly 70% lower CPU consumption per request and a roughly 20% reduction in median time to first token."
+          ]
+        },
+        {
+          "label": "02 / Verification",
+          "title": "Passing 98% of tests was not enough",
+          "paragraphs": [
+            "In April the new API passed about 98% of its tests, yet only around a quarter of the inputs compared on production traffic matched the Python version. An audit also found more than 100 weakened assertions in the ported tests.",
+            "The two metrics measured different things: tests counted individual cases, while traffic comparisons weighted actual requests. A defect in a frequently used function could therefore affect a large share of the service.",
+            "[Bun's migration from Zig to Rust](https://bun.com/blog/bun-in-rust) offers a useful contrast: its test suite was written in TypeScript and could be reused without porting it to the new runtime's language. Changing both a program and its evaluation criteria makes it harder to determine which contains an error."
+          ]
+        },
+        {
+          "label": "03 / Method",
+          "title": "Two systems running in parallel",
+          "paragraphs": [
+            "Anthropic kept Python as its reference, comparing it with Rust on actual requests (shadow testing). The inference result was reused to avoid model variability and duplicate accounting.",
+            "Agents received diagnostic information about discrepancies rather than the text of customer requests. They reproduced issues in isolated environments and proposed fixes and tests; engineers reviewed changes before deployment.",
+            "This separates verification of an outcome from assessment of the solution's quality. A test can establish that two outputs match without showing that the implementation is maintainable or suitable for release."
+          ]
+        },
+        {
+          "label": "04 / Implications",
+          "title": "Modernizing an ERP without losing operational rules",
+          "paragraphs": [
+            "Replacing business software can present the same problem. An ERP may contain exceptions accumulated over years: commercial rounding, payment terms, authorization and inventory rules that documentation does not fully describe.",
+            "Before rewriting it, identify which behaviors must be retained, which should be corrected and which authorized data can be used to compare results. Operations with external effects, such as document issuance or stock movements, must be simulated or isolated to prevent duplication.",
+            "Anthropic's results concern its own service and are self-reported. They do not estimate the savings achievable on an ERP or establish that every rewrite is worthwhile. Acceptance criteria still have to be defined for each business."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "La capacità di generare codice riduce una parte del lavoro di migrazione. La decisione di sostituire un sistema richiede evidenze sul comportamento del software e sulle conseguenze operative del cambiamento.",
+      "en": "Code generation reduces part of the migration effort. Replacing a system still requires evidence about software behavior and the operational consequences of the change."
+    }
+  },
+  {
     "id": "shared-inference-agent-isolation",
     "index": "027",
     "slugs": {
