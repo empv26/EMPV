@@ -84,6 +84,9 @@ export default function ServicesPage({ lang }: { lang: SiteLang }) {
                   <li><strong>{service.whenLabel}:</strong> {service.when}</li>
                   <li><strong>{service.whatLabel}:</strong> {service.what}</li>
                 </ul>
+                {service.slug === "software-su-misura" && <p><a href={siteHref({kind:"commercial",lang,slug:"software"})}>{lang==="it"?"Approfondisci lo sviluppo software":"Explore software development"} <ArrowUpRight size={15}/></a></p>}
+                {service.slug === "ai-locale-privata" && <p><a href={siteHref({kind:"commercial",lang,slug:"local-ai"})}>{lang==="it"?"Approfondisci l'AI locale":"Explore on-premise AI"} <ArrowUpRight size={15}/></a></p>}
+                {service.slug === "ai-per-le-aziende" && <p><a href={siteHref({kind:"commercial",lang,slug:"training"})}>{lang==="it"?"Formazione AI aziendale":"AI training for businesses"} <ArrowUpRight size={15}/></a></p>}
                 {service.slug === "empv-discovery" && <p><a href={siteHref({kind:"aiConsultingPage",lang})}>{aiConsultingContent[lang].learn} <ArrowUpRight size={15} aria-hidden="true" /></a></p>}
                 {service.slug === "consulenza-ai-act" && <p><a href={siteHref({ kind: "aiActPage", lang })}>{aiActContent[lang].learn} <ArrowUpRight size={15} aria-hidden="true" /></a></p>}
               </div>
