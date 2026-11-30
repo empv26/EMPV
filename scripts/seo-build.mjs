@@ -39,6 +39,7 @@ const services = servicesContent.services;
 const servicesPageCopy = servicesContent.servicesPageCopy;
 const { aiActContent } = await loadTypeScriptModule("../src/aiActContent.ts");
 const { aiConsultingContent } = await loadTypeScriptModule("../src/aiConsultingContent.ts");
+const { consultationMarkup } = await loadTypeScriptModule("../src/consultationMarkup.ts");
 const { commercialCopy } = await loadTypeScriptModule("../src/commercialContent.ts");
 const getDetail = detailContent.getDetail;
 const researchNotes = researchContent.researchNotes;
@@ -1443,58 +1444,25 @@ function legalMarkup(route) {
 
 
 function aiActPageMarkup(route) {
-  const lang = route.lang;
-  const c = aiActContent[lang];
-  const other = lang === "it" ? "en" : "it";
-  const back = hrefFor({ kind: "servicesPage", lang }) + "#consulenza-ai-act";
-  const paragraphs = items => items.map(p => "<p>" + esc(p) + "</p>").join("");
-  const block = (label, heading, body, level = 2) => '<article class="detail-block"><div class="eyebrow">' + esc(label) + '</div><div class="detail-block-main"><h' + level + '>' + esc(heading) + '</h' + level + '>' + body + '</div></article>';
-  const heading = (id, title) => '<div class="section-head"><h2 id="' + id + '">' + esc(title) + '</h2></div>';
-  return [
-    '<div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar">',
-    '<a class="wordmark" href="', esc(hrefFor({kind:"home",lang})), '" aria-label="EMPV home">EMPV</a>',
-    '<a class="detail-nav-back" href="', esc(back), '">', esc(c.back), '</a>',
-    '<a class="lang-switch" href="', esc(hrefFor({kind:"aiActPage",lang:other})), '" hreflang="', other, '">', other.toUpperCase(), '</a></header><main>',
-    '<section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / AI ACT</div><h1>', esc(c.title), '</h1>', paragraphs(c.intro), '</div></section>',
-    '<section class="detail-blocks section-pad">', block("EMPV / AI ACT", c.startTitle, paragraphs(c.start) + '<p><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">' + esc(c.source) + '</a></p>'), '</section>',
-    '<section class="detail-blocks section-pad" aria-labelledby="ai-act-steps">', heading("ai-act-steps", c.stepsTitle),
-    c.steps.map(([title,body],index) => block(String(index+1).padStart(2,"0"),title,paragraphs([body]),3)).join(""),
-    block("EMPV / AI ACT",c.supportTitle,paragraphs([...c.support,c.scope])), '</section>',
-    '<section class="detail-blocks section-pad" aria-labelledby="ai-act-faq">', heading("ai-act-faq", c.faqTitle),
-    c.faq.map(([q,a]) => block("FAQ",q,paragraphs([a]),3)).join(""), '</section>',
-    '<section class="process-contact section-pad" aria-labelledby="ai-act-contact"><div class="section-code">EMPV / AI ACT</div><div class="process-contact-main"><h2 id="ai-act-contact">', esc(c.contactTitle), '</h2><p>', esc(c.contact), '</p><div class="process-contact-actions">',
-    '<a href="mailto:hello@empv.it?subject=', esc(encodeURIComponent("EMPV — AI Act")), '" data-contact-placement="services_page">', esc(c.contactLabel), ' ↗</a>',
-    '<a href="https://wa.me/393792438705" data-contact-placement="services_page">', esc(c.whatsapp), ' ↗</a></div></div></section></main>', footerMarkup(lang), '</div>'
-  ].join("");
+ const lang = route.lang;
+ const other = lang === "it" ? "en" : "it";
+ const c = aiActContent[lang];
+ return ['<div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar">',
+ '<a class="wordmark" href="', esc(hrefFor({kind:"home",lang})), '" aria-label="EMPV home">EMPV</a>',
+ '<a class="detail-nav-back" href="', esc(hrefFor({kind:"servicesPage",lang})+"#consulenza-ai-act"), '">', esc(c.back), '</a>',
+ '<a class="lang-switch" href="', esc(hrefFor({kind:"aiActPage",lang:other})), '" hreflang="',other,'">',other.toUpperCase(),'</a></header>',
+ '<main class="empv-consultation">',consultationMarkup("act",lang,basePath),'</main>',footerMarkup(lang),'</div>'].join("");
 }
-
 function aiConsultingPageMarkup(route) {
-  const lang = route.lang;
-  const c = aiConsultingContent[lang];
-  const other = lang === "it" ? "en" : "it";
-  const back = hrefFor({ kind: "servicesPage", lang }) + "#empv-discovery";
-  const paragraphs = items => items.map(p => "<p>" + esc(p) + "</p>").join("");
-  const block = (label, heading, body, level = 2) => '<article class="detail-block"><div class="eyebrow">' + esc(label) + '</div><div class="detail-block-main"><h' + level + '>' + esc(heading) + '</h' + level + '>' + body + '</div></article>';
-  const heading = (id, title) => '<div class="section-head"><h2 id="' + id + '">' + esc(title) + '</h2></div>';
-  return [
-    '<div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar">',
-    '<a class="wordmark" href="', esc(hrefFor({kind:"home",lang})), '" aria-label="EMPV home">EMPV</a>',
-    '<a class="detail-nav-back" href="', esc(back), '">', esc(c.back), '</a>',
-    '<a class="lang-switch" href="', esc(hrefFor({kind:"aiConsultingPage",lang:other})), '" hreflang="', other, '">', other.toUpperCase(), '</a></header><main>',
-    '<section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / AI CONSULTING</div><h1>', esc(c.title), '</h1>', paragraphs(c.intro), '</div></section>',
-    '<section class="detail-blocks section-pad">', block("EMPV / AI CONSULTING", c.startTitle, paragraphs(c.start) + '<p><a href="' + esc(hrefFor({kind:"aiActPage",lang})) + '">' + esc(c.source) + '</a></p>'), '</section>',
-    '<section class="detail-blocks section-pad" aria-labelledby="ai-consulting-steps">', heading("ai-consulting-steps", c.stepsTitle),
-    c.steps.map(([title,body],index) => block(String(index+1).padStart(2,"0"),title,paragraphs([body]),3)).join(""),
-    block("EMPV / AI CONSULTING",c.supportTitle,paragraphs([...c.support,c.scope])), '</section>',
-    '<section class="detail-blocks section-pad" aria-labelledby="ai-consulting-faq">', heading("ai-consulting-faq", c.faqTitle),
-    c.faq.map(([q,a]) => block("FAQ",q,paragraphs([a]),3)).join(""), '</section>',
-    '<section class="process-related section-pad"><div class="process-related-list"><a class="process-related-item" href="',esc(hrefFor({kind:"commercial",lang,slug:"training"})),'"><span><strong>',lang==="it"?"Formazione AI aziendale":"AI training for businesses",'</strong></span> ↗</a></div></section>',
-    '<section class="process-contact section-pad" aria-labelledby="ai-consulting-contact"><div class="section-code">EMPV / AI CONSULTING</div><div class="process-contact-main"><h2 id="ai-consulting-contact">', esc(c.contactTitle), '</h2><p>', esc(c.contact), '</p><div class="process-contact-actions">',
-    '<a href="mailto:hello@empv.it?subject=', esc(encodeURIComponent("EMPV — AI Consulting")), '" data-contact-placement="services_page">', esc(c.contactLabel), ' ↗</a>',
-    '<a href="https://wa.me/393792438705" data-contact-placement="services_page">', esc(c.whatsapp), ' ↗</a></div></div></section></main>', footerMarkup(lang), '</div>'
-  ].join("");
+ const lang = route.lang;
+ const other = lang === "it" ? "en" : "it";
+ const c = aiConsultingContent[lang];
+ return ['<div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar">',
+ '<a class="wordmark" href="', esc(hrefFor({kind:"home",lang})), '" aria-label="EMPV home">EMPV</a>',
+ '<a class="detail-nav-back" href="', esc(hrefFor({kind:"servicesPage",lang})+"#empv-discovery"), '">', esc(c.back), '</a>',
+ '<a class="lang-switch" href="', esc(hrefFor({kind:"aiConsultingPage",lang:other})), '" hreflang="',other,'">',other.toUpperCase(),'</a></header>',
+ '<main class="empv-consultation">',consultationMarkup("ai",lang,basePath),'</main>',footerMarkup(lang),'</div>'].join("");
 }
-
 function commercialPageMarkup(route) {
   const {lang,slug}=route,c=commercialCopy[lang][slug],other=lang==="it"?"en":"it";
   const related=(target,label)=>'<a class="process-related-item" href="'+esc(hrefFor(target))+'"><span><strong>'+esc(label)+'</strong></span> ↗</a>';

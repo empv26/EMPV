@@ -49,3 +49,6 @@ React + TypeScript + Vite. Motion is used for progressive animation. Keep the si
 - In article prose, body text and list items must remain sentence-case and readable at mobile sizes. Editorial metadata should not go below `--empv-type-meta`.
 - Never edit the homepage `.hero` (including its typography, background, copy, interactions or mobile rules) or the approved Team card styling when changing global typography.
 - Verify IT/EN pages and multiple viewports before release; preserve reduced motion and Customize palette behavior.
+
+## Approved consultation landing pages (30 November 2026)
+- The Owner-approved AI consulting and AI Act landing preview replaces the two existing IT/EN routes only. Keep the productivity calculator, AI Act self-assessment, regulatory sources, clear CTA near the top and original footer. The shared `src/consultationMarkup.ts` serves React and SEO prerender; styles are scoped to `.empv-consultation`. Preserve analytics consent; calculator and checklist inputs never leave the browser. Do not promise savings, certification or universal sanctions. The homepage Hero and other approved components remain untouched.

@@ -1,0 +1,159 @@
+.empv-consultation 500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--muted:#565954;--line:rgba(17,17,15,.19);--accent:color-mix(in srgb,var(--galaxy-accent,#345e9c) 70%,#24394f);--soft:#f4f3ef;--dark:#202a39;--gutter:clamp(20px,5vw,90px);--page:var(--empv-type-page-title);--section:var(--empv-type-section-title);--body:var(--empv-type-body);--space:var(--empv-space-section);font-family:Manrope,Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+.empv-consultation *{box-sizing:border-box}
+.empv-consultation{margin:0}
+.empv-consultation button,.empv-consultation input,.empv-consultation a{font:inherit}
+.empv-consultation button{cursor:pointer}
+.empv-consultation a{color:inherit;text-underline-offset:.22em}
+.empv-consultation a:focus-visible,.empv-consultation button:focus-visible,.empv-consultation input:focus-visible,.empv-consultation summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.empv-consultation button:disabled{cursor:default}
+.empv-consultation h1,.empv-consultation h2,.empv-consultation h3,.empv-consultation p{margin:0}
+.empv-consultation h1,.empv-consultation h2,.empv-consultation h3{font-weight:600;letter-spacing:-.055em;line-height:1.13}
+.empv-consultation p{line-height:1.72;color:var(--muted);font-size:var(--body)}
+.empv-consultation .mono{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.035em;text-transform:uppercase;line-height:1.5}
+.empv-consultation .wrap{max-width:1480px;margin:auto;padding-inline:var(--gutter)}
+.empv-consultation .previewbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 16px;background:#1a1b1b;color:white;flex-wrap:wrap}
+.empv-consultation .previewbar .mono{opacity:.7}
+.empv-consultation .switch{display:flex;gap:4px;border:1px solid #666;padding:3px;border-radius:30px}
+.empv-consultation .switch button{border:0;border-radius:30px;background:transparent;color:#eaeaea;padding:8px 15px;font-size:.8rem;font-weight:600}
+.empv-consultation .switch button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.empv-consultation .top{border-bottom:1px solid var(--line)}
+.empv-consultation .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:74px;gap:20px}
+.empv-consultation .brand{font-size:1.18rem;letter-spacing:-.08em;font-weight:800;text-decoration:none}
+.empv-consultation .nav a:not(.brand){font-size:.77rem;text-decoration:none;font-weight:600}
+.empv-consultation .nav .right{text-align:right}
+.empv-consultation .intro{padding-block:clamp(46px,6vw,92px);border-bottom:1px solid var(--line)}
+.empv-consultation .intro-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,.82fr);gap:clamp(30px,5vw,86px);align-items:center}
+.empv-consultation .kicker{display:flex;align-items:center;gap:9px;color:var(--muted)}
+.empv-consultation .dot{width:7px;height:7px;display:inline-block;background:var(--accent);border-radius:50%;flex:none}
+.empv-consultation h1{font-size:var(--page);line-height:1.085;max-width:980px;margin:20px 0 25px;letter-spacing:-.06em}
+.empv-consultation h2{font-size:var(--section);line-height:1.1}
+.empv-consultation h3{font-size:clamp(1.3rem,2vw,1.95rem);letter-spacing:-.045em}
+.empv-consultation .lead{font-size:clamp(1.05rem,1.28vw,1.26rem);max-width:680px}
+.empv-consultation .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.empv-consultation .pill{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;border-radius:100px;border:1px solid var(--ink);padding:6px 6px 6px 19px;min-height:52px;font-weight:600;font-size:.83rem;text-decoration:none;transition:transform .2s,background .2s;color:var(--ink);background:transparent}
+.empv-consultation .pill.primary{background:var(--ink);color:var(--paper)}
+.empv-consultation .pill span{border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:1.15rem;flex:none}
+.empv-consultation .pill.primary span{background:var(--paper);color:var(--ink)}
+.empv-consultation .pill:hover{transform:translateY(-2px)}
+.empv-consultation .location{margin-top:24px;color:var(--muted)}
+.empv-consultation .panel{background:var(--dark);color:#f3f5f8;border-radius:23px;padding:clamp(23px,3vw,40px);min-width:0;box-shadow:0 12px 30px #18283a12}
+.empv-consultation .panel p{color:#d2dae4;font-size:.91rem}
+.empv-consultation .panel .mono{color:#b4c8e3}
+.empv-consultation .big{font-size:clamp(2.8rem,5vw,4.9rem);line-height:1.05;letter-spacing:-.065em;font-weight:600;font-variant-numeric:tabular-nums}
+.empv-consultation .panel h3{margin:16px 0 15px}
+.empv-consultation .panel .metric{padding:25px 0 19px;border-bottom:1px solid #ffffff30}
+.empv-consultation .panel .metric:last-of-type{border-bottom:0}
+.empv-consultation .metric small{display:block;color:#d0dbe8;font-size:.83rem;margin-top:6px}
+.empv-consultation .panel .fine{font-size:.76rem;line-height:1.6;margin-top:20px;color:#c1cedd}
+.empv-consultation .panel a{color:white}
+.empv-consultation .section{border-bottom:1px solid var(--line);padding-block:var(--space);scroll-margin-top:12px}
+.empv-consultation .section-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:end;gap:25px;margin-bottom:32px}
+.empv-consultation .section-title h2{margin-top:14px}
+.empv-consultation .section-title p{max-width:520px}
+.empv-consultation .eyebrow{color:var(--accent)}
+.empv-consultation .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,78px);align-items:start}
+.empv-consultation .rows{border-top:1px solid var(--line)}
+.empv-consultation .item{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:25px 0;border-bottom:1px solid var(--line)}
+.empv-consultation .item:last-child{border-bottom:0}
+.empv-consultation .item h3{margin:0 0 8px}
+.empv-consultation .item .mono{color:var(--accent);margin-top:4px}
+.empv-consultation .dept-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid var(--line)}
+.empv-consultation .dept{border-bottom:1px solid var(--line);padding:25px 0;display:grid;grid-template-columns:40px 1fr;gap:14px}
+.empv-consultation .dept h3{margin-bottom:7px}
+.empv-consultation .dept .mono{color:var(--accent);padding-top:4px}
+.empv-consultation .calc{min-width:0;border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.empv-consultation .controls{min-width:0;padding:clamp(24px,3.7vw,50px);background:#f4f3ee}
+.empv-consultation .controls h3{margin-bottom:28px}
+.empv-consultation .field{margin:0 0 25px}
+.empv-consultation .field label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;font-weight:600;margin-bottom:10px}
+.empv-consultation .field output{font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+.empv-consultation input[type=range]{width:100%;accent-color:var(--accent);margin:0;cursor:pointer}
+.empv-consultation .results{border-radius:0;padding:clamp(24px,3.7vw,50px)}
+.empv-consultation .results .metric{padding:20px 0}
+.empv-consultation .bar{height:5px;border-radius:4px;background:#ffffff20;margin-top:13px;overflow:hidden}
+.empv-consultation .bar i{display:block;height:100%;background:#a9c5ed;transition:width .2s}
+.empv-consultation .caption{font-size:.78rem;line-height:1.65;color:var(--muted);margin-top:14px}
+.empv-consultation .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);gap:20px}
+.empv-consultation .time{position:relative;padding:24px 0 0;min-width:0}
+.empv-consultation .time:before{content:'';position:absolute;top:-5px;left:0;border-radius:50%;background:var(--paper);border:1px solid var(--accent);width:9px;height:9px}
+.empv-consultation .time.past:before{background:var(--accent)}
+.empv-consultation .time .mono{color:var(--accent);margin-bottom:14px}
+.empv-consultation .time strong{display:block;font-size:clamp(1.1rem,1.8vw,1.6rem);letter-spacing:-.04em;margin-bottom:10px}
+.empv-consultation .time p{font-size:.91rem}
+.empv-consultation .checklist{display:grid;gap:0;border-top:1px solid var(--line)}
+.empv-consultation .checklist label{display:flex;gap:12px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line);font-size:.96rem;line-height:1.55;cursor:pointer}
+.empv-consultation .checklist input{flex:none;accent-color:var(--accent);width:19px;height:19px;margin:3px 0}
+.empv-consultation .assessment .panel{min-height:240px}
+.empv-consultation .status{border-top:1px solid #ffffff30;margin-top:20px;padding-top:20px}
+.empv-consultation .links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.empv-consultation .linktile{display:flex;gap:15px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:20px 0;text-decoration:none}
+.empv-consultation .linktile strong{display:block;font-size:1.1rem;letter-spacing:-.035em;margin-bottom:6px}
+.empv-consultation .linktile small{color:var(--muted);line-height:1.6;display:block}
+.empv-consultation .linktile>span:last-child{font-size:1.5rem;color:var(--accent)}
+.empv-consultation details{border-bottom:1px solid var(--line);padding:19px 0}
+.empv-consultation details:first-child{border-top:1px solid var(--line)}
+.empv-consultation summary{cursor:pointer;font-weight:600;font-size:1.05rem;line-height:1.4;padding-right:10px}
+.empv-consultation details p{margin:13px 0 4px;max-width:800px}
+.empv-consultation .contact{padding-block:var(--space)}
+.empv-consultation .contactbox{border-top:1px solid var(--line);padding-top:32px}
+.empv-consultation .contactbox h2{margin:12px 0 18px}
+.empv-consultation .contactbox p{max-width:650px}
+.empv-consultation .contactbox .actions{margin-top:24px}
+.empv-consultation .footer{margin:0 auto 24px;max-width:1480px;padding-inline:var(--gutter)}
+.empv-consultation .footer-inner{border:1px solid #fff9;border-radius:22px;background:linear-gradient(130deg,#ffffff70,#ffffff20 48%,#ffffff60);box-shadow:inset 0 1px 0 #fff,0 12px 25px #0000000a;padding:25px 28px}
+.empv-consultation .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.empv-consultation .footer-grid strong{font-size:.95rem;display:block;margin-bottom:10px}
+.empv-consultation .footer-grid a{display:block;font-size:.84rem;margin:6px 0;text-decoration:none}
+.empv-consultation .footer-grid p{font-size:.82rem}
+.empv-consultation .footer-bottom{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:20px;padding-top:15px;font-size:.75rem;color:var(--muted)}
+.empv-consultation [hidden]{display:none!important}
+.empv-consultation .subtle-note{font-size:.83rem;color:var(--muted);line-height:1.65;margin-top:20px}
+.empv-consultation button.reset{color:var(--accent);border:0;background:none;text-decoration:underline;padding:10px 0 0;font-size:.82rem}
+.empv-consultation .preview-only{font-size:.75rem;opacity:.8}
+.empv-consultation .accent{color:var(--accent)}
+
+@media(max-width:900px){.empv-consultation .intro-grid,.empv-consultation .split,.empv-consultation .section-title{grid-template-columns:1fr}
+.empv-consultation .intro-grid{gap:32px}
+.empv-consultation .intro-grid .panel{max-width:650px}
+.empv-consultation .timeline{grid-template-columns:1fr 1fr;gap:28px 20px}
+.empv-consultation .section-title{gap:16px}
+.empv-consultation .section-title p{max-width:700px}
+.empv-consultation .nav{grid-template-columns:1fr auto}
+.empv-consultation .nav .middle{display:none}
+.empv-consultation .footer-grid{grid-template-columns:1fr 1fr}
+.empv-consultation .footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:560px){.empv-consultation{--gutter:20px;--page:var(--empv-type-page-title);--section:var(--empv-type-section-title);--space:56px}
+.empv-consultation .previewbar{gap:7px;padding:10px}
+.empv-consultation .previewbar .mono{font-size:.66rem}
+.empv-consultation .switch button{padding:7px 12px}
+.empv-consultation .nav{min-height:58px}
+.empv-consultation .intro{padding-block:38px}
+.empv-consultation .intro-grid{gap:26px}
+.empv-consultation h1{margin:15px 0 20px}
+.empv-consultation .actions{gap:9px;margin-top:22px}
+.empv-consultation .pill{width:100%;min-height:50px;justify-content:space-between}
+.empv-consultation .location{margin-top:18px}
+.empv-consultation .dept-grid,.empv-consultation .calc,.empv-consultation .links,.empv-consultation .timeline{grid-template-columns:1fr}
+.empv-consultation .timeline{gap:0;border-top:0;border-left:1px solid var(--line);padding-left:18px}
+.empv-consultation .time{padding:0 0 24px}
+.empv-consultation .time:before{top:3px;left:-23px}
+.empv-consultation .time .mono{margin-bottom:7px}
+.empv-consultation .item,.empv-consultation .dept{grid-template-columns:29px 1fr;gap:10px}
+.empv-consultation .panel{border-radius:20px}
+.empv-consultation .results{border-radius:0}
+.empv-consultation .footer-inner{padding:20px}
+.empv-consultation .footer-grid{grid-template-columns:1fr}
+.empv-consultation .footer-grid>div:first-child{grid-column:auto}
+.empv-consultation .footer-bottom{flex-wrap:wrap}
+.empv-consultation .big{font-size:clamp(2rem,10vw,3.1rem);overflow-wrap:anywhere}
+.empv-consultation .previewbar .preview-only{display:none}
+}
+@media(prefers-reduced-motion:reduce){.empv-consultation *,.empv-consultation *::before,.empv-consultation *::after{transition:none!important;scroll-behavior:auto!important}
+}@media print{.empv-consultation .previewbar,.empv-consultation .nav,.empv-consultation .actions{display:none}
+.empv-consultation .section{break-inside:avoid}
+}
+
+.empv-consultation{padding-top:88px;min-width:0;background:transparent}.empv-consultation .section{scroll-margin-top:100px}.empv-consultation .field label{flex-wrap:wrap}.empv-consultation .intro-grid>*,.empv-consultation .split>*,.empv-consultation .dept>*,.empv-consultation .item>*{min-width:0}.empv-consultation h1,.empv-consultation h2{overflow-wrap:break-word}.empv-consultation .panel{color:#f3f5f8}.empv-consultation .panel h3,.empv-consultation .panel .big{color:inherit}.empv-consultation .pill{white-space:normal}.empv-consultation .pill.primary{color:var(--paper)}.empv-consultation a.linktile:hover strong{text-decoration:underline}.empv-consultation .linktile small{font-size:.85rem}
+@media(max-width:560px){.empv-consultation{padding-top:70px}.empv-consultation .panel .big{overflow-wrap:anywhere}}
