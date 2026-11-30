@@ -131,11 +131,13 @@ try {
         assert.ok(a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1,lang+"/"+width+": network node overlap "+i+"/"+j);
       }
 
-      assert.equal(await page.locator("#services .empv-card-title").first().innerText(), "EMPV Discovery");
+      assert.equal(await page.locator("#services .empv-card-title").first().innerText(), lang === "it" ? "Consulenza AI e analisi dei processi" : "AI consulting & process assessment");
       assert.ok(await page.locator(".desktop-nav a[href$='/lab/']").count(), lang + "/" + width + ": AI Lab header");
       assert.equal(await page.locator("#services .empv-glass-card--lab").count(), 6, lang + "/" + width + ": retained Glass layout");
       assert.equal(await page.locator("#services .empv-card-meta").count(), 6, lang + "/" + width + ": service details");
-      assert.equal(await page.locator("#services a[href*='" + servicePath + "#']").count(), 5, lang + "/" + width + ": real service links");
+      assert.equal(await page.locator("#services a[href*='" + servicePath + "#']").count(), 4, lang + "/" + width + ": real service links");
+      const consultingPath = lang === "it" ? "/it/consulenza-intelligenza-artificiale/" : "/en/ai-consulting/";
+      assert.equal(await page.locator("#services a[href$='" + consultingPath + "']").count(), 1);
       const aiPath = lang === "it" ? "/it/consulenza-ai-act/" : "/en/ai-act-consulting/";
       assert.equal(await page.locator("#services a[href$='" + aiPath + "']").count(), 1, lang + ": AI Act card link");
       const layout = await page.evaluate(() => ({
@@ -198,6 +200,19 @@ try {
       assert.ok(detailLayout.html <= width + 3 && detailLayout.body <= width + 3, lang + "/" + width + ": detail overflow " + JSON.stringify(detailLayout));
       await page.screenshot({ path: join(folder, lang + "-" + width + "-services-detail.png") });
       assert.equal(await page.locator("main a[href$='" + aiPath + "']").count(), 1);
+      assert.equal(await page.locator("main a[href$='" + consultingPath + "']").count(), 1);
+      const consulting = await page.goto(base + consultingPath, {waitUntil:"networkidle"});
+      assert.equal(consulting.status(),200);
+      assert.equal(await page.locator("main h1").count(),1);
+      assert.equal(await page.locator("section[aria-labelledby='ai-consulting-steps'] article").count(),6);
+      assert.equal(await page.locator("main a[href$='"+aiPath+"']").count(),1);
+      assert.equal(await page.locator('a[hreflang="'+(lang==="it"?"en":"it")+'"]').count(),1);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3 && document.body.scrollWidth<=innerWidth+3),lang+"/"+width+": consulting overflow");
+      const raw=await readFile(join(dist,consultingPath,"index.html"),"utf8");
+      assert.ok(raw.includes('rel="canonical" href="https://empv.it'+consultingPath+'"'));
+      assert.ok(raw.includes('hreflang="it"') && raw.includes('hreflang="en"'));
+      assert.ok((await readFile(join(dist,"sitemap.xml"),"utf8")).includes("https://empv.it"+consultingPath));
+      await page.screenshot({path:join(folder,lang+"-"+width+"-ai-consulting.png"),fullPage:true});
       const ai = await page.goto(base + aiPath, { waitUntil: "networkidle" });
       assert.equal(ai.status(), 200);
       assert.equal(await page.locator("main h1").count(), 1);
