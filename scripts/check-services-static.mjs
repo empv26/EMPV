@@ -52,9 +52,19 @@ for (const [lang, home, page, segment, lab] of [
   assert.equal((page.match(/"@type":"Service"/g) || []).length, 6, lang + ": expected six structured services");
 
   for (const slug of slugs) {
-    if (slug !== "empv-discovery") assert.ok(home.includes("/" + lang + "/" + segment + "/#" + slug), lang + ": missing card link " + slug);
+    if (!["empv-discovery","software-su-misura","ai-locale-privata","automazioni-integrazioni"].includes(slug)) assert.ok(home.includes("/" + lang + "/" + segment + "/#" + slug), lang + ": missing card link " + slug);
     assert.ok(page.includes('id="' + slug + '"'), lang + ": missing service anchor " + slug);
   }
+  for (const [slug,segment] of Object.entries(lang==="it"?{software:"sviluppo-software-su-misura","local-ai":"intelligenza-artificiale-locale-aziende",training:"formazione-ai-aziendale"}:{software:"custom-software-development","local-ai":"on-premise-ai-business",training:"ai-training-businesses"})) {
+    const path=lang+"/"+segment+"/",html=await read(path+"index.html");
+    assert.ok(page.includes("/"+path),lang+": commercial services link "+slug);
+    if(slug!=="training") assert.ok(home.includes("/"+path),lang+": homepage commercial link "+slug);
+    assert.ok(sitemap.includes("/"+path));
+    assert.match(html,/data-prerendered="true"/);
+    assert.match(html,/"@type":"Service"/);
+    assert.match(html,/mailto:hello@empv\.it/);
+  }
+  assert.ok(home.includes(lang==="it"?"/it/automazione-processi-aziendali/":"/en/business-process-automation/"));
   const consultingPath = lang === "it" ? "it/consulenza-intelligenza-artificiale/" : "en/ai-consulting/";
   const consulting = await read(consultingPath + "index.html");
   assert.ok(home.includes("/" + consultingPath), lang + ": consulting card link");
