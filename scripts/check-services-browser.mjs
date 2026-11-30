@@ -239,9 +239,12 @@ try {
       await page.locator("#check-reset").click();
       assert.equal(await page.locator("#checklist input:checked").count(),0);
       assert.equal(await page.locator("section[aria-labelledby='ai-act-faq'] details").count(),4);
-      const faq=page.locator("section[aria-labelledby='ai-act-faq']");
-      assert.ok(await faq.locator(".wrap").evaluate(el=>el.getBoundingClientRect().width<=1161));
-      const firstFaq=faq.locator("details").first();
+      assert.equal(await page.locator(".act-dossier-paper li").count(),6);
+      assert.equal(await page.locator(".act-risk-level").count(),4);
+      assert.ok(await page.locator(".act-dossier").isVisible());
+      const actFaq=page.locator("section[aria-labelledby='ai-act-faq']");
+      assert.ok(await actFaq.locator(".wrap").evaluate(el=>el.getBoundingClientRect().width<=1161));
+      const firstFaq=actFaq.locator("details").first();
       await firstFaq.locator("summary").click();
       assert.equal(await firstFaq.evaluate(el=>el.open),true);
       await firstFaq.locator("summary").click();
