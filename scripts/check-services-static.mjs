@@ -90,8 +90,10 @@ for (const [lang, home, page, segment, lab] of [
   assert.match(aiPage, /id="ai-act-faq"/);
   assert.match(aiPage, /id="act-assessment"/);
   assert.match(aiPage, /class="act-dossier"/);
-  assert.match(aiPage, /src="[^"]*\/images\/ai-act-assessment-mockup\.png"/);
+  assert.match(aiPage, /src="[^"]*\/images\/ai-act-assessment-dossier\.webp"/);
   assert.match(aiPage, /loading="lazy"/);
+  assert.ok(aiPage.includes(lang === "it" ? "Esempio di dossier di assessment aziendale AI Act." : "Example of an AI Act business assessment dossier (Italian edition)."));
+  assert.ok(consulting.includes(lang === "it" ? "Stima del valore del tempo recuperabile su 220 giorni lavorativi" : "Estimated value of recoverable time over 220 working days"));
   assert.match(aiPage, /id="act-risk-title"/);
   assert.match(aiPage, /data-contact-placement="ai_act_hero"/);
   assert.match(aiPage, /digital-strategy\.ec\.europa\.eu/);

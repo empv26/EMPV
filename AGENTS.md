@@ -57,4 +57,4 @@ React + TypeScript + Vite. Motion is used for progressive animation. Keep the si
 
 - Owner-approved AI Act credibility graphics: a clearly marked illustrative EMPV assessment dossier beside the service description, and a simplified risk-based overview linked to the European Commission. No real client data, certification, or implied EU endorsement. Maintain IT/EN parity and responsive layout.
 
-- Owner-approved AI Act dossier image replaces the earlier drawn index: use the original mockup PNG, uncropped, lazy-loaded, in IT/EN. Captions clearly disclose AI-generated fictional illustrative content (not a client report or actual regulatory assessment). Preserve the risk overview and all other sections.
+- Owner-approved AI Act dossier: use the updated straight, parallel-page illustrative WebP, uncropped and lazy-loaded, in IT/EN. Identify it clearly as an example dossier without implying client results or certification. Use confident commercial copy on both consultation routes; present time-value estimates as potential, before project costs, and retain necessary regulatory context. Preserve the risk overview, calculator, checklist and all other sections.
