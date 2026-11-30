@@ -31,6 +31,38 @@
       "description": "Custom software and integrations for businesses in Bergamo. EMPV maps workflows and evaluates automation, applied AI and local AI when useful."
     }
   },
+  "commercial": {
+    "software": {
+      "it": {
+        "title": "Sviluppo software su misura a Bergamo | EMPV",
+        "description": "Software aziendali su misura, dashboard e integrazioni. EMPV parte dai processi e dalle esigenze reali della tua impresa."
+      },
+      "en": {
+        "title": "Custom software development in Bergamo | EMPV",
+        "description": "Tailored business software, dashboards and integrations designed around real operational workflows."
+      }
+    },
+    "local-ai": {
+      "it": {
+        "title": "Intelligenza artificiale locale per aziende | EMPV",
+        "description": "Valuta AI on-premise, hardware, privacy e integrazione con i sistemi aziendali. EMPV parte da uno studio di fattibilità."
+      },
+      "en": {
+        "title": "On-premise AI for businesses | EMPV",
+        "description": "Assess local AI, infrastructure, data controls and business integrations with a feasibility-first approach."
+      }
+    },
+    "training": {
+      "it": {
+        "title": "Formazione Intelligenza Artificiale per Aziende a Bergamo | EMPV",
+        "description": "Corsi di intelligenza artificiale per aziende: formazione pratica per dipendenti e responsabili, strumenti AI, verifica delle risposte e uso responsabile."
+      },
+      "en": {
+        "title": "AI Training for Businesses in Bergamo | EMPV",
+        "description": "Practical AI training for employees and managers: AI tools, output verification, business workflows and responsible use."
+      }
+    }
+  },
   "aiConsultingPage": {
     "it": {
       "title": "Consulenza Intelligenza Artificiale per Aziende a Bergamo | EMPV",
