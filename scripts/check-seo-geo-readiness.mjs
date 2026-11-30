@@ -16,7 +16,7 @@ assert.doesNotMatch(root, /class="hero"/, "Root must not render a second copy of
 assert.notEqual(root.match(/<title>(.*?)<\/title>/)?.[1], italianHome.match(/<title>(.*?)<\/title>/)?.[1],
   "Root must not share title with the real homepage");
 assert.match(fallback, /data-prerendered="true"/, "404 fallback must preserve the React/static app");
-assert.match(italianHome, /EMPV Discovery/, "Italian homepage must remain intact");
+assert.match(italianHome, /Consulenza AI e analisi dei processi/, "Italian consulting card must remain intact");
 assert.match(englishHome, /Custom software/, "English homepage must remain intact");
 const officialIdentitySources = [
   "https://www.linkedin.com/company/emp26/",
@@ -35,6 +35,7 @@ const pairs = [
   ["/it/", "/en/"],
   ["/it/cosa-facciamo/", "/en/what-we-do/"],
   ["/it/consulenza-ai-act/", "/en/ai-act-consulting/"],
+  ["/it/consulenza-intelligenza-artificiale/", "/en/ai-consulting/"],
   ["/it/automazione-processi-aziendali/", "/en/business-process-automation/"],
   ["/it/progetti/", "/en/projects/"],
   ["/it/lab/", "/en/lab/"],
