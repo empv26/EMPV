@@ -39,6 +39,7 @@ const services = servicesContent.services;
 const servicesPageCopy = servicesContent.servicesPageCopy;
 const { aiActContent } = await loadTypeScriptModule("../src/aiActContent.ts");
 const { aiConsultingContent } = await loadTypeScriptModule("../src/aiConsultingContent.ts");
+const { commercialCopy } = await loadTypeScriptModule("../src/commercialContent.ts");
 const getDetail = detailContent.getDetail;
 const researchNotes = researchContent.researchNotes;
 const processPageContent = processContent.processPageContent;
@@ -792,6 +793,7 @@ function routePath(route) {
   }
   if (route.kind === "notesIndex") return "/" + route.lang + "/research-notes/";
   if (route.kind === "processPage") return route.lang === "it" ? "/it/automazione-processi-aziendali/" : "/en/business-process-automation/";
+  if (route.kind === "commercial") return route.lang === "it" ? ({software:"/it/sviluppo-software-su-misura/","local-ai":"/it/intelligenza-artificiale-locale-aziende/",training:"/it/formazione-ai-aziendale/"})[route.slug] : ({software:"/en/custom-software-development/","local-ai":"/en/on-premise-ai-business/",training:"/en/ai-training-businesses/"})[route.slug];
   if (route.kind === "aiConsultingPage") return route.lang === "it" ? "/it/consulenza-intelligenza-artificiale/" : "/en/ai-consulting/";
   if (route.kind === "aiActPage") return route.lang === "it" ? "/it/consulenza-ai-act/" : "/en/ai-act-consulting/";
   if (route.kind === "servicesPage") return route.lang === "it" ? "/it/cosa-facciamo/" : "/en/what-we-do/";
@@ -831,6 +833,8 @@ const copyFor = route => route.kind === "home"
       ? manifest.researchNotes.index[route.lang]
       : route.kind === "processPage"
         ? manifest.processPage[route.lang]
+      : route.kind === "commercial"
+        ? manifest.commercial[route.slug][route.lang]
       : route.kind === "aiConsultingPage"
         ? manifest.aiConsultingPage[route.lang]
       : route.kind === "aiActPage"
@@ -949,7 +953,7 @@ function glassCardMarkup(item, lang, kind) {
     nodes: '<path d="M7 8.5 16 6l9 9-10 11-9-9z"/><circle cx="7" cy="8.5" r="2.5"/><circle cx="16" cy="6" r="2.5"/><circle cx="25" cy="15" r="2.5"/><circle cx="15" cy="26" r="2.5"/><circle cx="6" cy="17" r="2.5"/>'
   };
   const href = service
-    ? (item.slug === "empv-discovery" ? hrefFor({kind:"aiConsultingPage",lang}) : item.slug === "consulenza-ai-act" ? hrefFor({ kind: "aiActPage", lang }) : hrefFor({ kind: "servicesPage", lang }) + "#" + item.slug)
+    ? (item.slug === "software-su-misura" ? hrefFor({kind:"commercial",lang,slug:"software"}) : item.slug === "ai-locale-privata" ? hrefFor({kind:"commercial",lang,slug:"local-ai"}) : item.slug === "automazioni-integrazioni" ? hrefFor({kind:"processPage",lang}) : item.slug === "empv-discovery" ? hrefFor({kind:"aiConsultingPage",lang}) : item.slug === "consulenza-ai-act" ? hrefFor({ kind: "aiActPage", lang }) : hrefFor({ kind: "servicesPage", lang }) + "#" + item.slug)
     : hrefFor({ kind: "detail", lang, detailKind: lab ? "lab" : "project", slug: item.slug });
   const label = service
     ? (lang === "it" ? "Scopri il servizio" : "Explore the service")
@@ -1370,7 +1374,7 @@ function servicesPageMarkup(route) {
     '<p>', esc(item.description), '</p><ul>',
     '<li><strong>', esc(item.whenLabel), ':</strong> ', esc(item.when), '</li>',
     '<li><strong>', esc(item.whatLabel), ':</strong> ', esc(item.what), '</li>',
-    '</ul>', item.slug === 'empv-discovery' ? '<p><a href="' + esc(hrefFor({kind:"aiConsultingPage",lang})) + '">' + esc(aiConsultingContent[lang].learn) + ' ↗</a></p>' : '', item.slug === 'consulenza-ai-act' ? '<p><a href="' + esc(hrefFor({ kind: 'aiActPage', lang })) + '">' + esc(aiActContent[lang].learn) + ' ↗</a></p>' : '', '</div></article>'
+    '</ul>', item.slug === 'software-su-misura' ? '<p><a href="' + esc(hrefFor({kind:"commercial",lang,slug:"software"})) + '">' + (lang==="it"?"Approfondisci lo sviluppo software":"Explore software development") + ' ↗</a></p>' : '', item.slug === 'ai-locale-privata' ? '<p><a href="' + esc(hrefFor({kind:"commercial",lang,slug:"local-ai"})) + '">' + (lang==="it"?"Approfondisci l’AI locale":"Explore on-premise AI") + ' ↗</a></p>' : '', item.slug === 'ai-per-le-aziende' ? '<p><a href="' + esc(hrefFor({kind:"commercial",lang,slug:"training"})) + '">' + (lang==="it"?"Formazione AI aziendale":"AI training for businesses") + ' ↗</a></p>' : '', item.slug === 'empv-discovery' ? '<p><a href="' + esc(hrefFor({kind:"aiConsultingPage",lang})) + '">' + esc(aiConsultingContent[lang].learn) + ' ↗</a></p>' : '', item.slug === 'consulenza-ai-act' ? '<p><a href="' + esc(hrefFor({ kind: 'aiActPage', lang })) + '">' + esc(aiActContent[lang].learn) + ' ↗</a></p>' : '', '</div></article>'
   ].join("")).join("");
 
   return [
@@ -1484,9 +1488,25 @@ function aiConsultingPageMarkup(route) {
     block("EMPV / AI CONSULTING",c.supportTitle,paragraphs([...c.support,c.scope])), '</section>',
     '<section class="detail-blocks section-pad" aria-labelledby="ai-consulting-faq">', heading("ai-consulting-faq", c.faqTitle),
     c.faq.map(([q,a]) => block("FAQ",q,paragraphs([a]),3)).join(""), '</section>',
+    '<section class="process-related section-pad"><div class="process-related-list"><a class="process-related-item" href="',esc(hrefFor({kind:"commercial",lang,slug:"training"})),'"><span><strong>',lang==="it"?"Formazione AI aziendale":"AI training for businesses",'</strong></span> ↗</a></div></section>',
     '<section class="process-contact section-pad" aria-labelledby="ai-consulting-contact"><div class="section-code">EMPV / AI CONSULTING</div><div class="process-contact-main"><h2 id="ai-consulting-contact">', esc(c.contactTitle), '</h2><p>', esc(c.contact), '</p><div class="process-contact-actions">',
     '<a href="mailto:hello@empv.it?subject=', esc(encodeURIComponent("EMPV — AI Consulting")), '" data-contact-placement="services_page">', esc(c.contactLabel), ' ↗</a>',
     '<a href="https://wa.me/393792438705" data-contact-placement="services_page">', esc(c.whatsapp), ' ↗</a></div></div></section></main>', footerMarkup(lang), '</div>'
+  ].join("");
+}
+
+function commercialPageMarkup(route) {
+  const {lang,slug}=route,c=commercialCopy[lang][slug],other=lang==="it"?"en":"it";
+  const related=(target,label)=>'<a class="process-related-item" href="'+esc(hrefFor(target))+'"><span><strong>'+esc(label)+'</strong></span> ↗</a>';
+  return [
+    '<div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar">',
+    '<a class="wordmark" href="',esc(hrefFor({kind:"home",lang})),'">EMPV</a>',
+    '<a class="detail-nav-back" href="',esc(hrefFor({kind:"servicesPage",lang})),'">',lang==="it"?"Cosa facciamo":"What we do",'</a>',
+    '<a class="lang-switch" href="',esc(hrefFor({kind:"commercial",lang:other,slug})),'" hreflang="',other,'">',other.toUpperCase(),'</a></header><main>',
+    '<section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / ',slug==="software"?"SOFTWARE":slug==="training"?"AI TRAINING":"LOCAL AI",'</div><h1>',esc(c.title),'</h1><p>',esc(c.intro),'</p></div></section>',
+    '<section class="detail-blocks section-pad">',c.sections.map((x,i)=>'<article class="detail-block"><div class="eyebrow">0'+(i+1)+'</div><div class="detail-block-main"><h2>'+esc(x.title)+'</h2><p>'+esc(x.text)+'</p></div></article>').join(""),'</section>',
+    '<section class="process-related section-pad"><div class="process-related-list">',related({kind:"processPage",lang},c.related),related({kind:"aiConsultingPage",lang},lang==="it"?"Consulenza AI per aziende":"AI consulting for businesses"),slug==="training"?related({kind:"aiActPage",lang},lang==="it"?"Consulenza AI Act":"AI Act consulting"):"",'</div></section>',
+    '<section class="process-contact section-pad"><div class="process-contact-main"><h2>',esc(c.cta),'</h2><div class="process-contact-actions"><a data-contact-placement="commercial_page" href="mailto:hello@empv.it?subject=',esc(encodeURIComponent(lang==="it"?"EMPV — Richiesta consulenza":"EMPV — Consultation request")),'">',lang==="it"?"Scrivici":"Email us",' ↗</a><a data-contact-placement="commercial_page" href="https://wa.me/393792438705">WhatsApp ↗</a></div></div></section></main>',footerMarkup(lang),'</div>'
   ].join("");
 }
 
@@ -1498,6 +1518,7 @@ function staticMarkup(route) {
   if (route.kind === "notesIndex") return notesIndexMarkup(route.lang);
   if (route.kind === "processPage") return processPageMarkup(route);
   if (route.kind === "servicesPage") return servicesPageMarkup(route);
+  if (route.kind === "commercial") return commercialPageMarkup(route);
   if (route.kind === "aiConsultingPage") return aiConsultingPageMarkup(route);
   if (route.kind === "aiActPage") return aiActPageMarkup(route);
   if (route.kind === "note") return noteMarkup(route);
@@ -1674,6 +1695,7 @@ function structuredData(route) {
     });
   }
 
+  if (route.kind === "commercial") graph.push({"@type":"Service","@id":url+"#service",name:commercialCopy[route.lang][route.slug].title,description:pageCopy.description,serviceType:route.slug,url,provider:{"@id":orgId}});
   if (route.kind === "aiConsultingPage") {
     const c = aiConsultingContent[route.lang];
     graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI consulting", url, provider: { "@id": orgId } });
@@ -1867,6 +1889,7 @@ for (const lang of ["it", "en"]) {
   routes.push({ kind: "servicesPage", lang });
   routes.push({ kind: "aiActPage", lang });
   routes.push({ kind: "aiConsultingPage", lang });
+  for (const slug of ["software","local-ai","training"]) routes.push({kind:"commercial",lang,slug});
 }
 for (const note of researchNotes) {
   for (const lang of ["it", "en"]) routes.push({ kind: "note", lang, noteId: note.id });
@@ -2047,7 +2070,7 @@ llmsLines.push("", "## Services and processes", "");
 for (const lang of ["it", "en"]) {
   llmsLines.push("- [" + manifest.servicesPage[lang].title + "](" + siteUrl + routePath({ kind: "servicesPage", lang }) + "): " + manifest.servicesPage[lang].description);
   for (const service of services[lang]) {
-    const servicePath = service.slug === "empv-discovery" ? routePath({ kind: "aiConsultingPage", lang }) : service.slug === "consulenza-ai-act" ? routePath({ kind: "aiActPage", lang }) : routePath({ kind: "servicesPage", lang }) + "#" + service.slug;
+    const servicePath = service.slug === "software-su-misura" ? routePath({kind:"commercial",lang,slug:"software"}) : service.slug === "ai-locale-privata" ? routePath({kind:"commercial",lang,slug:"local-ai"}) : service.slug === "automazioni-integrazioni" ? routePath({kind:"processPage",lang}) : service.slug === "empv-discovery" ? routePath({ kind: "aiConsultingPage", lang }) : service.slug === "consulenza-ai-act" ? routePath({ kind: "aiActPage", lang }) : routePath({ kind: "servicesPage", lang }) + "#" + service.slug;
     llmsLines.push("- [" + service.name + " — " + lang.toUpperCase() + "](" + siteUrl + servicePath + "): " + service.description);
   }
   llmsLines.push("- [" + manifest.processPage[lang].title + "](" + siteUrl + routePath({ kind: "processPage", lang }) + "): " + manifest.processPage[lang].description);
