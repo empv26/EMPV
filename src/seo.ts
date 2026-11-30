@@ -18,6 +18,7 @@ export type SiteRoute =
   | { kind: "servicesPage"; lang: SiteLang }
   | { kind: "aiActPage"; lang: SiteLang }
   | { kind: "aiConsultingPage"; lang: SiteLang }
+  | { kind: "commercial"; lang: SiteLang; slug: "software" | "local-ai" | "training" }
   | { kind: "note"; lang: SiteLang; noteId: string }
   | { kind: "legal"; lang: SiteLang; slug: LegalSlug };
 
@@ -41,6 +42,7 @@ export function routePath(route: SiteRoute): string {
   }
   if (route.kind === "notesIndex") return `/${route.lang}/research-notes/`;
   if (route.kind === "processPage") return route.lang === "it" ? "/it/automazione-processi-aziendali/" : "/en/business-process-automation/";
+  if (route.kind === "commercial") return route.lang === "it" ? ({software:"/it/sviluppo-software-su-misura/","local-ai":"/it/intelligenza-artificiale-locale-aziende/",training:"/it/formazione-ai-aziendale/"})[route.slug] : ({software:"/en/custom-software-development/","local-ai":"/en/on-premise-ai-business/",training:"/en/ai-training-businesses/"})[route.slug];
   if (route.kind === "aiConsultingPage") return route.lang === "it" ? "/it/consulenza-intelligenza-artificiale/" : "/en/ai-consulting/";
   if (route.kind === "aiActPage") return route.lang === "it" ? "/it/consulenza-ai-act/" : "/en/ai-act-consulting/";
   if (route.kind === "servicesPage") return route.lang === "it" ? "/it/cosa-facciamo/" : "/en/what-we-do/";
@@ -103,6 +105,10 @@ export function parseCurrentRoute(): SiteRoute {
       return { kind: "detail", lang, detailKind: "lab", slug: parts[1] };
     }
     if (parts[0] === "research-notes" && !parts[1]) return { kind: "notesIndex", lang };
+    if (!parts[1]) {
+      const slug = (lang === "it" ? {"sviluppo-software-su-misura":"software","intelligenza-artificiale-locale-aziende":"local-ai","formazione-ai-aziendale":"training"} : {"custom-software-development":"software","on-premise-ai-business":"local-ai","ai-training-businesses":"training"}) as Record<string,"software"|"local-ai"|"training">;
+      if (Object.hasOwn(slug,parts[0])) return {kind:"commercial",lang,slug:slug[parts[0]]};
+    }
     if (!parts[1] && ((lang === "it" && parts[0] === "consulenza-intelligenza-artificiale") || (lang === "en" && parts[0] === "ai-consulting"))) return { kind: "aiConsultingPage", lang };
     if (!parts[1] && ((lang === "it" && parts[0] === "consulenza-ai-act") || (lang === "en" && parts[0] === "ai-act-consulting"))) return { kind: "aiActPage", lang };
     if ((lang === "it" && parts[0] === "cosa-facciamo") || (lang === "en" && parts[0] === "what-we-do")) {
@@ -150,6 +156,7 @@ function copyFor(route: SiteRoute): { title: string; description: string } {
   if (route.kind === "notesIndex") return manifest.researchNotes.index[route.lang];
   if (route.kind === "processPage") return manifest.processPage[route.lang];
   if (route.kind === "servicesPage") return manifest.servicesPage[route.lang];
+  if (route.kind === "commercial") return manifest.commercial[route.slug][route.lang];
   if (route.kind === "aiConsultingPage") return manifest.aiConsultingPage[route.lang];
   if (route.kind === "aiActPage") return manifest.aiActPage[route.lang];
   if (route.kind === "note") {
