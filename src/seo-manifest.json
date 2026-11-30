@@ -31,6 +31,16 @@
       "description": "Custom software and integrations for businesses in Bergamo. EMPV maps workflows and evaluates automation, applied AI and local AI when useful."
     }
   },
+  "aiConsultingPage": {
+    "it": {
+      "title": "Consulenza Intelligenza Artificiale per Aziende a Bergamo | EMPV",
+      "description": "Consulenza AI per aziende e PMI: analisi dei reparti, opportunità di automazione, formazione, integrazioni e valutazione AI locale o cloud."
+    },
+    "en": {
+      "title": "AI Consulting for Businesses in Bergamo | EMPV",
+      "description": "AI consulting for SMEs and businesses: workflow assessment, automation opportunities, training, integrations and local or cloud AI evaluation."
+    }
+  },
   "aiActPage": {
     "it": {
       "title": "Consulenza AI Act per aziende a Bergamo | EMPV",
