@@ -107,6 +107,19 @@ export function trackAnalyticsEvent(
   });
 }
 
+// Keep the historical aggregate conversion while reporting each contact channel separately.
+const contactEventNames = {
+  email: "email_click",
+  phone: "phone_click",
+  whatsapp: "whatsapp_click",
+} as const;
+
+function trackContactClick(channel: keyof typeof contactEventNames, element: HTMLAnchorElement) {
+  const params = { channel, placement: element.dataset.contactPlacement || "footer" };
+  trackAnalyticsEvent("contact_click", params);
+  trackAnalyticsEvent(contactEventNames[channel], params);
+}
+
 function bindClickTracking() {
   if (clickTrackingBound) return;
   clickTrackingBound = true;
@@ -123,12 +136,12 @@ function bindClickTracking() {
     if (!rawHref) return;
 
     if (rawHref.startsWith("mailto:")) {
-      trackAnalyticsEvent("contact_click", { channel: "email", placement: element.dataset.contactPlacement || "footer" });
+      trackContactClick("email", element);
       return;
     }
 
     if (rawHref.startsWith("tel:")) {
-      trackAnalyticsEvent("contact_click", { channel: "phone", placement: element.dataset.contactPlacement || "footer" });
+      trackContactClick("phone", element);
       return;
     }
 
@@ -142,7 +155,7 @@ function bindClickTracking() {
     const host = url.hostname.toLowerCase();
 
     if (host === "wa.me" || host.endsWith(".wa.me")) {
-      trackAnalyticsEvent("contact_click", { channel: "whatsapp", placement: element.dataset.contactPlacement || "footer" });
+      trackContactClick("whatsapp", element);
       return;
     }
 
