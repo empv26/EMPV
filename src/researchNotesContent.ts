@@ -26,6 +26,128 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+  "id": "dr-tulu-2",
+  "index": "029",
+  "slugs": {
+    "it": "dr-tulu-2-addestramento-agenti-ai-simulazione",
+    "en": "dr-tulu-2-ai-agent-training-simulation"
+  },
+  "title": {
+    "it": "DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati",
+    "en": "DR Tulu 2: training AI agents in simulated research environments"
+  },
+  "dek": {
+    "it": "AllenAI presenta un modello da 4 miliardi di parametri addestrato mediante simulazione.",
+    "en": "AllenAI introduces a four-billion-parameter model trained through simulation."
+  },
+  "category": {
+    "it": "TECH NOTE / AI ENGINEERING",
+    "en": "TECH NOTE / AI ENGINEERING"
+  },
+  "tags": {
+    "it": [
+      "AllenAI",
+      "DR Tulu 2",
+      "Agenti AI",
+      "Reinforcement learning"
+    ],
+    "en": [
+      "AllenAI",
+      "DR Tulu 2",
+      "AI agents",
+      "Reinforcement learning"
+    ]
+  },
+  "published": "2026-12-02",
+  "readingTime": {
+    "it": "3 min",
+    "en": "3 min"
+  },
+  "socialVersion": "20261202a",
+  "sections": {
+    "it": [
+      {
+        "label": "01 / Il modello",
+        "title": "La ricerca simulata",
+        "paragraphs": [
+          "Il 1° dicembre 2026 [AllenAI](https://allenai.org/blog/dr-tulu2) ha presentato DR Tulu 2, un agente progettato per consultare documenti, confrontare fonti ed elaborare risposte. Il modello da 4 miliardi di parametri viene addestrato in ambienti di ricerca simulati."
+        ]
+      },
+      {
+        "label": "02 / Metodo",
+        "title": "Come funziona DR-Anything",
+        "paragraphs": [
+          "DR-Anything costruisce ambienti di addestramento a partire da raccolte documentali. L'agente impara a distinguere informazioni pertinenti e distrattori, modificare le ricerche e individuare evidenze utili."
+        ]
+      },
+      {
+        "label": "03 / Costi",
+        "title": "Il costo delle ricerche",
+        "paragraphs": [
+          "AllenAI riporta costi delle API di ricerca pari a 17,52 dollari contro 4.548 dollari nell'esperimento con il web. Queste cifre non rappresentano il costo complessivo dell'addestramento: rimangono i costi computazionali e di preparazione dei dati."
+        ]
+      },
+      {
+        "label": "04 / Prestazioni",
+        "title": "I limiti del confronto",
+        "paragraphs": [
+          "I ricercatori riportano un punteggio medio di 49,3 sui dieci benchmark considerati. Il risultato non dimostra equivalenza con modelli più grandi in attività diverse dalla ricerca."
+        ]
+      },
+      {
+        "label": "05 / Imprese",
+        "title": "Documentazione aziendale",
+        "paragraphs": [
+          "Un'impresa manifatturiera potrebbe studiare un ambiente analogo basato su manuali, cataloghi e procedure interne, includendo documenti obsoleti e specifiche contrastanti.",
+          "Prima di investire nell'addestramento conviene verificare se un modello esistente collegato ai documenti tramite RAG soddisfi già le esigenze operative. Il [codice sorgente](https://github.com/allenai/dr-tulu2) permette di approfondire il metodo; prestazioni in italiano e requisiti di distribuzione restano da valutare."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "label": "01 / Model",
+        "title": "Simulated research",
+        "paragraphs": [
+          "On December 1, 2026, [AllenAI](https://allenai.org/blog/dr-tulu2) introduced DR Tulu 2, an agent designed to examine documents, compare sources and synthesize findings. The four-billion-parameter model is trained in simulated research environments."
+        ]
+      },
+      {
+        "label": "02 / Method",
+        "title": "How DR-Anything works",
+        "paragraphs": [
+          "DR-Anything builds training environments from document collections. Agents learn to distinguish relevant evidence from distractors, refine queries and identify useful sources."
+        ]
+      },
+      {
+        "label": "03 / Costs",
+        "title": "The cost of search",
+        "paragraphs": [
+          "AllenAI reports search API expenses of $17.52 versus $4,548 in the live-web experiment. These figures do not represent total training costs: computing and data preparation remain necessary."
+        ]
+      },
+      {
+        "label": "04 / Performance",
+        "title": "Limits of the comparison",
+        "paragraphs": [
+          "The researchers report an average score of 49.3 across ten benchmarks. This does not establish equivalence with larger models on tasks unrelated to research."
+        ]
+      },
+      {
+        "label": "05 / Business",
+        "title": "Business documentation",
+        "paragraphs": [
+          "A manufacturer could investigate a similar environment based on manuals, catalogs and internal procedures, including outdated documents and conflicting specifications.",
+          "Before investing in training, determine whether an existing model connected to documents through RAG already meets operational requirements. The [source code](https://github.com/allenai/dr-tulu2) enables further investigation; Italian-language performance and deployment requirements remain to be assessed."
+        ]
+      }
+    ]
+  },
+  "takeaway": {
+    "it": "La simulazione offre un metodo per addestrare agenti specializzati; la convenienza aziendale va verificata sui dati e sui compiti effettivi.",
+    "en": "Simulation offers a method for training specialized agents; business value must be assessed on actual data and tasks."
+  }
+},
+  {
     "id": "anthropic-rust-api-verification",
     "index": "028",
     "slugs": {
