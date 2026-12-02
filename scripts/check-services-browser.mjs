@@ -43,6 +43,66 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const sizes = [320, 390, 768, 1440, 1920];
 let checks = 0;
 try {
+  // Verify contact-channel analytics on actual IT/EN consultation landing pages.
+  // Stub Google transport: no real analytics data, calls or emails are sent by QA.
+  for (const [lang, segment, placement] of [
+    ["it", "consulenza-intelligenza-artificiale", "ai_consulting_bottom"],
+    ["en", "ai-consulting", "ai_consulting_bottom"],
+    ["it", "consulenza-ai-act", "ai_act_bottom"],
+    ["en", "ai-act-consulting", "ai_act_bottom"],
+  ]) {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    try {
+      await page.route("https://www.googletagmanager.com/**", route => route.fulfill({ contentType: "application/javascript", body: "" }));
+      await page.addInitScript(() => {
+        window.__qaAnalytics = [];
+        window.gtag = (...args) => window.__qaAnalytics.push(args);
+        document.addEventListener("click", event => {
+          if (event.target instanceof Element && event.target.closest("a")) event.preventDefault();
+        }, true);
+      });
+      const path = "/" + lang + "/" + segment + "/";
+      const response = await page.goto(base + path, { waitUntil: "networkidle" });
+      assert.equal(response.status(), 200);
+      const consent = page.locator(".empv-cookie-consent");
+      const reject = consent.getByRole("button", { name: lang === "it" ? "Rifiuta" : "Reject", exact: true });
+      const accept = consent.getByRole("button", { name: lang === "it" ? "Accetta analytics" : "Accept analytics", exact: true });
+      await reject.waitFor();
+      const clickChannel = async (selector) => {
+        const link = page.locator(".empv-consultation .contact " + selector);
+        assert.equal(await link.count(), 1);
+        await link.evaluate(el => el.click());
+      };
+      const recorded = () => page.evaluate(() => window.__qaAnalytics.filter(args => args[0] === "event" && ["contact_click", "email_click", "phone_click", "whatsapp_click"].includes(args[1])));
+      await clickChannel('a[href^="mailto:"]');
+      assert.deepEqual(await recorded(), [], path + ": no contact tracking before consent");
+      await reject.click();
+      await clickChannel('a[href^="https://wa.me/"]');
+      assert.deepEqual(await recorded(), [], path + ": no contact tracking after rejection");
+      await page.evaluate(() => window.dispatchEvent(new Event("empv:open-cookie-settings")));
+      await accept.click();
+      await page.waitForFunction(() => window.__qaAnalytics.some(args => args[0] === "consent" && args[1] === "update" && args[2].analytics_storage === "granted"));
+      for (const [selector, channel] of [['a[href^="mailto:"]', "email"], ['a[href^="tel:"]', "phone"], ['a[href^="https://wa.me/"]', "whatsapp"]]) {
+        await page.evaluate(() => { window.__qaAnalytics.length = 0; });
+        await clickChannel(selector);
+        const events = await recorded();
+        assert.deepEqual(events.map(args => args[1]), ["contact_click", channel + "_click"], path + ": exactly one aggregate and one channel event");
+        for (const [, , params] of events) {
+          assert.deepEqual(Object.keys(params).sort(), ["channel", "page_path", "page_title", "placement"]);
+          assert.equal(params.channel, channel);
+          assert.equal(params.placement, placement);
+          assert.equal(params.page_path, path);
+        }
+      }
+      await page.evaluate(() => window.dispatchEvent(new Event("empv:open-cookie-settings")));
+      await reject.click();
+      await page.waitForFunction(() => window.__qaAnalytics.some(args => args[0] === "consent" && args[1] === "update" && args[2].analytics_storage === "denied"));
+      await page.evaluate(() => { window.__qaAnalytics.length = 0; });
+      await clickChannel('a[href^="tel:"]');
+      assert.deepEqual(await recorded(), [], path + ": revoking consent stops contact tracking");
+      console.log("PASS contact analytics " + path);
+    } finally { await page.close(); }
+  }
   for (const lang of ["it", "en"]) {
     const segment = lang === "it" ? "cosa-facciamo" : "what-we-do";
     const servicePath = "/" + lang + "/" + segment + "/";
