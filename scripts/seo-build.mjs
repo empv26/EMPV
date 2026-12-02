@@ -85,6 +85,27 @@ function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
 
+  if (noteId === "amazon-ergo") {
+    const copy = lang === "it"
+      ? { total: "PARAMETRI TOTALI", active: "ATTIVI PER TOKEN", context: "CONTESTO", label: "ARCHITETTURA / MoE" }
+      : { total: "TOTAL PARAMETERS", active: "ACTIVE PER TOKEN", context: "CONTEXT", label: "ARCHITECTURE / MoE" };
+    return `
+      <g transform="translate(815 155)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="13" font-weight="700" letter-spacing="1.1" fill="#77746e">${xml(copy.label)}</text>
+        <path d="M0 19 H300" stroke="${faint}"/>
+        <text x="0" y="78" font-size="62" font-weight="700" letter-spacing="-3" fill="#171715">1.1T</text>
+        <text x="2" y="100" font-size="12" font-weight="700" fill="#696862">${xml(copy.total)}</text>
+        <rect x="0" y="123" width="300" height="22" rx="3" fill="#dedbd3"/>
+        <rect x="0" y="123" width="15" height="22" rx="3" fill="${orange}"/>
+        <path d="M7.5 145 V168 H30" fill="none" stroke="${orange}" stroke-width="1.8"/>
+        <text x="0" y="221" font-size="52" font-weight="700" letter-spacing="-2" fill="${orange}">55B</text>
+        <text x="2" y="243" font-size="12" font-weight="700" fill="#696862">${xml(copy.active)}</text>
+        <path d="M0 271 H300" stroke="${faint}"/>
+        <text x="0" y="317" font-size="34" font-weight="700" fill="#171715">1M</text>
+        <text x="75" y="315" font-size="12" font-weight="700" fill="#696862">${xml(copy.context)} / TOKENS</text>
+      </g>`;
+  }
+
   if (noteId === "dr-tulu-2") {
     const copy = lang === "it"
       ? { corpus: "DOCUMENTI", environment: "AMBIENTE SIMULATO", agent: "AGENTE / 4B", feedback: "VALUTAZIONE", footer: "DR-ANYTHING / ALLENAI" }
@@ -740,7 +761,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "dr-tulu-2"
+  const lines = note.id === "amazon-ergo"
+    ? (lang === "it"
+      ? ["Amazon Ergo:", "1.100 miliardi di", "parametri e pesi aperti"]
+      : ["Amazon Ergo:", "1.1 trillion parameters", "and open weights"])
+    : note.id === "dr-tulu-2"
     ? (lang === "it"
       ? ["DR Tulu 2: addestrare", "agenti AI in ambienti", "di ricerca simulati"]
       : ["DR Tulu 2: training", "AI agents in simulated", "research environments"])
