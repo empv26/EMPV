@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "dr-tulu-2": {
+        "it": {
+          "title": "DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati | EMPV",
+          "description": "DR Tulu 2 e DR-Anything: ricerca simulata, costi delle API, benchmark e possibili applicazioni alla documentazione aziendale."
+        },
+        "en": {
+          "title": "DR Tulu 2: training AI agents in simulated research environments | EMPV",
+          "description": "DR Tulu 2 and DR-Anything: simulated research, search API costs, benchmarks and potential applications to enterprise documentation."
+        }
+      },
       "anthropic-rust-api-verification": {
         "it": {
           "title": "Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo | EMPV",
