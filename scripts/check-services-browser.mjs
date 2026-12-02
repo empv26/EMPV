@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile, mkdir, stat } from "node:fs/promises";
+import { readFile, mkdir, stat, writeFile } from "node:fs/promises";
 import { join, extname, resolve, sep } from "node:path";
 
 const dist = resolve("dist");
@@ -416,6 +416,46 @@ try {
           assert.deepEqual(errors, [], "Note 028 runtime errors");
           await page.screenshot({path: join(folder, lang + "-" + width + "-note-028.png"), fullPage: true});
           console.log("PASS Note 028 " + lang + " " + width + "px article, source, layout and metadata");
+        } finally { await page.close(); }
+      }
+    }
+
+  }
+
+  {
+    // Note 029 browser QA: reuse the existing CI browser fixture, without changing production UI.
+    const noteSlugs = { it: "dr-tulu-2-addestramento-agenti-ai-simulazione", en: "dr-tulu-2-ai-agent-training-simulation" };
+    for (const lang of ["it", "en"]) {
+      const notePath = "/" + lang + "/research-notes/" + noteSlugs[lang] + "/";
+      const raw = await readFile(join(dist, notePath, "index.html"), "utf8");
+      const canonical = "https://empv.it" + notePath;
+      assert.ok(raw.includes('rel="canonical" href="' + canonical + '"'), "Note 029 canonical " + lang);
+      for (const locale of ["it", "en"]) {
+        assert.ok(raw.includes('hreflang="' + locale + '" href="https://empv.it/' + locale + '/research-notes/' + noteSlugs[locale] + '/"'), "Note 029 hreflang " + locale);
+      }
+      const cardPath = "/social/research-notes/dr-tulu-2-" + lang + "-20261202a.png";
+      assert.ok(raw.includes('property="og:image" content="https://empv.it' + cardPath + '"'), "Note 029 OG image " + lang);
+      assert.ok(raw.includes('name="twitter:card" content="summary_large_image"'), "Note 029 X card");
+      const png = await readFile(join(dist, cardPath));
+      assert.equal(png.readUInt32BE(16), 1200, "Note 029 card width");
+      assert.equal(png.readUInt32BE(20), 630, "Note 029 card height");
+      await writeFile(join(folder, lang + "-note-029-card.png"), png);
+    for (const width of [390, 1440]) {
+        const page = await browser.newPage({ viewport: { width, height: 920 }, reducedMotion: "reduce" });
+        try {
+          const errors = [];
+          page.on("pageerror", e => errors.push(e.message));
+          const response = await page.goto(base + notePath, { waitUntil: "networkidle" });
+          assert.equal(response.status(), 200);
+          await page.evaluate(() => document.fonts.ready);
+          assert.equal(await page.locator("main h1").count(), 1);
+          assert.ok((await page.locator("main h1").innerText()).includes("DR Tulu 2:"));
+          assert.equal(await page.locator("main .research-note-block").count(), 5);
+          assert.ok(await page.locator('main a[href*="allenai.org/blog/dr-tulu2"]').count(), "Note 029 primary source link");
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3 && document.body.scrollWidth <= innerWidth + 3), "Note 029 horizontal overflow " + lang + "/" + width);
+          assert.deepEqual(errors, [], "Note 029 runtime errors");
+          await page.screenshot({path: join(folder, lang + "-" + width + "-note-029.png"), fullPage: true});
+          console.log("PASS Note 029 " + lang + " " + width + "px article, source, layout and metadata");
         } finally { await page.close(); }
       }
     }
