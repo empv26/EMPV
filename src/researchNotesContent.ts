@@ -26,6 +26,139 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "dr-tulu-2",
+    "index": "029",
+    "slugs": {
+      "it": "dr-tulu-2-addestramento-agenti-ai-simulazione",
+      "en": "dr-tulu-2-ai-agent-training-simulation"
+    },
+    "title": {
+      "it": "DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati",
+      "en": "DR Tulu 2: training AI agents in simulated research environments"
+    },
+    "dek": {
+      "it": "AllenAI addestra un modello da 4 miliardi di parametri su ambienti simulati. Il metodo riduce la dipendenza dalle API di ricerca durante il training, ma restano i costi di calcolo.",
+      "en": "AllenAI trains a four-billion-parameter model in simulated environments, reducing dependence on search APIs during training while leaving substantial compute costs."
+    },
+    "category": {
+      "it": "TECH NOTE / AI ENGINEERING",
+      "en": "TECH NOTE / AI ENGINEERING"
+    },
+    "tags": {
+      "it": [
+        "AllenAI",
+        "DR Tulu 2",
+        "Agenti AI",
+        "Reinforcement learning"
+      ],
+      "en": [
+        "AllenAI",
+        "DR Tulu 2",
+        "AI agents",
+        "Reinforcement learning"
+      ]
+    },
+    "published": "2026-12-02",
+    "readingTime": {
+      "it": "3 min",
+      "en": "3 min"
+    },
+    "socialVersion": "20261202a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il modello",
+          "title": "La ricerca simulata",
+          "paragraphs": [
+            "Il 1° dicembre 2026 [AllenAI](https://allenai.org/blog/dr-tulu2) ha presentato DR Tulu 2, un agente progettato per consultare documenti, confrontare fonti ed elaborare risposte. Il modello da 4 miliardi di parametri viene addestrato in ambienti di ricerca simulati.",
+            "Il modello deriva da Qwen3.5-4B e viene specializzato tramite reinforcement learning, cioè addestramento basato sulla valutazione delle risposte, senza distillazione da un modello più grande."
+          ]
+        },
+        {
+          "label": "02 / Metodo",
+          "title": "Come funziona DR-Anything",
+          "paragraphs": [
+            "DR-Anything costruisce ambienti di addestramento a partire da raccolte documentali. L'agente impara a distinguere informazioni pertinenti e distrattori, modificare le ricerche e individuare evidenze utili.",
+            "Da una raccolta di documenti e alcune domande iniziali, il framework ricava nuovi quesiti, criteri di valutazione e un indice locale BM25, basato sulla corrispondenza delle parole. L'agente può effettuare ricerche successive e leggere i documenti completi. AllenAI ha sperimentato tre ambienti: web generalista, ricerca scientifica e finanza."
+          ]
+        },
+        {
+          "label": "03 / Costi",
+          "title": "Il costo delle ricerche",
+          "paragraphs": [
+            "AllenAI riporta costi delle API di ricerca pari a 17,52 dollari contro 4.548 dollari nell'esperimento con il web. Queste cifre non rappresentano il costo complessivo dell'addestramento: rimangono i costi computazionali e di preparazione dei dati.",
+            "La spesa di 17,52 dollari comprende le ricerche utilizzate per costruire l'ambiente. L'attesa media per la ricerca scende da 186 a 0,8 secondi nel confronto pubblicato. La [scheda del modello](https://huggingface.co/allenai/DR-Tulu2-4B) riporta circa 100.000 ore GPU NVIDIA B300 per l'addestramento: il costo delle API non va confuso con il costo del progetto."
+          ]
+        },
+        {
+          "label": "04 / Prestazioni",
+          "title": "I limiti del confronto",
+          "paragraphs": [
+            "Nella [scheda del modello](https://huggingface.co/allenai/DR-Tulu2-4B) AllenAI riporta una media di 49,3 su dieci benchmark, rispetto a 39,6 per Tongyi DeepResearch con summarizer e 30,8 per il modello di partenza Qwen3.5-4B. Il vantaggio riguarda i compiti di ricerca valutati dagli autori; non dimostra equivalenza con modelli più grandi in altre attività.",
+            "I test di sicurezza, svolti senza strumenti di ricerca, registrano anche un calo medio nelle risposte sicure ai quesiti dannosi rispetto al modello di partenza. Non misurano quindi il comportamento dell'agente collegato a strumenti e dati aziendali."
+          ]
+        },
+        {
+          "label": "05 / Imprese",
+          "title": "Documentazione aziendale",
+          "paragraphs": [
+            "Un'impresa manifatturiera potrebbe studiare un ambiente analogo basato su manuali, cataloghi e procedure interne, includendo documenti obsoleti e specifiche contrastanti.",
+            "Prima di investire nell'addestramento conviene verificare se un modello esistente collegato ai documenti tramite RAG (retrieval-augmented generation) soddisfi già le esigenze operative. Il [codice sorgente](https://github.com/allenai/dr-tulu2) permette di approfondire il metodo.",
+            "La lingua dichiarata è l'inglese. Per una sessione alla volta in BF16 con contesto da 128.000 token, gli autori consigliano una GPU con 24 GB di VRAM e 32 GB di RAM. Le prestazioni sui documenti privati e in italiano, la qualità delle citazioni e il costo per ricerca completata richiedono una valutazione specifica prima di un impiego aziendale."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Model",
+          "title": "Simulated research",
+          "paragraphs": [
+            "On December 1, 2026, [AllenAI](https://allenai.org/blog/dr-tulu2) introduced DR Tulu 2, an agent designed to examine documents, compare sources and synthesize findings. The four-billion-parameter model is trained in simulated research environments.",
+            "Based on Qwen3.5-4B, the model is specialized through reinforcement learning, using feedback on its answers, without distillation from a larger model."
+          ]
+        },
+        {
+          "label": "02 / Method",
+          "title": "How DR-Anything works",
+          "paragraphs": [
+            "DR-Anything builds training environments from document collections. Agents learn to distinguish relevant evidence from distractors, refine queries and identify useful sources.",
+            "From a document collection and seed questions, the framework creates new questions, grading criteria and a local BM25 keyword-based index. Agents can issue successive queries and read complete documents. AllenAI experimented with three environments covering general web search, science and finance."
+          ]
+        },
+        {
+          "label": "03 / Costs",
+          "title": "The cost of search",
+          "paragraphs": [
+            "AllenAI reports search API expenses of $17.52 versus $4,548 in the live-web experiment. These figures do not represent total training costs: computing and data preparation remain necessary.",
+            "The $17.52 includes searches used to construct the environment. Average search wait time falls from 186 to 0.8 seconds in the reported comparison. The [model card](https://huggingface.co/allenai/DR-Tulu2-4B) reports roughly 100,000 NVIDIA B300 GPU hours for training: search API costs are not the cost of the overall project."
+          ]
+        },
+        {
+          "label": "04 / Performance",
+          "title": "Limits of the comparison",
+          "paragraphs": [
+            "In the [model card](https://huggingface.co/allenai/DR-Tulu2-4B), AllenAI reports an average of 49.3 across ten benchmarks, compared with 39.6 for Tongyi DeepResearch with a summarizer and 30.8 for the starting Qwen3.5-4B model. These gains concern the research tasks evaluated by the authors; they do not establish equivalence with larger models on other tasks.",
+            "Safety tests conducted without search tools also record an average decline in safe responses to harmful requests compared with the starting model. They do not measure the agent's behavior when connected to business tools and data."
+          ]
+        },
+        {
+          "label": "05 / Business",
+          "title": "Business documentation",
+          "paragraphs": [
+            "A manufacturer could investigate a similar environment based on manuals, catalogs and internal procedures, including outdated documents and conflicting specifications.",
+            "Before investing in training, determine whether an existing model connected to documents through retrieval-augmented generation (RAG) already meets operational requirements. The [source code](https://github.com/allenai/dr-tulu2) enables further investigation.",
+            "English is the declared language. For one BF16 session at a time with a 128,000-token context, the authors recommend a GPU with 24 GB of VRAM and 32 GB of system RAM. Performance on private and Italian-language documents, citation quality and cost per completed research task require dedicated evaluation before business deployment."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "La simulazione offre un metodo per addestrare agenti specializzati; la convenienza aziendale va verificata sui dati e sui compiti effettivi.",
+      "en": "Simulation offers a method for training specialized agents; business value must be assessed on actual data and tasks."
+    }
+  },
+
+  {
     "id": "anthropic-rust-api-verification",
     "index": "028",
     "slugs": {
