@@ -26,6 +26,158 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "amazon-ergo",
+    "index": "030",
+    "slugs": {
+      "it": "amazon-ergo-modello-open-weight",
+      "en": "amazon-ergo-open-weight-model"
+    },
+    "title": {
+      "it": "Amazon Ergo: 1.100 miliardi di parametri e pesi aperti",
+      "en": "Amazon Ergo: 1.1 trillion parameters and open weights"
+    },
+    "dek": {
+      "it": "Amazon presenta un modello open-weight per lo sviluppo software e i flussi agentici, puntando sulla velocità di inferenza e sulla riduzione dei costi.",
+      "en": "Amazon introduces an open-weight model for software engineering and agentic workflows, focusing on inference speed and operating costs."
+    },
+    "category": {
+      "it": "TECH NOTE / AI INFRASTRUCTURE",
+      "en": "TECH NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "Amazon Ergo",
+        "Modelli open-weight",
+        "Mixture of Experts",
+        "AI locale",
+        "AWS Bedrock"
+      ],
+      "en": [
+        "Amazon Ergo",
+        "Open-weight models",
+        "Mixture of Experts",
+        "Local AI",
+        "AWS Bedrock"
+      ]
+    },
+    "published": "2026-12-02",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261202a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il modello",
+          "title": "1.100 miliardi di parametri, 55 attivi per token",
+          "paragraphs": [
+            "Il 1° dicembre 2026 [Amazon Frontier Model Research](https://www.aboutamazon.com/amazon-ergo) ha presentato Ergo durante AWS re:Invent. Il modello è progettato per lo sviluppo software, il ragionamento e attività agentiche di lunga durata.",
+            "L’architettura Mixture of Experts (MoE) comprende 1.100 miliardi di parametri, dei quali 55 miliardi vengono attivati per ciascun token elaborato. Questo riduce il calcolo necessario rispetto all’attivazione dell’intera rete. La finestra di contesto è di un milione di token; i pesi sono scaricabili per l’esecuzione su infrastrutture indipendenti da AWS."
+          ]
+        },
+        {
+          "label": "02 / Le prestazioni",
+          "title": "I risultati nei benchmark di programmazione",
+          "paragraphs": [
+            "Nel [confronto pubblicato da Amazon](https://www.aboutamazon.com/amazon-ergo), Ergo raggiunge il 74,2% su DeepSWE, superando Opus 5.5 e GPT-6 Astra in questa specifica valutazione. Kimi K3.1 Pro rimane avanti anche su Terminal-Bench 4.0.",
+            "I risultati dipendono dai compiti e dalle condizioni di valutazione: non dimostrano una superiorità generale del modello rispetto alle alternative proprietarie. EMPV non ha eseguito questi benchmark."
+          ],
+          "bullets": [
+            "DeepSWE (pass@1): Kimi K3.1 Pro 77,9%; Fable 5.2 75,2%; Amazon Ergo 74,2%.",
+            "Claude Opus 5.5 71,3%; GPT-6 Astra 71,2%; GLM 5.3 69,5%; Mistral Large 4 59,1%."
+          ]
+        },
+        {
+          "label": "03 / Velocità e costi",
+          "title": "L’inferenza su Trainium",
+          "paragraphs": [
+            "Amazon ha progettato Ergo insieme alla propria infrastruttura. Su Trainium3, [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) dichiara oltre 400 token di output al secondo. La modalità Turbo, su Trainium3SR, raggiunge 2.200 token al secondo secondo Amazon; è in anteprima limitata e il prezzo non è stato annunciato.",
+            "Il profilo globale standard costa 1 dollaro per milione di token in ingresso e 3 dollari per milione in uscita. Per un agente che analizza codice, esegue strumenti e ripete operazioni, velocità e costo dei token incidono sul costo del processo. La latenza degli strumenti e i tentativi falliti vanno misurati separatamente."
+          ]
+        },
+        {
+          "label": "04 / L’esecuzione locale",
+          "title": "Pesi scaricabili, requisiti hardware elevati",
+          "paragraphs": [
+            "La [scheda su Hugging Face](https://huggingface.co/Amazon-FMR/Ergo) elenca tre formati. I valori indicano la dimensione del download, non la memoria totale necessaria durante l’esecuzione.",
+            "I 55 miliardi di parametri attivi per token riducono il carico computazionale, ma gli altri esperti devono rimanere accessibili. Anche il formato più compresso richiede un’infrastruttura considerevole, oltre alla memoria per il runtime e il contesto.",
+            "La [licenza Amazon Ergo](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html) permette uso commerciale, modifica e distribuzione alle condizioni previste. Per fornitori Model-as-a-Service con ricavi aggregati superiori a 20 milioni di dollari in dodici mesi è richiesto un accordo separato prima di offrire il modello come servizio."
+          ],
+          "bullets": [
+            "MXFP4: 626 GB",
+            "MXFP8: 1,17 TB",
+            "BF16: 2,22 TB"
+          ]
+        },
+        {
+          "label": "05 / Il controllo dei dati",
+          "title": "Disponibilità globale e localizzazione",
+          "paragraphs": [
+            "AWS dichiara che Ergo su Bedrock opera senza conservazione di prompt e output e senza accesso degli operatori. La [documentazione regionale](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) indica però soltanto profili di inferenza globale e geografico USA al lancio: da Milano è disponibile il profilo globale, non uno esclusivamente europeo.",
+            "L’esecuzione autonoma rimane un’alternativa per le organizzazioni con requisiti specifici di localizzazione dei dati, purché dispongano dell’infrastruttura necessaria."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Model",
+          "title": "1.1 trillion parameters, 55 billion active per token",
+          "paragraphs": [
+            "On December 1, 2026, [Amazon Frontier Model Research](https://www.aboutamazon.com/amazon-ergo) introduced Ergo at AWS re:Invent. The model targets software engineering, reasoning and long-running agentic tasks.",
+            "Its mixture-of-experts architecture contains 1.1 trillion parameters, with 55 billion activated per token. This reduces computation compared with activating the entire network. Ergo supports a one-million-token context window, and its weights can be downloaded for deployment outside AWS."
+          ]
+        },
+        {
+          "label": "02 / Performance",
+          "title": "Results on coding benchmarks",
+          "paragraphs": [
+            "In [Amazon’s published comparison](https://www.aboutamazon.com/amazon-ergo), Ergo scores 74.2% on DeepSWE, ahead of Opus 5.5 and GPT-6 Astra in this particular evaluation. Kimi K3.1 Pro also leads Ergo on Terminal-Bench 4.0.",
+            "Results depend on the tasks and evaluation conditions; they do not establish general superiority over proprietary models. EMPV has not run these benchmarks."
+          ],
+          "bullets": [
+            "DeepSWE (pass@1): Kimi K3.1 Pro 77.9%; Fable 5.2 75.2%; Amazon Ergo 74.2%.",
+            "Claude Opus 5.5 71.3%; GPT-6 Astra 71.2%; GLM 5.3 69.5%; Mistral Large 4 59.1%."
+          ]
+        },
+        {
+          "label": "03 / Speed and pricing",
+          "title": "Inference on Trainium",
+          "paragraphs": [
+            "Amazon co-designed Ergo with its computing infrastructure. On Trainium3, [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) reports over 400 output tokens per second. Amazon reports 2,200 tokens per second in Turbo mode on Trainium3SR; it remains in limited preview, with pricing yet to be announced.",
+            "Standard global inference costs $1 per million input tokens and $3 per million output tokens. For agents that analyze code, call tools and repeat operations, generation speed and token pricing affect overall costs. Tool latency and failed attempts need separate measurement."
+          ]
+        },
+        {
+          "label": "04 / Self-hosted deployment",
+          "title": "Downloadable weights, substantial hardware requirements",
+          "paragraphs": [
+            "The [Hugging Face model card](https://huggingface.co/Amazon-FMR/Ergo) lists three formats. These figures describe download sizes, not the total memory required at runtime.",
+            "Activating 55 billion parameters per token reduces computational demand, but the remaining experts must still be accessible. Even the most compressed format needs substantial infrastructure, plus memory for runtime and context.",
+            "The [Amazon Ergo license](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html) permits commercial use, modification and distribution subject to its conditions. Model-as-a-Service providers with aggregate revenue above $20 million over twelve months need a separate agreement before offering the model as a service."
+          ],
+          "bullets": [
+            "MXFP4: 626 GB",
+            "MXFP8: 1.17 TB",
+            "BF16: 2.22 TB"
+          ]
+        },
+        {
+          "label": "05 / Data control",
+          "title": "Global availability and data residency",
+          "paragraphs": [
+            "AWS states that Ergo on Bedrock operates without retaining prompts or outputs and without operator access. However, the [regional documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) lists only global and US geographic inference profiles at launch. Milan supports global inference, not an EU-exclusive profile.",
+            "Self-hosting remains an alternative for organizations with specific data residency requirements and sufficient computing infrastructure."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Ergo offre pesi scaricabili e costi API contenuti, ma l’esecuzione autonoma richiede risorse considerevoli. La scelta dipende dal processo, dal costo per attività completata e dai requisiti di localizzazione.",
+      "en": "Ergo offers downloadable weights and low API prices, but self-hosting requires substantial resources. The decision depends on the workflow, cost per completed task and data residency requirements."
+    }
+  },
+  {
     "id": "dr-tulu-2",
     "index": "029",
     "slugs": {

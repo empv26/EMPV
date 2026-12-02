@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "amazon-ergo": {
+        "it": {
+          "title": "Amazon Ergo: 1.100 miliardi di parametri e pesi aperti | EMPV",
+          "description": "Amazon Ergo: architettura MoE, benchmark, velocità e costi API, requisiti hardware e localizzazione dei dati."
+        },
+        "en": {
+          "title": "Amazon Ergo: 1.1 trillion parameters and open weights | EMPV",
+          "description": "Amazon Ergo: MoE architecture, benchmarks, inference speed and pricing, hardware requirements and data residency."
+        }
+      },
       "dr-tulu-2": {
         "it": {
           "title": "DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati | EMPV",
