@@ -85,6 +85,34 @@ function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
 
+  if (noteId === "dr-tulu-2") {
+    const copy = lang === "it"
+      ? { corpus: "DOCUMENTI", environment: "AMBIENTE SIMULATO", agent: "AGENTE / 4B", feedback: "VALUTAZIONE", footer: "DR-ANYTHING / ALLENAI" }
+      : { corpus: "DOCUMENTS", environment: "SIMULATED ENVIRONMENT", agent: "AGENT / 4B", feedback: "EVALUATION", footer: "DR-ANYTHING / ALLENAI" };
+    return `
+      <g transform="translate(815 155)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="13" font-weight="700" letter-spacing="1.1" fill="#77746e">DR TULU 2 / RESEARCH</text>
+        <path d="M0 19 H300" stroke="${faint}"/>
+        <rect x="17" y="42" width="70" height="76" rx="5" fill="#dedbd3" stroke="#a9a69d"/>
+        <rect x="10" y="49" width="70" height="76" rx="5" fill="#f7f5ef" stroke="#a9a69d"/>
+        <path d="M23 66 H64 M23 78 H64 M23 90 H52" stroke="#696862" stroke-width="2"/>
+        <text x="45" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#696862">${xml(copy.corpus)}</text>
+        <path d="M93 85 H112 L105 79 M112 85 L105 91" fill="none" stroke="#77746e" stroke-width="1.8"/>
+        <rect x="120" y="42" width="180" height="104" rx="10" fill="#f7f5ef" stroke="#a9a69d" stroke-dasharray="5 4"/>
+        <text x="210" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#696862">${xml(copy.environment)}</text>
+        <rect x="138" y="79" width="144" height="14" rx="3" fill="#dedbd3"/>
+        <rect x="138" y="101" width="144" height="14" rx="3" fill="${orange}" opacity=".72"/>
+        <rect x="138" y="123" width="100" height="9" rx="3" fill="#dedbd3"/>
+        <path d="M210 146 V180 L204 172 M210 180 L216 172" fill="none" stroke="#77746e" stroke-width="1.8"/>
+        <rect x="120" y="188" width="180" height="65" rx="9" fill="#22211e"/>
+        <text x="210" y="228" text-anchor="middle" font-size="19" font-weight="700" fill="#f7f5ef">${xml(copy.agent)}</text>
+        <path d="M120 220 H57 V275 H210 V260" stroke="${orange}" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+        <path d="M204 267 L210 260 L216 267" stroke="${orange}" stroke-width="2" fill="none"/>
+        <text x="0" y="299" font-size="11" font-weight="700" fill="#696862">${xml(copy.feedback)}</text>
+        <text x="0" y="338" font-size="12" font-weight="700" letter-spacing="1" fill="#77746e">${xml(copy.footer)}</text>
+      </g>`;
+  }
+
   if (noteId === "anthropic-rust-api-verification") {
     // Editorial chart: different measures at the initial stage, not a common pass-rate denominator.
     const copy = lang === "it"
@@ -712,7 +740,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "anthropic-rust-api-verification"
+  const lines = note.id === "dr-tulu-2"
+    ? (lang === "it"
+      ? ["DR Tulu 2: addestrare", "agenti AI in ambienti", "di ricerca simulati"]
+      : ["DR Tulu 2: training", "AI agents in simulated", "research environments"])
+    : note.id === "anthropic-rust-api-verification"
     ? (lang === "it"
       ? ["Anthropic: quando scrivere", "software con l’AI diventa", "più facile che verificarlo"]
       : ["Anthropic: when writing", "software with AI becomes", "easier than verifying it"])
