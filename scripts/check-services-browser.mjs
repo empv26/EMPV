@@ -590,7 +590,7 @@ try {
           assert.equal(await page.locator("main h1").count(), 1);
           assert.ok((await page.locator("main h1").innerText()).includes("Tokedex:"));
           assert.equal(await page.locator("main .research-note-block").count(), 4);
-          assert.ok(await page.locator('main a[href*="blog.google/innovation-and-ai/models-and-research/gemini-models/tokedex-ai-model-routing-tokedex-ai-model-routing-translate"]').count(), "Note 032 primary source link");
+          assert.ok(await page.locator('main a[href*="tokedex.artificialanalysis.ai"]').count(), "Note 032 primary source link");
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3 && document.body.scrollWidth <= innerWidth + 3), "Note 032 horizontal overflow " + lang + "/" + width);
           assert.deepEqual(errors, [], "Note 032 runtime errors");
           await page.screenshot({path: join(folder, lang + "-" + width + "-note-032.png"), fullPage: true});

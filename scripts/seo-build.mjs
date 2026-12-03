@@ -100,7 +100,7 @@ function cardVisual(noteId, lang = "it") {
         <rect x="0" y="105" width="300" height="46" rx="6" fill="#dedbd3"/>
         <text x="150" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#171715">${xml(copy.rule)}</text>
         <path d="M150 151 V177 M46 177 H254 M46 177 V192 M150 177 V192 M254 177 V192" fill="none" stroke="#77746e" stroke-width="1.8"/>
-        <text x="150" y="169" text-anchor="middle" font-size="9" fill="#696862">${xml(copy.eligible)}</text>
+        <text x="161" y="169" font-size="9" fill="#696862">${xml(copy.eligible)}</text>
         <rect x="0" y="192" width="92" height="52" rx="5" fill="#f7f5ef" stroke="#a9a69d"/>
         <rect x="104" y="192" width="92" height="52" rx="5" fill="#ff5a24" fill-opacity=".12" stroke="${orange}" stroke-width="2"/>
         <rect x="208" y="192" width="92" height="52" rx="5" fill="#f7f5ef" stroke="#a9a69d"/>
