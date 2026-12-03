@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "tokedex-ai-model-routing": {
+        "it": {
+          "title": "Tokedex: scegliere i modelli AI e controllare i costi | EMPV",
+          "description": "Come funziona Tokedex di Artificial Analysis: routing LLM, benchmark, costi, budget e limiti per le aziende."
+        },
+        "en": {
+          "title": "Tokedex: AI model routing and cost controls | EMPV",
+          "description": "How Artificial Analysis Tokedex works: LLM routing, benchmarks, budgets, cost measurement and business data constraints."
+        }
+      },
       "gemini-4-live": {
         "it": {
           "title": "Gemini 4 Live: tempi e costi per i centralini AI | EMPV",

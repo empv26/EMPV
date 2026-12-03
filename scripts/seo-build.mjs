@@ -85,6 +85,33 @@ function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
 
+
+  if (noteId === "tokedex-ai-model-routing") {
+    const copy = lang === "it"
+      ? { request: "RICHIESTA", rule: "REGOLA / QUALITÀ + COSTO", eligible: "MODELLI AMMESSI", selected: "SELEZIONATO", trace: "TRACCIA / COSTO STIMATO" }
+      : { request: "REQUEST", rule: "RULE / QUALITY + COST", eligible: "ELIGIBLE MODELS", selected: "SELECTED", trace: "TRACE / ESTIMATED COST" };
+    return `
+      <g transform="translate(815 155)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="13" font-weight="700" letter-spacing="1.1" fill="#77746e">TOKEDEX / ROUTING</text>
+        <path d="M0 19 H300" stroke="${faint}"/>
+        <rect x="0" y="40" width="300" height="45" rx="6" fill="#f7f5ef" stroke="#a9a69d"/>
+        <text x="150" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#171715">${xml(copy.request)}</text>
+        <path d="M150 85 V105" stroke="#77746e" stroke-width="1.8"/>
+        <rect x="0" y="105" width="300" height="46" rx="6" fill="#dedbd3"/>
+        <text x="150" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#171715">${xml(copy.rule)}</text>
+        <path d="M150 151 V177 M46 177 H254 M46 177 V192 M150 177 V192 M254 177 V192" fill="none" stroke="#77746e" stroke-width="1.8"/>
+        <text x="150" y="169" text-anchor="middle" font-size="9" fill="#696862">${xml(copy.eligible)}</text>
+        <rect x="0" y="192" width="92" height="52" rx="5" fill="#f7f5ef" stroke="#a9a69d"/>
+        <rect x="104" y="192" width="92" height="52" rx="5" fill="#ff5a24" fill-opacity=".12" stroke="${orange}" stroke-width="2"/>
+        <rect x="208" y="192" width="92" height="52" rx="5" fill="#f7f5ef" stroke="#a9a69d"/>
+        <g text-anchor="middle" font-size="16" font-weight="700" fill="#171715"><text x="46" y="223">A</text><text x="150" y="223">B</text><text x="254" y="223">C</text></g>
+        <text x="150" y="263" text-anchor="middle" font-size="10" font-weight="700" fill="${orange}">${xml(copy.selected)}</text>
+        <path d="M150 272 V288" stroke="${orange}" stroke-width="1.8"/>
+        <rect x="0" y="288" width="300" height="46" rx="6" fill="#f7f5ef" stroke="#a9a69d"/>
+        <text x="150" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#696862">${xml(copy.trace)}</text>
+      </g>`;
+  }
+
   if (noteId === "gemini-4-live") {
     const copy = lang === "it"
       ? { label: "LATENZA / PRIMO AUDIO", score: "TAU VOICE V2 / PUNTEGGIO", footer: "DATI DICHIARATI DA GOOGLE" }
@@ -785,7 +812,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "gemini-4-live"
+  const lines = note.id === "tokedex-ai-model-routing"
+    ? (lang === "it"
+      ? ["Tokedex: come scegliere", "il modello AI e", "controllare i costi"]
+      : ["Tokedex: choosing", "AI models and", "controlling costs"])
+    : note.id === "gemini-4-live"
     ? (lang === "it"
       ? ["Gemini 4 Live:", "tempi e costi per", "i centralini AI"]
       : ["Gemini 4 Live:", "latency and costs", "for voice agents"])
