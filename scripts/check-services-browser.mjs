@@ -561,6 +561,45 @@ try {
     }
 
   }
+  {
+    // Note 032 browser QA: reuse the existing CI browser fixture, without changing production UI.
+    const noteSlugs = { it: "tokedex-router-modelli-ai-costi", en: "tokedex-ai-model-routing-costs" };
+    for (const lang of ["it", "en"]) {
+      const notePath = "/" + lang + "/research-notes/" + noteSlugs[lang] + "/";
+      const raw = await readFile(join(dist, notePath, "index.html"), "utf8");
+      const canonical = "https://empv.it" + notePath;
+      assert.ok(raw.includes('rel="canonical" href="' + canonical + '"'), "Note 032 canonical " + lang);
+      for (const locale of ["it", "en"]) {
+        assert.ok(raw.includes('hreflang="' + locale + '" href="https://empv.it/' + locale + '/research-notes/' + noteSlugs[locale] + '/"'), "Note 032 hreflang " + locale);
+      }
+      const cardPath = "/social/research-notes/tokedex-ai-model-routing-" + lang + "-20261203a.png";
+      assert.ok(raw.includes('property="og:image" content="https://empv.it' + cardPath + '"'), "Note 032 OG image " + lang);
+      assert.ok(raw.includes('name="twitter:card" content="summary_large_image"'), "Note 032 X card");
+      const png = await readFile(join(dist, cardPath));
+      assert.equal(png.readUInt32BE(16), 1200, "Note 032 card width");
+      assert.equal(png.readUInt32BE(20), 630, "Note 032 card height");
+      await writeFile(join(folder, lang + "-note-032-card.png"), png);
+      for (const width of [390, 1440]) {
+        const page = await browser.newPage({ viewport: { width, height: 920 }, reducedMotion: "reduce" });
+        try {
+          const errors = [];
+          page.on("pageerror", e => errors.push(e.message));
+          const response = await page.goto(base + notePath, { waitUntil: "networkidle" });
+          assert.equal(response.status(), 200);
+          await page.evaluate(() => document.fonts.ready);
+          assert.equal(await page.locator("main h1").count(), 1);
+          assert.ok((await page.locator("main h1").innerText()).includes("Tokedex:"));
+          assert.equal(await page.locator("main .research-note-block").count(), 4);
+          assert.ok(await page.locator('main a[href*="tokedex.artificialanalysis.ai"]').count(), "Note 032 primary source link");
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3 && document.body.scrollWidth <= innerWidth + 3), "Note 032 horizontal overflow " + lang + "/" + width);
+          assert.deepEqual(errors, [], "Note 032 runtime errors");
+          await page.screenshot({path: join(folder, lang + "-" + width + "-note-032.png"), fullPage: true});
+          console.log("PASS Note 032 " + lang + " " + width + "px article, source, layout and metadata");
+        } finally { await page.close(); }
+      }
+    }
+
+  }
 
   console.log("PASS services browser QA: " + checks + " viewport/language and mobile checks, screenshots in " + folder);
 } finally {

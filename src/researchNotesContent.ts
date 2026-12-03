@@ -26,6 +26,122 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "tokedex-ai-model-routing",
+    "index": "032",
+    "slugs": {
+      "it": "tokedex-router-modelli-ai-costi",
+      "en": "tokedex-ai-model-routing-costs"
+    },
+    "title": {
+      "it": "Tokedex: come scegliere il modello AI e controllare i costi",
+      "en": "Tokedex: choosing AI models and controlling costs"
+    },
+    "dek": {
+      "it": "Artificial Analysis presenta un gateway open source che usa benchmark e prezzi per selezionare i modelli. La convenienza va misurata sul processo aziendale, non soltanto sui token.",
+      "en": "Artificial Analysis introduces an open-source gateway that selects models using benchmarks and prices. Cost effectiveness still needs to be measured against the business workflow, not just tokens."
+    },
+    "category": {
+      "it": "TECH NOTE / AI INFRASTRUCTURE",
+      "en": "TECH NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "Tokedex",
+        "Artificial Analysis",
+        "Routing LLM",
+        "Costi AI"
+      ],
+      "en": [
+        "Tokedex",
+        "Artificial Analysis",
+        "LLM routing",
+        "AI costs"
+      ]
+    },
+    "published": "2026-12-03",
+    "readingTime": {
+      "it": "3 min",
+      "en": "3 min"
+    },
+    "socialVersion": "20261203a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Gateway",
+          "title": "Un punto di accesso per più modelli",
+          "paragraphs": [
+            "Il 3 dicembre [Artificial Analysis](https://www.linkedin.com/posts/artificial-analysis_announcing-tokedex-artificial-analysis-activity-7534292561721733121-a2UT) ha annunciato Tokedex, un router e gateway per richieste ai modelli linguistici distribuito con licenza MIT. La [documentazione ufficiale](https://tokedex.artificialanalysis.ai/) indica la versione 0.1.1; il pacchetto Python 0.1.0 era già [disponibile dal 24 novembre](https://pypi.org/project/tokedex/0.1.0/).",
+            "Il gateway si colloca tra applicazioni e fornitori dei modelli, conserva le credenziali dei provider ed espone chiavi di accesso proprie. Supporta diverse interfacce API, tra cui OpenAI Responses e Anthropic Messages. È possibile eseguirlo sulla propria infrastruttura o usare gli SDK direttamente nel codice."
+          ]
+        },
+        {
+          "label": "02 / Routing",
+          "title": "Selezionare per qualità, costo e vincoli",
+          "paragraphs": [
+            "La [documentazione delle strategie](https://tokedex.artificialanalysis.ai/gateway/router) descrive regole basate sull'ordine dei modelli, sul prezzo di listino, sull'Intelligence Index o su condizioni personalizzate. Una strategia predefinita, per esempio, esclude i modelli con un punteggio inferiore a 40 e ordina gli altri per costo medio delle attività del benchmark.",
+            "Il costo usato per questa graduatoria deriva dalle prove di Artificial Analysis, non dall'elaborazione dei documenti di una specifica azienda. In caso di alcuni errori il router può passare al modello successivo; questo non equivale a riconoscere automaticamente una risposta sbagliata."
+          ]
+        },
+        {
+          "label": "03 / Costi",
+          "title": "Dal prezzo dei token al costo del lavoro",
+          "paragraphs": [
+            "Consideriamo un flusso che estrae righe da richieste di preventivo ricevute per email. Un modello economico potrebbe bastare per le email con una struttura regolare, mentre i casi ambigui potrebbero richiedere un modello diverso oppure una verifica umana. Questa è un'ipotesi di progettazione, non un test svolto da EMPV.",
+            "Per confrontare le alternative serve un campione di richieste rappresentative: misurare la correttezza dei campi estratti, i tempi, i tentativi aggiuntivi e le correzioni dell'operatore. Il costo per preventivo correttamente acquisito è più informativo del solo prezzo per milione di token. La distinzione tra prezzo e costo per attività emerge anche nella [Research Note su Qwen4-Max](https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/).",
+            "Tokedex documenta budget per team e [tracce delle richieste](https://tokedex.artificialanalysis.ai/gateway/requests-and-sessions) con modello, token, latenza e costo stimato. Questi dati possono contribuire alla misurazione; non sostituiscono il controllo della qualità dell'output."
+          ]
+        },
+        {
+          "label": "04 / Dati e limiti",
+          "title": "Gestire il gateway non significa eseguire i modelli in locale",
+          "paragraphs": [
+            "Il self-hosting permette di controllare l'infrastruttura del gateway. Se una richiesta viene inoltrata a un modello ospitato da un provider esterno, i dati necessari all'inferenza vengono comunque trasmessi a quel provider. Vanno valutati accessi, registrazione del contenuto, conservazione e destinazioni consentite.",
+            "La documentazione dichiara che il progetto non accetta pull request esterne, pur consentendo segnalazioni e richieste tramite issue. Non abbiamo effettuato test indipendenti di affidabilità o risparmio su Tokedex. Prima dell'adozione conviene confrontare le regole del router con un modello fisso su attività aziendali reali."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Gateway",
+          "title": "One access point for multiple models",
+          "paragraphs": [
+            "On December 3, [Artificial Analysis](https://www.linkedin.com/posts/artificial-analysis_announcing-tokedex-artificial-analysis-activity-7534292561721733121-a2UT) announced Tokedex, an MIT-licensed router and gateway for language model requests. The [official documentation](https://tokedex.artificialanalysis.ai/) identifies version 0.1.1; Python package 0.1.0 had already been [available since November 24](https://pypi.org/project/tokedex/0.1.0/).",
+            "The gateway sits between applications and model providers, holds provider credentials and issues its own access keys. It supports several API interfaces, including OpenAI Responses and Anthropic Messages. Teams can operate it on their own infrastructure or use its SDKs directly in application code."
+          ]
+        },
+        {
+          "label": "02 / Routing",
+          "title": "Selecting by quality, cost and constraints",
+          "paragraphs": [
+            "The [strategy documentation](https://tokedex.artificialanalysis.ai/gateway/router) describes rules based on model order, catalogue price, the Intelligence Index or custom conditions. One built-in strategy, for example, excludes models scoring below 40 and ranks the remaining models by benchmark task cost.",
+            "The cost used in that ranking comes from Artificial Analysis evaluations, rather than processing a particular company's documents. The router can switch to another model for certain failures; that does not mean it automatically recognises an incorrect answer."
+          ]
+        },
+        {
+          "label": "03 / Costs",
+          "title": "From token pricing to the cost of completed work",
+          "paragraphs": [
+            "Consider a workflow that extracts line items from requests for quotations received by email. A low-cost model might handle regularly structured messages, while ambiguous cases might need a different model or human review. This is a design example, not an EMPV test.",
+            "Comparing alternatives requires a representative sample of requests: measure field accuracy, processing time, additional attempts and operator corrections. The cost per correctly captured quotation is more informative than the price per million tokens alone. The distinction between price and cost per task also appears in our [Research Note on Qwen4-Max](https://empv.it/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/).",
+            "Tokedex documents team budgets and [request traces](https://tokedex.artificialanalysis.ai/gateway/requests-and-sessions) containing model, token usage, latency and estimated cost. These records can support measurement; they cannot replace checking output quality."
+          ]
+        },
+        {
+          "label": "04 / Data and limitations",
+          "title": "Operating a gateway does not mean running models locally",
+          "paragraphs": [
+            "Self-hosting gives teams control over the gateway infrastructure. If a request is forwarded to an externally hosted model, the data required for inference still goes to that provider. Access, content logging, retention and permitted destinations need separate consideration.",
+            "The documentation states that the project does not accept external pull requests, although users can file issues. EMPV has not independently tested Tokedex for reliability or savings. Before adoption, compare its routing rules against a fixed-model baseline using representative business tasks."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Per scegliere un modello AI, misura il costo per attività completata correttamente, con vincoli espliciti su qualità e trattamento dei dati.",
+      "en": "Select AI models by measuring the cost per correctly completed task, with explicit quality and data-handling constraints."
+    }
+  },
+  {
     "id": "gemini-4-live",
     "index": "031",
     "slugs": {
