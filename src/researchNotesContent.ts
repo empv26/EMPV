@@ -87,7 +87,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "Dal prezzo dei token al costo del lavoro",
           "paragraphs": [
             "Consideriamo un flusso che estrae righe da richieste di preventivo ricevute per email. Un modello economico potrebbe bastare per le email con una struttura regolare, mentre i casi ambigui potrebbero richiedere un modello diverso oppure una verifica umana. Questa è un'ipotesi di progettazione, non un test svolto da EMPV.",
-            "Per confrontare le alternative serve un campione di richieste rappresentative: misurare la correttezza dei campi estratti, i tempi, i tentativi aggiuntivi e le correzioni dell'operatore. Il costo per preventivo correttamente acquisito è più informativo del solo prezzo per milione di token.",
+            "Per confrontare le alternative serve un campione di richieste rappresentative: misurare la correttezza dei campi estratti, i tempi, i tentativi aggiuntivi e le correzioni dell'operatore. Il costo per preventivo correttamente acquisito è più informativo del solo prezzo per milione di token. La distinzione tra prezzo e costo per attività emerge anche nella [Research Note su Qwen4-Max](https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/).",
             "Tokedex documenta budget per team e [tracce delle richieste](https://tokedex.artificialanalysis.ai/gateway/requests-and-sessions) con modello, token, latenza e costo stimato. Questi dati possono contribuire alla misurazione; non sostituiscono il controllo della qualità dell'output."
           ]
         },
@@ -122,7 +122,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "From token pricing to the cost of completed work",
           "paragraphs": [
             "Consider a workflow that extracts line items from requests for quotations received by email. A low-cost model might handle regularly structured messages, while ambiguous cases might need a different model or human review. This is a design example, not an EMPV test.",
-            "Comparing alternatives requires a representative sample of requests: measure field accuracy, processing time, additional attempts and operator corrections. The cost per correctly captured quotation is more informative than the price per million tokens alone.",
+            "Comparing alternatives requires a representative sample of requests: measure field accuracy, processing time, additional attempts and operator corrections. The cost per correctly captured quotation is more informative than the price per million tokens alone. The distinction between price and cost per task also appears in our [Research Note on Qwen4-Max](https://empv.it/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/).",
             "Tokedex documents team budgets and [request traces](https://tokedex.artificialanalysis.ai/gateway/requests-and-sessions) containing model, token usage, latency and estimated cost. These records can support measurement; they cannot replace checking output quality."
           ]
         },
