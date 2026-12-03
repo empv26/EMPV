@@ -26,6 +26,120 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "gemini-4-live",
+    "index": "031",
+    "slugs": {
+      "it": "gemini-4-live-centralino-ai-tempi-costi",
+      "en": "gemini-4-live-voice-agents-latency-cost"
+    },
+    "title": {
+      "it": "Gemini 4 Live: tempi e costi per i centralini AI",
+      "en": "Gemini 4 Live: latency and costs for voice agents"
+    },
+    "dek": {
+      "it": "Google aggiorna i modelli vocali in tempo reale. Le prestazioni dichiarate e i prezzi API aiutano a valutare un agente telefonico, ma non misurano il costo o la latenza del sistema completo.",
+      "en": "Google updates its real-time speech models. Reported performance and API rates inform voice-agent design, but do not measure the cost or latency of the complete system."
+    },
+    "category": {
+      "it": "TECH NOTE / AI AGENTS",
+      "en": "TECH NOTE / AI AGENTS"
+    },
+    "tags": {
+      "it": [
+        "Gemini 4 Live",
+        "Centralino AI",
+        "Agenti vocali",
+        "API audio"
+      ],
+      "en": [
+        "Gemini 4 Live",
+        "Voice agents",
+        "Contact centers",
+        "Audio APIs"
+      ]
+    },
+    "published": "2026-12-03",
+    "readingTime": {
+      "it": "3 min",
+      "en": "3 min"
+    },
+    "socialVersion": "20261203a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il modello",
+          "title": "La latenza della risposta vocale",
+          "paragraphs": [
+            "Il 2 dicembre [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) ha presentato Gemini 4 Live e Gemini 4 Live Translate. Per Live dichiara 390 millisecondi fino al primo audio generato, oltre tre volte più veloce della generazione precedente. Il dato non include necessariamente tutta la catena telefonica, dal trasporto della voce alla risposta percepita dall'utente.",
+            "Il modello dispone di livelli di ragionamento configurabili e può iniziare a parlare mentre una richiesta a uno strumento è ancora in elaborazione. Nel test Tau Voice v2 Google riporta il 79,6% con ragionamento alto, contro il 65,1% della generazione precedente."
+          ]
+        },
+        {
+          "label": "02 / Integrazione",
+          "title": "Dalla conversazione al gestionale",
+          "paragraphs": [
+            "La [scheda tecnica](https://deepmind.google/models/model-cards/gemini-4-audio/) indica ingressi audio, immagini, video e testo, con contesto fino a 128K token. Il modello è disponibile tramite API; il lancio per sviluppatori è descritto da Google come anteprima, mentre l'offerta Gemini for business è annunciata per un momento successivo.",
+            "In un centralino, per esempio, la verifica dello stato di un ordine richiede accesso autorizzato al gestionale. Il modello può gestire il dialogo, ma l'applicazione deve verificare identità, permessi, dati restituiti e passaggio a un operatore. Un saluto rapido non significa che l'operazione sia stata completata."
+          ]
+        },
+        {
+          "label": "03 / Costi",
+          "title": "Quanto costa elaborare l'audio",
+          "paragraphs": [
+            "Il [listino API di Google](https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live), consultato il 3 dicembre, indica per il piano a pagamento 3 dollari per milione di token audio in ingresso e 12 dollari in uscita. Le equivalenze pubblicate sono rispettivamente circa 0,005 e 0,018 dollari per minuto di audio.",
+            "Il costo di una telefonata dipende dai token effettivamente contabilizzati, dalla durata della sessione e dalle operazioni aggiuntive. Telefonia, infrastruttura, strumenti esterni e gestione delle eccezioni sono voci separate. Le tariffe del modello non sono un prezzo chiavi in mano per un centralino."
+          ]
+        },
+        {
+          "label": "04 / Valutazione",
+          "title": "Cosa misurare prima di un impiego aziendale",
+          "paragraphs": [
+            "Il modello Translate è distinto da Live: Google dichiara traduzione vocale in oltre 70 lingue. La disponibilità delle lingue non dimostra l'affidabilità su termini tecnici, nomi, codici prodotto o ambienti rumorosi.",
+            "La scheda tecnica segnala possibili risposte errate, rallentamenti e timeout. Prima di automatizzare telefonate reali, occorre misurare latenza end-to-end, corretta esecuzione delle richieste, trasferimenti a operatori, costo per pratica conclusa e trattamento dei dati. EMPV non ha ancora eseguito questi test."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Model",
+          "title": "Voice response latency",
+          "paragraphs": [
+            "On December 2, [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) introduced Gemini 4 Live and Gemini 4 Live Translate. Google reports 390 milliseconds to initial audio for Live, more than three times faster than its previous generation. This does not necessarily include the complete telephone path from audio transport to the response perceived by the caller.",
+            "The model offers configurable reasoning levels and can begin speaking while a tool request is still processing. On Tau Voice v2, Google reports 79.6% with high reasoning, compared with 65.1% for the previous generation."
+          ]
+        },
+        {
+          "label": "02 / Integration",
+          "title": "From conversation to business software",
+          "paragraphs": [
+            "The [model card](https://deepmind.google/models/model-cards/gemini-4-audio/) lists audio, image, video and text inputs with up to 128K tokens of context. The model is available via API; Google describes developer access at launch as preview and announces Gemini for business availability for a later date.",
+            "In a contact center, checking an order status requires authorized access to business software. The model can handle the conversation, but the application must validate identity, permissions, returned data and escalation to an operator. A quick acknowledgment does not mean that the action has completed."
+          ]
+        },
+        {
+          "label": "03 / Cost",
+          "title": "Audio processing rates",
+          "paragraphs": [
+            "Google's [API pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live), consulted on December 3, lists paid-tier rates of $3 per million input audio tokens and $12 per million output audio tokens. The published equivalents are approximately $0.005 and $0.018 per minute of audio respectively.",
+            "Call cost depends on the tokens actually billed, session length and additional operations. Telephony, infrastructure, external tools and exception handling are separate costs. Model rates are not a turnkey contact-center price."
+          ]
+        },
+        {
+          "label": "04 / Evaluation",
+          "title": "What to measure before business deployment",
+          "paragraphs": [
+            "Translate is a separate model from Live: Google reports speech translation across more than 70 languages. Language coverage alone does not establish reliability on technical terms, names, product codes or noisy calls.",
+            "The model card identifies possible incorrect answers, slowness and timeouts. Before automating real calls, measure end-to-end latency, successful task completion, human escalations, cost per completed case and data handling. EMPV has not yet conducted these tests."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "La velocità del modello vocale è una componente del centralino. Il risultato operativo dipende anche dagli strumenti, dalla telefonia e dalla gestione delle richieste che non si possono completare automaticamente.",
+      "en": "Speech model speed is one component of a contact center. Operational results also depend on tools, telephony and handling requests that cannot be completed automatically."
+    }
+  },
+  {
     "id": "amazon-ergo",
     "index": "030",
     "slugs": {

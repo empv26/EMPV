@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "gemini-4-live": {
+        "it": {
+          "title": "Gemini 4 Live: tempi e costi per i centralini AI | EMPV",
+          "description": "Gemini 4 Live: latenza vocale, benchmark, prezzi API e requisiti per valutare un centralino AI."
+        },
+        "en": {
+          "title": "Gemini 4 Live: latency and costs for voice agents | EMPV",
+          "description": "Gemini 4 Live: voice latency, benchmarks, API pricing and criteria for evaluating business voice agents."
+        }
+      },
       "amazon-ergo": {
         "it": {
           "title": "Amazon Ergo: 1.100 miliardi di parametri e pesi aperti | EMPV",
