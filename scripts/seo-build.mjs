@@ -85,6 +85,30 @@ function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
 
+  if (noteId === "gemini-4-live") {
+    const copy = lang === "it"
+      ? { label: "LATENZA / PRIMO AUDIO", score: "TAU VOICE V2 / PUNTEGGIO", footer: "DATI DICHIARATI DA GOOGLE" }
+      : { label: "LATENCY / FIRST AUDIO", score: "TAU VOICE V2 / SCORE", footer: "GOOGLE-REPORTED RESULTS" };
+    return `
+      <g transform="translate(815 155)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="13" font-weight="700" letter-spacing="1.1" fill="#77746e">${xml(copy.label)}</text>
+        <path d="M0 19 H300" stroke="${faint}"/>
+        <text x="0" y="83" font-size="68" font-weight="700" letter-spacing="-3" fill="#171715">390 ms</text>
+        <path d="M0 115 H25 L34 106 L43 128 L54 87 L65 138 L76 102 L87 115 H113 L124 105 L135 125 L146 95 L157 132 L168 108 L179 115 H300" fill="none" stroke="${orange}" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M0 151 H300" stroke="${faint}"/>
+        <text x="0" y="180" font-size="12" font-weight="700" letter-spacing=".7" fill="#696862">${xml(copy.score)}</text>
+        <text x="0" y="207" font-size="12" font-weight="600" fill="#696862">GEMINI 3.8 LIVE</text>
+        <text x="300" y="207" text-anchor="end" font-size="16" font-weight="700" fill="#171715">65.1%</text>
+        <rect x="0" y="217" width="300" height="13" rx="3" fill="#dedbd3"/>
+        <rect x="0" y="217" width="195.3" height="13" rx="3" fill="#77746e"/>
+        <text x="0" y="259" font-size="12" font-weight="600" fill="#696862">GEMINI 4 LIVE</text>
+        <text x="300" y="259" text-anchor="end" font-size="16" font-weight="700" fill="${orange}">79.6%</text>
+        <rect x="0" y="269" width="300" height="13" rx="3" fill="#dedbd3"/>
+        <rect x="0" y="269" width="238.8" height="13" rx="3" fill="${orange}"/>
+        <text x="0" y="338" font-size="11" font-weight="700" letter-spacing=".6" fill="#77746e">${xml(copy.footer)}</text>
+      </g>`;
+  }
+
   if (noteId === "amazon-ergo") {
     const copy = lang === "it"
       ? { total: "PARAMETRI TOTALI", active: "ATTIVI PER TOKEN", context: "CONTESTO", label: "ARCHITETTURA / MoE" }
@@ -761,7 +785,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "amazon-ergo"
+  const lines = note.id === "gemini-4-live"
+    ? (lang === "it"
+      ? ["Gemini 4 Live:", "tempi e costi per", "i centralini AI"]
+      : ["Gemini 4 Live:", "latency and costs", "for voice agents"])
+    : note.id === "amazon-ergo"
     ? (lang === "it"
       ? ["Amazon Ergo:", "1.100 miliardi di", "parametri e pesi aperti"]
       : ["Amazon Ergo:", "1.1 trillion parameters", "and open weights"])

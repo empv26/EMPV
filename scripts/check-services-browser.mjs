@@ -522,6 +522,46 @@ try {
 
   }
 
+  {
+    // Note 031 browser QA: reuse the existing CI browser fixture, without changing production UI.
+    const noteSlugs = { it: "gemini-4-live-centralino-ai-tempi-costi", en: "gemini-4-live-voice-agents-latency-cost" };
+    for (const lang of ["it", "en"]) {
+      const notePath = "/" + lang + "/research-notes/" + noteSlugs[lang] + "/";
+      const raw = await readFile(join(dist, notePath, "index.html"), "utf8");
+      const canonical = "https://empv.it" + notePath;
+      assert.ok(raw.includes('rel="canonical" href="' + canonical + '"'), "Note 031 canonical " + lang);
+      for (const locale of ["it", "en"]) {
+        assert.ok(raw.includes('hreflang="' + locale + '" href="https://empv.it/' + locale + '/research-notes/' + noteSlugs[locale] + '/"'), "Note 031 hreflang " + locale);
+      }
+      const cardPath = "/social/research-notes/gemini-4-live-" + lang + "-20261203a.png";
+      assert.ok(raw.includes('property="og:image" content="https://empv.it' + cardPath + '"'), "Note 031 OG image " + lang);
+      assert.ok(raw.includes('name="twitter:card" content="summary_large_image"'), "Note 031 X card");
+      const png = await readFile(join(dist, cardPath));
+      assert.equal(png.readUInt32BE(16), 1200, "Note 031 card width");
+      assert.equal(png.readUInt32BE(20), 630, "Note 031 card height");
+      await writeFile(join(folder, lang + "-note-031-card.png"), png);
+      for (const width of [390, 1440]) {
+        const page = await browser.newPage({ viewport: { width, height: 920 }, reducedMotion: "reduce" });
+        try {
+          const errors = [];
+          page.on("pageerror", e => errors.push(e.message));
+          const response = await page.goto(base + notePath, { waitUntil: "networkidle" });
+          assert.equal(response.status(), 200);
+          await page.evaluate(() => document.fonts.ready);
+          assert.equal(await page.locator("main h1").count(), 1);
+          assert.ok((await page.locator("main h1").innerText()).includes("Gemini 4 Live:"));
+          assert.equal(await page.locator("main .research-note-block").count(), 4);
+          assert.ok(await page.locator('main a[href*="blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate"]').count(), "Note 031 primary source link");
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3 && document.body.scrollWidth <= innerWidth + 3), "Note 031 horizontal overflow " + lang + "/" + width);
+          assert.deepEqual(errors, [], "Note 031 runtime errors");
+          await page.screenshot({path: join(folder, lang + "-" + width + "-note-031.png"), fullPage: true});
+          console.log("PASS Note 031 " + lang + " " + width + "px article, source, layout and metadata");
+        } finally { await page.close(); }
+      }
+    }
+
+  }
+
   console.log("PASS services browser QA: " + checks + " viewport/language and mobile checks, screenshots in " + folder);
 } finally {
   await browser.close();
