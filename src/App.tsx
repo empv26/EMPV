@@ -760,7 +760,7 @@ function App() {
   } else if (route.kind === "sectionIndex") {
     page = <SectionIndex section={route.section} initialLang={initialLang} />;
   } else if (route.kind === "notesIndex") {
-    page = <ResearchNotes initialLang={initialLang} />;
+    page = <ResearchNotes initialLang={initialLang} page={route.page} />;
   } else if (route.kind === "note") {
     page = <ResearchNotes initialLang={initialLang} noteId={route.noteId} />;
   } else {

@@ -520,14 +520,11 @@
 .research-note-block li::marker {
   color: var(--galaxy-accent, var(--signal));
 }
-/* Match section spacing in the article's share/end regions, too. */
+/* Match section spacing in the Research Notes index. */
 .notes-index-list {
   padding-bottom: var(--empv-space-section);
 }
-.research-note-share {
-  padding-top: var(--empv-space-section);
-  padding-bottom: var(--empv-space-section);
-}
+
 
 /* Media and language-specific safe fallbacks. */
 @media (max-width: 980px) {

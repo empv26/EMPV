@@ -6,11 +6,13 @@ import ProcessContextLink from "./ProcessContextLink";
 import { trackAnalyticsEvent } from "./analytics";
 import { getResearchNoteById, researchNotes } from "./researchNotesContent";
 import { siteHref } from "./seo";
+import { notesPageCount, notesPageItems } from "./researchNotesPagination";
 import type { SiteLang } from "./detailContent";
 
 type ResearchNotesProps = {
   initialLang: SiteLang;
   noteId?: string;
+  page?: number;
 };
 
 
@@ -46,9 +48,11 @@ function formatDate(value: string, lang: SiteLang) {
 function NotesTopbar({
   lang,
   noteId,
+  page = 1,
 }: {
   lang: SiteLang;
   noteId?: string;
+  page?: number;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const homeHref = siteHref({ kind: "home", lang });
@@ -58,7 +62,7 @@ function NotesTopbar({
     const next = lang === "it" ? "en" : "it";
     window.location.href = noteId
       ? siteHref({ kind: "note", lang: next, noteId })
-      : siteHref({ kind: "notesIndex", lang: next });
+      : siteHref({ kind: "notesIndex", lang: next, page });
   };
 
   const navItems = [
@@ -231,15 +235,7 @@ function ResearchNoteShare({
   };
 
   return (
-    <section className="research-note-share section-pad" aria-label={lang === "it" ? "Condividi questa Research Note" : "Share this Research Note"}>
-      <div className="section-code">EMPV / {lang === "it" ? "CONDIVIDI" : "SHARE"}</div>
-      <div className="research-note-share-inner">
-        <p>
-          {lang === "it"
-            ? "Condividi questa Research Note."
-            : "Share this Research Note."}
-        </p>
-        <div className="research-note-share-actions">
+    <div role="group" className="research-note-share-actions" aria-label={lang === "it" ? "Condividi questa Research Note" : "Share this Research Note"}>
           <button type="button" className="research-note-share-primary" onClick={share}>
             <Share2 size={16} strokeWidth={1.5} />
             <span>{lang === "it" ? "Condividi" : "Share"}</span>
@@ -251,13 +247,13 @@ function ResearchNoteShare({
             {copied ? <Check size={16} strokeWidth={1.5} /> : <Copy size={16} strokeWidth={1.5} />}
             <span>{copied ? (lang === "it" ? "Copiato" : "Copied") : (lang === "it" ? "Copia link" : "Copy link")}</span>
           </button>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
-function ResearchNotesIndex({ lang }: { lang: SiteLang }) {
+function ResearchNotesIndex({ lang, page = 1 }: { lang: SiteLang; page?: number }) {
+  const pageCount = notesPageCount(researchNotes.length);
+  const pageHref = (number: number) => siteHref({ kind: "notesIndex", lang, page: number });
   useEffect(() => {
     document.documentElement.lang = lang;
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -265,7 +261,7 @@ function ResearchNotesIndex({ lang }: { lang: SiteLang }) {
 
   return (
     <div className="detail-shell notes-shell">
-      <NotesTopbar lang={lang} />
+      <NotesTopbar lang={lang} page={page} />
 
       <main>
         <section className="notes-index-hero">
@@ -291,7 +287,7 @@ function ResearchNotesIndex({ lang }: { lang: SiteLang }) {
 
         <section className="notes-index-list section-pad" aria-label="Research Notes">
           <div className="research-note-list">
-            {researchNotes.map((note, index) => (
+            {notesPageItems(researchNotes, page).map((note, index) => (
               <motion.a
                 key={note.id}
                 className="research-note-row"
@@ -320,6 +316,15 @@ function ResearchNotesIndex({ lang }: { lang: SiteLang }) {
               </motion.a>
             ))}
           </div>
+          {pageCount > 1 && (
+            <nav className="research-notes-pagination" aria-label={lang === "it" ? "Pagine delle Research Notes" : "Research Notes pages"}>
+              {page > 1 && <a rel="prev" href={pageHref(page - 1)}>{lang === "it" ? "← Precedente" : "← Previous"}</a>}
+              {Array.from({ length: pageCount }, (_, index) => index + 1).map(number => (
+                <a key={number} href={pageHref(number)} aria-current={number === page ? "page" : undefined} aria-label={`${lang === "it" ? "Pagina" : "Page"} ${number}`}>{number}</a>
+              ))}
+              {page < pageCount && <a rel="next" href={pageHref(page + 1)}>{lang === "it" ? "Successiva →" : "Next →"}</a>}
+            </nav>
+          )}
         </section>
       </main>
 
@@ -432,18 +437,17 @@ function ResearchNoteArticle({ lang, noteId }: { lang: SiteLang; noteId: string 
           <ProcessContextLink lang={lang} source="note" />
         )}
 
-        <ResearchNoteShare
-          lang={lang}
-          title={note.title[lang]}
-          url={siteHref({ kind: "note", lang, noteId: note.id })}
-          version={note.socialVersion || (note.updated || note.published).replaceAll("-", "")}
-        />
-
-        <section className="detail-end section-pad">
-          <a href={siteHref({ kind: "notesIndex", lang })}>
+        <section className="research-note-end">
+          <a className="research-note-back" href={siteHref({ kind: "notesIndex", lang })}>
             <ArrowLeft size={20} strokeWidth={1.4} />
             <span>Research Notes</span>
           </a>
+          <ResearchNoteShare
+            lang={lang}
+            title={note.title[lang]}
+            url={siteHref({ kind: "note", lang, noteId: note.id })}
+            version={note.socialVersion || (note.updated || note.published).replaceAll("-", "")}
+          />
         </section>
       </main>
 
@@ -452,8 +456,8 @@ function ResearchNoteArticle({ lang, noteId }: { lang: SiteLang; noteId: string 
   );
 }
 
-export default function ResearchNotes({ initialLang, noteId }: ResearchNotesProps) {
+export default function ResearchNotes({ initialLang, noteId, page }: ResearchNotesProps) {
   return noteId
     ? <ResearchNoteArticle lang={initialLang} noteId={noteId} />
-    : <ResearchNotesIndex lang={initialLang} />;
+    : <ResearchNotesIndex lang={initialLang} page={page} />;
 }
