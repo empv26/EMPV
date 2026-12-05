@@ -26,6 +26,122 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "qwen4-35b-a3b-local-ai",
+    "index": "033",
+    "slugs": {
+      "it": "qwen4-35b-a3b-ai-locale-requisiti-memoria",
+      "en": "qwen4-35b-a3b-local-ai-memory-requirements"
+    },
+    "title": {
+      "it": "Qwen4-35B-A3B: quanta memoria serve per l’AI locale?",
+      "en": "Qwen4-35B-A3B: how much memory does local AI need?"
+    },
+    "dek": {
+      "it": "Alibaba apre i pesi di Qwen4. Tre miliardi di parametri attivi non equivalgono a tre miliardi da caricare: le tabelle di embedding cambiano il dimensionamento dell’hardware.",
+      "en": "Alibaba releases open Qwen4 weights. Three billion active parameters do not mean three billion to load: embedding tables change the hardware requirements."
+    },
+    "category": {
+      "it": "TECH NOTE / LOCAL AI",
+      "en": "TECH NOTE / LOCAL AI"
+    },
+    "tags": {
+      "it": [
+        "Qwen4",
+        "AI locale",
+        "Quantizzazione",
+        "MoE",
+        "llama.cpp"
+      ],
+      "en": [
+        "Qwen4",
+        "Local AI",
+        "Quantization",
+        "MoE",
+        "llama.cpp"
+      ]
+    },
+    "published": "2026-12-05",
+    "readingTime": {
+      "it": "3 min",
+      "en": "3 min"
+    },
+    "socialVersion": "20261205a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Modello",
+          "title": "Un Qwen4 scaricabile",
+          "paragraphs": [
+            "Il 4 dicembre 2026 il [team Qwen di Alibaba](https://github.com/QwenLM/Qwen4) ha annunciato la disponibilità di Qwen4-35B-A3B su Hugging Face e ModelScope. I [pesi del modello](https://huggingface.co/Qwen/Qwen4-35B-A3B) sono distribuiti con licenza Apache 2.0. Il modello accetta testo, immagini e video e produce testo; il contesto nativo dichiarato raggiunge 1.048.576 token.",
+            "A differenza di [Qwen4-Max](https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/), questa variante permette di scegliere dove eseguire l’inferenza. Hugging Face documenta il supporto iniziale per llama.cpp, Transformers, vLLM, SGLang e MLX."
+          ]
+        },
+        {
+          "label": "02 / Architettura",
+          "title": "35 miliardi non raccontano tutta la storia",
+          "paragraphs": [
+            "L’architettura Mixture of Experts (MoE) seleziona otto esperti tra 256, oltre a un esperto condiviso. La scheda Qwen indica 35 miliardi di parametri linguistici, circa 3 miliardi attivi, più 20 miliardi per gli embedding n-gram e 2 miliardi per la predizione di più token. Le tabelle n-gram contribuiscono alla rappresentazione di sequenze di parole o frammenti di parola.",
+            "Il [resoconto tecnico di Hugging Face](https://huggingface.co/blog/qwen4) descrive circa 56 miliardi di parametri complessivi nella rete principale e nelle tabelle di embedding. L’alternanza di livelli a memoria ricorrente e attenzione sparsa riduce parte del costo dei contesti lunghi. Non elimina però il fabbisogno di memoria per i pesi, le cache e le richieste concorrenti."
+          ]
+        },
+        {
+          "label": "03 / Hardware",
+          "title": "Quanto occupa la versione quantizzata?",
+          "paragraphs": [
+            "Il [repository GGUF di ggml-org](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) distribuisce versioni compatibili con llama.cpp e documenta anche l’avvio tramite Ollama. Nella [lista dei file](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main) la variante Q4_K_M occupa circa 36 GB (33,5 GiB) e Q6_K circa 51 GB. Sono dimensioni dei file, non requisiti minimi certificati di RAM o VRAM.",
+            "Una GPU da 24 GB non può contenere da sola l’intero file Q4_K_M. L’uso combinato di RAM, VRAM e, quando supportato, archiviazione può cambiare il dimensionamento e le prestazioni. La quantizzazione riduce la precisione dei pesi; il risultato dipende dalla variante, dal runtime e dal contesto scelto."
+          ]
+        },
+        {
+          "label": "04 / Utilizzo",
+          "title": "Prima il carico di lavoro, poi il server",
+          "paragraphs": [
+            "Un possibile impiego aziendale è l’estrazione di dati da immagini di documenti, con controllo dei campi prima di trasferirli al gestionale. Occorre misurare accuratezza, latenza e memoria su documenti rappresentativi, anche al crescere delle richieste simultanee. Il contesto massimo dichiarato non garantisce prestazioni adeguate a quella lunghezza su qualsiasi hardware.",
+            "EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su [come valutare un LLM locale prima della produzione](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Model",
+          "title": "A downloadable Qwen4",
+          "paragraphs": [
+            "On December 4, 2026, [Alibaba’s Qwen team](https://github.com/QwenLM/Qwen4) announced the availability of Qwen4-35B-A3B on Hugging Face and ModelScope. The [model weights](https://huggingface.co/Qwen/Qwen4-35B-A3B) carry an Apache 2.0 license. The model accepts text, images and video and outputs text; its reported native context reaches 1,048,576 tokens.",
+            "Unlike [Qwen4-Max](https://empv.it/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/), this variant lets users choose where inference takes place. Hugging Face documents launch support for llama.cpp, Transformers, vLLM, SGLang and MLX."
+          ]
+        },
+        {
+          "label": "02 / Architecture",
+          "title": "35 billion is only part of the picture",
+          "paragraphs": [
+            "The mixture-of-experts (MoE) architecture selects eight of 256 routed experts, alongside a shared expert. Qwen’s model card lists 35 billion language-model parameters, around 3 billion active, plus 20 billion for n-gram embeddings and 2 billion for multi-token prediction. The n-gram tables contribute representations of consecutive tokens.",
+            "The [Hugging Face technical overview](https://huggingface.co/blog/qwen4) describes around 56 billion parameters across the main network and embedding tables. Alternating recurrent-memory layers with sparse attention reduces part of the cost of long contexts. It does not remove the need for memory for weights, caches and concurrent requests."
+          ]
+        },
+        {
+          "label": "03 / Hardware",
+          "title": "How large is the quantized version?",
+          "paragraphs": [
+            "The [ggml-org GGUF repository](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) distributes llama.cpp-compatible variants and documents running them through Ollama. Its [file listing](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main) shows approximately 36 GB (33.5 GiB) for Q4_K_M and 51 GB for Q6_K. These are file sizes, not certified minimum RAM or VRAM requirements.",
+            "A 24 GB GPU alone cannot hold the entire Q4_K_M file. Combining system RAM, VRAM and, where supported, storage can change hardware requirements and performance. Quantization reduces weight precision; the outcome depends on the variant, runtime and context selected."
+          ]
+        },
+        {
+          "label": "04 / Deployment",
+          "title": "Start with the workload, then size the server",
+          "paragraphs": [
+            "One possible business application is extracting fields from document images and validating them before sending the results to an ERP. Accuracy, latency and memory use need to be measured with representative documents and increasing concurrency. The advertised maximum context does not guarantee suitable performance at that length on arbitrary hardware.",
+            "EMPV has not yet independently benchmarked Qwen4-35B-A3B. Adoption should follow the criteria in our note on [evaluating local LLMs before production](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). Local inference gives teams control over the data path, but access, logs and external tools require separate configuration."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Per dimensionare Qwen4 in locale, considera tutti i pesi e le tabelle di embedding, il contesto e il carico di lavoro. I parametri attivi da soli non bastano.",
+      "en": "Size a local Qwen4 deployment around all weights and embedding tables, context and workload. Active parameter count alone is insufficient."
+    }
+  },
+  {
     "id": "tokedex-ai-model-routing",
     "index": "032",
     "slugs": {
