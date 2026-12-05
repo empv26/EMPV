@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import manifest from "./seo-manifest.json";
 import type { SiteLang } from "./detailContent";
 import { businessCards, type BusinessPerson } from "./businessCardData";
-import { getResearchNoteById, getResearchNoteBySlug } from "./researchNotesContent";
+import { notesPageCount } from "./researchNotesPagination";
+import { researchNotes, getResearchNoteById, getResearchNoteBySlug } from "./researchNotesContent";
 
 export type LegalSlug = "privacy" | "cookies" | "legal";
 export type DetailKind = "project" | "lab";
@@ -13,7 +14,7 @@ export type SiteRoute =
   | { kind: "businessCard"; lang: SiteLang; person: BusinessPerson }
   | { kind: "detail"; lang: SiteLang; detailKind: DetailKind; slug: string }
   | { kind: "sectionIndex"; lang: SiteLang; section: SectionKind }
-  | { kind: "notesIndex"; lang: SiteLang }
+  | { kind: "notesIndex"; lang: SiteLang; page?: number }
   | { kind: "processPage"; lang: SiteLang }
   | { kind: "servicesPage"; lang: SiteLang }
   | { kind: "aiActPage"; lang: SiteLang }
@@ -40,7 +41,7 @@ export function routePath(route: SiteRoute): string {
     const segment = route.section === "projects" ? (route.lang === "it" ? "progetti" : "projects") : "lab";
     return `/${route.lang}/${segment}/`;
   }
-  if (route.kind === "notesIndex") return `/${route.lang}/research-notes/`;
+  if (route.kind === "notesIndex") return `/${route.lang}/research-notes/${(route.page ?? 1) > 1 ? `page/${route.page}/` : ""}`;
   if (route.kind === "processPage") return route.lang === "it" ? "/it/automazione-processi-aziendali/" : "/en/business-process-automation/";
   if (route.kind === "commercial") return route.lang === "it" ? ({software:"/it/sviluppo-software-su-misura/","local-ai":"/it/intelligenza-artificiale-locale-aziende/",training:"/it/formazione-ai-aziendale/"})[route.slug] : ({software:"/en/custom-software-development/","local-ai":"/en/on-premise-ai-business/",training:"/en/ai-training-businesses/"})[route.slug];
   if (route.kind === "aiConsultingPage") return route.lang === "it" ? "/it/consulenza-intelligenza-artificiale/" : "/en/ai-consulting/";
@@ -105,6 +106,10 @@ export function parseCurrentRoute(): SiteRoute {
       return { kind: "detail", lang, detailKind: "lab", slug: parts[1] };
     }
     if (parts[0] === "research-notes" && !parts[1]) return { kind: "notesIndex", lang };
+    if (parts[0] === "research-notes" && parts[1] === "page" && /^\d+$/.test(parts[2] ?? "") && parts.length === 3) {
+      const page = Number(parts[2]);
+      if (page >= 1 && page <= notesPageCount(researchNotes.length)) return { kind: "notesIndex", lang, page };
+    }
     if (!parts[1]) {
       const slug = (lang === "it" ? {"sviluppo-software-su-misura":"software","intelligenza-artificiale-locale-aziende":"local-ai","formazione-ai-aziendale":"training"} : {"custom-software-development":"software","on-premise-ai-business":"local-ai","ai-training-businesses":"training"}) as Record<string,"software"|"local-ai"|"training">;
       if (Object.hasOwn(slug,parts[0])) return {kind:"commercial",lang,slug:slug[parts[0]]};
@@ -153,7 +158,10 @@ function copyFor(route: SiteRoute): { title: string; description: string } {
     return item?.[route.lang] ?? manifest.home[route.lang];
   }
   if (route.kind === "sectionIndex") return manifest.sections[route.section][route.lang];
-  if (route.kind === "notesIndex") return manifest.researchNotes.index[route.lang];
+  if (route.kind === "notesIndex") {
+    const copy = manifest.researchNotes.index[route.lang];
+    return (route.page ?? 1) > 1 ? { ...copy, title: `${copy.title} — ${route.lang === "it" ? "Pagina" : "Page"} ${route.page}` } : copy;
+  }
   if (route.kind === "processPage") return manifest.processPage[route.lang];
   if (route.kind === "servicesPage") return manifest.servicesPage[route.lang];
   if (route.kind === "commercial") return manifest.commercial[route.slug][route.lang];

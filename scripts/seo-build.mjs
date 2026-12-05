@@ -26,6 +26,7 @@ async function loadTypeScriptModule(relativePath) {
 const homeContent = await loadTypeScriptModule("../src/homeContent.ts");
 const detailContent = await loadTypeScriptModule("../src/detailContent.ts");
 const researchContent = await loadTypeScriptModule("../src/researchNotesContent.ts");
+const { notesPageCount, notesPageItems } = await loadTypeScriptModule("../src/researchNotesPagination.ts");
 const processContent = await loadTypeScriptModule("../src/processPageContent.ts");
 const servicesContent = await loadTypeScriptModule("../src/servicesContent.ts");
 const businessCardContent = await loadTypeScriptModule("../src/businessCardData.ts");
@@ -937,7 +938,7 @@ function routePath(route) {
     const segment = route.section === "projects" ? (route.lang === "it" ? "progetti" : "projects") : "lab";
     return "/" + route.lang + "/" + segment + "/";
   }
-  if (route.kind === "notesIndex") return "/" + route.lang + "/research-notes/";
+  if (route.kind === "notesIndex") return "/" + route.lang + "/research-notes/" + ((route.page ?? 1) > 1 ? "page/" + route.page + "/" : "");
   if (route.kind === "processPage") return route.lang === "it" ? "/it/automazione-processi-aziendali/" : "/en/business-process-automation/";
   if (route.kind === "commercial") return route.lang === "it" ? ({software:"/it/sviluppo-software-su-misura/","local-ai":"/it/intelligenza-artificiale-locale-aziende/",training:"/it/formazione-ai-aziendale/"})[route.slug] : ({software:"/en/custom-software-development/","local-ai":"/en/on-premise-ai-business/",training:"/en/ai-training-businesses/"})[route.slug];
   if (route.kind === "aiConsultingPage") return route.lang === "it" ? "/it/consulenza-intelligenza-artificiale/" : "/en/ai-consulting/";
@@ -976,7 +977,7 @@ const copyFor = route => route.kind === "home"
     : route.kind === "sectionIndex"
       ? manifest.sections[route.section][route.lang]
     : route.kind === "notesIndex"
-      ? manifest.researchNotes.index[route.lang]
+      ? { ...manifest.researchNotes.index[route.lang], title: manifest.researchNotes.index[route.lang].title + ((route.page ?? 1) > 1 ? " — " + (route.lang === "it" ? "Pagina " : "Page ") + route.page : "") }
       : route.kind === "processPage"
         ? manifest.processPage[route.lang]
       : route.kind === "commercial"
@@ -1343,7 +1344,16 @@ function sectionIndexMarkup(route) {
 }
 
 
-function notesIndexMarkup(lang) {
+function notesIndexMarkup(lang, page = 1) {
+  const count = notesPageCount(researchNotes.length);
+  const pageHref = number => esc(hrefFor({ kind: "notesIndex", lang, page: number }));
+  const pagination = count <= 1 ? "" : [
+    '<nav class="research-notes-pagination" aria-label="', lang === "it" ? "Pagine delle Research Notes" : "Research Notes pages", '">',
+    page > 1 ? '<a rel="prev" href="' + pageHref(page - 1) + '">' + (lang === "it" ? "← Precedente" : "← Previous") + "</a>" : "",
+    Array.from({ length: count }, (_, i) => i + 1).map(number => '<a href="' + pageHref(number) + '" aria-label="' + (lang === "it" ? "Pagina " : "Page ") + number + '"' + (number === page ? ' aria-current="page"' : "") + ">" + number + "</a>").join(""),
+    page < count ? '<a rel="next" href="' + pageHref(page + 1) + '">' + (lang === "it" ? "Successiva →" : "Next →") + "</a>" : "",
+    "</nav>"
+  ].join("");
   const intro = lang === "it"
     ? "Appunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto."
     : "Technical and operational notes on what we build, test and learn: architectures, automation, local AI, integrations and product decisions.";
@@ -1359,7 +1369,7 @@ function notesIndexMarkup(lang) {
     year: "numeric",
   }).format(new Date(value + "T12:00:00Z"));
 
-  const rows = researchNotes.map(note => [
+  const rows = notesPageItems(researchNotes, page).map(note => [
     '<a class="research-note-row" href="', esc(hrefFor({ kind: "note", lang, noteId: note.id })), '">',
     '<span class="research-note-index">NOTE / ', esc(note.index), '</span>',
     '<div class="research-note-main"><span class="research-note-category">', esc(note.category[lang]), '</span>',
@@ -1381,7 +1391,7 @@ function notesIndexMarkup(lang) {
     '<div class="eyebrow">EMPV / RESEARCH NOTES</div><h1>', esc(title), '</h1><p>', esc(intro), '</p>',
     '</div></section><section class="notes-index-list section-pad"><div class="research-note-list">',
     rows,
-    '</div></section></main></div>'
+    '</div>', pagination, '</section></main></div>'
   ].join("");
 }
 
@@ -1397,16 +1407,13 @@ function shareMarkup(route, note) {
   const whatsapp = "https://wa.me/?text=" + encodeURIComponent(title + " " + sharedUrl);
 
   return [
-    '<section class="research-note-share section-pad" aria-label="', lang === "it" ? "Condividi questa Research Note" : "Share this Research Note", '">',
-    '<div class="section-code">EMPV / ', lang === "it" ? "CONDIVIDI" : "SHARE", '</div>',
-    '<div class="research-note-share-inner"><p>', lang === "it" ? "Condividi questa Research Note." : "Share this Research Note.", '</p>',
-    '<div class="research-note-share-actions">',
+    '<div role="group" class="research-note-share-actions" aria-label="', lang === "it" ? "Condividi questa Research Note" : "Share this Research Note", '">',
     '<a class="research-note-share-primary" href="', esc(sharedUrl), '">', lang === "it" ? "Condividi" : "Share", '</a>',
     '<a href="', esc(linkedIn), '" target="_blank" rel="noreferrer noopener">LinkedIn</a>',
     '<a href="', esc(x), '" target="_blank" rel="noreferrer noopener">X</a>',
     '<a href="', esc(whatsapp), '" target="_blank" rel="noreferrer noopener">WhatsApp</a>',
     '<a href="', esc(sharedUrl), '">', lang === "it" ? "Copia link" : "Copy link", '</a>',
-    '</div></div></section>'
+    '</div>'
   ].join("");
 }
 
@@ -1441,8 +1448,8 @@ function noteMarkup(route) {
     '<section class="detail-blocks section-pad research-note-blocks">', blocks, '</section>',
     '<section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>', esc(note.takeaway[lang]), '</p></section>',
     (note.id === "quote-intake" || note.id === "email-to-order" || note.id === "integrate-not-replace") ? processContextMarkup(lang, "note") : "",
-    shareMarkup(route, note),
-    '<section class="detail-end section-pad"><a href="', esc(hrefFor({ kind: "notesIndex", lang })), '"><span>Research Notes</span></a></section>',
+    '<section class="research-note-end"><a class="research-note-back" href="', esc(hrefFor({ kind: "notesIndex", lang })), '"><span aria-hidden="true">←</span><span>Research Notes</span></a>',
+    shareMarkup(route, note), '</section>',
     '</main></div>'
   ].join("");
 }
@@ -1628,7 +1635,7 @@ function staticMarkup(route) {
   if (route.kind === "businessCard") return businessCardMarkup(route);
   if (route.kind === "detail") return detailMarkup(route);
   if (route.kind === "sectionIndex") return sectionIndexMarkup(route);
-  if (route.kind === "notesIndex") return notesIndexMarkup(route.lang);
+  if (route.kind === "notesIndex") return notesIndexMarkup(route.lang, route.page);
   if (route.kind === "processPage") return processPageMarkup(route);
   if (route.kind === "servicesPage") return servicesPageMarkup(route);
   if (route.kind === "commercial") return commercialPageMarkup(route);
@@ -1857,7 +1864,7 @@ function structuredData(route) {
       isPartOf: { "@id": websiteId },
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: researchNotes.map((note, index) => ({
+        itemListElement: notesPageItems(researchNotes, route.page).map((note, index) => ({
           "@type": "ListItem",
           position: index + 1,
           item: {
@@ -1997,7 +2004,7 @@ const routes = [
 for (const lang of ["it", "en"]) {
   routes.push({ kind: "sectionIndex", lang, section: "projects" });
   routes.push({ kind: "sectionIndex", lang, section: "lab" });
-  routes.push({ kind: "notesIndex", lang });
+  for (let page = 1; page <= notesPageCount(researchNotes.length); page++) routes.push({ kind: "notesIndex", lang, page });
   routes.push({ kind: "processPage", lang });
   routes.push({ kind: "servicesPage", lang });
   routes.push({ kind: "aiActPage", lang });
