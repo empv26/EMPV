@@ -88,7 +88,7 @@ export const researchNotes: ResearchNote[] = [
           "label": "03 / Hardware",
           "title": "Quanto occupa la versione quantizzata?",
           "paragraphs": [
-            "Il [repository GGUF di ggml-org](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) distribuisce versioni compatibili con llama.cpp e documenta anche l’avvio tramite Ollama. Nella [lista dei file](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main) la variante Q4_K_M occupa circa 36 GB (33,5 GiB) e Q6_K circa 51 GB. Sono dimensioni dei file, non requisiti minimi certificati di RAM o VRAM.",
+            "Il [repository GGUF di ggml-org](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) distribuisce versioni compatibili con llama.cpp e documenta anche l’avvio tramite Ollama. Nella [lista dei file](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main) al 5 dicembre la variante Q4_K_M occupa circa 32,9 GB (30,6 GiB), sommando i tre file del modello. Il proiettore visivo e il modulo di predizione multi-token sono distribuiti separatamente. Sono dimensioni dei file, non requisiti minimi certificati di RAM o VRAM.",
             "Una GPU da 24 GB non può contenere da sola l’intero file Q4_K_M. L’uso combinato di RAM, VRAM e, quando supportato, archiviazione può cambiare il dimensionamento e le prestazioni. La quantizzazione riduce la precisione dei pesi; il risultato dipende dalla variante, dal runtime e dal contesto scelto."
           ]
         },
@@ -122,7 +122,7 @@ export const researchNotes: ResearchNote[] = [
           "label": "03 / Hardware",
           "title": "How large is the quantized version?",
           "paragraphs": [
-            "The [ggml-org GGUF repository](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) distributes llama.cpp-compatible variants and documents running them through Ollama. Its [file listing](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main) shows approximately 36 GB (33.5 GiB) for Q4_K_M and 51 GB for Q6_K. These are file sizes, not certified minimum RAM or VRAM requirements.",
+            "The [ggml-org GGUF repository](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) distributes llama.cpp-compatible variants and documents running them through Ollama. Its [file listing](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main) as of December 5 shows approximately 32.9 GB (30.6 GiB) for Q4_K_M, adding the three model files together. The vision projector and multi-token prediction module are distributed separately. These are file sizes, not certified minimum RAM or VRAM requirements.",
             "A 24 GB GPU alone cannot hold the entire Q4_K_M file. Combining system RAM, VRAM and, where supported, storage can change hardware requirements and performance. Quantization reduces weight precision; the outcome depends on the variant, runtime and context selected."
           ]
         },
