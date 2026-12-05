@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="Research on AI agent isolation: side channels, shared vLLM inference servers and implications for enterprise security." />
+    <title>Local AI: how isolated are two agents sharing an inference server? | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-BK6FRDEC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOpVTrj.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Local AI: how isolated are two agents sharing an inference server? | EMPV" />
+    <meta property="og:description" content="Research on AI agent isolation: side channels, shared vLLM inference servers and implications for enterprise security." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-en-20261128a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-en-20261128a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-en-20261128a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Local AI: how isolated are two agents sharing an inference server?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Local AI: how isolated are two agents sharing an inference server? | EMPV" />
+    <meta name="twitter:description" content="Research on AI agent isolation: side channels, shared vLLM inference servers and implications for enterprise security." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-en-20261128a.png" />
+    <meta name="twitter:image:alt" content="Local AI: how isolated are two agents sharing an inference server?" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/#webpage","url":"https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/","name":"Local AI: how isolated are two agents sharing an inference server? | EMPV","description":"Research on AI agent isolation: side channels, shared vLLM inference servers and implications for enterprise security.","inLanguage":"en","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/#article","headline":"Local AI: how isolated are two agents sharing an inference server?","description":"Researchers observed signals passing between models served by the same vLLM instance despite the absence of shared files or a direct messaging channel. The finding raises questions about isolation boundaries in multi-agent systems.","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"en","keywords":["Local AI","vLLM","AI security","Isolation","AI agents","Inference"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/shared-inference-agent-isolation-en-20261128a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/en/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/en/research-notes/">Research Notes</a><a class="lang-switch" href="/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/" hreflang="it">IT</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 027</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / AI SECURITY</p><h1>Local AI: how isolated are two agents sharing an inference server?</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Researchers observed signals passing between models served by the same vLLM instance despite the absence of shared files or a direct messaging channel. The finding raises questions about isolation boundaries in multi-agent systems.</p><div class="detail-status"><span>Published</span><strong>2026-11-28 · 3 min</strong></div></div><div class="tags detail-tags"><span>Local AI</span><span>vLLM</span><span>AI security</span><span>Isolation</span><span>AI agents</span><span>Inference</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Research</div><div class="detail-block-main"><h2>An incomplete isolation boundary</h2><div class="research-note-copy"><p>On November 19, 2026, Niranjan Deshpande and David Africa published <a href="https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed" target="_blank" rel="noreferrer noopener">preliminary research on LessWrong</a> about indirect communication between AI agents using a shared inference server. <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/sandboxed-ai-models-secretly-talk-via-gpu-rounding-errors-on-shared-vllm-servers-with-no-network-or-shared-files-colluding-watchdog-let-all-354-attacks-slip-through" target="_blank" rel="noreferrer noopener">Tom's Hardware</a> covered the work on November 26.</p><p>In the experiments, agents had no direct channel for exchanging messages or files. Most tests used Qwen3-8B on an NVIDIA L40S GPU, served by vLLM 0.33.0.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Infrastructure</div><div class="detail-block-main"><h2>Why the inference server matters</h2><div class="research-note-copy"><p>An inference server runs a model and handles incoming requests. To improve GPU utilization, it can process multiple requests together. Even when agents run in separate application environments, some of the computing infrastructure may therefore remain shared.</p><p>The research shows that, in certain configurations, shared computation can produce observable numerical differences. This is a side channel: information passes indirectly through shared resources rather than through an intended communication interface.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Results</div><div class="detail-block-main"><h2>What the experiments demonstrate</h2><div class="research-note-copy"><p>In a controlled test involving recognition of a color chosen by another model, the researchers report 1,221 correct answers out of 1,221. In a separate experiment, a deliberately colluding supervisory model allowed all 354 signaled simulated attack actions to pass.</p><p>These findings do not establish that ordinary enterprise agents spontaneously communicate this way. The researchers deliberately constructed the experiments, in some cases training models to recognize signals. The work does not demonstrate theft of business documents in a production environment.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Architecture</div><div class="detail-block-main"><h2>Separating agents with different responsibilities</h2><div class="research-note-copy"><p>If one agent prepares a change to an ERP system and another reviews it, separating their application permissions matters. It is also important to consider whether they share the inference engine or other underlying resources.</p><p><a href="https://docs.vllm.ai/en/stable/features/batch_invariance/" target="_blank" rel="noreferrer noopener">vLLM's documentation</a> describes batch invariance, a mode designed to make computation independent of how requests are grouped. It is currently described as beta and may carry performance costs. It is not, on its own, a general guarantee of isolation.</p><p>For workloads with different trust levels, consider separate inference instances, reducing shared resources, and application controls independent of the models. The choice depends on risk, hardware costs and performance requirements.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>Local deployment gives organizations control over infrastructure. Isolation between agents still requires explicit assessment of shared resources alongside application permissions.</p></section><section class="research-note-share section-pad" aria-label="Share this Research Note"><div class="section-code">EMPV / SHARE</div><div class="research-note-share-inner"><p>Share this Research Note.</p><div class="research-note-share-actions"><a class="research-note-share-primary" href="https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/?share=20261128a">Share</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Flocal-ai-agent-isolation-inference-server%2F%3Fshare%3D20261128a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Local%20AI%3A%20how%20isolated%20are%20two%20agents%20sharing%20an%20inference%20server%3F%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Flocal-ai-agent-isolation-inference-server%2F%3Fshare%3D20261128a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Local%20AI%3A%20how%20isolated%20are%20two%20agents%20sharing%20an%20inference%20server%3F%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Flocal-ai-agent-isolation-inference-server%2F%3Fshare%3D20261128a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/?share=20261128a">Copy link</a></div></div></section><section class="detail-end section-pad"><a href="/en/research-notes/"><span>Research Notes</span></a></section></main></div></div>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="Amazon Ergo: architettura MoE, benchmark, velocità e costi API, requisiti hardware e localizzazione dei dati." />
+    <title>Amazon Ergo: 1.100 miliardi di parametri e pesi aperti | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-BK6FRDEC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOpVTrj.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/amazon-ergo-open-weight-model/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Amazon Ergo: 1.100 miliardi di parametri e pesi aperti | EMPV" />
+    <meta property="og:description" content="Amazon Ergo: architettura MoE, benchmark, velocità e costi API, requisiti hardware e localizzazione dei dati." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/amazon-ergo-it-20261202a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/amazon-ergo-it-20261202a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/amazon-ergo-it-20261202a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Amazon Ergo: 1.100 miliardi di parametri e pesi aperti" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Amazon Ergo: 1.100 miliardi di parametri e pesi aperti | EMPV" />
+    <meta name="twitter:description" content="Amazon Ergo: architettura MoE, benchmark, velocità e costi API, requisiti hardware e localizzazione dei dati." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/amazon-ergo-it-20261202a.png" />
+    <meta name="twitter:image:alt" content="Amazon Ergo: 1.100 miliardi di parametri e pesi aperti" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/#webpage","url":"https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/","name":"Amazon Ergo: 1.100 miliardi di parametri e pesi aperti | EMPV","description":"Amazon Ergo: architettura MoE, benchmark, velocità e costi API, requisiti hardware e localizzazione dei dati.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/#article","headline":"Amazon Ergo: 1.100 miliardi di parametri e pesi aperti","description":"Amazon presenta un modello open-weight per lo sviluppo software e i flussi agentici, puntando sulla velocità di inferenza e sulla riduzione dei costi.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"it","keywords":["Amazon Ergo","Modelli open-weight","Mixture of Experts","AI locale","AWS Bedrock"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/amazon-ergo-it-20261202a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/amazon-ergo-open-weight-model/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 030</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / AI INFRASTRUCTURE</p><h1>Amazon Ergo: 1.100 miliardi di parametri e pesi aperti</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Amazon presenta un modello open-weight per lo sviluppo software e i flussi agentici, puntando sulla velocità di inferenza e sulla riduzione dei costi.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-12-02 · 4 min</strong></div></div><div class="tags detail-tags"><span>Amazon Ergo</span><span>Modelli open-weight</span><span>Mixture of Experts</span><span>AI locale</span><span>AWS Bedrock</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Il modello</div><div class="detail-block-main"><h2>1.100 miliardi di parametri, 55 attivi per token</h2><div class="research-note-copy"><p>Il 1° dicembre 2026 <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noreferrer noopener">Amazon Frontier Model Research</a> ha presentato Ergo durante AWS re:Invent. Il modello è progettato per lo sviluppo software, il ragionamento e attività agentiche di lunga durata.</p><p>L’architettura Mixture of Experts (MoE) comprende 1.100 miliardi di parametri, dei quali 55 miliardi vengono attivati per ciascun token elaborato. Questo riduce il calcolo necessario rispetto all’attivazione dell’intera rete. La finestra di contesto è di un milione di token; i pesi sono scaricabili per l’esecuzione su infrastrutture indipendenti da AWS.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Le prestazioni</div><div class="detail-block-main"><h2>I risultati nei benchmark di programmazione</h2><div class="research-note-copy"><p>Nel <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noreferrer noopener">confronto pubblicato da Amazon</a>, Ergo raggiunge il 74,2% su DeepSWE, superando Opus 5.5 e GPT-6 Astra in questa specifica valutazione. Kimi K3.1 Pro rimane avanti anche su Terminal-Bench 4.0.</p><p>I risultati dipendono dai compiti e dalle condizioni di valutazione: non dimostrano una superiorità generale del modello rispetto alle alternative proprietarie. EMPV non ha eseguito questi benchmark.</p></div><ul><li>DeepSWE (pass@1): Kimi K3.1 Pro 77,9%; Fable 5.2 75,2%; Amazon Ergo 74,2%.</li><li>Claude Opus 5.5 71,3%; GPT-6 Astra 71,2%; GLM 5.3 69,5%; Mistral Large 4 59,1%.</li></ul></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Velocità e costi</div><div class="detail-block-main"><h2>L’inferenza su Trainium</h2><div class="research-note-copy"><p>Amazon ha progettato Ergo insieme alla propria infrastruttura. Su Trainium3, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" target="_blank" rel="noreferrer noopener">Bedrock</a> dichiara oltre 400 token di output al secondo. La modalità Turbo, su Trainium3SR, raggiunge 2.200 token al secondo secondo Amazon; è in anteprima limitata e il prezzo non è stato annunciato.</p><p>Il profilo globale standard costa 1 dollaro per milione di token in ingresso e 3 dollari per milione in uscita. Per un agente che analizza codice, esegue strumenti e ripete operazioni, velocità e costo dei token incidono sul costo del processo. La latenza degli strumenti e i tentativi falliti vanno misurati separatamente.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / L’esecuzione locale</div><div class="detail-block-main"><h2>Pesi scaricabili, requisiti hardware elevati</h2><div class="research-note-copy"><p>La <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noreferrer noopener">scheda su Hugging Face</a> elenca tre formati. I valori indicano la dimensione del download, non la memoria totale necessaria durante l’esecuzione.</p><p>I 55 miliardi di parametri attivi per token riducono il carico computazionale, ma gli altri esperti devono rimanere accessibili. Anche il formato più compresso richiede un’infrastruttura considerevole, oltre alla memoria per il runtime e il contesto.</p><p>La <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html" target="_blank" rel="noreferrer noopener">licenza Amazon Ergo</a> permette uso commerciale, modifica e distribuzione alle condizioni previste. Per fornitori Model-as-a-Service con ricavi aggregati superiori a 20 milioni di dollari in dodici mesi è richiesto un accordo separato prima di offrire il modello come servizio.</p></div><ul><li>MXFP4: 626 GB</li><li>MXFP8: 1,17 TB</li><li>BF16: 2,22 TB</li></ul></div></article><article class="detail-block research-note-block"><div class="eyebrow">05 / Il controllo dei dati</div><div class="detail-block-main"><h2>Disponibilità globale e localizzazione</h2><div class="research-note-copy"><p>AWS dichiara che Ergo su Bedrock opera senza conservazione di prompt e output e senza accesso degli operatori. La <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" target="_blank" rel="noreferrer noopener">documentazione regionale</a> indica però soltanto profili di inferenza globale e geografico USA al lancio: da Milano è disponibile il profilo globale, non uno esclusivamente europeo.</p><p>L’esecuzione autonoma rimane un’alternativa per le organizzazioni con requisiti specifici di localizzazione dei dati, purché dispongano dell’infrastruttura necessaria.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>Ergo offre pesi scaricabili e costi API contenuti, ma l’esecuzione autonoma richiede risorse considerevoli. La scelta dipende dal processo, dal costo per attività completata e dai requisiti di localizzazione.</p></section><section class="research-note-share section-pad" aria-label="Condividi questa Research Note"><div class="section-code">EMPV / CONDIVIDI</div><div class="research-note-share-inner"><p>Condividi questa Research Note.</p><div class="research-note-share-actions"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/?share=20261202a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Famazon-ergo-modello-open-weight%2F%3Fshare%3D20261202a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Amazon%20Ergo%3A%201.100%20miliardi%20di%20parametri%20e%20pesi%20aperti%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Famazon-ergo-modello-open-weight%2F%3Fshare%3D20261202a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Amazon%20Ergo%3A%201.100%20miliardi%20di%20parametri%20e%20pesi%20aperti%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Famazon-ergo-modello-open-weight%2F%3Fshare%3D20261202a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/?share=20261202a">Copia link</a></div></div></section><section class="detail-end section-pad"><a href="/it/research-notes/"><span>Research Notes</span></a></section></main></div></div>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="Come funziona Tokedex di Artificial Analysis: routing LLM, benchmark, costi, budget e limiti per le aziende." />
+    <title>Tokedex: scegliere i modelli AI e controllare i costi | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-BK6FRDEC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOpVTrj.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Tokedex: scegliere i modelli AI e controllare i costi | EMPV" />
+    <meta property="og:description" content="Come funziona Tokedex di Artificial Analysis: routing LLM, benchmark, costi, budget e limiti per le aziende." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/tokedex-ai-model-routing-it-20261203a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/tokedex-ai-model-routing-it-20261203a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/tokedex-ai-model-routing-it-20261203a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tokedex: come scegliere il modello AI e controllare i costi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Tokedex: scegliere i modelli AI e controllare i costi | EMPV" />
+    <meta name="twitter:description" content="Come funziona Tokedex di Artificial Analysis: routing LLM, benchmark, costi, budget e limiti per le aziende." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/tokedex-ai-model-routing-it-20261203a.png" />
+    <meta name="twitter:image:alt" content="Tokedex: come scegliere il modello AI e controllare i costi" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/#webpage","url":"https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/","name":"Tokedex: scegliere i modelli AI e controllare i costi | EMPV","description":"Come funziona Tokedex di Artificial Analysis: routing LLM, benchmark, costi, budget e limiti per le aziende.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/#article","headline":"Tokedex: come scegliere il modello AI e controllare i costi","description":"Artificial Analysis presenta un gateway open source che usa benchmark e prezzi per selezionare i modelli. La convenienza va misurata sul processo aziendale, non soltanto sui token.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"it","keywords":["Tokedex","Artificial Analysis","Routing LLM","Costi AI"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/tokedex-ai-model-routing-it-20261203a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/tokedex-ai-model-routing-costs/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 032</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / AI INFRASTRUCTURE</p><h1>Tokedex: come scegliere il modello AI e controllare i costi</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Artificial Analysis presenta un gateway open source che usa benchmark e prezzi per selezionare i modelli. La convenienza va misurata sul processo aziendale, non soltanto sui token.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-12-03 · 3 min</strong></div></div><div class="tags detail-tags"><span>Tokedex</span><span>Artificial Analysis</span><span>Routing LLM</span><span>Costi AI</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Gateway</div><div class="detail-block-main"><h2>Un punto di accesso per più modelli</h2><div class="research-note-copy"><p>Il 3 dicembre <a href="https://www.linkedin.com/posts/artificial-analysis_announcing-tokedex-artificial-analysis-activity-7534292561721733121-a2UT" target="_blank" rel="noreferrer noopener">Artificial Analysis</a> ha annunciato Tokedex, un router e gateway per richieste ai modelli linguistici distribuito con licenza MIT. La <a href="https://tokedex.artificialanalysis.ai/" target="_blank" rel="noreferrer noopener">documentazione ufficiale</a> indica la versione 0.1.1; il pacchetto Python 0.1.0 era già <a href="https://pypi.org/project/tokedex/0.1.0/" target="_blank" rel="noreferrer noopener">disponibile dal 24 novembre</a>.</p><p>Il gateway si colloca tra applicazioni e fornitori dei modelli, conserva le credenziali dei provider ed espone chiavi di accesso proprie. Supporta diverse interfacce API, tra cui OpenAI Responses e Anthropic Messages. È possibile eseguirlo sulla propria infrastruttura o usare gli SDK direttamente nel codice.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Routing</div><div class="detail-block-main"><h2>Selezionare per qualità, costo e vincoli</h2><div class="research-note-copy"><p>La <a href="https://tokedex.artificialanalysis.ai/gateway/router" target="_blank" rel="noreferrer noopener">documentazione delle strategie</a> descrive regole basate sull'ordine dei modelli, sul prezzo di listino, sull'Intelligence Index o su condizioni personalizzate. Una strategia predefinita, per esempio, esclude i modelli con un punteggio inferiore a 40 e ordina gli altri per costo medio delle attività del benchmark.</p><p>Il costo usato per questa graduatoria deriva dalle prove di Artificial Analysis, non dall'elaborazione dei documenti di una specifica azienda. In caso di alcuni errori il router può passare al modello successivo; questo non equivale a riconoscere automaticamente una risposta sbagliata.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Costi</div><div class="detail-block-main"><h2>Dal prezzo dei token al costo del lavoro</h2><div class="research-note-copy"><p>Consideriamo un flusso che estrae righe da richieste di preventivo ricevute per email. Un modello economico potrebbe bastare per le email con una struttura regolare, mentre i casi ambigui potrebbero richiedere un modello diverso oppure una verifica umana. Questa è un'ipotesi di progettazione, non un test svolto da EMPV.</p><p>Per confrontare le alternative serve un campione di richieste rappresentative: misurare la correttezza dei campi estratti, i tempi, i tentativi aggiuntivi e le correzioni dell'operatore. Il costo per preventivo correttamente acquisito è più informativo del solo prezzo per milione di token. La distinzione tra prezzo e costo per attività emerge anche nella <a href="https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/" target="_blank" rel="noreferrer noopener">Research Note su Qwen4-Max</a>.</p><p>Tokedex documenta budget per team e <a href="https://tokedex.artificialanalysis.ai/gateway/requests-and-sessions" target="_blank" rel="noreferrer noopener">tracce delle richieste</a> con modello, token, latenza e costo stimato. Questi dati possono contribuire alla misurazione; non sostituiscono il controllo della qualità dell'output.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Dati e limiti</div><div class="detail-block-main"><h2>Gestire il gateway non significa eseguire i modelli in locale</h2><div class="research-note-copy"><p>Il self-hosting permette di controllare l'infrastruttura del gateway. Se una richiesta viene inoltrata a un modello ospitato da un provider esterno, i dati necessari all'inferenza vengono comunque trasmessi a quel provider. Vanno valutati accessi, registrazione del contenuto, conservazione e destinazioni consentite.</p><p>La documentazione dichiara che il progetto non accetta pull request esterne, pur consentendo segnalazioni e richieste tramite issue. Non abbiamo effettuato test indipendenti di affidabilità o risparmio su Tokedex. Prima dell'adozione conviene confrontare le regole del router con un modello fisso su attività aziendali reali.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>Per scegliere un modello AI, misura il costo per attività completata correttamente, con vincoli espliciti su qualità e trattamento dei dati.</p></section><section class="research-note-share section-pad" aria-label="Condividi questa Research Note"><div class="section-code">EMPV / CONDIVIDI</div><div class="research-note-share-inner"><p>Condividi questa Research Note.</p><div class="research-note-share-actions"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/?share=20261203a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Ftokedex-router-modelli-ai-costi%2F%3Fshare%3D20261203a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Tokedex%3A%20come%20scegliere%20il%20modello%20AI%20e%20controllare%20i%20costi%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Ftokedex-router-modelli-ai-costi%2F%3Fshare%3D20261203a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Tokedex%3A%20come%20scegliere%20il%20modello%20AI%20e%20controllare%20i%20costi%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Ftokedex-router-modelli-ai-costi%2F%3Fshare%3D20261203a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/?share=20261203a">Copia link</a></div></div></section><section class="detail-end section-pad"><a href="/it/research-notes/"><span>Research Notes</span></a></section></main></div></div>
+  </body>
+</html>

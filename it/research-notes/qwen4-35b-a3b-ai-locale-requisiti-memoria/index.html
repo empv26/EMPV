@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="Qwen4-35B-A3B di Alibaba: parametri attivi, embedding n-gram, file GGUF, RAM e VRAM per l’inferenza locale e limiti operativi." />
+    <title>Qwen4-35B-A3B: memoria e requisiti per l’AI locale | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-BK6FRDEC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CeOpVTrj.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Qwen4-35B-A3B: memoria e requisiti per l’AI locale | EMPV" />
+    <meta property="og:description" content="Qwen4-35B-A3B di Alibaba: parametri attivi, embedding n-gram, file GGUF, RAM e VRAM per l’inferenza locale e limiti operativi." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/qwen4-35b-a3b-local-ai-it-20261205a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/qwen4-35b-a3b-local-ai-it-20261205a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/qwen4-35b-a3b-local-ai-it-20261205a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Qwen4-35B-A3B: quanta memoria serve per l’AI locale?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Qwen4-35B-A3B: memoria e requisiti per l’AI locale | EMPV" />
+    <meta name="twitter:description" content="Qwen4-35B-A3B di Alibaba: parametri attivi, embedding n-gram, file GGUF, RAM e VRAM per l’inferenza locale e limiti operativi." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/qwen4-35b-a3b-local-ai-it-20261205a.png" />
+    <meta name="twitter:image:alt" content="Qwen4-35B-A3B: quanta memoria serve per l’AI locale?" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/#webpage","url":"https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/","name":"Qwen4-35B-A3B: memoria e requisiti per l’AI locale | EMPV","description":"Qwen4-35B-A3B di Alibaba: parametri attivi, embedding n-gram, file GGUF, RAM e VRAM per l’inferenza locale e limiti operativi.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/#article","headline":"Qwen4-35B-A3B: quanta memoria serve per l’AI locale?","description":"Alibaba apre i pesi di Qwen4. Tre miliardi di parametri attivi non equivalgono a tre miliardi da caricare: le tabelle di embedding cambiano il dimensionamento dell’hardware.","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"it","keywords":["Qwen4","AI locale","Quantizzazione","MoE","llama.cpp"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/qwen4-35b-a3b-local-ai-it-20261205a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 033</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / LOCAL AI</p><h1>Qwen4-35B-A3B: quanta memoria serve per l’AI locale?</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Alibaba apre i pesi di Qwen4. Tre miliardi di parametri attivi non equivalgono a tre miliardi da caricare: le tabelle di embedding cambiano il dimensionamento dell’hardware.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-12-05 · 3 min</strong></div></div><div class="tags detail-tags"><span>Qwen4</span><span>AI locale</span><span>Quantizzazione</span><span>MoE</span><span>llama.cpp</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Modello</div><div class="detail-block-main"><h2>Un Qwen4 scaricabile</h2><div class="research-note-copy"><p>Il 4 dicembre 2026 il <a href="https://github.com/QwenLM/Qwen4" target="_blank" rel="noreferrer noopener">team Qwen di Alibaba</a> ha annunciato la disponibilità di Qwen4-35B-A3B su Hugging Face e ModelScope. I <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noreferrer noopener">pesi del modello</a> sono distribuiti con licenza Apache 2.0. Il modello accetta testo, immagini e video e produce testo; il contesto nativo dichiarato raggiunge 1.048.576 token.</p><p>A differenza di <a href="https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/" target="_blank" rel="noreferrer noopener">Qwen4-Max</a>, questa variante permette di scegliere dove eseguire l’inferenza. Hugging Face documenta il supporto iniziale per llama.cpp, Transformers, vLLM, SGLang e MLX.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Architettura</div><div class="detail-block-main"><h2>35 miliardi non raccontano tutta la storia</h2><div class="research-note-copy"><p>L’architettura Mixture of Experts (MoE) seleziona otto esperti tra 256, oltre a un esperto condiviso. La scheda Qwen indica 35 miliardi di parametri linguistici, circa 3 miliardi attivi, più 20 miliardi per gli embedding n-gram e 2 miliardi per la predizione di più token. Le tabelle n-gram contribuiscono alla rappresentazione di sequenze di parole o frammenti di parola.</p><p>Il <a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noreferrer noopener">resoconto tecnico di Hugging Face</a> descrive circa 56 miliardi di parametri complessivi nella rete principale e nelle tabelle di embedding. L’alternanza di livelli a memoria ricorrente e attenzione sparsa riduce parte del costo dei contesti lunghi. Non elimina però il fabbisogno di memoria per i pesi, le cache e le richieste concorrenti.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Hardware</div><div class="detail-block-main"><h2>Quanto occupa la versione quantizzata?</h2><div class="research-note-copy"><p>Il <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" target="_blank" rel="noreferrer noopener">repository GGUF di ggml-org</a> distribuisce versioni compatibili con llama.cpp e documenta anche l’avvio tramite Ollama. Nella <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main" target="_blank" rel="noreferrer noopener">lista dei file</a> al 5 dicembre la variante Q4_K_M occupa circa 32,9 GB (30,6 GiB), sommando i tre file del modello. Il proiettore visivo e il modulo di predizione multi-token sono distribuiti separatamente. Sono dimensioni dei file, non requisiti minimi certificati di RAM o VRAM.</p><p>Una GPU da 24 GB non può contenere da sola l’intero file Q4_K_M. L’uso combinato di RAM, VRAM e, quando supportato, archiviazione può cambiare il dimensionamento e le prestazioni. La quantizzazione riduce la precisione dei pesi; il risultato dipende dalla variante, dal runtime e dal contesto scelto.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Utilizzo</div><div class="detail-block-main"><h2>Prima il carico di lavoro, poi il server</h2><div class="research-note-copy"><p>Un possibile impiego aziendale è l’estrazione di dati da immagini di documenti, con controllo dei campi prima di trasferirli al gestionale. Occorre misurare accuratezza, latenza e memoria su documenti rappresentativi, anche al crescere delle richieste simultanee. Il contesto massimo dichiarato non garantisce prestazioni adeguate a quella lunghezza su qualsiasi hardware.</p><p>EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su <a href="https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/" target="_blank" rel="noreferrer noopener">come valutare un LLM locale prima della produzione</a>. L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>Per dimensionare Qwen4 in locale, considera tutti i pesi e le tabelle di embedding, il contesto e il carico di lavoro. I parametri attivi da soli non bastano.</p></section><section class="research-note-share section-pad" aria-label="Condividi questa Research Note"><div class="section-code">EMPV / CONDIVIDI</div><div class="research-note-share-inner"><p>Condividi questa Research Note.</p><div class="research-note-share-actions"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/?share=20261205a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fqwen4-35b-a3b-ai-locale-requisiti-memoria%2F%3Fshare%3D20261205a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Qwen4-35B-A3B%3A%20quanta%20memoria%20serve%20per%20l%E2%80%99AI%20locale%3F%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fqwen4-35b-a3b-ai-locale-requisiti-memoria%2F%3Fshare%3D20261205a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Qwen4-35B-A3B%3A%20quanta%20memoria%20serve%20per%20l%E2%80%99AI%20locale%3F%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fqwen4-35b-a3b-ai-locale-requisiti-memoria%2F%3Fshare%3D20261205a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/?share=20261205a">Copia link</a></div></div></section><section class="detail-end section-pad"><a href="/it/research-notes/"><span>Research Notes</span></a></section></main></div></div>
+  </body>
+</html>
