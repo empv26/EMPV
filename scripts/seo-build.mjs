@@ -285,6 +285,31 @@ function cardVisual(noteId, lang = "it") {
       </g>`;
   }
 
+  if (noteId === "qwen4-35b-a3b-local-ai") {
+    // Editorial schematic of separate main weights and embeddings, not to scale.
+    const copy = lang === "it"
+      ? { main: "RETE PRINCIPALE", embed: "TABELLE N-GRAM", active: "ATTIVI / TOKEN", caption: "SCHEMA / NON IN SCALA" }
+      : { main: "MAIN NETWORK", embed: "N-GRAM TABLES", active: "ACTIVE / TOKEN", caption: "SCHEMATIC / NOT TO SCALE" };
+    const tiles = Array.from({length: 32}, (_, i) =>
+      '<rect x="' + ((i % 8) * 29) + '" y="' + (Math.floor(i / 8) * 27) + '" width="20" height="19" rx="3" fill="' + ([2,12,25].includes(i) ? "#ff5a24" : "#dfdcd4") + '"/>'
+    ).join("");
+    return `
+      <g transform="translate(824 148)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="24" font-weight="700" letter-spacing="1.5" fill="#171715">QWEN / 4</text>
+        <path d="M0 22 H286" stroke="#d8d6cf"/>
+        <text x="0" y="55" font-size="13" font-weight="700" letter-spacing="1" fill="#77746e">${xml(copy.main)}</text>
+        <text x="286" y="57" text-anchor="end" font-size="25" font-weight="700" fill="#171715">35B</text>
+        <g transform="translate(0 76)">${tiles}</g>
+        <text x="0" y="202" font-size="14" font-weight="700" fill="#ff5a24">~3B / ${xml(copy.active)}</text>
+        <path d="M0 223 H286" stroke="#d8d6cf"/>
+        <text x="0" y="255" font-size="13" font-weight="700" letter-spacing="1" fill="#77746e">${xml(copy.embed)}</text>
+        <text x="286" y="257" text-anchor="end" font-size="25" font-weight="700" fill="#171715">~20B</text>
+        <rect x="0" y="274" width="286" height="35" rx="5" fill="#e2dfd8"/>
+        <path d="M12 286 H274 M12 297 H274" stroke="#a9a69f" stroke-dasharray="4 5"/>
+        <text x="0" y="341" font-size="11" letter-spacing=".8" fill="#77746e">${xml(copy.caption)}</text>
+      </g>`;
+  }
+
   if (noteId === "qwen4-max-agent-efficiency") {
     // Editorial schematic: selective expert activation, not a literal Qwen4 layer diagram.
     const expertTiles = Array.from({length: 5}, (_, r) =>
@@ -812,7 +837,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "tokedex-ai-model-routing"
+  const lines = note.id === "qwen4-35b-a3b-local-ai"
+    ? (lang === "it"
+      ? ["Qwen4-35B-A3B:", "quanta memoria serve", "per l’AI locale?"]
+      : ["Qwen4-35B-A3B:", "how much memory", "does local AI need?"])
+    : note.id === "tokedex-ai-model-routing"
     ? (lang === "it"
       ? ["Tokedex: come scegliere", "il modello AI e", "controllare i costi"]
       : ["Tokedex: choosing", "AI models and", "controlling costs"])

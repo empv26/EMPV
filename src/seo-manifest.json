@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "qwen4-35b-a3b-local-ai": {
+        "it": {
+          "title": "Qwen4-35B-A3B: memoria e requisiti per l’AI locale | EMPV",
+          "description": "Qwen4-35B-A3B di Alibaba: parametri attivi, embedding n-gram, file GGUF, RAM e VRAM per l’inferenza locale e limiti operativi."
+        },
+        "en": {
+          "title": "Qwen4-35B-A3B: local AI memory requirements | EMPV",
+          "description": "Alibaba Qwen4-35B-A3B: active parameters, n-gram embeddings, GGUF files, RAM and VRAM for local inference and practical limits."
+        }
+      },
       "tokedex-ai-model-routing": {
         "it": {
           "title": "Tokedex: scegliere i modelli AI e controllare i costi | EMPV",
