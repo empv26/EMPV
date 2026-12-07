@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createCatalog } from "./catalog.mjs";
 import { createHttpServer } from "./server.mjs";
-import { Client } from "@modelcontextprotocol/client";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/client/streamableHttp";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 const root=new URL("../dist/",import.meta.url);
 const fixture=async(url)=>{
   const u=new URL(url);assert.equal(u.origin,"https://empv.it");

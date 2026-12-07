@@ -1,6 +1,6 @@
 # EMPV public MCP — candidate, NOT deployed
 
-Standalone Node 24 service, official MCP SDK v2.4.0. Source: https://empv.it/agent/index.json and only its exact canonical public JSON documents. No CRM, credentials, LLM, private files, write operations or external user-provided fetch destinations. Cache catalog for 60 seconds; new published pages become visible on refresh; documents fetched live. Fail closed on bad source. No prompt/body logging.
+Standalone Node 24 service, official MCP SDK v1.29.0 (stateless Streamable HTTP). Source: https://empv.it/agent/index.json and only its exact canonical public JSON documents. No CRM, credentials, LLM, private files, write operations or external user-provided fetch destinations. Cache catalog for 60 seconds; new published pages become visible on refresh; documents fetched live. Fail closed on bad source. No prompt/body logging.
 
 ## Local / CI
 
