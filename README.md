@@ -53,6 +53,10 @@ The production website is built as static prerendered IT/EN pages from `main` an
 
 **Development constraints:** consult [AGENTS.md](AGENTS.md), the editorial guidance in `docs/` and the current code before making changes. The approved homepage Hero, Team photos, Glass Cards, Customize effects and Optical Glass footer must not be redesigned incidentally.
 
+## Agent-ready content (read-only)
+
+The SEO build exports public prerendered main content as Markdown and JSON, without a second database. See /llms.txt and /agent/index.json on the deployed site. The catalog links each page to its canonical URL and representations. Legal/noindex routes and the separately maintained presentation are outside this export. UI controls are not executable in the export. This does not register an MCP server, guarantee crawler discovery or improve rankings automatically. See [docs/AGENT_READY.md](docs/AGENT_READY.md).
+
 ## Contact
 
 For project enquiries, use the contact options on the [official EMPV site](https://empv.it/it/).
