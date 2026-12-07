@@ -2284,6 +2284,7 @@ llmsLines.push(
   "## Discovery",
   "",
   "- [Agent content index](" + siteUrl + "/agent/index.json): Public page catalog with Markdown and JSON representations.",
+  "- [Public MCP server (read-only)](https://mcp.empv.it/mcp): Remote Streamable HTTP MCP endpoint serving only the public EMPV catalog and authorized documents via six read-only tools (`get_company`, `get_services`, `search_projects`, `search_research`, `search_public_content`, `get_document`). Requires manual client configuration; AI assistants do not automatically discover or use it.",
   "- [Sitemap](" + siteUrl + "/sitemap.xml): Indexable localized pages.",
   "- [Robots](" + siteUrl + "/robots.txt): Crawler access rules.",
   ""

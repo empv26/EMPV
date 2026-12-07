@@ -19,6 +19,14 @@ const canonicalUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])
 assert.deepEqual(index.pages.map(p => p.url).sort(), canonicalUrls.sort());
 assert.equal(new Set(index.pages.map(p => p.url)).size, index.pages.length);
 assert.ok((await read("llms.txt")).includes(origin + "/agent/index.json"));
+assert.ok((await read("llms.txt")).includes("https://mcp.empv.it/mcp"));
+for (const lang of ["it", "en"]) {
+  const modeHtml = await read("agent/" + lang + "/index.html");
+  assert.ok(modeHtml.includes("https://mcp.empv.it/mcp"), lang + ": Agent Mode missing MCP endpoint");
+  for (const tool of ["get_company", "get_services", "search_projects", "search_research", "search_public_content", "get_document"]) {
+    assert.ok(modeHtml.includes(tool), lang + ": Agent Mode missing MCP tool " + tool);
+  }
+}
 for (const page of index.pages) {
   assert.ok(["it","en"].includes(page.language));
   assert.ok(page.title && page.description);

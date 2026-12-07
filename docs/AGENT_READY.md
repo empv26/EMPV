@@ -10,7 +10,7 @@ Status: implementation candidate, pending CI and release approval. No visual or 
 - Phase 2 (separate approval): visible Human/Agent interface; phase 3: remote MCP read-only. No claim of automatic discovery by ChatGPT or other agents.
 
 ## Phase 2 — Owner-approved A
-Homepage header Human/Agent switch and separate static IT/EN interfaces at /agent/it/ and /agent/en/. Noindex, same-origin catalog fetch, actual raw documents, category filters, title/description search and copy. No backend or MCP. Browser QA includes both languages and five widths. No changes to Hero, footer or other page headers.
+Homepage header Human/Agent switch and separate static IT/EN interfaces at /agent/it/ and /agent/en/. Noindex, same-origin catalog fetch, actual raw documents, category filters, title/description search and copy. Browser QA includes both languages and five widths. No changes to Hero, footer or other page headers.
 
-## Phase 3 — public read-only MCP candidate
-Standalone service in `mcp/`, using the official SDK and live public export. No new UI until endpoint is verified. See mcp/README.md for deployment gates. SaaS explicitly deferred; no private data or commercial actions.
+## Phase 3 — public read-only MCP (live verified)
+Standalone Node 24 service in `mcp/`, using the official MCP SDK (`1.29.0`) and live public export (`https://empv.it/agent/index.json`). Deployed in isolation on the existing EMPV server behind TLS reverse proxy at `https://mcp.empv.it/mcp` (health check at `https://mcp.empv.it/healthz`), strictly read-only with six tools (`get_company`, `get_services`, `search_projects`, `search_research`, `search_public_content`, `get_document`). Listed in IT/EN Agent Mode and `/llms.txt` after live external verification. Clients must be configured manually; AI assistants do not automatically discover or use this server. See [mcp/README.md](../mcp/README.md). MCP Registry listing, ChatGPT directory submission and SaaS remain deferred to separate phases.

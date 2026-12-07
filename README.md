@@ -55,7 +55,7 @@ The production website is built as static prerendered IT/EN pages from `main` an
 
 ## Agent-ready content (read-only)
 
-The SEO build exports public prerendered main content as Markdown and JSON, without a second database. See /llms.txt and /agent/index.json on the deployed site. The catalog links each page to its canonical URL and representations. Legal/noindex routes and the separately maintained presentation are outside this export. UI controls are not executable in the export. This does not register an MCP server, guarantee crawler discovery or improve rankings automatically. See [docs/AGENT_READY.md](docs/AGENT_READY.md).
+The SEO build exports public prerendered main content as Markdown and JSON, without a second database. See `/llms.txt`, `/agent/index.json`, and the bilingual Agent Mode pages (`/agent/it/`, `/agent/en/`) on the deployed site. The catalog links each page to its canonical URL and representations. Legal/noindex routes and the separately maintained presentation are outside this export. UI controls are not executable in the export. A standalone read-only public MCP server is live at `https://mcp.empv.it/mcp` (Streamable HTTP), reading only the public catalog and authorized documents; clients must be configured manually and AI assistants do not automatically discover or use it. See [docs/AGENT_READY.md](docs/AGENT_READY.md) and [mcp/README.md](mcp/README.md).
 
 ## Contact
 
