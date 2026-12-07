@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import sharp from "sharp";
+import { writeAgentExport } from "./agent-export.mjs";
 
 const manifest = JSON.parse(await readFile(new URL("../src/seo-manifest.json", import.meta.url), "utf8"));
 const template = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
@@ -2138,6 +2139,23 @@ const rootRedirectHtml = [
 await writeFile(new URL("../dist/index.html", import.meta.url), rootRedirectHtml, "utf8");
 
 const indexable = routes.filter(route => route.kind !== "legal");
+
+// Export the same public routes and prerendered main content; no client or UI changes.
+await writeAgentExport({
+  siteUrl,
+  output: new URL("../dist/", import.meta.url),
+  pages: indexable.map(route => {
+    const meta = copyFor(route);
+    const note = route.kind === "note" ? getResearchNoteById(route.noteId) : null;
+    return {
+      path: routePath(route), url: canonical(route), lang: route.lang,
+      type: route.kind === "detail" ? route.detailKind : route.kind,
+      title: meta.title, description: meta.description,
+      updated: note ? note.updated || note.published : null,
+      markup: staticMarkup(route)
+    };
+  })
+});
 const latestResearchNoteDate = researchNotes
   .map(note => note.updated || note.published)
   .filter(Boolean)
@@ -2264,6 +2282,7 @@ llmsLines.push(
   "",
   "## Discovery",
   "",
+  "- [Agent content index](" + siteUrl + "/agent/index.json): Public page catalog with Markdown and JSON representations.",
   "- [Sitemap](" + siteUrl + "/sitemap.xml): Indexable localized pages.",
   "- [Robots](" + siteUrl + "/robots.txt): Crawler access rules.",
   ""

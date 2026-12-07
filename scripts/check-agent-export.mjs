@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { extractPublicPage } from "./agent-export.mjs";
+
+const origin = process.env.SEO_CHECK_ORIGIN || "https://empv.it";
+const read = path => readFile(new URL("../dist/" + path, import.meta.url), "utf8");
+const fixture = extractPublicPage('<header>IGNORE_HEADER</header><main><h1>AI &amp; lavoro</h1><p>Fonte: <a href="/it/fonte/">documento</a>.</p><details><summary>Domanda?</summary><p>Risposta.</p></details><div aria-hidden="true">IGNORE_HIDDEN</div><svg><text>IGNORE_SVG</text></svg><a href="javascript:alert(1)">Unsafe</a></main><footer>IGNORE_FOOTER</footer>', origin + "/it/");
+assert.match(fixture.markdown, /# AI & lavoro/);
+assert.ok(fixture.markdown.includes("[documento](<" + origin + "/it/fonte/>)"));
+assert.match(fixture.markdown, /Risposta\./);
+assert.doesNotMatch(fixture.markdown, /IGNORE_|javascript:/);
+assert.equal(fixture.links.length, 1);
+
+const index = JSON.parse(await read("agent/index.json"));
+assert.equal(index.schemaVersion, 1);
+assert.equal(index.siteUrl, origin);
+const sitemap = await read("sitemap.xml");
+const canonicalUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).filter(url => url !== origin + "/presentazione/");
+assert.deepEqual(index.pages.map(p => p.url).sort(), canonicalUrls.sort());
+assert.equal(new Set(index.pages.map(p => p.url)).size, index.pages.length);
+assert.ok((await read("llms.txt")).includes(origin + "/agent/index.json"));
+for (const page of index.pages) {
+  assert.ok(["it","en"].includes(page.language));
+  assert.ok(page.title && page.description);
+  assert.ok(!page.url.includes("/privacy/") && !page.url.includes("/cookie-storage/") && !page.url.includes("/legal-notice/"));
+  const md = await read(page.markdownUrl.slice(origin.length + 1));
+  const json = JSON.parse(await read(page.jsonUrl.slice(origin.length + 1)));
+  assert.equal(json.url, page.url);
+  assert.equal(json.language, page.language);
+  assert.equal(json.type, page.type);
+  assert.ok(md.startsWith("Canonical: " + page.url + "\n"));
+  assert.ok(md.includes(json.markdown));
+  const html = await read(new URL(page.url).pathname.slice(1) + "index.html");
+  assert.ok(html.includes('rel="canonical" href="' + page.url + '"'));
+  assert.equal(json.markdown, extractPublicPage(html, page.url).markdown);
+  assert.ok(json.links.every(link => /^(https?:|mailto:|tel:)/.test(link.url)));
+}
+for (const lang of ["it","en"]) {
+  const entries = index.pages.filter(p => p.language === lang);
+  for (const type of ["home","project","lab","servicesPage","note","aiConsultingPage","aiActPage","commercial"]) {
+    assert.ok(entries.some(p => p.type === type), lang + ": missing " + type);
+  }
+  const notes = entries.filter(p => p.type === "note");
+  assert.ok(notes.every(p => p.updated), lang + ": missing note date");
+  assert.ok((await Promise.all(notes.map(async p => JSON.parse(await read(p.jsonUrl.slice(origin.length + 1)))))).some(p => p.links.some(l => /^https?:/.test(l.url) && !l.url.startsWith(origin))), lang + ": external source links missing");
+}
+console.log("Agent-ready export checks PASS: public route coverage, content parity, links and bilingual metadata.");

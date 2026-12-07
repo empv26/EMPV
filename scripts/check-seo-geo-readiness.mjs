@@ -84,3 +84,6 @@ for (const [lang, html] of [["it", itServices], ["en", enServices]]) {
 }
 
 console.log("SEO/GEO crawl-readiness checks PASS: discoverable localized pages, crawler robots groups, canonical/hreflang, HTML text, sitemap and Organization context.");
+
+// Verify the new static agent export in existing production-like gates.
+await import("./check-agent-export.mjs");
