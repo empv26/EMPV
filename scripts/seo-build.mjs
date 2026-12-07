@@ -87,6 +87,26 @@ function cardVisual(noteId, lang = "it") {
   const faint = "#d8d6cf";
 
 
+  if (noteId === "digital-field-service-reports") {
+    const copy = lang === "it"
+      ? { report: "INTERVENTO", fields: ["Ore", "Materiali", "Foto", "Note"], erp: "GESTIONALE", site: "CANTIERE" }
+      : { report: "FIELD REPORT", fields: ["Hours", "Materials", "Photos", "Notes"], erp: "ERP", site: "JOB SITE" };
+    return `
+      <g transform="translate(790 150)" font-family="Arial, Helvetica, sans-serif">
+        <rect x="0" y="0" width="154" height="256" rx="22" fill="#f9f8f3" stroke="#33332e" stroke-width="3"/>
+        <rect x="42" y="16" width="70" height="8" rx="4" fill="#33332e"/>
+        <text x="18" y="60" font-size="14" font-weight="700" fill="#33332e">${xml(copy.report)}</text>
+        ${copy.fields.map((field,i) => `<rect x="22" y="${78+i*34}" width="12" height="12" fill="none" stroke="#ff5a24" stroke-width="2"/><path d="M24 ${84+i*34} l4 4 l8 -10" fill="none" stroke="#ff5a24" stroke-width="2"/><text x="46" y="${90+i*34}" font-size="16" fill="#33332e">${xml(field)}</text>`).join("")}
+        <path d="M77 256 V286 H248 V190" stroke="#ff5a24" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+        <path d="M240 198 L248 186 L256 198" fill="none" stroke="#ff5a24" stroke-width="3"/>
+        <rect x="181" y="56" width="134" height="124" rx="8" fill="none" stroke="#33332e" stroke-width="2.6"/>
+        <path d="M181 80 H315 M207 104 H289 M207 122 H289 M207 140 H261" stroke="#88867d" stroke-width="2"/>
+        <circle cx="193" cy="68" r="3" fill="#ff5a24"/>
+        <text x="248" y="40" text-anchor="middle" fill="#6c6960" font-size="17">${xml(copy.erp)}</text>
+        <text x="77" y="316" text-anchor="middle" fill="#6c6960" font-size="17">${xml(copy.site)}</text>
+      </g>`;
+  }
+
   if (noteId === "tokedex-ai-model-routing") {
     const copy = lang === "it"
       ? { request: "RICHIESTA", rule: "REGOLA / QUALITÀ + COSTO", eligible: "MODELLI AMMESSI", selected: "SELEZIONATO", trace: "TRACCIA / COSTO STIMATO" }
@@ -860,7 +880,9 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "minicpm5-on-device-agents"
+  const lines = note.id === "digital-field-service-reports"
+    ? (lang === "it" ? ["Rapportini", "di cantiere", "digitali"] : ["Digital field", "service reports"])
+    : note.id === "minicpm5-on-device-agents"
     ? (lang === "it" ? ["MiniCPM5: agenti AI", "locali su smartphone", "e PC"] : ["MiniCPM5: local AI", "agents on phones", "and PCs"])
     : note.id === "qwen4-35b-a3b-local-ai"
     ? (lang === "it"

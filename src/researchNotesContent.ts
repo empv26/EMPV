@@ -26,6 +26,192 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "digital-field-service-reports",
+    "index": "035",
+    "slugs": {
+      "it": "rapportini-cantiere-digitali",
+      "en": "digital-field-service-reports"
+    },
+    "title": {
+      "it": "Rapportini di cantiere digitali: come collegare tecnici, ufficio e gestionale",
+      "en": "Digital field service reports: connecting technicians, office and ERP"
+    },
+    "dek": {
+      "it": "Dalla raccolta delle ore lavorate alla registrazione dei materiali, delle fotografie e dei rilievi. Come digitalizzare gli interventi tecnici senza duplicare il lavoro amministrativo.",
+      "en": "From recording hours to documenting materials, photographs and site measurements. How to digitize field service work without duplicating administrative tasks."
+    },
+    "category": {
+      "it": "FIELD NOTE / BUSINESS OPERATIONS",
+      "en": "FIELD NOTE / BUSINESS OPERATIONS"
+    },
+    "tags": {
+      "it": [
+        "Rapportini digitali",
+        "Gestione cantieri",
+        "Interventi tecnici",
+        "Gestionale",
+        "Automazione"
+      ],
+      "en": [
+        "Digital field reports",
+        "Construction management",
+        "Field service",
+        "ERP",
+        "Automation"
+      ]
+    },
+    "published": "2026-12-07",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261207a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Dal cantiere all'ufficio",
+          "title": "Dal cantiere all'ufficio",
+          "paragraphs": [
+            "Un tecnico termina un intervento, annota le ore lavorate, fotografa il lavoro svolto e comunica all'ufficio i materiali utilizzati. Le informazioni possono arrivare attraverso un foglio cartaceo, un file Excel, una telefonata o un messaggio WhatsApp.",
+            "Qualcuno in ufficio deve poi raccoglierle, associarle alla commessa corretta e inserirle nel gestionale.",
+            "Il problema emerge quando le informazioni arrivano incomplete, in ritardo o attraverso canali differenti. Ricostruire un intervento diventa un'attività amministrativa aggiuntiva, soprattutto quando più tecnici lavorano contemporaneamente presso clienti diversi."
+          ]
+        },
+        {
+          "label": "02 / Rapportino",
+          "title": "Cosa deve contenere un rapportino digitale",
+          "paragraphs": [
+            "Un'applicazione per la gestione degli interventi tecnici può consentire al dipendente di registrare direttamente dallo smartphone:",
+            "Le informazioni vengono associate all'intervento fin dalla loro acquisizione, evitando di doverle ricostruire successivamente. Sistemi gestionali come [ERPNext](https://docs.frappe.io/erpnext/maintenance-visit) prevedono già registrazioni strutturate delle visite di manutenzione, con riferimenti al cliente, al prodotto, al lavoro svolto e allo stato di completamento."
+          ],
+          "bullets": [
+            "Cliente e commessa di riferimento.",
+            "Ore lavorate e trasferte.",
+            "Materiali e relative quantità.",
+            "Descrizione dell'intervento.",
+            "Fotografie e rilievi.",
+            "Eventuali attività ancora da completare.",
+            "Conferma del cliente, quando necessaria."
+          ]
+        },
+        {
+          "label": "03 / Integrazione",
+          "title": "Integrare il gestionale esistente",
+          "paragraphs": [
+            "Digitalizzare i rapportini non richiede necessariamente la sostituzione del software aziendale.",
+            "Un'applicazione dedicata può collegarsi al gestionale attraverso API oppure, quando queste non sono disponibili, mediante procedure di importazione ed esportazione dei dati.",
+            "L'ufficio può assegnare gli interventi, mentre il tecnico riceve sul proprio dispositivo le informazioni necessarie per svolgere il lavoro. Al termine, i dati raccolti possono alimentare la contabilità della commessa, il magazzino e la preparazione della fattura, dopo le opportune verifiche.",
+            "La fattibilità dell'integrazione dipende dalle funzionalità offerte dal gestionale già utilizzato dall'impresa."
+          ]
+        },
+        {
+          "label": "04 / Offline",
+          "title": "Lavorare anche senza connessione",
+          "paragraphs": [
+            "Cantieri, locali tecnici e stabilimenti industriali non garantiscono sempre una connessione stabile.",
+            "Un sistema progettato per queste condizioni deve poter conservare temporaneamente i dati sul dispositivo e sincronizzarli quando torna disponibile la rete.",
+            "La [documentazione di Microsoft Dynamics 365 Field Service](https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/work-offline) descrive questo approccio, che richiede una configurazione specifica dei dati disponibili offline.",
+            "La sincronizzazione deve inoltre gestire eventuali duplicazioni, modifiche contemporanee e invii non riusciti. Microsoft documenta [situazioni in cui possono essere generate registrazioni duplicate](https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/field-service/mobile-app/duplicate-inspection-responses)."
+          ]
+        },
+        {
+          "label": "05 / AI",
+          "title": "Dove può intervenire l'intelligenza artificiale",
+          "paragraphs": [
+            "In alcuni contesti, l'intelligenza artificiale può semplificare ulteriormente la raccolta delle informazioni.",
+            "Il tecnico potrebbe descrivere vocalmente il lavoro svolto, lasciando al sistema il compito di trascrivere il messaggio e proporre la compilazione dei campi del rapportino.",
+            "Il riconoscimento di fotografie e documenti potrebbe supportare l'identificazione di codici prodotto, etichette o informazioni tecniche.",
+            "Quantità, ore, materiali e altri dati che incidono sui costi della commessa devono comunque essere confermati prima della registrazione definitiva.",
+            "Per molte imprese, un modulo digitale ben progettato rappresenta già una soluzione sufficiente."
+          ]
+        },
+        {
+          "label": "06 / Tempo",
+          "title": "Quanto lavoro amministrativo si può recuperare?",
+          "paragraphs": [
+            "Consideriamo un esempio ipotetico: un'azienda con cinque tecnici, tre rapportini giornalieri per ciascuno e dieci minuti di lavoro amministrativo per ogni rapportino.",
+            "Su venti giornate lavorative, l'attività di trascrizione richiede complessivamente 50 ore al mese.",
+            "Il tempo effettivamente recuperabile dipende dalla qualità dell'integrazione, dalle verifiche necessarie e dalle abitudini operative del personale.",
+            "Prima di introdurre un nuovo software, conviene quindi misurare quanto tempo viene impiegato oggi per raccogliere, correggere e trasferire queste informazioni."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Field to office",
+          "title": "From the job site to the office",
+          "paragraphs": [
+            "A technician finishes a job, records the hours worked, takes photographs and tells the office which materials were used. The information may arrive on paper, in an Excel file, over the phone or in a WhatsApp message.",
+            "Someone in the office then has to collect it, match it to the correct job and enter it into the company's management software.",
+            "Problems arise when information is incomplete, late or scattered across channels. Reconstructing a service visit becomes another administrative task, particularly when several technicians work at different customer sites at the same time."
+          ]
+        },
+        {
+          "label": "02 / Report",
+          "title": "What a digital field report should contain",
+          "paragraphs": [
+            "A field service application can let employees record information directly on their phones:",
+            "Information is associated with the job as it is captured, rather than reconstructed later. ERP systems such as [ERPNext](https://docs.frappe.io/erpnext/maintenance-visit) already provide structured maintenance visit records, including the customer, product, work performed and completion status."
+          ],
+          "bullets": [
+            "Customer and job reference.",
+            "Working hours and travel.",
+            "Materials and quantities.",
+            "Description of the work performed.",
+            "Photographs and site measurements.",
+            "Outstanding tasks.",
+            "Customer confirmation, where required."
+          ]
+        },
+        {
+          "label": "03 / Integration",
+          "title": "Integrating the existing ERP",
+          "paragraphs": [
+            "Digitizing field reports does not necessarily require replacing the company's existing software.",
+            "A dedicated application can connect to the ERP through application programming interfaces (APIs), or through data import and export procedures where APIs are unavailable.",
+            "The office can assign jobs, while technicians receive the information they need on their devices. Once the job is completed, the collected data can feed job costing, inventory and invoice preparation after the appropriate checks.",
+            "Whether integration is feasible depends on the capabilities of the company's existing software."
+          ]
+        },
+        {
+          "label": "04 / Offline",
+          "title": "Working without an internet connection",
+          "paragraphs": [
+            "Construction sites, plant rooms and industrial facilities do not always have reliable connectivity.",
+            "A system designed for these conditions must be able to store data temporarily on the device and synchronize it when connectivity returns.",
+            "The [Microsoft Dynamics 365 Field Service documentation](https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/work-offline) describes this approach, which requires specific configuration of the data available offline.",
+            "Synchronization must also handle duplicates, concurrent edits and failed submissions. Microsoft documents [scenarios that can create duplicate records](https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/field-service/mobile-app/duplicate-inspection-responses)."
+          ]
+        },
+        {
+          "label": "05 / AI",
+          "title": "Where artificial intelligence can help",
+          "paragraphs": [
+            "In some circumstances, AI can make data collection easier.",
+            "A technician could describe the completed work in a voice message, leaving the system to transcribe it and suggest values for the report fields.",
+            "Image and document recognition could help identify product codes, labels or technical information.",
+            "Quantities, hours, materials and other data affecting job costs must still be confirmed before final recording.",
+            "For many businesses, a well-designed digital form is already sufficient."
+          ]
+        },
+        {
+          "label": "06 / Time",
+          "title": "How much administrative work could be recovered?",
+          "paragraphs": [
+            "Consider a hypothetical business with five technicians, three reports per technician per day and ten minutes of administrative work per report.",
+            "Over twenty working days, transcription takes a total of 50 hours per month.",
+            "The time that can actually be recovered depends on integration quality, the checks required and staff working practices.",
+            "Before introducing new software, it is worth measuring how much time is currently spent collecting, correcting and transferring this information."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "È da questo processo che dovrebbe partire la progettazione del sistema.",
+      "en": "This process is where system design should begin."
+    }
+  },
+  {
     "id": "minicpm5-on-device-agents",
     "index": "034",
     "slugs": {

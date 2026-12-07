@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "digital-field-service-reports": {
+        "it": {
+          "title": "Rapportini di cantiere digitali: tecnici e gestionale | EMPV",
+          "description": "Come digitalizzare rapportini di lavoro, rilievi e interventi tecnici, anche offline, e integrare i dati con il gestionale aziendale."
+        },
+        "en": {
+          "title": "Digital field service reports: technicians and ERP | EMPV",
+          "description": "How to digitize field service reports, site measurements and technical jobs, work offline and connect the data to an existing ERP."
+        }
+      },
       "minicpm5-on-device-agents": {
         "it": {
           "title": "MiniCPM5: agenti AI locali su smartphone e PC | EMPV",
