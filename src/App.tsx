@@ -467,6 +467,10 @@ function PortfolioApp({
         </nav>
 
         <div className="topbar-actions">
+          <nav className="empv-mode-switch" aria-label={lang === "it" ? "Modalità sito" : "Site mode"}>
+            <a href={siteHref({kind:"home",lang})} aria-current="page">Human</a>
+            <a href={siteAssetHref("agent/" + lang + "/")}>Agent</a>
+          </nav>
           <button className="lang-switch desktop-lang" type="button" onClick={toggleLang}>
             <Languages size={15} strokeWidth={1.6} />
             {c.language}

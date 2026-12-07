@@ -601,6 +601,39 @@ try {
 
   }
 
+
+  // Owner-approved Agent Mode A, with real generated documents and mobile access.
+  for (const lang of ["it","en"]) {
+    for (const width of [320,390,768,1440,1920]) {
+      const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      try {
+        const errors=[];page.on("pageerror",e=>errors.push(e.message));
+        await page.goto(base+"/"+lang+"/",{waitUntil:"domcontentloaded"});
+        const selector=page.locator(".topbar-home .empv-mode-switch a").last();
+        await selector.waitFor({state:"visible"});
+        assert.equal(await selector.getAttribute("href"),"/agent/"+lang+"/");
+        assert.ok(await selector.evaluate(el=>{const b=el.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth;}));
+        await page.goto(base+"/agent/"+lang+"/",{waitUntil:"domcontentloaded"});
+        await page.locator("#copy:enabled").waitFor();
+        assert.match(await page.locator("#code").innerText(),/Canonical:/);
+        await page.locator('[data-filter="notes"]').click();
+        await page.locator("#copy:enabled").waitFor();
+        assert.ok(await page.locator("#items .item").count()>0);
+        await page.locator('[data-format="json"]').click();
+        await page.locator("#copy:enabled").waitFor();
+        const doc=JSON.parse(await page.locator("#code").innerText());
+        assert.equal(doc.language,lang);
+        assert.equal(doc.type,"note");
+        await page.locator("#search").fill("zzzz-no-match-98765");
+        assert.equal(await page.locator("#items .item").count(),0);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+        assert.deepEqual(errors,[]);
+        await page.screenshot({path:join(folder,lang+"-"+width+"-agent-mode.png"),fullPage:true});
+      }finally{await page.close();}
+    }
+  }
+  console.log("PASS Agent Mode IT/EN responsive and real catalog checks");
+
   console.log("PASS services browser QA: " + checks + " viewport/language and mobile checks, screenshots in " + folder);
 } finally {
   await browser.close();
