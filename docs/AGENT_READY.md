@@ -11,3 +11,6 @@ Status: implementation candidate, pending CI and release approval. No visual or 
 
 ## Phase 2 — Owner-approved A
 Homepage header Human/Agent switch and separate static IT/EN interfaces at /agent/it/ and /agent/en/. Noindex, same-origin catalog fetch, actual raw documents, category filters, title/description search and copy. No backend or MCP. Browser QA includes both languages and five widths. No changes to Hero, footer or other page headers.
+
+## Phase 3 — public read-only MCP candidate
+Standalone service in `mcp/`, using the official SDK and live public export. No new UI until endpoint is verified. See mcp/README.md for deployment gates. SaaS explicitly deferred; no private data or commercial actions.

@@ -39,6 +39,18 @@ jobs:
         run: node scripts/check-presentation-static.mjs
       - name: Verify search and AI crawler readiness
         run: node scripts/check-seo-geo-readiness.mjs
+      - name: Setup Node 24 for MCP QA
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify public MCP with real generated documents
+        run: |
+          npm install --prefix mcp --no-audit --no-fund
+          npm test --prefix mcp
+      - name: Restore Node 22 for existing browser QA
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Install temporary browser QA dependencies
         run: |
           npm install --no-save --no-package-lock playwright
