@@ -45,7 +45,7 @@ jobs:
           node-version: "24"
       - name: Verify public MCP with real generated documents
         run: |
-          npm install --prefix mcp --no-audit --no-fund
+          npm ci --prefix mcp --no-audit --no-fund
           npm test --prefix mcp
       - name: Restore Node 22 for existing browser QA
         uses: actions/setup-node@v4
