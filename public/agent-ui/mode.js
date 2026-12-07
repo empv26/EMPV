@@ -14,5 +14,6 @@
   $("search").addEventListener("input",change);$("more").onclick=()=>{limit+=20;render();};
   for(const b of document.querySelectorAll("[data-format]"))b.onclick=()=>{format=b.dataset.format;for(const x of document.querySelectorAll("[data-format]"))x.setAttribute("aria-pressed",String(x===b));load();};
   $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(loaded);$("feedback").textContent=t("Copiato","Copied");}catch{$("feedback").textContent=t("Copia non disponibile: seleziona il testo.","Clipboard unavailable: select the text.");}};
+  if($("copyMcp")&&$("mcpEndpoint"))$("copyMcp").onclick=async()=>{try{await navigator.clipboard.writeText($("mcpEndpoint").textContent.trim());$("mcpFeedback").textContent=t("URL MCP copiato","MCP URL copied");}catch{$("mcpFeedback").textContent=t("Copia non disponibile: seleziona l'URL.","Clipboard unavailable: select the URL.");}};
   (async()=>{try{const index=await (await get(document.body.dataset.catalog)).json();if(index.schemaVersion!==1||!Array.isArray(index.pages))throw Error("Invalid catalog");pages=index.pages.filter(p=>p.language===lang);selected=pages[0]||null;render();load();}catch{$("status").textContent=t("Catalogo non disponibile. Usa i collegamenti ai file qui sopra.","Catalog unavailable. Use the raw file links above.");}})();
 })();
