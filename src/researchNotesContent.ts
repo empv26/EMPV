@@ -26,6 +26,128 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "minicpm5-on-device-agents",
+    "index": "034",
+    "slugs": {
+      "it": "minicpm5-agenti-ai-locali-smartphone-pc",
+      "en": "minicpm5-on-device-ai-agents-phone-pc"
+    },
+    "title": {
+      "it": "MiniCPM5: agenti AI locali su smartphone e PC",
+      "en": "MiniCPM5: local AI agents on phones and PCs"
+    },
+    "dek": {
+      "it": "OpenBMB pubblica un modello da 15 miliardi di parametri con 2,5 miliardi attivi. L'inferenza su iPhone usa la memoria flash per ridurre la RAM occupata; integrare strumenti aziendali richiede un livello applicativo separato.",
+      "en": "OpenBMB releases a 15-billion-parameter model with 2.5 billion active parameters. iPhone inference uses flash storage to reduce RAM pressure; connecting business tools still requires a separate application layer."
+    },
+    "category": {
+      "it": "TECH NOTE / LOCAL AI",
+      "en": "TECH NOTE / LOCAL AI"
+    },
+    "tags": {
+      "it": [
+        "MiniCPM5",
+        "OpenBMB",
+        "AI locale",
+        "Agenti AI",
+        "iPhone",
+        "MoE"
+      ],
+      "en": [
+        "MiniCPM5",
+        "OpenBMB",
+        "Local AI",
+        "AI agents",
+        "iPhone",
+        "MoE"
+      ]
+    },
+    "published": "2026-12-07",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261207a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Modello",
+          "title": "Un modello progettato per gli agenti sul dispositivo",
+          "paragraphs": [
+            "Il 3 dicembre 2026 [OpenBMB](https://github.com/OpenBMB/MiniCPM/) ha pubblicato MiniCPM5-15B-A2.5B, un modello linguistico a pesi aperti con licenza Apache 2.0. Il nome distingue i 15 miliardi di parametri complessivi dai circa 2,5 miliardi utilizzati per elaborare ciascun token. Questa variante lavora su testo e supporta un contesto dichiarato di 524.288 token.",
+            "Nei livelli Mixture of Experts (MoE), una rete di instradamento seleziona 16 esperti tra 160, affiancati da un esperto condiviso. La selezione riduce il calcolo necessario a ogni passaggio. Per eseguire il modello occorre comunque rendere accessibili tutti i pesi, in memoria oppure attraverso il caricamento da disco."
+          ]
+        },
+        {
+          "label": "02 / Smartphone",
+          "title": "Come funziona l'inferenza su iPhone",
+          "paragraphs": [
+            "La [guida iOS di OpenBMB](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md) descrive due modalità che utilizzano lo stesso file quantizzato da circa 6,8 GB. La modalità Memory saver recupera dalla memoria flash gli esperti necessari e anticipa parte dei caricamenti. La modalità Fastest mappa il file e sfrutta la cache di sistema.",
+            "Su iPhone 18 Pro Max con 12 GB di RAM, OpenBMB riporta circa 30 token al secondo in modalità Memory saver e 52 in modalità Fastest, con richieste brevi. Il primo test registra un picco di memoria dell'app di 3,1 GB; nel secondo, oltre alla memoria contabilizzata per l'app, bisogna considerare il file da 6,8 GB mappato in memoria. Questi numeri non descrivono il consumo complessivo del telefono.",
+            "L'app è distribuita tramite TestFlight. La documentazione indica almeno 8 GB di RAM per Memory saver, 12 GB consigliati per Fastest e 10 GB di spazio libero. Su iPhone 17 da 8 GB il produttore riporta circa 10 token al secondo. Il contesto dell'app è limitato a circa 8.000 token, molto meno del massimo dichiarato per il modello."
+          ]
+        },
+        {
+          "label": "03 / PC",
+          "title": "Requisiti e compatibilità dei runtime",
+          "paragraphs": [
+            "La [guida llama.cpp](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md) indica file GGUF da 27,97 GiB in BF16, 14,87 GiB in Q8_0 e 8,49 GiB in Q4_K_M. Il formato a precisione ridotta permette di ridurre il fabbisogno hardware, ma cache e buffer di calcolo richiedono memoria aggiuntiva. Per il Q4_K_M la [guida Ollama](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/ollama.md) propone un computer da 16 GB con contesto iniziale di 8.192 token.",
+            "Il supporto dell'architettura è arrivato in llama.cpp il 29 novembre. OpenBMB segnala che le versioni di Ollama fino alla 0.40.19 non incorporano ancora il motore necessario: scaricare il file non garantisce quindi che il programma installato possa caricarlo. Sono disponibili anche formati MLX e GPTQ."
+          ]
+        },
+        {
+          "label": "04 / Operazioni",
+          "title": "Dalla conversazione all'attività aziendale",
+          "paragraphs": [
+            "Il [repository del modello](https://github.com/OpenBMB/MiniCPM/#tool-usage--agentic-integration) documenta integrazioni con strumenti di coding e orchestrazione. Il modello può proporre chiamate a funzioni; è l'applicazione che deve eseguirle, controllare le autorizzazioni e restituire i risultati. La demo mobile non dimostra che tutte queste integrazioni funzionino direttamente su iOS.",
+            "Un possibile utilizzo è preparare un riepilogo di intervento a partire dagli appunti testuali di un tecnico, anche senza connettività. Il salvataggio nel gestionale quando torna la rete richiederebbe un connettore dedicato, validazione dei campi e regole per evitare duplicazioni. È un esempio di architettura, non una funzionalità già collaudata da EMPV.",
+            "L'inferenza locale può evitare l'invio del testo a un servizio di modelli remoto. Eventuali strumenti web, sincronizzazioni, telemetria e API aziendali vanno però valutati separatamente. Prima di adottare MiniCPM5 occorre misurare qualità in italiano, correttezza delle chiamate, latenza completa, autonomia e temperatura del dispositivo, seguendo i criteri della nota [sulla valutazione degli LLM locali](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). EMPV non ha ancora effettuato questi test."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Model",
+          "title": "A model designed for on-device agents",
+          "paragraphs": [
+            "On December 3, 2026, [OpenBMB](https://github.com/OpenBMB/MiniCPM/) released MiniCPM5-15B-A2.5B, an open-weight language model under Apache 2.0. Its name distinguishes 15 billion total parameters from roughly 2.5 billion used to process each token. This text-only variant has a reported context capacity of 524,288 tokens.",
+            "In its mixture-of-experts (MoE) layers, routing selects 16 out of 160 experts alongside a shared expert. This reduces computation at each step, but all weights still need to be accessible, whether held in memory or loaded from storage."
+          ]
+        },
+        {
+          "label": "02 / Mobile",
+          "title": "How inference works on an iPhone",
+          "paragraphs": [
+            "The [OpenBMB iOS guide](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md) describes two modes using the same roughly 6.8 GB quantized file. Memory saver retrieves the required experts from flash storage, with predictive loading to reduce delays. Fastest maps the model file and relies on the system cache.",
+            "On an iPhone 18 Pro Max with 12 GB of RAM, OpenBMB reports about 30 tokens per second in Memory saver and 52 in Fastest with short requests. The first test reports a 3.1 GB peak app footprint; the second also involves a 6.8 GB memory-mapped file beyond the app's reported footprint. Neither figure describes total device memory consumption.",
+            "The app is distributed through TestFlight. The guide specifies at least 8 GB of RAM for Memory saver, recommends 12 GB for Fastest and requires 10 GB of free storage. On an 8 GB iPhone 17, the developer reports roughly 10 tokens per second. The app's conversation context is around 8,000 tokens, well below the model's stated maximum."
+          ]
+        },
+        {
+          "label": "03 / PC",
+          "title": "Hardware requirements and runtime compatibility",
+          "paragraphs": [
+            "The [llama.cpp guide](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md) lists GGUF file sizes of 27.97 GiB for BF16, 14.87 GiB for Q8_0 and 8.49 GiB for Q4_K_M. Lower weight precision reduces hardware requirements, but caches and compute buffers need additional memory. The [Ollama guide](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/ollama.md) suggests a 16 GB machine with an initial 8,192-token context for Q4_K_M.",
+            "The architecture landed in llama.cpp on November 29. OpenBMB notes that Ollama releases through 0.40.19 lack the required engine support: downloading the file does not guarantee that an installed runtime can load it. MLX and GPTQ formats are also available."
+          ]
+        },
+        {
+          "label": "04 / Workflows",
+          "title": "From conversation to business tasks",
+          "paragraphs": [
+            "The [model repository](https://github.com/OpenBMB/MiniCPM/#tool-usage--agentic-integration) documents integrations with coding and orchestration tools. The model can request function calls; the surrounding application must execute them, enforce permissions and return results. The mobile demonstration does not establish that every integration works directly on iOS.",
+            "One potential use is drafting a field-service report from a technician's text notes, even without connectivity. Writing the report to an ERP when the connection returns would require a dedicated connector, field validation and duplicate prevention. This is an architectural example, not a feature EMPV has tested.",
+            "Local inference can keep text away from a remote model service. Web tools, synchronization, telemetry and business APIs still require separate assessment. Before adopting MiniCPM5, measure Italian-language quality, tool-call accuracy, end-to-end latency, battery life and device temperature, following our [local LLM evaluation criteria](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). EMPV has not yet performed these tests."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "MiniCPM5 rende plausibile l'inferenza agentica sul dispositivo; per trasformarla in automazione aziendale servono strumenti autorizzati, integrazioni e verifiche sul carico di lavoro.",
+      "en": "MiniCPM5 makes on-device agent inference plausible; business automation still requires authorized tools, integrations and workload testing."
+    }
+  },
+  {
     "id": "qwen4-35b-a3b-local-ai",
     "index": "033",
     "slugs": {

@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "minicpm5-on-device-agents": {
+        "it": {
+          "title": "MiniCPM5: agenti AI locali su smartphone e PC | EMPV",
+          "description": "MiniCPM5-15B-A2.5B: inferenza su iPhone e PC, RAM, quantizzazione, velocità dichiarata e integrazioni degli agenti AI locali."
+        },
+        "en": {
+          "title": "MiniCPM5: local AI agents on phones and PCs | EMPV",
+          "description": "MiniCPM5-15B-A2.5B: iPhone and PC inference, RAM, quantization, reported speed and on-device AI agent integration."
+        }
+      },
       "qwen4-35b-a3b-local-ai": {
         "it": {
           "title": "Qwen4-35B-A3B: memoria e requisiti per l’AI locale | EMPV",

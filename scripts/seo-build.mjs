@@ -285,6 +285,28 @@ function cardVisual(noteId, lang = "it") {
       </g>`;
   }
 
+  if (noteId === "minicpm5-on-device-agents") {
+    const labels = lang === "it"
+      ? { local: "INFERENZA LOCALE", flash: "FLASH / ESPERTI", ram: "PICCO APP / MEMORY SAVER", footer: "SCHEMA / NON IN SCALA" }
+      : { local: "ON-DEVICE INFERENCE", flash: "FLASH / EXPERTS", ram: "APP PEAK / MEMORY SAVER", footer: "SCHEMATIC / NOT TO SCALE" };
+    return `
+      <g transform="translate(826 141)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="21" font-weight="700" fill="#171715">MiniCPM5</text>
+        <text x="0" y="24" font-size="12" font-weight="700" letter-spacing="1" fill="#77746e">${xml(labels.local)}</text>
+        <rect x="18" y="44" width="237" height="308" rx="26" fill="#f7f5ee" stroke="#171715" stroke-width="2.4"/>
+        <rect x="99" y="54" width="75" height="8" rx="4" fill="#171715"/>
+        <rect x="37" y="92" width="199" height="89" rx="8" fill="#e1ded6"/>
+        <text x="49" y="114" font-size="11" font-weight="700" fill="#77746e">${xml(labels.flash)}</text>
+        <text x="49" y="150" font-size="26" font-weight="700" fill="#171715">6.8 GB</text>
+        <path d="M136 181 V211" stroke="#ff5a24" stroke-width="3"/><path d="M130 205 L136 212 L142 205" fill="none" stroke="#ff5a24" stroke-width="2"/>
+        <rect x="37" y="216" width="199" height="87" rx="8" fill="#ff5a24"/>
+        <text x="49" y="238" font-size="11" font-weight="700" fill="#fff8ee">${xml(labels.ram)}</text>
+        <text x="49" y="274" font-size="27" font-weight="700" fill="#fff8ee">3.1 GB</text>
+        <path d="M102 332 H171" stroke="#171715" stroke-width="3" stroke-linecap="round"/>
+        <text x="0" y="379" font-size="10" letter-spacing=".7" fill="#77746e">${xml(labels.footer)}</text>
+      </g>`;
+  }
+
   if (noteId === "qwen4-35b-a3b-local-ai") {
     // Editorial schematic of separate main weights and embeddings, not to scale.
     const copy = lang === "it"
@@ -837,7 +859,9 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "qwen4-35b-a3b-local-ai"
+  const lines = note.id === "minicpm5-on-device-agents"
+    ? (lang === "it" ? ["MiniCPM5: agenti AI", "locali su smartphone", "e PC"] : ["MiniCPM5: local AI", "agents on phones", "and PCs"])
+    : note.id === "qwen4-35b-a3b-local-ai"
     ? (lang === "it"
       ? ["Qwen4-35B-A3B:", "quanta memoria serve", "per l’AI locale?"]
       : ["Qwen4-35B-A3B:", "how much memory", "does local AI need?"])
