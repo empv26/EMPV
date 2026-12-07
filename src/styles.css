@@ -2578,26 +2578,59 @@ footer {
 }
 
 
-.research-note-share {
+.research-note-end {
+  width: calc(100% - 64px);
+  max-width: var(--detail-max);
+  margin-inline: auto;
+  padding-block: var(--empv-space-row);
   border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
 }
-
-.research-note-share-inner {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(28px, 6vw, 96px);
-  align-items: start;
-  margin-top: 24px;
-}
-
-.research-note-share-inner > p {
-  margin: 0;
-  max-width: 520px;
-  font-size: var(--empv-type-subheading);
-  line-height: var(--empv-leading-subheading);
-  letter-spacing: -0.045em;
+.research-note-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--empv-type-section-title);
+  line-height: var(--empv-leading-section);
+  letter-spacing: var(--empv-tracking-heading);
   font-weight: 600;
+}
+.research-notes-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--empv-space-row);
+}
+.research-notes-pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-size: var(--empv-type-small);
+  font-family: var(--ui);
+}
+.research-notes-pagination a[aria-current="page"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.research-notes-pagination a:not([aria-current]):hover {
+  background: var(--hover-wash);
+}
+.research-notes-pagination a:focus-visible,
+.research-note-back:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .research-note-share-actions {
@@ -2621,7 +2654,7 @@ footer {
   gap: 7px;
   cursor: pointer;
   font-family: var(--ui);
-  font-size: 0.72rem;
+  font-size: var(--empv-type-meta);
   font-weight: 650;
   letter-spacing: 0.01em;
   transition:
@@ -2652,9 +2685,10 @@ footer {
 }
 
 @media (max-width: 700px) {
-  .research-note-share-inner {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  .research-note-end {
+    width: calc(100% - 36px);
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .research-note-share-actions {
