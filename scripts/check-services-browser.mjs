@@ -601,6 +601,54 @@ try {
 
   }
 
+
+  // Owner-approved Agent Mode A, with real generated documents and mobile access.
+  for (const lang of ["it","en"]) {
+    for (const width of [320,390,768,1440,1920]) {
+      const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+      try {
+        const errors=[];page.on("pageerror",e=>errors.push(e.message));
+        await page.goto(base+"/"+lang+"/",{waitUntil:"domcontentloaded"});
+        const selector=page.locator(".topbar-home .empv-mode-switch a").last();
+        await selector.waitFor({state:"visible"});
+        assert.equal(await selector.getAttribute("href"),"/agent/"+lang+"/");
+        assert.ok(await selector.evaluate(el=>{const b=el.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth;}));
+        await page.goto(base+"/agent/"+lang+"/",{waitUntil:"domcontentloaded"});
+        await page.locator("#copy:enabled").waitFor();
+        assert.match(await page.locator("#code").innerText(),/Canonical:/);
+        await page.locator('[data-filter="notes"]').click();
+        await page.locator("#copy:enabled").waitFor();
+        assert.ok(await page.locator("#items .item").count()>0);
+        await page.locator('[data-format="json"]').click();
+        await page.locator("#copy:enabled").waitFor();
+        const indexDoc=JSON.parse(await page.locator("#code").innerText());
+        assert.equal(indexDoc.language,lang);
+        assert.equal(indexDoc.type,"notesIndex","Research Notes filter includes its public index");
+        const catalog=JSON.parse(await readFile(join(dist,"agent","index.json"),"utf8"));
+        const article=catalog.pages.find(p=>p.language===lang&&p.type==="note");
+        assert.ok(article,"A real published article must exist");
+        await page.locator("#search").fill(article.title);
+        await page.locator("#items .item").filter({has:page.getByText(article.title,{exact:true})}).click();
+        await page.locator("#copy:enabled").waitFor();
+        const doc=JSON.parse(await page.locator("#code").innerText());
+        assert.equal(doc.language,lang);
+        assert.equal(doc.type,"note");
+        assert.equal(doc.url,article.url);
+        assert.equal(await page.locator("#source").getAttribute("href"),new URL(article.url).pathname);
+        await page.locator('[data-format="md"]').click();
+        await page.locator("#copy:enabled").waitFor();
+        assert.ok((await page.locator("#code").innerText()).includes("Canonical: "+article.url));
+        await page.screenshot({path:join(folder,lang+"-"+width+"-agent-document.png"),fullPage:true});
+        await page.locator("#search").fill("zzzz-no-match-98765");
+        assert.equal(await page.locator("#items .item").count(),0);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+        assert.deepEqual(errors,[]);
+        await page.screenshot({path:join(folder,lang+"-"+width+"-agent-mode.png"),fullPage:true});
+      }finally{await page.close();}
+    }
+  }
+  console.log("PASS Agent Mode IT/EN responsive and real catalog checks");
+
   console.log("PASS services browser QA: " + checks + " viewport/language and mobile checks, screenshots in " + folder);
 } finally {
   await browser.close();

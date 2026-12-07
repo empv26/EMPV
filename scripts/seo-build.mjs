@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import sharp from "sharp";
 import { writeAgentExport } from "./agent-export.mjs";
+import { writeAgentMode } from "./agent-mode-build.mjs";
 
 const manifest = JSON.parse(await readFile(new URL("../src/seo-manifest.json", import.meta.url), "utf8"));
 const template = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
@@ -1228,7 +1229,7 @@ function homeMarkup(lang) {
     '<a href="', esc(hrefFor({ kind: "sectionIndex", lang, section: "lab" })), '"><span>', esc(c.nav.labs), '</span></a>',
     '<a href="#faq"><span>', esc(c.nav.faq), '</span></a>',
     '<a href="', esc(hrefFor({ kind: "notesIndex", lang })), '"><span>', esc(c.nav.notes), '</span></a>',
-    '</nav></header>',
+    '</nav><div class="topbar-actions"><nav class="empv-mode-switch" aria-label="', it ? "Modalità sito" : "Site mode", '"><a href="', esc(hrefFor({kind:"home",lang})), '" aria-current="page">Human</a><a href="', esc(withBase("/agent/"+lang+"/")), '">Agent</a></nav></div></header>',
     '<main>',
     '<section class="hero" id="top"><div class="hero-inner">',
     '<div class="eyebrow" aria-hidden="true">&nbsp;</div>',
@@ -2308,5 +2309,7 @@ await writeFile(
   llmsLines.join("\n"),
   "utf8"
 );
+
+await writeAgentMode({ basePath, siteUrl, output: new URL("../dist/", import.meta.url) });
 
 console.log("SEO/GEO build: generated " + routes.length + " localized routes with static HTML, JSON-LD and llms.txt");

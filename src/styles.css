@@ -3142,3 +3142,11 @@ footer {
   .process-related-item strong { font-size: 1.3rem; }
   .process-contact-actions { gap: 18px 28px; }
 }
+
+/* Owner-approved Agent Mode A — homepage navigation only. */
+.topbar-home .empv-mode-switch {display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--hairline);border-radius:999px;white-space:nowrap;flex-shrink:0}
+.topbar-home .empv-mode-switch a {display:flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--ink)}
+.topbar-home .empv-mode-switch a[aria-current="page"] {background:var(--ink);color:var(--paper)}
+.topbar-home .empv-mode-switch a:focus-visible {outline:2px solid var(--signal);outline-offset:2px}
+@media(min-width:901px) and (max-width:1180px){.topbar-home .desktop-nav a{padding-left:8px;padding-right:8px}.topbar-home .empv-mode-switch a{padding:0 8px}}
+@media(max-width:390px){.topbar-home .empv-mode-switch a{padding:0 8px}.topbar-home .topbar-actions{gap:4px}}

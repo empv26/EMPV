@@ -8,3 +8,6 @@ Status: implementation candidate, pending CI and release approval. No visual or 
 - The parser is a pinned build-only dependency (parse5). No browser bundle import, additional runtime service, AI API, UI redesign or change to canonical/hreflang/sitemap/robots. The existing llms.txt links to the catalog.
 - Verification: npm run build; production-like build using existing CI; scripts/check-seo-geo-readiness.mjs imports check-agent-export.mjs, which verifies coverage against sitemap, parity with generated HTML, links, notes dates and locales. After deployment verify HTTP status/content type and test representative external agents explicitly.
 - Phase 2 (separate approval): visible Human/Agent interface; phase 3: remote MCP read-only. No claim of automatic discovery by ChatGPT or other agents.
+
+## Phase 2 — Owner-approved A
+Homepage header Human/Agent switch and separate static IT/EN interfaces at /agent/it/ and /agent/en/. Noindex, same-origin catalog fetch, actual raw documents, category filters, title/description search and copy. No backend or MCP. Browser QA includes both languages and five widths. No changes to Hero, footer or other page headers.
