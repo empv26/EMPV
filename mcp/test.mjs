@@ -22,8 +22,42 @@ test("real production export: locale, notes, canonical allowlist and no arbitrar
     assert.equal((await catalog.company(language)).type,"home");
     assert.ok(all.some(p=>p.language===language&&p.type==="project"));
   }
+  const profiles=all.filter(p=>p.type==="businessCard");
+  assert.deepEqual(profiles.map(p=>p.url).sort(),["https://empv.it/enrico/","https://empv.it/michele/"]);
+  for(const p of profiles) {
+    const doc=await catalog.document(p.url);
+    assert.equal(doc.language,"it");assert.equal(doc.type,"businessCard");
+    assert.ok(doc.markdown.length>0);
+  }
   await assert.rejects(catalog.document("https://example.com/secret"));
   await assert.rejects(catalog.document("https://empv.it/it/../../private/"));
+});
+test("reject malformed or non-public catalog paths before fetching any document",async()=>{
+  const base=JSON.parse(await readFile(new URL("agent/index.json",root),"utf8"));
+  const profile=base.pages.find(p=>p.type==="businessCard");
+  assert.ok(profile);
+  const variants=[
+    {...profile,url:"https://empv.it/private/",jsonUrl:"https://empv.it/agent/private/index.json",markdownUrl:"https://empv.it/agent/private/index.md"},
+    {...profile,type:"note"},
+    {...profile,language:"en"},
+    {...profile,url:"https://empv.it/it/../enrico/"},
+    {...profile,url:"https://empv.it/enrico/?x=1"},
+    {...profile,url:"https://empv.it/enrico/#x"},
+    {...profile,url:"https://user@empv.it/enrico/"},
+    {...profile,url:"https://example.com/enrico/"},
+    {...profile,jsonUrl:"https://example.com/agent/enrico/index.json"},
+    {...profile,markdownUrl:"https://empv.it/agent/private/index.md"},
+    {...profile,jsonUrl:"https://empv.it/agent/enrico/../private/index.json"}
+  ];
+  for(const record of variants){
+    let requests=0;
+    const invalid=createCatalog({fetcher:async url=>{
+      requests++;assert.equal(url,"https://empv.it/agent/index.json");
+      return Response.json({...base,pages:[record]});
+    }});
+    await assert.rejects(invalid.document(record.url),/Invalid document URL/);
+    assert.equal(requests,1);
+  }
 });
 test("official client over HTTP, public tools and rejected requests",async()=>{
   const server=createHttpServer({catalog:createCatalog({fetcher:fixture})});

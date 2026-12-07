@@ -2,12 +2,19 @@
 const ORIGIN = "https://empv.it";
 const TYPES = new Set(["home","businessCard","servicesPage","commercial","processPage","aiActPage","aiConsultingPage","project","lab","note","notesIndex","sectionIndex"]);
 const validPath = /^\/(?:it|en)(?:\/[a-zA-Z0-9_-]+)*\/$/;
+const PUBLIC_PROFILE_PATHS = new Set(["/enrico/","/michele/"]);
 const MAX_BYTES = 2_000_000;
 const norm = s => s.normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase();
 function checkedRecord(p) {
   if (!p || typeof p.url !== "string" || !["it","en"].includes(p.language) || !TYPES.has(p.type) || typeof p.title !== "string" || typeof p.description !== "string") throw Error("Invalid catalog record");
   const u = new URL(p.url);
-  if (u.origin !== ORIGIN || !validPath.test(u.pathname) || !u.pathname.startsWith("/"+p.language+"/") || u.href!==ORIGIN+u.pathname || p.jsonUrl!==ORIGIN+"/agent"+u.pathname+"index.json" || p.markdownUrl!==ORIGIN+"/agent"+u.pathname+"index.md") throw Error("Invalid document URL");
+  // Public profile cards have stable, non-localized URLs, unlike editorial pages.
+  const pathAllowed = p.type === "businessCard"
+    ? p.language === "it" && PUBLIC_PROFILE_PATHS.has(u.pathname)
+    : validPath.test(u.pathname) && u.pathname.startsWith("/"+p.language+"/");
+  // Compare the original input too: URL normalization must not hide dot segments,
+  // credentials, query strings, fragments, explicit ports, or other aliases.
+  if (u.origin !== ORIGIN || !pathAllowed || p.url!==ORIGIN+u.pathname || u.href!==p.url || p.jsonUrl!==ORIGIN+"/agent"+u.pathname+"index.json" || p.markdownUrl!==ORIGIN+"/agent"+u.pathname+"index.md") throw Error("Invalid document URL");
   return {url:p.url,language:p.language,type:p.type,title:p.title,description:p.description,updated:p.updated??null,jsonUrl:p.jsonUrl,markdownUrl:p.markdownUrl};
 }
 async function readJson(response) {

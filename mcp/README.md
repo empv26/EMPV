@@ -13,3 +13,5 @@ On the existing EMPV server, use an isolated unprivileged user/container, Node 2
 Only after external verification: add the endpoint to the existing IT/EN Agent Mode and llms.txt, publish a Registry entry under a verified EMPV namespace, and document manual client connection. No claim of automatic discovery. No SaaS or ChatGPT directory submission in this phase.
 
 Rollback: disable the dedicated reverse proxy route and stop the process; static website unaffected.
+
+Public profile routes: /enrico/ and /michele/ are explicitly allowlisted as Italian businessCard records. Other records must have their matching locale prefix. Both document representation URLs must match the canonical path exactly; URL normalization aliases, external origins, and unknown paths are rejected. Regression tests exercise the real profile documents and malicious catalog records.
