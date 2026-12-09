@@ -308,6 +308,49 @@ function cardVisual(noteId, lang = "it") {
       </g>`;
   }
 
+  if (noteId === "medgemma-2") {
+    const labels = lang === "it"
+      ? { heading: "INFERENZA LOCALE", mobile: "DISPOSITIVI / EDGE", server: "SERVER / CLOUD PRIVATO", end: "CONNETTORI AUTORIZZATI", foot: "SCHEMA / NON IN SCALA" }
+      : { heading: "LOCAL INFERENCE", mobile: "EDGE DEVICES", server: "SERVERS / PRIVATE CLOUD", end: "AUTHORIZED CONNECTORS", foot: "SCHEMATIC / NOT TO SCALE" };
+    return `
+      <g transform="translate(824 148)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="16" font-weight="700" letter-spacing="1.4" fill="#171715">${xml(labels.heading)}</text>
+        <rect x="0" y="32" width="286" height="88" rx="8" fill="#e2dfd8"/>
+        <text x="14" y="54" font-size="12" font-weight="700" fill="#696862">${xml(labels.mobile)}</text>
+        <text x="14" y="96" font-size="31" font-weight="700" fill="#171715">E4B</text>
+        <rect x="0" y="134" width="286" height="88" rx="8" fill="#e2dfd8"/>
+        <text x="14" y="156" font-size="12" font-weight="700" fill="#696862">${xml(labels.server)}</text>
+        <text x="14" y="198" font-size="31" font-weight="700" fill="#171715">26B MoE</text>
+        <path d="M143 222 V252" stroke="#ff5a24" stroke-width="2.5"/>
+        <path d="M137 246 L143 253 L149 246" fill="none" stroke="#ff5a24" stroke-width="2"/>
+        <rect x="0" y="254" width="286" height="63" rx="8" fill="#ff5a24"/>
+        <text x="14" y="276" font-size="11" font-weight="700" fill="#fff8ee">${xml(labels.end)}</text>
+        <text x="14" y="301" font-size="19" font-weight="700" fill="#fff8ee">FHIR / SQL</text>
+        <text x="0" y="342" font-size="10" letter-spacing=".8" fill="#77746e">${xml(labels.foot)}</text>
+      </g>`;
+  }
+
+  if (noteId === "openai-anthropic-post-quantum-cryptography") {
+    const labels = lang === "it"
+      ? { title: "MIGRAZIONE PQC", a: "SCAMBIO CHIAVI", b: "FIRME DIGITALI", date: "OBIETTIVO / 1° SEMESTRE", foot: "PIANO OPENAI + ANTHROPIC" }
+      : { title: "PQC MIGRATION", a: "KEY ESTABLISHMENT", b: "DIGITAL SIGNATURES", date: "TARGET / FIRST HALF", foot: "OPENAI + ANTHROPIC PLAN" };
+    return `
+      <g transform="translate(824 148)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="16" font-weight="700" letter-spacing="1.5" fill="#171715">${xml(labels.title)}</text>
+        <path d="M0 20 H286" stroke="#d8d6cf"/>
+        <rect x="0" y="42" width="286" height="82" rx="8" fill="#e2dfd8"/>
+        <text x="14" y="64" font-size="12" font-weight="700" fill="#696862">${xml(labels.a)}</text>
+        <text x="14" y="101" font-size="27" font-weight="700" fill="#171715">ML-KEM</text>
+        <rect x="0" y="138" width="286" height="82" rx="8" fill="#e2dfd8"/>
+        <text x="14" y="160" font-size="12" font-weight="700" fill="#696862">${xml(labels.b)}</text>
+        <text x="14" y="195" font-size="22" font-weight="700" fill="#171715">ML-DSA / SLH-DSA</text>
+        <path d="M0 241 H286" stroke="#d8d6cf"/>
+        <text x="0" y="267" font-size="12" font-weight="700" fill="#696862">${xml(labels.date)}</text>
+        <text x="0" y="319" font-size="54" font-weight="700" fill="#ff5a24">2027</text>
+        <text x="0" y="343" font-size="11" letter-spacing=".8" fill="#77746e">${xml(labels.foot)}</text>
+      </g>`;
+  }
+
   if (noteId === "minicpm5-on-device-agents") {
     const labels = lang === "it"
       ? { local: "INFERENZA LOCALE", flash: "FLASH / ESPERTI", ram: "PICCO APP / MEMORY SAVER", footer: "SCHEMA / NON IN SCALA" }
@@ -882,7 +925,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "digital-field-service-reports"
+  const lines = note.id === "medgemma-2"
+    ? (lang === "it" ? ["MedGemma 2:", "l’AI sanitaria di Google", "può funzionare", "anche offline"] : ["MedGemma 2:", "Google's medical AI", "can run offline"])
+    : note.id === "openai-anthropic-post-quantum-cryptography"
+    ? (lang === "it" ? ["OpenAI e Anthropic:", "la transizione alla", "crittografia", "post-quantistica"] : ["OpenAI and Anthropic:", "the transition to", "post-quantum", "cryptography"])
+    : note.id === "digital-field-service-reports"
     ? (lang === "it" ? ["Rapportini", "di cantiere", "digitali"] : ["Digital field", "service reports"])
     : note.id === "minicpm5-on-device-agents"
     ? (lang === "it" ? ["MiniCPM5: agenti AI", "locali su smartphone", "e PC"] : ["MiniCPM5: local AI", "agents on phones", "and PCs"])
