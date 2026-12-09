@@ -250,6 +250,26 @@
       }
     },
     "notes": {
+      "medgemma-2": {
+        "it": {
+          "title": "MedGemma 2: AI sanitaria locale e offline | EMPV",
+          "description": "MedGemma 2 E4B e 26B MoE: inferenza locale, strumenti per cartelle cliniche, benchmark dichiarati e limiti di validazione clinica."
+        },
+        "en": {
+          "title": "MedGemma 2: local and offline healthcare AI | EMPV",
+          "description": "MedGemma 2 E4B and 26B MoE: local inference, health record tools, reported benchmarks and clinical validation limits."
+        }
+      },
+      "openai-anthropic-post-quantum-cryptography": {
+        "it": {
+          "title": "OpenAI e Anthropic: crittografia post-quantistica | EMPV",
+          "description": "OpenAI e Anthropic anticipano la migrazione PQC al 2027: standard NIST, limiti delle scoperte e inventario crittografico aziendale."
+        },
+        "en": {
+          "title": "OpenAI and Anthropic: post-quantum cryptography | EMPV",
+          "description": "OpenAI and Anthropic accelerate PQC migration to 2027: NIST standards, limits of the findings and business cryptographic inventories."
+        }
+      },
       "digital-field-service-reports": {
         "it": {
           "title": "Rapportini di cantiere digitali: tecnici e gestionale | EMPV",
