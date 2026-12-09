@@ -26,6 +26,120 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "medgemma-2",
+    "index": "036",
+    "slugs": {
+      "it": "medgemma-2-ai-sanitaria-locale",
+      "en": "medgemma-2-local-healthcare-ai"
+    },
+    "title": {
+      "it": "MedGemma 2: l’AI sanitaria di Google può funzionare anche offline",
+      "en": "MedGemma 2: Google's medical AI can run offline"
+    },
+    "dek": {
+      "it": "Due modelli specializzati per sviluppare applicazioni sanitarie con strumenti software e inferenza locale.",
+      "en": "Two specialized models for healthcare applications with tool use and local inference."
+    },
+    "category": {
+      "it": "TECH NOTE / LOCAL AI",
+      "en": "TECH NOTE / LOCAL AI"
+    },
+    "tags": {
+      "it": [
+        "MedGemma 2",
+        "AI sanitaria",
+        "AI locale",
+        "Google"
+      ],
+      "en": [
+        "MedGemma 2",
+        "Healthcare AI",
+        "Local AI",
+        "Google"
+      ]
+    },
+    "published": "2026-12-09",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261209a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Modelli",
+          "title": "Dalle risposte agli strumenti",
+          "paragraphs": [
+            "Il 3 dicembre 2026 [Google ha annunciato MedGemma 2](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/), basato su Gemma 4. La novità è il supporto nativo alle chiamate di strumenti, per costruire applicazioni che consultano cartelle cliniche e documenti autorizzati.",
+            "Il modello può generare interrogazioni FHIR o SQL e risposte ancorate a riferimenti forniti dall'applicazione. L'accesso effettivo dipende dai connettori e dai permessi implementati."
+          ]
+        },
+        {
+          "label": "02 / Hardware",
+          "title": "Due varianti per l'inferenza locale",
+          "paragraphs": [
+            "La variante [E4B](https://huggingface.co/google/medgemma-2-E4B-it) ha circa quattro miliardi di parametri effettivi ed è destinata a dispositivi mobili e installazioni locali. Il contesto dichiarato arriva a 128K token. Google mette a disposizione anche checkpoint per LiteRT-LM, pensati per l'inferenza sul dispositivo.",
+            "La variante [26B MoE](https://huggingface.co/google/medgemma-2-26B-A4B-it) attiva circa quattro miliardi di parametri per token e supporta fino a 256K token. È progettata per server ospedalieri e cloud privati. I parametri attivi non coincidono con la memoria necessaria: precisione dei pesi, cache e runtime determinano il fabbisogno effettivo. Il contesto massimo dichiarato non garantisce che ogni configurazione locale possa utilizzarlo."
+          ]
+        },
+        {
+          "label": "03 / Valutazione",
+          "title": "Risultati e limiti",
+          "paragraphs": [
+            "Nella [model card](https://huggingface.co/google/medgemma-2-26B-A4B-it), MedAgentBench registra un tasso di successo del 53,3% per E4B e dell'86,3% per 26B, contro 48,7% e 81,3% per le rispettive versioni Gemma 4. Sono risultati dichiarati da Google su attività simulate, non una validazione clinica indipendente.",
+            "I pesi sono distribuiti secondo le condizioni Health AI Developer Foundations, con accesso subordinato all'accettazione dei termini. Google specifica che gli output del modello non sono destinati a determinare direttamente diagnosi, trattamenti, calcoli clinici o decisioni di gestione dei pazienti. Qualsiasi applicazione richiede adattamento, validazione specifica e verifica indipendente."
+          ]
+        },
+        {
+          "label": "04 / Integrazione",
+          "title": "La prospettiva EMPV",
+          "paragraphs": [
+            "Una struttura sanitaria deve mappare i flussi informativi, le autorizzazioni e i sistemi prima di introdurre un assistente. L'inferenza locale può ridurre il trasferimento di dati verso servizi esterni, ma non garantisce da sola sicurezza o conformità al GDPR.",
+            "Un primo caso da valutare in ambiente di prova è la ricerca di informazioni in documenti sintetici, con accessi in sola lettura e verifica umana dei risultati. Le stesse verifiche sulla sicurezza, sulla qualità dei dati e sul carico di lavoro descritte nella nota [AI on-premise vs cloud](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/) restano necessarie. EMPV non ha ancora eseguito test clinici o benchmark indipendenti su MedGemma 2."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Models",
+          "title": "From answers to tools",
+          "paragraphs": [
+            "On December 3, 2026, [Google announced MedGemma 2](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/), based on Gemma 4. Native tool calling enables developers to build applications that consult authorized health records and documents.",
+            "The model can generate FHIR or SQL queries and ground answers in supplied references. Actual access depends on application connectors and permissions."
+          ]
+        },
+        {
+          "label": "02 / Hardware",
+          "title": "Two variants for local inference",
+          "paragraphs": [
+            "The [E4B variant](https://huggingface.co/google/medgemma-2-E4B-it) has roughly four billion effective parameters and targets mobile and local deployments. Its stated context window reaches 128K tokens. Google also provides LiteRT-LM checkpoints designed for on-device inference.",
+            "The [26B MoE variant](https://huggingface.co/google/medgemma-2-26B-A4B-it) activates about four billion parameters per token and supports up to 256K tokens. It targets hospital servers and private clouds. Active parameters are not equivalent to memory requirements: weight precision, cache and runtime determine actual consumption. The maximum stated context does not guarantee that every local configuration can use it."
+          ]
+        },
+        {
+          "label": "03 / Evaluation",
+          "title": "Results and limitations",
+          "paragraphs": [
+            "The [model card](https://huggingface.co/google/medgemma-2-26B-A4B-it) reports MedAgentBench success rates of 53.3% for E4B and 86.3% for 26B, compared with 48.7% and 81.3% for their Gemma 4 counterparts. These are Google-reported results on simulated tasks, not independent clinical validation.",
+            "Weights are distributed under Health AI Developer Foundations terms, with access subject to acceptance of those terms. Google states that model outputs are not intended to directly determine diagnosis, treatment, clinical calculations or patient management decisions. Downstream applications require adaptation, use-case-specific validation and independent verification."
+          ]
+        },
+        {
+          "label": "04 / Integration",
+          "title": "The EMPV perspective",
+          "paragraphs": [
+            "Healthcare organizations need to map information flows, permissions and systems before introducing an assistant. Local inference can reduce transfers to external services but does not automatically ensure security or GDPR compliance.",
+            "A starting use case to assess in a test environment is information retrieval from synthetic documents, with read-only access and human verification of results. The security, data quality and workload checks described in our [on-premise vs cloud AI note](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/) still apply. EMPV has not yet conducted clinical tests or independent benchmarks on MedGemma 2."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "MedGemma 2 amplia le opzioni per l'AI sanitaria locale, ma l'idoneità clinica dipende dalla validazione dell'intero sistema.",
+      "en": "MedGemma 2 expands local healthcare AI options, but clinical suitability depends on validation of the entire system."
+    }
+  },
+  {
     "id": "openai-anthropic-post-quantum-cryptography",
     "index": "037",
     "slugs": {
