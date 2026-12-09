@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "openai-anthropic-post-quantum-cryptography": {
+        "it": {
+          "title": "OpenAI e Anthropic: crittografia post-quantistica | EMPV",
+          "description": "OpenAI e Anthropic anticipano la migrazione PQC al 2027: standard NIST, limiti delle scoperte e inventario crittografico aziendale."
+        },
+        "en": {
+          "title": "OpenAI and Anthropic: post-quantum cryptography | EMPV",
+          "description": "OpenAI and Anthropic accelerate PQC migration to 2027: NIST standards, limits of the findings and business cryptographic inventories."
+        }
+      },
       "digital-field-service-reports": {
         "it": {
           "title": "Rapportini di cantiere digitali: tecnici e gestionale | EMPV",
