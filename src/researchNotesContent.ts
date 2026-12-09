@@ -26,6 +26,120 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+  "id": "medgemma-2",
+  "index": "036",
+  "slugs": {
+    "it": "medgemma-2-ai-sanitaria-locale",
+    "en": "medgemma-2-local-healthcare-ai"
+  },
+  "title": {
+    "it": "MedGemma 2: l’AI sanitaria di Google può funzionare anche offline",
+    "en": "MedGemma 2: Google's medical AI can run offline"
+  },
+  "dek": {
+    "it": "Due modelli specializzati per sviluppare applicazioni sanitarie con strumenti software e inferenza locale.",
+    "en": "Two specialized models for healthcare applications with tool use and local inference."
+  },
+  "category": {
+    "it": "TECH NOTE / LOCAL AI",
+    "en": "TECH NOTE / LOCAL AI"
+  },
+  "tags": {
+    "it": [
+      "MedGemma 2",
+      "AI sanitaria",
+      "AI locale",
+      "Google"
+    ],
+    "en": [
+      "MedGemma 2",
+      "Healthcare AI",
+      "Local AI",
+      "Google"
+    ]
+  },
+  "published": "2026-12-09",
+  "readingTime": {
+    "it": "4 min",
+    "en": "4 min"
+  },
+  "socialVersion": "20261209a",
+  "sections": {
+    "it": [
+      {
+        "label": "01 / Modelli",
+        "title": "Dalle risposte agli strumenti",
+        "paragraphs": [
+          "Il 3 dicembre 2026 Google ha annunciato MedGemma 2, basato su Gemma 4. La novità è il supporto nativo alle chiamate di strumenti, per costruire applicazioni che consultano cartelle cliniche e documenti autorizzati.",
+          "Il modello può generare interrogazioni FHIR o SQL e risposte ancorate a riferimenti forniti dall'applicazione. L'accesso effettivo dipende dai connettori e dai permessi implementati."
+        ]
+      },
+      {
+        "label": "02 / Hardware",
+        "title": "Due varianti per l'inferenza locale",
+        "paragraphs": [
+          "E4B è destinato anche a dispositivi mobili e workstation offline. Google indica 24 GB di memoria per la versione BF16 e offre checkpoint a precisione mista per dispositivi meno potenti.",
+          "La variante 26B MoE attiva circa quattro miliardi di parametri per token; Google indica una GPU da almeno 80 GB per BF16. I parametri attivi non coincidono con la memoria necessaria per ospitare il modello."
+        ]
+      },
+      {
+        "label": "03 / Valutazione",
+        "title": "Risultati e limiti",
+        "paragraphs": [
+          "Nella model card, MedAgentBench registra un tasso di successo del 53,3% per E4B e dell'86,3% per 26B, contro 48,7% e 81,3% per le rispettive versioni Gemma 4. Sono risultati dichiarati da Google su attività simulate, non una validazione clinica indipendente.",
+          "I pesi sono distribuiti secondo le condizioni Health AI Developer Foundations. L'applicazione finale richiede una valutazione specifica prima dell'uso clinico."
+        ]
+      },
+      {
+        "label": "04 / Integrazione",
+        "title": "La prospettiva EMPV",
+        "paragraphs": [
+          "Una struttura sanitaria deve mappare i flussi informativi, le autorizzazioni e i sistemi prima di introdurre un assistente. L'inferenza locale può ridurre il trasferimento di dati verso servizi esterni, ma non garantisce da sola sicurezza o conformità al GDPR.",
+          "Fonti: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/ — https://huggingface.co/google/medgemma-2-E4B-it"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "label": "01 / Models",
+        "title": "From answers to tools",
+        "paragraphs": [
+          "On December 3, 2026, Google announced MedGemma 2, based on Gemma 4. Native tool calling enables developers to build applications that consult authorized health records and documents.",
+          "The model can generate FHIR or SQL queries and ground answers in supplied references. Actual access depends on application connectors and permissions."
+        ]
+      },
+      {
+        "label": "02 / Hardware",
+        "title": "Two variants for local inference",
+        "paragraphs": [
+          "E4B targets mobile devices and offline workstations. Google recommends 24 GB of memory for BF16 and provides mixed-precision checkpoints for smaller devices.",
+          "The 26B MoE variant activates roughly four billion parameters per token; Google recommends an 80 GB or larger GPU for BF16. Active parameters are not equivalent to the memory needed to host the model."
+        ]
+      },
+      {
+        "label": "03 / Evaluation",
+        "title": "Results and limitations",
+        "paragraphs": [
+          "The model card reports MedAgentBench success rates of 53.3% for E4B and 86.3% for 26B, compared with 48.7% and 81.3% for their Gemma 4 counterparts. These are Google-reported results on simulated tasks, not independent clinical validation.",
+          "Weights are distributed under Health AI Developer Foundations terms. Downstream applications require use-case-specific evaluation before clinical deployment."
+        ]
+      },
+      {
+        "label": "04 / Integration",
+        "title": "The EMPV perspective",
+        "paragraphs": [
+          "Healthcare organizations need to map information flows, permissions and systems before introducing an assistant. Local inference can reduce transfers to external services but does not automatically ensure security or GDPR compliance.",
+          "Sources: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/ — https://huggingface.co/google/medgemma-2-E4B-it"
+        ]
+      }
+    ]
+  },
+  "takeaway": {
+    "it": "MedGemma 2 amplia le opzioni per l'AI sanitaria locale, ma l'idoneità clinica dipende dalla validazione dell'intero sistema.",
+    "en": "MedGemma 2 expands local healthcare AI options, but clinical suitability depends on validation of the entire system."
+  }
+},
+  {
     "id": "digital-field-service-reports",
     "index": "035",
     "slugs": {
