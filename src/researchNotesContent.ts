@@ -26,119 +26,237 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
-  "id": "medgemma-2",
-  "index": "036",
-  "slugs": {
-    "it": "medgemma-2-ai-sanitaria-locale",
-    "en": "medgemma-2-local-healthcare-ai"
+    "id": "medgemma-2",
+    "index": "036",
+    "slugs": {
+      "it": "medgemma-2-ai-sanitaria-locale",
+      "en": "medgemma-2-local-healthcare-ai"
+    },
+    "title": {
+      "it": "MedGemma 2: l’AI sanitaria di Google può funzionare anche offline",
+      "en": "MedGemma 2: Google's medical AI can run offline"
+    },
+    "dek": {
+      "it": "Due modelli specializzati per sviluppare applicazioni sanitarie con strumenti software e inferenza locale.",
+      "en": "Two specialized models for healthcare applications with tool use and local inference."
+    },
+    "category": {
+      "it": "TECH NOTE / LOCAL AI",
+      "en": "TECH NOTE / LOCAL AI"
+    },
+    "tags": {
+      "it": [
+        "MedGemma 2",
+        "AI sanitaria",
+        "AI locale",
+        "Google"
+      ],
+      "en": [
+        "MedGemma 2",
+        "Healthcare AI",
+        "Local AI",
+        "Google"
+      ]
+    },
+    "published": "2026-12-09",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261209a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Modelli",
+          "title": "Dalle risposte agli strumenti",
+          "paragraphs": [
+            "Il 3 dicembre 2026 [Google ha annunciato MedGemma 2](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/), basato su Gemma 4. La novità è il supporto nativo alle chiamate di strumenti, per costruire applicazioni che consultano cartelle cliniche e documenti autorizzati.",
+            "Il modello può generare interrogazioni FHIR o SQL e risposte ancorate a riferimenti forniti dall'applicazione. L'accesso effettivo dipende dai connettori e dai permessi implementati."
+          ]
+        },
+        {
+          "label": "02 / Hardware",
+          "title": "Due varianti per l'inferenza locale",
+          "paragraphs": [
+            "La variante [E4B](https://huggingface.co/google/medgemma-2-E4B-it) ha circa quattro miliardi di parametri effettivi ed è destinata a dispositivi mobili e installazioni locali. Il contesto dichiarato arriva a 128K token. Google mette a disposizione anche checkpoint per LiteRT-LM, pensati per l'inferenza sul dispositivo.",
+            "La variante [26B MoE](https://huggingface.co/google/medgemma-2-26B-A4B-it) attiva circa quattro miliardi di parametri per token e supporta fino a 256K token. È progettata per server ospedalieri e cloud privati. I parametri attivi non coincidono con la memoria necessaria: precisione dei pesi, cache e runtime determinano il fabbisogno effettivo. Il contesto massimo dichiarato non garantisce che ogni configurazione locale possa utilizzarlo."
+          ]
+        },
+        {
+          "label": "03 / Valutazione",
+          "title": "Risultati e limiti",
+          "paragraphs": [
+            "Nella [model card](https://huggingface.co/google/medgemma-2-26B-A4B-it), MedAgentBench registra un tasso di successo del 53,3% per E4B e dell'86,3% per 26B, contro 48,7% e 81,3% per le rispettive versioni Gemma 4. Sono risultati dichiarati da Google su attività simulate, non una validazione clinica indipendente.",
+            "I pesi sono distribuiti secondo le condizioni Health AI Developer Foundations, con accesso subordinato all'accettazione dei termini. Google specifica che gli output del modello non sono destinati a determinare direttamente diagnosi, trattamenti, calcoli clinici o decisioni di gestione dei pazienti. Qualsiasi applicazione richiede adattamento, validazione specifica e verifica indipendente."
+          ]
+        },
+        {
+          "label": "04 / Integrazione",
+          "title": "La prospettiva EMPV",
+          "paragraphs": [
+            "Una struttura sanitaria deve mappare i flussi informativi, le autorizzazioni e i sistemi prima di introdurre un assistente. L'inferenza locale può ridurre il trasferimento di dati verso servizi esterni, ma non garantisce da sola sicurezza o conformità al GDPR.",
+            "Un primo caso da valutare in ambiente di prova è la ricerca di informazioni in documenti sintetici, con accessi in sola lettura e verifica umana dei risultati. Le stesse verifiche sulla sicurezza, sulla qualità dei dati e sul carico di lavoro descritte nella nota [AI on-premise vs cloud](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/) restano necessarie. EMPV non ha ancora eseguito test clinici o benchmark indipendenti su MedGemma 2."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Models",
+          "title": "From answers to tools",
+          "paragraphs": [
+            "On December 3, 2026, [Google announced MedGemma 2](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/), based on Gemma 4. Native tool calling enables developers to build applications that consult authorized health records and documents.",
+            "The model can generate FHIR or SQL queries and ground answers in supplied references. Actual access depends on application connectors and permissions."
+          ]
+        },
+        {
+          "label": "02 / Hardware",
+          "title": "Two variants for local inference",
+          "paragraphs": [
+            "The [E4B variant](https://huggingface.co/google/medgemma-2-E4B-it) has roughly four billion effective parameters and targets mobile and local deployments. Its stated context window reaches 128K tokens. Google also provides LiteRT-LM checkpoints designed for on-device inference.",
+            "The [26B MoE variant](https://huggingface.co/google/medgemma-2-26B-A4B-it) activates about four billion parameters per token and supports up to 256K tokens. It targets hospital servers and private clouds. Active parameters are not equivalent to memory requirements: weight precision, cache and runtime determine actual consumption. The maximum stated context does not guarantee that every local configuration can use it."
+          ]
+        },
+        {
+          "label": "03 / Evaluation",
+          "title": "Results and limitations",
+          "paragraphs": [
+            "The [model card](https://huggingface.co/google/medgemma-2-26B-A4B-it) reports MedAgentBench success rates of 53.3% for E4B and 86.3% for 26B, compared with 48.7% and 81.3% for their Gemma 4 counterparts. These are Google-reported results on simulated tasks, not independent clinical validation.",
+            "Weights are distributed under Health AI Developer Foundations terms, with access subject to acceptance of those terms. Google states that model outputs are not intended to directly determine diagnosis, treatment, clinical calculations or patient management decisions. Downstream applications require adaptation, use-case-specific validation and independent verification."
+          ]
+        },
+        {
+          "label": "04 / Integration",
+          "title": "The EMPV perspective",
+          "paragraphs": [
+            "Healthcare organizations need to map information flows, permissions and systems before introducing an assistant. Local inference can reduce transfers to external services but does not automatically ensure security or GDPR compliance.",
+            "A starting use case to assess in a test environment is information retrieval from synthetic documents, with read-only access and human verification of results. The security, data quality and workload checks described in our [on-premise vs cloud AI note](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/) still apply. EMPV has not yet conducted clinical tests or independent benchmarks on MedGemma 2."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "MedGemma 2 amplia le opzioni per l'AI sanitaria locale, ma l'idoneità clinica dipende dalla validazione dell'intero sistema.",
+      "en": "MedGemma 2 expands local healthcare AI options, but clinical suitability depends on validation of the entire system."
+    }
   },
-  "title": {
-    "it": "MedGemma 2: l’AI sanitaria di Google può funzionare anche offline",
-    "en": "MedGemma 2: Google's medical AI can run offline"
+  {
+    "id": "openai-anthropic-post-quantum-cryptography",
+    "index": "037",
+    "slugs": {
+      "it": "openai-anthropic-crittografia-post-quantistica",
+      "en": "openai-anthropic-post-quantum-cryptography"
+    },
+    "title": {
+      "it": "OpenAI e Anthropic accelerano la transizione alla crittografia post-quantistica",
+      "en": "OpenAI and Anthropic accelerate the transition to post-quantum cryptography"
+    },
+    "dek": {
+      "it": "Le due aziende anticipano la migrazione dei propri sistemi alla prima metà del 2027. Le debolezze segnalate non riguardano gli standard post-quantistici del NIST: per le imprese il primo passo è inventariare le dipendenze crittografiche.",
+      "en": "Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies."
+    },
+    "category": {
+      "it": "SYSTEMS NOTE / SECURITY",
+      "en": "SYSTEMS NOTE / SECURITY"
+    },
+    "tags": {
+      "it": [
+        "OpenAI",
+        "Anthropic",
+        "Crittografia post-quantistica",
+        "NIST",
+        "Cybersecurity"
+      ],
+      "en": [
+        "OpenAI",
+        "Anthropic",
+        "Post-quantum cryptography",
+        "NIST",
+        "Cybersecurity"
+      ]
+    },
+    "published": "2026-12-09",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261209a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Annuncio",
+          "title": "La migrazione viene anticipata al 2027",
+          "paragraphs": [
+            "Il 5 dicembre 2026 [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/) e [Anthropic](https://www.anthropic.com/news/joint-statement-cryptography) hanno comunicato che, durante test di modelli non ancora pubblici, i rispettivi ricercatori hanno individuato separatamente debolezze matematiche in alcuni sistemi crittografici utilizzati su Internet. Le aziende hanno informato il governo statunitense e dichiarano di aver anticipato la migrazione dei propri sistemi alla prima metà del 2027, con priorità ai sistemi critici.",
+            "La dichiarazione segue quella del [2 dicembre](https://openai.com/index/joint-statement-post-quantum-cryptography/), sottoscritta anche da Amazon, Apple, Cloudflare, Google, Meta, Microsoft e Oracle, a sostegno dell'accelerazione della transizione. L'[avviso NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) dello stesso giorno riguarda in particolare i sistemi di sicurezza nazionale statunitensi."
+          ]
+        },
+        {
+          "label": "02 / Evidenza",
+          "title": "Che cosa non sappiamo sulle debolezze",
+          "paragraphs": [
+            "Secondo la comunicazione congiunta, le nuove scoperte non interessano gli standard post-quantistici del NIST e non costituiscono un pericolo immediato per il pubblico. Sono distinte dai recenti lavori di Anthropic sulla crittografia basata su reticoli. Le aziende non hanno pubblicato i metodi né la cronologia precisa delle scoperte e stanno rafforzando i controlli sui modelli.",
+            "Non è quindi possibile stabilire dalla dichiarazione quali algoritmi specifici siano interessati, né stimare il costo di un eventuale attacco pratico. L'annuncio non dimostra che RSA, ECC o tutte le connessioni HTTPS siano compromesse. Il dato operativo confermato è il cambiamento della tabella di marcia."
+          ]
+        },
+        {
+          "label": "03 / Standard",
+          "title": "Che cosa cambia con la crittografia post-quantistica",
+          "paragraphs": [
+            "La crittografia post-quantistica (PQC) comprende algoritmi progettati per resistere anche ad avversari dotati di computer quantistici. Può essere implementata su hardware convenzionale. Nel 2024 il [NIST ha approvato tre standard](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/): FIPS 203 (ML-KEM) per stabilire chiavi condivise, FIPS 204 (ML-DSA) e FIPS 205 (SLH-DSA) per le firme digitali.",
+            "Le funzioni non sono intercambiabili: stabilire una chiave per una connessione cifrata e verificare la firma di un aggiornamento software richiedono meccanismi differenti. L'adozione deve tenere conto del supporto nei protocolli, nelle librerie e nei dispositivi. Le firme e i messaggi crittografici possono avere dimensioni diverse da quelle dei sistemi precedenti, con effetti su compatibilità e prestazioni."
+          ]
+        },
+        {
+          "label": "04 / Migrazione",
+          "title": "Da dove partire in azienda",
+          "paragraphs": [
+            "Le [linee guida NIST dell'ottobre 2026](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) descrivono una transizione che coinvolge anche la filiera dei fornitori. Prima di scegliere nuovi algoritmi conviene identificare dove si utilizzano certificati, VPN, TLS, firme di codice, backup cifrati e sistemi di autenticazione; distinguere i componenti gestiti internamente da quelli affidati a terzi.",
+            "La priorità dipende dalla durata della riservatezza dei dati, dall'esposizione del sistema e dai tempi di aggiornamento. Il rischio di raccolta di dati cifrati oggi per decifrarli in futuro rende importante valutare i flussi che devono restare riservati per anni. Per esempio, un gestionale raggiungibile attraverso una VPN dipende anche dalle versioni e dalle capacità crittografiche dei dispositivi che terminano la connessione.",
+            "Un piano operativo dovrebbe prevedere verifiche di interoperabilità, aggiornamenti graduali e procedure di ripristino. La crypto-agility è la capacità di sostituire i meccanismi crittografici senza ricostruire l'intero sistema. Anche in un'infrastruttura [AI on-premise](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/), accessi e connessioni restano parte del problema. La scadenza annunciata dalle due aziende non è un obbligo normativo generalizzato per le PMI italiane."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Announcement",
+          "title": "Migration moves forward to 2027",
+          "paragraphs": [
+            "On December 5, 2026, [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/) and [Anthropic](https://www.anthropic.com/news/joint-statement-cryptography) reported that their researchers had separately identified mathematical weaknesses in some cryptographic systems used on the internet while testing unreleased models. Both informed the US government and say they are bringing their own migration forward to the first half of 2027, prioritizing critical systems.",
+            "The announcement follows a [December 2 joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) also signed by Amazon, Apple, Cloudflare, Google, Meta, Microsoft and Oracle in support of faster adoption. The [NSA advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) issued that day specifically addresses US national security systems."
+          ]
+        },
+        {
+          "label": "02 / Evidence",
+          "title": "What remains unknown about the weaknesses",
+          "paragraphs": [
+            "According to the joint statement, the findings do not affect NIST's post-quantum standards or pose an immediate public threat. They are separate from Anthropic's recent lattice cryptography research. The companies have not released the methods or precise discovery timeline and are strengthening model safeguards.",
+            "The statement therefore does not identify which specific algorithms are affected or establish the cost of a practical attack. It does not show that RSA, ECC or all HTTPS connections are compromised. The confirmed operational development is the change in migration plans."
+          ]
+        },
+        {
+          "label": "03 / Standards",
+          "title": "What post-quantum cryptography changes",
+          "paragraphs": [
+            "Post-quantum cryptography (PQC) encompasses algorithms designed to resist adversaries with quantum computers and can run on conventional hardware. In 2024, [NIST approved three standards](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/): FIPS 203 (ML-KEM) for establishing shared keys, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for digital signatures.",
+            "These functions are not interchangeable: establishing a key for an encrypted connection and verifying a software update signature require different mechanisms. Adoption depends on protocol, library and device support. Signature and cryptographic message sizes can differ from earlier systems, affecting compatibility and performance."
+          ]
+        },
+        {
+          "label": "04 / Migration",
+          "title": "Where businesses can start",
+          "paragraphs": [
+            "The [October 2026 NIST guidance](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) describes a transition involving the entire supply chain. Before choosing new algorithms, identify where certificates, VPNs, TLS, code signatures, encrypted backups and authentication systems are used, distinguishing internally managed components from those operated by suppliers.",
+            "Priorities depend on how long data must remain confidential, system exposure and upgrade lead times. The risk of collecting encrypted data now and decrypting it later makes long-lived sensitive information particularly relevant. For example, an ERP accessed through a VPN also depends on the cryptographic capabilities and versions of the devices terminating that connection.",
+            "An operational plan should include interoperability checks, staged updates and recovery procedures. Crypto-agility means being able to replace cryptographic mechanisms without rebuilding the entire system. Even in [on-premise AI infrastructure](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/), access and connections remain part of the problem. The companies' announced schedule is not a general legal deadline for Italian SMEs."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Le scoperte rese note il 5 dicembre anticipano la migrazione, ma non dimostrano una compromissione generalizzata della crittografia. Inventario, priorità e compatibilità sono i primi passi per preparare i sistemi aziendali.",
+      "en": "The findings disclosed on December 5 accelerate migration but do not establish a widespread cryptographic compromise. Inventory, prioritization and compatibility are the first steps in preparing business systems."
+    }
   },
-  "dek": {
-    "it": "Due modelli specializzati per sviluppare applicazioni sanitarie con strumenti software e inferenza locale.",
-    "en": "Two specialized models for healthcare applications with tool use and local inference."
-  },
-  "category": {
-    "it": "TECH NOTE / LOCAL AI",
-    "en": "TECH NOTE / LOCAL AI"
-  },
-  "tags": {
-    "it": [
-      "MedGemma 2",
-      "AI sanitaria",
-      "AI locale",
-      "Google"
-    ],
-    "en": [
-      "MedGemma 2",
-      "Healthcare AI",
-      "Local AI",
-      "Google"
-    ]
-  },
-  "published": "2026-12-09",
-  "readingTime": {
-    "it": "4 min",
-    "en": "4 min"
-  },
-  "socialVersion": "20261209a",
-  "sections": {
-    "it": [
-      {
-        "label": "01 / Modelli",
-        "title": "Dalle risposte agli strumenti",
-        "paragraphs": [
-          "Il 3 dicembre 2026 Google ha annunciato MedGemma 2, basato su Gemma 4. La novità è il supporto nativo alle chiamate di strumenti, per costruire applicazioni che consultano cartelle cliniche e documenti autorizzati.",
-          "Il modello può generare interrogazioni FHIR o SQL e risposte ancorate a riferimenti forniti dall'applicazione. L'accesso effettivo dipende dai connettori e dai permessi implementati."
-        ]
-      },
-      {
-        "label": "02 / Hardware",
-        "title": "Due varianti per l'inferenza locale",
-        "paragraphs": [
-          "E4B è destinato anche a dispositivi mobili e workstation offline. Google indica 24 GB di memoria per la versione BF16 e offre checkpoint a precisione mista per dispositivi meno potenti.",
-          "La variante 26B MoE attiva circa quattro miliardi di parametri per token; Google indica una GPU da almeno 80 GB per BF16. I parametri attivi non coincidono con la memoria necessaria per ospitare il modello."
-        ]
-      },
-      {
-        "label": "03 / Valutazione",
-        "title": "Risultati e limiti",
-        "paragraphs": [
-          "Nella model card, MedAgentBench registra un tasso di successo del 53,3% per E4B e dell'86,3% per 26B, contro 48,7% e 81,3% per le rispettive versioni Gemma 4. Sono risultati dichiarati da Google su attività simulate, non una validazione clinica indipendente.",
-          "I pesi sono distribuiti secondo le condizioni Health AI Developer Foundations. L'applicazione finale richiede una valutazione specifica prima dell'uso clinico."
-        ]
-      },
-      {
-        "label": "04 / Integrazione",
-        "title": "La prospettiva EMPV",
-        "paragraphs": [
-          "Una struttura sanitaria deve mappare i flussi informativi, le autorizzazioni e i sistemi prima di introdurre un assistente. L'inferenza locale può ridurre il trasferimento di dati verso servizi esterni, ma non garantisce da sola sicurezza o conformità al GDPR.",
-          "Fonti: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/ — https://huggingface.co/google/medgemma-2-E4B-it"
-        ]
-      }
-    ],
-    "en": [
-      {
-        "label": "01 / Models",
-        "title": "From answers to tools",
-        "paragraphs": [
-          "On December 3, 2026, Google announced MedGemma 2, based on Gemma 4. Native tool calling enables developers to build applications that consult authorized health records and documents.",
-          "The model can generate FHIR or SQL queries and ground answers in supplied references. Actual access depends on application connectors and permissions."
-        ]
-      },
-      {
-        "label": "02 / Hardware",
-        "title": "Two variants for local inference",
-        "paragraphs": [
-          "E4B targets mobile devices and offline workstations. Google recommends 24 GB of memory for BF16 and provides mixed-precision checkpoints for smaller devices.",
-          "The 26B MoE variant activates roughly four billion parameters per token; Google recommends an 80 GB or larger GPU for BF16. Active parameters are not equivalent to the memory needed to host the model."
-        ]
-      },
-      {
-        "label": "03 / Evaluation",
-        "title": "Results and limitations",
-        "paragraphs": [
-          "The model card reports MedAgentBench success rates of 53.3% for E4B and 86.3% for 26B, compared with 48.7% and 81.3% for their Gemma 4 counterparts. These are Google-reported results on simulated tasks, not independent clinical validation.",
-          "Weights are distributed under Health AI Developer Foundations terms. Downstream applications require use-case-specific evaluation before clinical deployment."
-        ]
-      },
-      {
-        "label": "04 / Integration",
-        "title": "The EMPV perspective",
-        "paragraphs": [
-          "Healthcare organizations need to map information flows, permissions and systems before introducing an assistant. Local inference can reduce transfers to external services but does not automatically ensure security or GDPR compliance.",
-          "Sources: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/ — https://huggingface.co/google/medgemma-2-E4B-it"
-        ]
-      }
-    ]
-  },
-  "takeaway": {
-    "it": "MedGemma 2 amplia le opzioni per l'AI sanitaria locale, ma l'idoneità clinica dipende dalla validazione dell'intero sistema.",
-    "en": "MedGemma 2 expands local healthcare AI options, but clinical suitability depends on validation of the entire system."
-  }
-},
   {
     "id": "digital-field-service-reports",
     "index": "035",
