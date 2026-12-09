@@ -26,6 +26,124 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "openai-anthropic-post-quantum-cryptography",
+    "index": "037",
+    "slugs": {
+      "it": "openai-anthropic-crittografia-post-quantistica",
+      "en": "openai-anthropic-post-quantum-cryptography"
+    },
+    "title": {
+      "it": "OpenAI e Anthropic accelerano la transizione alla crittografia post-quantistica",
+      "en": "OpenAI and Anthropic accelerate the transition to post-quantum cryptography"
+    },
+    "dek": {
+      "it": "Le due aziende anticipano la migrazione dei propri sistemi alla prima metà del 2027. Le debolezze segnalate non riguardano gli standard post-quantistici del NIST: per le imprese il primo passo è inventariare le dipendenze crittografiche.",
+      "en": "Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies."
+    },
+    "category": {
+      "it": "SYSTEMS NOTE / SECURITY",
+      "en": "SYSTEMS NOTE / SECURITY"
+    },
+    "tags": {
+      "it": [
+        "OpenAI",
+        "Anthropic",
+        "Crittografia post-quantistica",
+        "NIST",
+        "Cybersecurity"
+      ],
+      "en": [
+        "OpenAI",
+        "Anthropic",
+        "Post-quantum cryptography",
+        "NIST",
+        "Cybersecurity"
+      ]
+    },
+    "published": "2026-12-09",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261209a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Annuncio",
+          "title": "La migrazione viene anticipata al 2027",
+          "paragraphs": [
+            "Il 5 dicembre 2026 [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/) e [Anthropic](https://www.anthropic.com/news/joint-statement-cryptography) hanno comunicato che, durante test di modelli non ancora pubblici, i rispettivi ricercatori hanno individuato separatamente debolezze matematiche in alcuni sistemi crittografici utilizzati su Internet. Le aziende hanno informato il governo statunitense e dichiarano di aver anticipato la migrazione dei propri sistemi alla prima metà del 2027, con priorità ai sistemi critici.",
+            "La dichiarazione segue quella del [2 dicembre](https://openai.com/index/joint-statement-post-quantum-cryptography/), sottoscritta anche da Amazon, Apple, Cloudflare, Google, Meta, Microsoft e Oracle, a sostegno dell'accelerazione della transizione. L'[avviso NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) dello stesso giorno riguarda in particolare i sistemi di sicurezza nazionale statunitensi."
+          ]
+        },
+        {
+          "label": "02 / Evidenza",
+          "title": "Che cosa non sappiamo sulle debolezze",
+          "paragraphs": [
+            "Secondo la comunicazione congiunta, le nuove scoperte non interessano gli standard post-quantistici del NIST e non costituiscono un pericolo immediato per il pubblico. Sono distinte dai recenti lavori di Anthropic sulla crittografia basata su reticoli. Le aziende non hanno pubblicato i metodi né la cronologia precisa delle scoperte e stanno rafforzando i controlli sui modelli.",
+            "Non è quindi possibile stabilire dalla dichiarazione quali algoritmi specifici siano interessati, né stimare il costo di un eventuale attacco pratico. L'annuncio non dimostra che RSA, ECC o tutte le connessioni HTTPS siano compromesse. Il dato operativo confermato è il cambiamento della tabella di marcia."
+          ]
+        },
+        {
+          "label": "03 / Standard",
+          "title": "Che cosa cambia con la crittografia post-quantistica",
+          "paragraphs": [
+            "La crittografia post-quantistica (PQC) comprende algoritmi progettati per resistere anche ad avversari dotati di computer quantistici. Può essere implementata su hardware convenzionale. Nel 2024 il [NIST ha approvato tre standard](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/): FIPS 203 (ML-KEM) per stabilire chiavi condivise, FIPS 204 (ML-DSA) e FIPS 205 (SLH-DSA) per le firme digitali.",
+            "Le funzioni non sono intercambiabili: stabilire una chiave per una connessione cifrata e verificare la firma di un aggiornamento software richiedono meccanismi differenti. L'adozione deve tenere conto del supporto nei protocolli, nelle librerie e nei dispositivi. Le firme e i messaggi crittografici possono avere dimensioni diverse da quelle dei sistemi precedenti, con effetti su compatibilità e prestazioni."
+          ]
+        },
+        {
+          "label": "04 / Migrazione",
+          "title": "Da dove partire in azienda",
+          "paragraphs": [
+            "Le [linee guida NIST dell'ottobre 2026](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) descrivono una transizione che coinvolge anche la filiera dei fornitori. Prima di scegliere nuovi algoritmi conviene identificare dove si utilizzano certificati, VPN, TLS, firme di codice, backup cifrati e sistemi di autenticazione; distinguere i componenti gestiti internamente da quelli affidati a terzi.",
+            "La priorità dipende dalla durata della riservatezza dei dati, dall'esposizione del sistema e dai tempi di aggiornamento. Il rischio di raccolta di dati cifrati oggi per decifrarli in futuro rende importante valutare i flussi che devono restare riservati per anni. Per esempio, un gestionale raggiungibile attraverso una VPN dipende anche dalle versioni e dalle capacità crittografiche dei dispositivi che terminano la connessione.",
+            "Un piano operativo dovrebbe prevedere verifiche di interoperabilità, aggiornamenti graduali e procedure di ripristino. La crypto-agility è la capacità di sostituire i meccanismi crittografici senza ricostruire l'intero sistema. Anche in un'infrastruttura [AI on-premise](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/), accessi e connessioni restano parte del problema. La scadenza annunciata dalle due aziende non è un obbligo normativo generalizzato per le PMI italiane."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Announcement",
+          "title": "Migration moves forward to 2027",
+          "paragraphs": [
+            "On December 5, 2026, [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/) and [Anthropic](https://www.anthropic.com/news/joint-statement-cryptography) reported that their researchers had separately identified mathematical weaknesses in some cryptographic systems used on the internet while testing unreleased models. Both informed the US government and say they are bringing their own migration forward to the first half of 2027, prioritizing critical systems.",
+            "The announcement follows a [December 2 joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) also signed by Amazon, Apple, Cloudflare, Google, Meta, Microsoft and Oracle in support of faster adoption. The [NSA advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) issued that day specifically addresses US national security systems."
+          ]
+        },
+        {
+          "label": "02 / Evidence",
+          "title": "What remains unknown about the weaknesses",
+          "paragraphs": [
+            "According to the joint statement, the findings do not affect NIST's post-quantum standards or pose an immediate public threat. They are separate from Anthropic's recent lattice cryptography research. The companies have not released the methods or precise discovery timeline and are strengthening model safeguards.",
+            "The statement therefore does not identify which specific algorithms are affected or establish the cost of a practical attack. It does not show that RSA, ECC or all HTTPS connections are compromised. The confirmed operational development is the change in migration plans."
+          ]
+        },
+        {
+          "label": "03 / Standards",
+          "title": "What post-quantum cryptography changes",
+          "paragraphs": [
+            "Post-quantum cryptography (PQC) encompasses algorithms designed to resist adversaries with quantum computers and can run on conventional hardware. In 2024, [NIST approved three standards](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/): FIPS 203 (ML-KEM) for establishing shared keys, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for digital signatures.",
+            "These functions are not interchangeable: establishing a key for an encrypted connection and verifying a software update signature require different mechanisms. Adoption depends on protocol, library and device support. Signature and cryptographic message sizes can differ from earlier systems, affecting compatibility and performance."
+          ]
+        },
+        {
+          "label": "04 / Migration",
+          "title": "Where businesses can start",
+          "paragraphs": [
+            "The [October 2026 NIST guidance](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) describes a transition involving the entire supply chain. Before choosing new algorithms, identify where certificates, VPNs, TLS, code signatures, encrypted backups and authentication systems are used, distinguishing internally managed components from those operated by suppliers.",
+            "Priorities depend on how long data must remain confidential, system exposure and upgrade lead times. The risk of collecting encrypted data now and decrypting it later makes long-lived sensitive information particularly relevant. For example, an ERP accessed through a VPN also depends on the cryptographic capabilities and versions of the devices terminating that connection.",
+            "An operational plan should include interoperability checks, staged updates and recovery procedures. Crypto-agility means being able to replace cryptographic mechanisms without rebuilding the entire system. Even in [on-premise AI infrastructure](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/), access and connections remain part of the problem. The companies' announced schedule is not a general legal deadline for Italian SMEs."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Le scoperte rese note il 5 dicembre anticipano la migrazione, ma non dimostrano una compromissione generalizzata della crittografia. Inventario, priorità e compatibilità sono i primi passi per preparare i sistemi aziendali.",
+      "en": "The findings disclosed on December 5 accelerate migration but do not establish a widespread cryptographic compromise. Inventory, prioritization and compatibility are the first steps in preparing business systems."
+    }
+  },
+  {
     "id": "digital-field-service-reports",
     "index": "035",
     "slugs": {

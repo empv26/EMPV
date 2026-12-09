@@ -308,6 +308,27 @@ function cardVisual(noteId, lang = "it") {
       </g>`;
   }
 
+  if (noteId === "openai-anthropic-post-quantum-cryptography") {
+    const labels = lang === "it"
+      ? { title: "MIGRAZIONE PQC", a: "SCAMBIO CHIAVI", b: "FIRME DIGITALI", date: "OBIETTIVO / 1° SEMESTRE", foot: "PIANO OPENAI + ANTHROPIC" }
+      : { title: "PQC MIGRATION", a: "KEY ESTABLISHMENT", b: "DIGITAL SIGNATURES", date: "TARGET / FIRST HALF", foot: "OPENAI + ANTHROPIC PLAN" };
+    return `
+      <g transform="translate(824 148)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="16" font-weight="700" letter-spacing="1.5" fill="#171715">${xml(labels.title)}</text>
+        <path d="M0 20 H286" stroke="#d8d6cf"/>
+        <rect x="0" y="42" width="286" height="82" rx="8" fill="#e2dfd8"/>
+        <text x="14" y="64" font-size="12" font-weight="700" fill="#696862">${xml(labels.a)}</text>
+        <text x="14" y="101" font-size="27" font-weight="700" fill="#171715">ML-KEM</text>
+        <rect x="0" y="138" width="286" height="82" rx="8" fill="#e2dfd8"/>
+        <text x="14" y="160" font-size="12" font-weight="700" fill="#696862">${xml(labels.b)}</text>
+        <text x="14" y="195" font-size="22" font-weight="700" fill="#171715">ML-DSA / SLH-DSA</text>
+        <path d="M0 241 H286" stroke="#d8d6cf"/>
+        <text x="0" y="267" font-size="12" font-weight="700" fill="#696862">${xml(labels.date)}</text>
+        <text x="0" y="319" font-size="54" font-weight="700" fill="#ff5a24">2027</text>
+        <text x="0" y="343" font-size="11" letter-spacing=".8" fill="#77746e">${xml(labels.foot)}</text>
+      </g>`;
+  }
+
   if (noteId === "minicpm5-on-device-agents") {
     const labels = lang === "it"
       ? { local: "INFERENZA LOCALE", flash: "FLASH / ESPERTI", ram: "PICCO APP / MEMORY SAVER", footer: "SCHEMA / NON IN SCALA" }
@@ -882,7 +903,9 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "digital-field-service-reports"
+  const lines = note.id === "openai-anthropic-post-quantum-cryptography"
+    ? (lang === "it" ? ["OpenAI e Anthropic:", "la transizione alla", "crittografia", "post-quantistica"] : ["OpenAI and Anthropic:", "the transition to", "post-quantum", "cryptography"])
+    : note.id === "digital-field-service-reports"
     ? (lang === "it" ? ["Rapportini", "di cantiere", "digitali"] : ["Digital field", "service reports"])
     : note.id === "minicpm5-on-device-agents"
     ? (lang === "it" ? ["MiniCPM5: agenti AI", "locali su smartphone", "e PC"] : ["MiniCPM5: local AI", "agents on phones", "and PCs"])
