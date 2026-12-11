@@ -26,6 +26,238 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "always-on-ai-agents",
+    "index": "038",
+    "slugs": {
+      "it": "agenti-ai-sempre-attivi",
+      "en": "always-on-ai-agents"
+    },
+    "title": {
+      "it": "Dots, Muse, Grok Bot e Claude Duet: la corsa agli agenti AI sempre attivi",
+      "en": "Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents"
+    },
+    "dek": {
+      "it": "OpenAI, Meta, Anthropic, Google e xAI stanno portando sul mercato assistenti capaci di lavorare anche quando l’utente non è collegato. OpenClaw e Hermes Agent propongono un’alternativa open source.",
+      "en": "OpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative."
+    },
+    "category": {
+      "it": "SYSTEMS NOTE / AI AGENTS",
+      "en": "SYSTEMS NOTE / AI AGENTS"
+    },
+    "tags": {
+      "it": [
+        "Agenti AI",
+        "Dots",
+        "Muse",
+        "Grok Bot",
+        "Claude Duet",
+        "Gemini",
+        "OpenClaw",
+        "Hermes Agent"
+      ],
+      "en": [
+        "AI agents",
+        "Dots",
+        "Muse",
+        "Grok Bot",
+        "Claude Duet",
+        "Gemini",
+        "OpenClaw",
+        "Hermes Agent"
+      ]
+    },
+    "published": "2026-12-11",
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
+    "socialVersion": "20261211a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Annunci",
+          "title": "Una nuova categoria di assistenti",
+          "paragraphs": [
+            "Il 2 dicembre [OpenAI](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) ha esteso Dots agli abbonati Plus, ampliandone la disponibilità in Europa. Il 7 dicembre [Meta](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/) ha introdotto Muse nell’Unione europea. Il 9 dicembre Google ha annunciato l’espansione globale del suo agente per le aziende e il 10 dicembre Anthropic ha fatto uscire Claude Duet dalla fase di research preview.",
+            "Gli annunci riguardano assistenti capaci di conservare il contesto, utilizzare applicazioni esterne e portare avanti attività nel tempo, senza attendere necessariamente un nuovo messaggio."
+          ]
+        },
+        {
+          "label": "02 / Dots",
+          "title": "OpenAI Dots",
+          "paragraphs": [
+            "Presentati durante il DevDay di settembre, i [Dots di OpenAI](https://chatgpt.com/features/dots/) sono assistenti personali dotati di un ambiente di esecuzione nel cloud. Possono utilizzare la memoria di ChatGPT, accedere alle applicazioni autorizzate e coordinare attività attraverso ChatGPT Work e Codex. L’utente può assegnare responsabilità continuative, come monitorare comunicazioni, seguire progetti o preparare documenti.",
+            "L’[aggiornamento del 2 dicembre](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) estende l’accesso ai piani Plus, Pro, Business Standard e Business Premium, includendo lo Spazio economico europeo. Dots è abilitato di default su Enterprise. L’agente può essere utilizzato attraverso diversi canali, mentre alcune funzionalità, come ChatGPT Wallet per gli acquisti, rimangono soggette a restrizioni geografiche."
+          ]
+        },
+        {
+          "label": "03 / Muse",
+          "title": "Meta Muse",
+          "paragraphs": [
+            "[Meta Muse](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/) segue un approccio orientato soprattutto alla vita quotidiana. L’agente dispone di un computer virtuale nel cloud e può interagire con siti web, applicazioni collegate e servizi commerciali. È raggiungibile anche attraverso WhatsApp.",
+            "Meta ha introdotto gli Spaces, ambienti personalizzati che Muse può costruire e aggiornare: un calendario familiare, un registro delle spese o uno strumento per organizzare un progetto personale. Dal 7 dicembre il servizio è disponibile nell’Unione europea per gli utenti maggiorenni, con accesso gratuito e abbonamenti opzionali.",
+            "Secondo Meta, le informazioni contenute nell’ambiente virtuale di Muse non vengono condivise con i propri sistemi pubblicitari. Le operazioni importanti, come acquisti e invio di email, prevedono l’approvazione dell’utente."
+          ]
+        },
+        {
+          "label": "04 / Grok",
+          "title": "Grok Bot",
+          "paragraphs": [
+            "Con [Grok Bot](https://x.ai/news/introducing-grok-bot), presentato l’11 agosto, xAI propone un’organizzazione del lavoro basata su più agenti specializzati. È possibile assegnare responsabilità differenti a ciascun Bot e farli comunicare tra loro, anche attraverso conversazioni di gruppo.",
+            "Un agente può occuparsi della ricerca commerciale, un altro della documentazione e un terzo del coordinamento delle attività. I Bot possono inoltre apprendere procedure osservando il modo in cui l’utente svolge un lavoro e conservarle come routine riutilizzabili. L’ambiente cloud condiviso consente loro di utilizzare browser, terminale e applicazioni esterne.",
+            "Il lancio in beta ha incluso diversi piani Grok e Cursor. La disponibilità delle singole funzionalità in Italia richiede ancora una verifica specifica."
+          ]
+        },
+        {
+          "label": "05 / Duet",
+          "title": "Claude Duet",
+          "paragraphs": [
+            "Il 10 dicembre [Anthropic](https://claude.com/resources/articles/claude-duet-waitlist-lifted) ha annunciato l’uscita di Claude Duet dalla fase sperimentale. Duet è un assistente proattivo dedicato al lavoro professionale. Può consultare email, calendari e applicazioni autorizzate, individuare attività da svolgere e preparare aggiornamenti, documenti o analisi.",
+            "L’agente utilizza un proprio ambiente cloud e può coordinare progetti e sessioni Claude Code. L’utente ha la possibilità di osservare il browser remoto e intervenire direttamente durante l’esecuzione. Anthropic ha lavorato anche sulla frequenza delle richieste di autorizzazione, cercando di ridurre le interruzioni durante le operazioni ordinarie.",
+            "Nonostante l’estensione internazionale a oltre 150 paesi, Claude Duet non è ancora disponibile nello Spazio economico europeo, nel Regno Unito e in Svizzera attraverso il normale accesso ai piani individuali e Team."
+          ]
+        },
+        {
+          "label": "06 / Gemini",
+          "title": "Google Gemini: dagli assistenti personali a Workspace",
+          "paragraphs": [
+            "Google sta sviluppando due percorsi distinti. [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/gemini-spark-updates-july-2026/) è stato introdotto come agente personale permanente, progettato per gestire attività digitali e utilizzare servizi collegati. La disponibilità nello Spazio economico europeo rimane soggetta a restrizioni.",
+            "Il 9 dicembre Google ha invece annunciato l’espansione globale di [Gemini Agent per le aziende](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent), con una distribuzione progressiva e una maggiore integrazione nelle applicazioni Workspace. Gmail, Docs, Sheets, Slides e Chat diventano ambienti nei quali delegare e supervisionare attività che coinvolgono più strumenti.",
+            "Google ha introdotto anche i minis, agenti specializzati, e strumenti amministrativi per gestire autorizzazioni, utilizzo e politiche aziendali. Il vantaggio di questo approccio è l’integrazione con l’infrastruttura informativa già utilizzata dalle organizzazioni."
+          ]
+        },
+        {
+          "label": "07 / Open source",
+          "title": "OpenClaw e Hermes Agent: l’alternativa open source",
+          "paragraphs": [
+            "[OpenClaw](https://github.com/openclaw/openclaw) utilizza un gateway installabile su un computer o un server. Attraverso questo componente collega modelli AI, strumenti e canali di comunicazione come WhatsApp, Telegram, Discord e Slack. Il sistema supporta sessioni persistenti, memoria, automazioni pianificate e differenti configurazioni dei modelli.",
+            "[Hermes Agent](https://github.com/NousResearch/hermes-agent), sviluppato da Nous Research, dedica particolare attenzione alla memoria e all’apprendimento delle procedure. L’agente può conservare informazioni tra sessioni, creare competenze riutilizzabili a partire dalle attività eseguite e aggiornare tali competenze nel tempo. Questo apprendimento riguarda la memoria e le istruzioni operative dell’agente, non necessariamente la modifica dei pesi del modello AI sottostante.",
+            "Il 9 dicembre [Google ha avviato un programma sperimentale](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) che consente agli abbonati individuali AI Ultra idonei di utilizzare i modelli Gemini 4 direttamente in applicazioni di terze parti, tra cui OpenClaw e Hermes Agent. Il programma iniziale terminerà il 9 gennaio 2027, salvo estensioni.",
+            "Ospitare autonomamente un agente permette di controllarne l’infrastruttura, ma non garantisce che ogni elaborazione rimanga locale. Se il modello utilizzato è accessibile attraverso un’API cloud, parte dei dati viene comunque trasmessa al relativo fornitore. Si veda anche [AI on-premise vs cloud](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/)."
+          ]
+        },
+        {
+          "label": "08 / Aziende",
+          "title": "Cosa cambia per le aziende",
+          "paragraphs": [
+            "Un agente persistente combina diversi componenti: un modello AI, una memoria, strumenti operativi, un ambiente di esecuzione e un sistema di gestione delle autorizzazioni. Consideriamo la gestione di una richiesta commerciale. Un agente può monitorare la posta elettronica, individuare una nuova richiesta, recuperare informazioni dal CRM, preparare una proposta e ricordare al responsabile di ricontattare il cliente.",
+            "Per svolgere correttamente queste attività deve però conoscere le procedure aziendali, distinguere le informazioni aggiornate da quelle obsolete e sapere quali operazioni può eseguire autonomamente. La difficoltà riguarda anche la qualità delle integrazioni, la gestione delle eccezioni e la possibilità di verificare le azioni compiute."
+          ]
+        },
+        {
+          "label": "09 / Sicurezza",
+          "title": "Autonomia, sicurezza e responsabilità",
+          "paragraphs": [
+            "Un agente che accede alla posta elettronica, ai documenti e ai gestionali dispone di una superficie operativa molto più ampia rispetto a un chatbot. Una fonte esterna potrebbe contenere istruzioni malevole progettate per manipolarne il comportamento, attraverso una tecnica conosciuta come prompt injection.",
+            "Le autorizzazioni devono quindi essere limitate alle attività necessarie. Le operazioni irreversibili, finanziarie o particolarmente sensibili richiedono controlli adeguati, mentre registri delle attività e meccanismi di interruzione permettono di ricostruire o fermare il lavoro.",
+            "La gestione autonoma dell’infrastruttura trasferisce parte di queste responsabilità a chi installa il sistema. La [documentazione di sicurezza di OpenClaw](https://docs.openclaw.ai/gateway/security) chiarisce che un singolo gateway non deve essere considerato automaticamente un ambiente isolato per utenti reciprocamente non fidati."
+          ]
+        },
+        {
+          "label": "10 / Confronto",
+          "title": "Una nuova categoria di software",
+          "paragraphs": [
+            "I prodotti disponibili condividono l’obiettivo di estendere l’assistenza AI oltre la singola conversazione, ma differiscono nel modo in cui organizzano l’esecuzione. OpenAI e Meta puntano sull’assistente personale. Anthropic e Google privilegiano il lavoro professionale e l’integrazione con gli strumenti aziendali. Grok Bot propone gruppi di agenti specializzati, mentre OpenClaw e Hermes Agent offrono maggiore libertà nella scelta dell’infrastruttura e dei modelli.",
+            "Le funzionalità descritte sono documentate dai rispettivi sviluppatori. Non costituiscono una misura comparativa indipendente dell’affidabilità dei prodotti. EMPV non ha ancora effettuato test comparativi diretti."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Announcements",
+          "title": "A new category of assistants",
+          "paragraphs": [
+            "On December 2, [OpenAI](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) expanded Dots to Plus subscribers and extended availability across Europe. On December 7, [Meta](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/) introduced Muse in the European Union. On December 9, Google announced the global expansion of its business agent, followed by Anthropic taking Claude Duet out of research preview on December 10.",
+            "These announcements concern assistants capable of retaining context, using external applications and advancing tasks over time without necessarily waiting for another message."
+          ]
+        },
+        {
+          "label": "02 / Dots",
+          "title": "OpenAI Dots",
+          "paragraphs": [
+            "Introduced at DevDay in September, [OpenAI Dots](https://chatgpt.com/features/dots/) are personal assistants equipped with a cloud execution environment. They can use ChatGPT memory, access authorized applications and coordinate activities through ChatGPT Work and Codex. Users can assign ongoing responsibilities, including monitoring communications, following projects and preparing documents.",
+            "The [December 2 update](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) extended access across Plus, Pro, Business Standard and Business Premium, including the European Economic Area. Dots is enabled by default on Enterprise. Users can reach their dot through multiple channels, while certain features, such as purchases through ChatGPT Wallet, remain geographically restricted."
+          ]
+        },
+        {
+          "label": "03 / Muse",
+          "title": "Meta Muse",
+          "paragraphs": [
+            "[Meta Muse](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/) takes an approach primarily focused on everyday life. It has a virtual cloud computer and can interact with websites, connected applications and commercial services. It is also accessible through WhatsApp.",
+            "Meta has introduced Spaces, personalized environments Muse can build and maintain, such as family calendars, expense trackers and personal project boards. Since December 7, Muse has been available to adults in the EU, with free access and optional subscriptions.",
+            "According to Meta, information stored within Muse’s virtual environment is not shared with its advertising systems. Important actions, including purchases and sending emails, require user approval."
+          ]
+        },
+        {
+          "label": "04 / Grok",
+          "title": "Grok Bot",
+          "paragraphs": [
+            "With [Grok Bot](https://x.ai/news/introducing-grok-bot), introduced on August 11, xAI proposes a working environment built around multiple specialized agents. Users can assign separate responsibilities to individual Bots and allow them to communicate, including through group conversations.",
+            "One agent can handle sales research, another documentation and a third coordination. Bots can learn procedures by observing how users perform tasks, retaining them as reusable routines. Their shared cloud environment provides access to browsers, terminals and external applications.",
+            "The beta launch included several Grok and Cursor plans. Availability of individual features in Italy still requires confirmation."
+          ]
+        },
+        {
+          "label": "05 / Duet",
+          "title": "Claude Duet",
+          "paragraphs": [
+            "On December 10, [Anthropic](https://claude.com/resources/articles/claude-duet-waitlist-lifted) announced that Claude Duet was leaving research preview. Duet is a proactive assistant designed for professional work. It can consult authorized email, calendars and applications, identify outstanding tasks and prepare updates, documents or analyses.",
+            "It uses its own cloud environment and can coordinate projects and Claude Code sessions. Users can observe its remote browser and intervene directly during execution. Anthropic has also worked to reduce unnecessary approval requests during routine operations.",
+            "Despite expansion to more than 150 countries, standard access through individual and Team plans remains unavailable in the European Economic Area, the United Kingdom and Switzerland."
+          ]
+        },
+        {
+          "label": "06 / Gemini",
+          "title": "Google Gemini: from personal assistants to Workspace",
+          "paragraphs": [
+            "Google is pursuing two distinct approaches. [Gemini Spark](https://blog.google/innovation-and-ai/products/gemini-app/gemini-spark-updates-july-2026/) was introduced as an always-on personal agent designed to manage digital tasks and use connected services. Availability in the European Economic Area remains restricted.",
+            "On December 9, Google announced the global expansion of its [Gemini agent for business](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent), with a phased rollout and deeper integration into Workspace applications. Gmail, Docs, Sheets, Slides and Chat become environments for delegating and supervising tasks across multiple tools.",
+            "Google has also introduced specialized agents called minis and administrative tools for managing permissions, usage and organizational policies. This approach benefits from integration with the information infrastructure that organizations already use."
+          ]
+        },
+        {
+          "label": "07 / Open source",
+          "title": "OpenClaw and Hermes Agent: the open-source alternative",
+          "paragraphs": [
+            "[OpenClaw](https://github.com/openclaw/openclaw) uses a gateway that can be installed on a computer or server. This component connects AI models, tools and communication channels such as WhatsApp, Telegram, Discord and Slack. The system supports persistent sessions, memory, scheduled automations and different model configurations.",
+            "[Hermes Agent](https://github.com/NousResearch/hermes-agent), developed by Nous Research, places particular emphasis on memory and procedural learning. It can retain information across sessions, create reusable skills from completed tasks and refine those skills over time. This form of learning concerns the agent’s memory and operational instructions rather than necessarily modifying the underlying AI model’s weights.",
+            "On December 9, [Google launched a pilot](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) allowing eligible individual AI Ultra subscribers to use Gemini 4 models directly within third-party applications, including OpenClaw and Hermes Agent. The initial pilot runs through January 9, 2027.",
+            "Self-hosting an agent provides control over its infrastructure, but does not guarantee that all processing takes place locally. If the underlying model is accessed through a cloud API, some information is still transmitted to its provider. See also [on-premise vs cloud AI](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/)."
+          ]
+        },
+        {
+          "label": "08 / Business",
+          "title": "What changes for businesses",
+          "paragraphs": [
+            "A persistent agent combines several components: an AI model, memory, operational tools, an execution environment and a permission management system. Consider a sales inquiry. An agent could monitor incoming email, identify a new request, retrieve CRM information, prepare a proposal and remind the account manager to follow up with the customer.",
+            "To perform these activities correctly, it must understand company procedures, distinguish current information from outdated records and know which operations it is authorized to perform independently. Integration quality, exception handling and the ability to inspect completed actions also determine whether the system works reliably."
+          ]
+        },
+        {
+          "label": "09 / Security",
+          "title": "Autonomy, security and responsibility",
+          "paragraphs": [
+            "An agent with access to email, documents and business software has a considerably broader operational surface than a conventional chatbot. External content may contain malicious instructions designed to manipulate its behavior through a technique known as prompt injection.",
+            "Permissions should therefore be limited to necessary activities. Irreversible, financial and particularly sensitive operations require appropriate controls, while activity logs and interruption mechanisms help operators understand or stop ongoing work.",
+            "Self-hosted infrastructure transfers some of these responsibilities to the system operator. [OpenClaw’s security documentation](https://docs.openclaw.ai/gateway/security) warns that a single gateway should not automatically be treated as an isolated environment for mutually untrusted users."
+          ]
+        },
+        {
+          "label": "10 / Comparison",
+          "title": "A new category of software",
+          "paragraphs": [
+            "These products share the objective of extending AI assistance beyond individual conversations, but differ in how they organize execution. OpenAI and Meta emphasize personal assistance. Anthropic and Google focus on professional work and integration with business applications. Grok Bot introduces teams of specialized agents, while OpenClaw and Hermes Agent provide greater freedom over infrastructure and model selection.",
+            "The capabilities described here are documented by their respective developers. They do not constitute an independent comparative assessment of product reliability. EMPV has not conducted direct comparative tests."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Per un’azienda, il parametro più utile sarà la capacità di completare un processo correttamente, a un costo sostenibile e con un livello di supervisione proporzionato.",
+      "en": "For businesses, a useful measure will be whether an agent can complete a process correctly, at a sustainable cost and with proportionate supervision."
+    }
+  },
+  {
     "id": "medgemma-2",
     "index": "036",
     "slugs": {
