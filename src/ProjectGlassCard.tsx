@@ -55,12 +55,15 @@ export default function ProjectGlassCard({
   href,
   lang,
   kind,
+  headingLevel = 3,
 }: {
   project: Project | ServiceCard;
   href: string;
   lang: Lang;
   kind: CardKind;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const reducedMotion = useReducedMotion();
   const isLab = kind === "lab";
   const isService = kind === "service";
@@ -109,7 +112,7 @@ export default function ProjectGlassCard({
           <span className="empv-card-disc"><CardSymbol slug={project.slug} /></span>
         </div>
 
-        <h3 className="empv-card-title">{project.name}</h3>
+        <Heading className="empv-card-title">{project.name}</Heading>
 
         {isService ? (
           <>

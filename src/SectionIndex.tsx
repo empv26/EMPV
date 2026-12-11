@@ -13,11 +13,11 @@ type SectionIndexProps = {
 };
 
 function ProjectIndexRow({ project, href, lang }: { project: Project; href: string; lang: Lang }) {
-  return <ProjectGlassCard project={project} href={href} lang={lang} kind="project" />;
+  return <ProjectGlassCard project={project} href={href} lang={lang} kind="project" headingLevel={2} />;
 }
 
 function LabIndexRow({ project, href, lang }: { project: Project; href: string; lang: Lang }) {
-  return <ProjectGlassCard project={project} href={href} lang={lang} kind="lab" />;
+  return <ProjectGlassCard project={project} href={href} lang={lang} kind="lab" headingLevel={2} />;
 }
 
 export default function SectionIndex({ section, initialLang }: SectionIndexProps) {

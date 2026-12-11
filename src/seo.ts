@@ -160,7 +160,7 @@ function copyFor(route: SiteRoute): { title: string; description: string } {
   if (route.kind === "sectionIndex") return manifest.sections[route.section][route.lang];
   if (route.kind === "notesIndex") {
     const copy = manifest.researchNotes.index[route.lang];
-    return (route.page ?? 1) > 1 ? { ...copy, title: `${copy.title} — ${route.lang === "it" ? "Pagina" : "Page"} ${route.page}` } : copy;
+    return (route.page ?? 1) > 1 ? { ...copy, title: `${copy.title} — ${route.lang === "it" ? "Pagina" : "Page"} ${route.page}`, description: `${copy.description} ${route.lang === "it" ? "Pagina" : "Page"} ${route.page}.` } : copy;
   }
   if (route.kind === "processPage") return manifest.processPage[route.lang];
   if (route.kind === "servicesPage") return manifest.servicesPage[route.lang];

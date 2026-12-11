@@ -1072,7 +1072,7 @@ const copyFor = route => route.kind === "home"
     : route.kind === "sectionIndex"
       ? manifest.sections[route.section][route.lang]
     : route.kind === "notesIndex"
-      ? { ...manifest.researchNotes.index[route.lang], title: manifest.researchNotes.index[route.lang].title + ((route.page ?? 1) > 1 ? " — " + (route.lang === "it" ? "Pagina " : "Page ") + route.page : "") }
+      ? { ...manifest.researchNotes.index[route.lang], title: manifest.researchNotes.index[route.lang].title + ((route.page ?? 1) > 1 ? " — " + (route.lang === "it" ? "Pagina " : "Page ") + route.page : ""), description: manifest.researchNotes.index[route.lang].description + ((route.page ?? 1) > 1 ? " " + (route.lang === "it" ? "Pagina " : "Page ") + route.page + "." : "") }
       : route.kind === "processPage"
         ? manifest.processPage[route.lang]
       : route.kind === "commercial"
@@ -1180,7 +1180,7 @@ function footerMarkup(lang) {
 
 
 // Prerendered equivalent of ProjectGlassCard: same layout/links before hydration.
-function glassCardMarkup(item, lang, kind) {
+function glassCardMarkup(item, lang, kind, headingLevel = 3) {
   const lab = kind === "lab";
   const service = kind === "service";
   const icon =
@@ -1223,7 +1223,7 @@ function glassCardMarkup(item, lang, kind) {
     '<div class="empv-card-top"><span class="empv-card-type">', esc(item.index), ' / ', esc(item.kind), '</span>',
     '<span class="empv-card-disc"><svg class="empv-card-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">',
     shapes[icon], '</svg></span></div>',
-    '<h3 class="empv-card-title">', esc(item.name), '</h3>',
+    '<h' + headingLevel + ' class="empv-card-title">', esc(item.name), '</h' + headingLevel + '>',
     center,
     '<div class="empv-card-action"><span>',
     service ? (lang === "it" ? "Scopri il servizio" : "Explore the service") :
@@ -1413,7 +1413,7 @@ function sectionIndexMarkup(route) {
       : "Research directions and prototypes used to test which AI ideas hold up technically, operationally and as products.");
   const alternateLang = lang === "it" ? "en" : "it";
   const items = isProjects ? selected[lang] : labs[lang];
-  const rows = items.map(item => glassCardMarkup(item, lang, isProjects ? "project" : "lab")).join("");
+  const rows = items.map(item => glassCardMarkup(item, lang, isProjects ? "project" : "lab", 2)).join("");
 
   return [
     '<div class="detail-shell section-index-shell" data-prerendered="true">',
@@ -1910,7 +1910,14 @@ function structuredData(route) {
     });
   }
 
-  if (route.kind === "commercial") graph.push({"@type":"Service","@id":url+"#service",name:commercialCopy[route.lang][route.slug].title,description:pageCopy.description,serviceType:route.slug,url,provider:{"@id":orgId}});
+  if (route.kind === "commercial") {
+    const serviceNames = {
+      it: { software: "Sviluppo software su misura", "local-ai": "Intelligenza artificiale locale per aziende", training: "Formazione AI aziendale" },
+      en: { software: "Custom software development", "local-ai": "On-premise AI for businesses", training: "AI training for businesses" }
+    };
+    const serviceName = serviceNames[route.lang][route.slug];
+    graph.push({ "@type": "Service", "@id": url + "#service", name: serviceName, description: pageCopy.description, serviceType: serviceName, url, provider: { "@id": orgId } });
+  }
   if (route.kind === "aiConsultingPage") {
     const c = aiConsultingContent[route.lang];
     graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI consulting", url, provider: { "@id": orgId } });
@@ -2306,6 +2313,7 @@ for (const lang of ["it", "en"]) {
     llmsLines.push("- [" + service.name + " — " + lang.toUpperCase() + "](" + siteUrl + servicePath + "): " + service.description);
   }
   llmsLines.push("- [" + manifest.processPage[lang].title + "](" + siteUrl + routePath({ kind: "processPage", lang }) + "): " + manifest.processPage[lang].description);
+  llmsLines.push("- [" + manifest.commercial.training[lang].title + "](" + siteUrl + routePath({ kind: "commercial", lang, slug: "training" }) + "): " + manifest.commercial.training[lang].description);
 }
 
 llmsLines.push("", "## Research Notes", "");
