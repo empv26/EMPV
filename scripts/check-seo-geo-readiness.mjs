@@ -51,7 +51,7 @@ function groupFor(agent) {
   return exact || groups.find(lines => lines.some(line => line.toLowerCase() === "user-agent: *"));
 }
 
-for (const agent of ["OAI-SearchBot", "Claude-SearchBot", "Claude-User", "Googlebot", "Bingbot"]) {
+for (const agent of ["OAI-SearchBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Googlebot", "Bingbot"]) {
   const group = groupFor(agent);
   assert.ok(group, "No applicable robots.txt group for " + agent);
   assert.ok(group.some(line => /^allow:\s*\/$/i.test(line)), "Root is not allowed for " + agent);
@@ -71,6 +71,37 @@ for (const [it, en] of pairs) {
     assert.ok(html.includes('"@type":"WebPage"'), path + ": WebPage JSON-LD missing");
     assert.ok(sitemap.includes("<loc>" + url + "</loc>"), path + ": sitemap missing page");
     assert.ok(sitemap.includes('hreflang="' + lang + '" href="' + url + '"'), path + ": sitemap locale link missing");
+  }
+}
+
+// Every archive page has unique metadata, including after future publications.
+for (const lang of ["it", "en"]) {
+  const descriptions = new Set();
+  for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (!match[1].startsWith(origin + "/")) continue;
+    const path = match[1].slice(origin.length + 1);
+    if (!new RegExp("^" + lang + "/research-notes/(?:page/\\d+/)?$").test(path)) continue;
+    const html = await read(path + "index.html");
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(description, path + ": missing archive description");
+    assert.ok(!descriptions.has(description), path + ": duplicate archive description");
+    descriptions.add(description);
+  }
+  assert.ok(descriptions.size > 1, lang + ": paginated archive not checked");
+}
+const llms = await read("llms.txt");
+for (const path of ["/it/formazione-ai-aziendale/", "/en/ai-training-businesses/"]) {
+  assert.ok(llms.includes(origin + path), path + ": absent from llms.txt");
+}
+for (const path of ["it/progetti/", "en/projects/", "it/lab/", "en/lab/"]) {
+  const html = await read(path + "index.html");
+  assert.match(html, /<h2 class="empv-card-title">/, path + ": card heading must be H2");
+  assert.doesNotMatch(html, /<h3 class="empv-card-title">/, path + ": skipped card heading");
+}
+for (const [it,en] of pairs.slice(0,3)) {
+  for (const path of [it,en]) {
+    const html = await read(path.slice(1) + "index.html");
+    assert.ok(html.includes('"@type":"Service"'), path + ": missing Service structured data");
   }
 }
 
