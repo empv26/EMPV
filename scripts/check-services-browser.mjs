@@ -43,6 +43,34 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const sizes = [320, 390, 768, 1440, 1920];
 let checks = 0;
 try {
+  // Internal browsers must not load GA or send events, even with granted consent.
+  {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    try {
+      let loads = 0;
+      await page.route("https://www.googletagmanager.com/**", route => {
+        loads++;
+        return route.fulfill({ contentType: "application/javascript", body: "" });
+      });
+      await page.addInitScript(() => {
+        window.__qaAnalytics = [];
+        window.gtag = (...args) => window.__qaAnalytics.push(args);
+        localStorage.setItem("empv-analytics-consent", JSON.stringify({ version: 1, analytics: "granted" }));
+      });
+      for (const path of ["/it/?empv_internal=1", "/en/", "/it/"]) {
+        await page.goto(base + path, { waitUntil: "networkidle" });
+        assert.ok(!page.url().includes("empv_internal"), "Internal flag must not remain in URLs");
+        assert.equal(await page.evaluate(() => localStorage.getItem("empv-internal-traffic")), "1");
+        assert.equal(await page.evaluate(() => window.__qaAnalytics.filter(args => args[0] === "event").length), 0);
+        assert.equal(loads, 0, "Internal traffic must not load Google Analytics");
+      }
+      await page.goto(base + "/it/?empv_internal=0", { waitUntil: "networkidle" });
+      await page.waitForFunction(() => window.__qaAnalytics.some(args => args[0] === "event" && args[1] === "page_view"));
+      assert.equal(await page.evaluate(() => localStorage.getItem("empv-internal-traffic")), null);
+      assert.equal(loads, 1, "Normal analytics should resume after explicit opt-in to normal traffic with existing consent");
+      console.log("PASS internal browser exclusion and restoration");
+    } finally { await page.close(); }
+  }
   // Verify contact-channel analytics on actual IT/EN consultation landing pages.
   // Stub Google transport: no real analytics data, calls or emails are sent by QA.
   for (const [lang, segment, placement] of [

@@ -105,6 +105,26 @@ for (const [it,en] of pairs.slice(0,3)) {
   }
 }
 
+// Contextual article links must exist in the actual static HTML (not only React).
+for (const [source, target] of [
+  ["it/research-notes/inkling-2-mini-modello-ai-locale-looped-transformer/", "/it/intelligenza-artificiale-locale-aziende/"],
+  ["en/research-notes/inkling-2-mini-local-ai-looped-transformer/", "/en/on-premise-ai-business/"],
+  ["it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/", "/it/intelligenza-artificiale-locale-aziende/"],
+  ["en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/", "/en/on-premise-ai-business/"],
+  ["it/research-notes/rapportini-cantiere-digitali/", "/it/sviluppo-software-su-misura/"],
+  ["en/research-notes/digital-field-service-reports/", "/en/custom-software-development/"],
+  ["it/research-notes/collegare-chatgpt-gestionale-api-mcp/", "/it/sviluppo-software-su-misura/"],
+  ["en/research-notes/connect-chatgpt-erp-api-mcp/", "/en/custom-software-development/"],
+  ["it/research-notes/integrare-gestionale-senza-sostituirlo/", "/it/sviluppo-software-su-misura/"],
+  ["en/research-notes/integrating-an-erp-without-replacing-it/", "/en/custom-software-development/"],
+  ["it/research-notes/commesse-basso-margine-controllo-costi-variazioni/", "/it/automazione-processi-aziendali/"],
+  ["en/research-notes/low-margin-jobs-track-costs-changes/", "/en/business-process-automation/"],
+]) {
+  const html = await read(source + "index.html");
+  assert.ok(html.includes('href="' + origin + target + '"'), source + ": missing contextual service link");
+  assert.ok(sitemap.includes("<loc>" + origin + target + "</loc>"), source + ": target missing from sitemap");
+}
+
 const itServices = await read("it/cosa-facciamo/index.html");
 const enServices = await read("en/what-we-do/index.html");
 for (const [lang, html] of [["it", itServices], ["en", enServices]]) {
