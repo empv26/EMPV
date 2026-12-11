@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import sharp from "sharp";
+import { renderResearchNote038Card } from "./research-note-038-card.mjs";
 import { writeAgentExport } from "./agent-export.mjs";
 import { writeAgentMode } from "./agent-mode-build.mjs";
 
@@ -1005,11 +1006,11 @@ async function generateResearchNoteCards() {
       // Custom social cards are committed to public/ and copied by Vite.
       // Do not overwrite an approved cover with the automatic SVG fallback.
       if (note.socialImage?.[lang]) continue;
-      const svg = socialCardSvg(note, lang);
+      const card = note.id === "always-on-ai-agents" ? await renderResearchNote038Card(lang) : Buffer.from(socialCardSvg(note, lang));
       const socialPath = researchNoteSocialImage(note, lang);
       const filename = socialPath.split("/").pop();
       const target = fileURLToPath(new URL(filename, socialCardDir));
-      const output = sharp(Buffer.from(svg));
+      const output = sharp(card);
       if (/\.jpe?g$/i.test(filename)) {
         await output.jpeg({ quality: 90, chromaSubsampling: "4:4:4", progressive: true }).toFile(target);
       } else {

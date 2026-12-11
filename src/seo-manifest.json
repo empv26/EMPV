@@ -619,6 +619,16 @@
           "title": "Inkling 2 Mini: the local AI model that loops its own layers | EMPV",
           "description": "Thinking Machines' Inkling 2 Mini: 26.4B parameters, looped transformer layers, a 20 GB local checkpoint, benchmarks and practical limitations."
         }
+      },
+      "always-on-ai-agents": {
+        "it": {
+          "title": "Dots, Muse, Grok Bot e Claude Duet: la corsa agli agenti AI sempre attivi | EMPV",
+          "description": "Confronto tra Dots, Muse, Grok Bot, Claude Duet, Gemini, OpenClaw e Hermes Agent: autonomia, memoria, infrastruttura, sicurezza e disponibilità in Italia."
+        },
+        "en": {
+          "title": "Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents | EMPV",
+          "description": "Comparing Dots, Muse, Grok Bot, Claude Duet, Gemini, OpenClaw and Hermes Agent: autonomy, memory, infrastructure, security and availability."
+        }
       }
     }
   }
