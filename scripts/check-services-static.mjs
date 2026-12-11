@@ -27,11 +27,11 @@ const [itHome, enHome, itServices, enServices, itLab, enLab, itProcess, enProces
 const expectedServicesSeo = {
   "it": {
     "title": "Software su misura, automazioni e AI a Bergamo | EMPV",
-    "description": "Software gestionali su misura e integrazioni per aziende a Bergamo. EMPV analizza i processi e valuta automazioni, AI applicata e AI locale quando servono."
+    "description": "Scopri i servizi EMPV a Bergamo: analisi dei processi, sviluppo software, integrazioni, AI applicata e locale, supporto AI Act."
   },
   "en": {
     "title": "Custom software, automation and AI in Bergamo | EMPV",
-    "description": "Custom software and integrations for businesses in Bergamo. EMPV maps workflows and evaluates automation, applied AI and local AI when useful."
+    "description": "Explore EMPV services in Bergamo: process assessment, software development, integrations, applied and local AI, and AI Act support."
   }
 };
 
