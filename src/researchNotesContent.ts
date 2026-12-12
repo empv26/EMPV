@@ -738,7 +738,7 @@ export const researchNotes: ResearchNote[] = [
             "Consideriamo un esempio ipotetico: un'azienda con cinque tecnici, tre rapportini giornalieri per ciascuno e dieci minuti di lavoro amministrativo per ogni rapportino.",
             "Su venti giornate lavorative, l'attività di trascrizione richiede complessivamente 50 ore al mese.",
             "Il tempo effettivamente recuperabile dipende dalla qualità dell'integrazione, dalle verifiche necessarie e dalle abitudini operative del personale.",
-            "Prima di introdurre un nuovo software, conviene quindi misurare quanto tempo viene impiegato oggi per raccogliere, correggere e trasferire queste informazioni."
+            "Prima di introdurre un nuovo software, conviene quindi misurare quanto tempo viene impiegato oggi per raccogliere, correggere e trasferire queste informazioni. Per un primo collaudo si può scegliere un intervento rappresentativo e verificare anche la compilazione senza connessione, l'invio ripetuto e la correzione di un rapportino dopo la firma. Sono casi da considerare nello [sviluppo di un software su misura](https://empv.it/it/sviluppo-software-su-misura/)."
           ]
         }
       ],
@@ -807,7 +807,7 @@ export const researchNotes: ResearchNote[] = [
             "Consider a hypothetical business with five technicians, three reports per technician per day and ten minutes of administrative work per report.",
             "Over twenty working days, transcription takes a total of 50 hours per month.",
             "The time that can actually be recovered depends on integration quality, the checks required and staff working practices.",
-            "Before introducing new software, it is worth measuring how much time is currently spent collecting, correcting and transferring this information."
+            "Before introducing new software, it is worth measuring how much time is currently spent collecting, correcting and transferring this information. An initial pilot can use a representative job to test offline completion, repeated submission and correction after sign-off. These are cases to consider in [custom software development](https://empv.it/en/custom-software-development/)."
           ]
         }
       ]
@@ -1011,7 +1011,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "Prima il carico di lavoro, poi il server",
           "paragraphs": [
             "Un possibile impiego aziendale è l’estrazione di dati da immagini di documenti, con controllo dei campi prima di trasferirli al gestionale. Occorre misurare accuratezza, latenza e memoria su documenti rappresentativi, anche al crescere delle richieste simultanee. Il contesto massimo dichiarato non garantisce prestazioni adeguate a quella lunghezza su qualsiasi hardware.",
-            "EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su [come valutare un LLM locale prima della produzione](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente."
+            "EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su [come valutare un LLM locale prima della produzione](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente. La scelta dell’hardware rientra in una più ampia [valutazione di fattibilità AI locale](https://empv.it/it/intelligenza-artificiale-locale-aziende/), che comprende anche integrazione, manutenzione e costi di esercizio."
           ]
         }
       ],
@@ -1045,7 +1045,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "Start with the workload, then size the server",
           "paragraphs": [
             "One possible business application is extracting fields from document images and validating them before sending the results to an ERP. Accuracy, latency and memory use need to be measured with representative documents and increasing concurrency. The advertised maximum context does not guarantee suitable performance at that length on arbitrary hardware.",
-            "EMPV has not yet independently benchmarked Qwen4-35B-A3B. Adoption should follow the criteria in our note on [evaluating local LLMs before production](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). Local inference gives teams control over the data path, but access, logs and external tools require separate configuration."
+            "EMPV has not yet independently benchmarked Qwen4-35B-A3B. Adoption should follow the criteria in our note on [evaluating local LLMs before production](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). Local inference gives teams control over the data path, but access, logs and external tools require separate configuration. Hardware selection belongs within a broader [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/) that also covers integration, maintenance and operating costs."
           ]
         }
       ]
@@ -2038,7 +2038,7 @@ export const researchNotes: ResearchNote[] = [
             "Per le aziende interessate all'AI locale, Inkling 2 Mini offre una nuova opzione da provare in attività come assistenza alla programmazione, consultazione documentale e agenti che utilizzano strumenti software.",
             "La [model card](https://thinkingmachines.ai/model-card/inkling-2-mini/) segnala però rischi operativi precisi: il modello può produrre informazioni errate, perdere affidabilità in conversazioni lunghe ed eseguire operazioni distruttive sui file senza richiedere conferma.",
             "Prima di impiegarlo su sistemi aziendali, una valutazione dovrebbe quindi misurare accuratezza sui dati del proprio settore, latenza sull'hardware disponibile e comportamento nelle attività composte da più passaggi. Per agenti che modificano dati o utilizzano strumenti sono necessari ambienti isolati, autorizzazioni limitate e conferme umane per le operazioni irreversibili.",
-            "Inkling 2 Mini rende accessibile una particolare architettura di calcolo a chi sviluppa sistemi AI locali. La sua utilità concreta dipenderà soprattutto dai risultati ottenuti nei processi in cui verrà effettivamente impiegato."
+            "Inkling 2 Mini rende accessibile una particolare architettura di calcolo a chi sviluppa sistemi AI locali. La sua utilità concreta dipenderà soprattutto dai risultati ottenuti nei processi in cui verrà effettivamente impiegato. Questi sono anche i criteri di partenza di uno [studio di fattibilità AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/)."
           ]
         }
       ],
@@ -2102,7 +2102,7 @@ export const researchNotes: ResearchNote[] = [
             "For organizations considering local AI, Inkling 2 Mini offers another option for tasks such as coding assistance, document retrieval and agents interacting with software tools.",
             "The [official model card](https://thinkingmachines.ai/model-card/inkling-2-mini/) identifies several operational risks. The model may generate incorrect information, become less reliable during long conversations and perform destructive file operations without asking for confirmation.",
             "Before using it with enterprise systems, developers should evaluate accuracy on domain-specific data, latency on their actual hardware and performance across multi-step workflows. Agents capable of modifying data or operating software should run in isolated environments, with restricted permissions and human confirmation for irreversible actions.",
-            "Inkling 2 Mini makes a different approach to model computation available to developers building local AI systems. Its practical value will depend on how well it performs in the specific processes where it is deployed."
+            "Inkling 2 Mini makes a different approach to model computation available to developers building local AI systems. Its practical value will depend on how well it performs in the specific processes where it is deployed. These are also starting criteria for an [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/)."
           ]
         }
       ]
@@ -3628,7 +3628,7 @@ export const researchNotes: ResearchNote[] = [
             "Prima di sviluppare il collegamento bisogna accertare quali API siano disponibili, quali dati possano essere esposti, chi sia autorizzato a utilizzarli e come vengano gestiti errori e duplicati.",
             "Se il gestionale non dispone di interfacce adeguate, MCP non risolve automaticamente il problema.",
             "Abbiamo già affrontato questa distinzione nella Research Note su [quando conviene integrare un gestionale invece di sostituirlo](https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/).",
-            "L'obiettivo di un'integrazione ben progettata è consentire all'AI di utilizzare funzioni aziendali specifiche, lasciando al gestionale la responsabilità dei dati e delle regole operative."
+            "L'obiettivo di un'integrazione ben progettata è consentire all'AI di utilizzare funzioni aziendali specifiche, lasciando al gestionale la responsabilità dei dati e delle regole operative. La verifica delle interfacce è quindi una parte essenziale dello [sviluppo software e delle integrazioni su misura](https://empv.it/it/sviluppo-software-su-misura/)."
           ]
         }
       ],
@@ -3676,7 +3676,7 @@ export const researchNotes: ResearchNote[] = [
             "Before implementation, the team should verify available APIs, data exposure, access controls and the handling of errors and duplicate requests.",
             "If the existing ERP lacks suitable interfaces, MCP alone will not solve that limitation.",
             "We explored this boundary in our Research Note on [when to integrate an ERP instead of replacing it](https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/).",
-            "A carefully designed integration gives AI access to specific business functions while keeping the ERP responsible for authoritative data and operational rules."
+            "A carefully designed integration gives AI access to specific business functions while keeping the ERP responsible for authoritative data and operational rules. Reviewing available interfaces is therefore a key step in [custom software development and integration](https://empv.it/en/custom-software-development/)."
           ]
         }
       ]
@@ -5130,7 +5130,7 @@ export const researchNotes: ResearchNote[] = [
           title: "Sostituire solo quando integrare costa più di ciò che si conserva.",
           paragraphs: [
             "Ci sono casi in cui una riscrittura è corretta: tecnologia non più supportata, impossibilità di integrare, vincoli di sicurezza o costi operativi diventati insostenibili.",
-            "La decisione dovrebbe arrivare dopo aver mappato il sistema esistente. Il principio resta semplice: conservare ciò che funziona, costruire ciò che manca."
+            "La decisione dovrebbe arrivare dopo aver mappato il sistema esistente. Il principio resta semplice: conservare ciò che funziona, costruire ciò che manca. Per confrontare le alternative, occorre considerare anche i costi ricorrenti di manutenzione, le prove di riconciliazione dei dati e la gestione delle modifiche del fornitore: elementi da definire prima di uno [sviluppo software su misura](https://empv.it/it/sviluppo-software-su-misura/)."
           ],
         },
       ],
@@ -5171,7 +5171,7 @@ export const researchNotes: ResearchNote[] = [
           title: "Replace only when integration costs more than preserving the useful parts.",
           paragraphs: [
             "There are cases where a rewrite is correct: unsupported technology, no viable integration path, security constraints or unsustainable operating costs.",
-            "That decision should come after mapping the existing system. The principle stays simple: preserve what works, build what is missing."
+            "That decision should come after mapping the existing system. The principle stays simple: preserve what works, build what is missing. Compare ongoing maintenance costs, data reconciliation tests and how vendor changes will be handled before committing to [custom software development](https://empv.it/en/custom-software-development/)."
           ],
         },
       ],
@@ -5413,7 +5413,7 @@ export const researchNotes: ResearchNote[] = [
             "Il costo della manodopera deve seguire criteri condivisi; le spese devono essere attribuite alla commessa corretta; i materiali acquistati ma non ancora utilizzati devono essere distinti dai consumi effettivi. Anche le variazioni richieste dal cliente devono avere uno stato chiaro, soprattutto quando comportano un nuovo prezzo.",
             "Una prima verifica può essere condotta su un numero limitato di commesse, confrontando i risultati del sistema con quelli ricostruiti dall'amministrazione.",
             "Le misure utili sono la completezza dei costi registrati, il tempo necessario per aggiornare un consuntivo, il numero di scostamenti individuati durante il lavoro e la differenza fra margine previsto e risultato finale.",
-            "Il controllo dei margini non elimina aumenti dei prezzi, imprevisti o ritardi. Permette di identificarne prima l'effetto economico, a condizione che i dati vengano registrati e che qualcuno abbia la responsabilità di intervenire."
+            "Il controllo dei margini non elimina aumenti dei prezzi, imprevisti o ritardi. Permette di identificarne prima l'effetto economico, a condizione che i dati vengano registrati e che qualcuno abbia la responsabilità di intervenire. Per un esempio puramente illustrativo, un preventivo di 10.000 euro con costo stimato di 8.000 euro ha un margine previsto del 20% sui ricavi; se il costo a completamento sale a 9.000 euro, a ricavi invariati il margine scende al 10%. La tempestività dei dati è uno degli obiettivi dell'[automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -5474,7 +5474,7 @@ export const researchNotes: ResearchNote[] = [
             "Labour cost rates must be defined consistently. Expenses must be assigned to the right contracts. Purchased materials should not automatically be treated as consumed materials. Customer-requested changes need clear ownership and approval status.",
             "An initial pilot can compare a small sample of jobs against financial results reconstructed by the company's administrative team.",
             "Useful measures include cost-record completeness, time spent preparing job reports, variances detected before completion and differences between projected and final margins.",
-            "Software cannot eliminate price increases or unexpected work. Its value depends on making the financial impact visible early enough for the business to respond."
+            "Software cannot eliminate price increases or unexpected work. Its value depends on making the financial impact visible early enough for the business to respond. As a purely illustrative example, a EUR 10,000 quote with EUR 8,000 estimated costs has a projected margin of 20% of revenue; if projected cost at completion rises to EUR 9,000 and revenue stays unchanged, the margin falls to 10%. Timely records are one objective of [business process automation](https://empv.it/en/business-process-automation/)."
           ]
         }
       ]

@@ -24,6 +24,33 @@ let analyticsEnabled = false;
 let clickTrackingBound = false;
 let analyticsConfigured = false;
 let lastPageViewKey = "";
+let internalTraffic = false;
+const INTERNAL_TRAFFIC_KEY = "empv-internal-traffic";
+
+// Explicit per-browser exclusion for the team. No identifiers or IP addresses are collected.
+// This is separate from consent and never enables analytics by itself.
+export function initializeInternalTraffic() {
+  const url = new URL(window.location.href);
+  const mode = url.searchParams.get("empv_internal");
+  try {
+    internalTraffic = window.localStorage.getItem(INTERNAL_TRAFFIC_KEY) === "1";
+    if (mode === "1") {
+      internalTraffic = true;
+      window.localStorage.setItem(INTERNAL_TRAFFIC_KEY, "1");
+    } else if (mode === "0") {
+      window.localStorage.removeItem(INTERNAL_TRAFFIC_KEY);
+      internalTraffic = false;
+    }
+  } catch {
+    if (mode === "1") internalTraffic = true;
+    // Fail closed on an explicit exclusion if storage is unavailable.
+  }
+  if (mode === "1" || mode === "0") {
+    url.searchParams.delete("empv_internal");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }
+  if (internalTraffic) setGaDisabled(true);
+}
 
 function setGaDisabled(disabled: boolean) {
   (window as unknown as Record<string, unknown>)[
@@ -190,7 +217,7 @@ function bindClickTracking() {
 }
 
 export function enableAnalytics() {
-  if (analyticsEnabled) return;
+  if (internalTraffic || analyticsEnabled) return;
 
   analyticsEnabled = true;
   setGaDisabled(false);
