@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio." />
+    <title>Quanto consuma ChatGPT? Energia e acqua | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Quanto consuma ChatGPT? Energia e acqua | EMPV" />
+    <meta property="og:description" content="I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/openai-chatgpt-codex-energy-water-it-20261212a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/openai-chatgpt-codex-energy-water-it-20261212a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/openai-chatgpt-codex-energy-water-it-20261212a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Quanto consuma ChatGPT? Energia e acqua | EMPV" />
+    <meta name="twitter:description" content="I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/openai-chatgpt-codex-energy-water-it-20261212a.png" />
+    <meta name="twitter:image:alt" content="Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/#webpage","url":"https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/","name":"Quanto consuma ChatGPT? Energia e acqua | EMPV","description":"I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/#article","headline":"Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua","description":"Un nuovo studio quantifica i consumi di ChatGPT e Codex, evidenziando quanto la complessità delle richieste incida sull'utilizzo delle risorse.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"it","keywords":["OpenAI","ChatGPT","Codex","Energia","Acqua","Inferenza"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/openai-chatgpt-codex-energy-water-it-20261212a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/chatgpt-codex-energy-water-consumption/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 040</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">NEWS NOTE / AI INFRASTRUCTURE</p><h1>Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Un nuovo studio quantifica i consumi di ChatGPT e Codex, evidenziando quanto la complessità delle richieste incida sull'utilizzo delle risorse.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-12-12 · 3 min</strong></div></div><div class="tags detail-tags"><span>OpenAI</span><span>ChatGPT</span><span>Codex</span><span>Energia</span><span>Acqua</span><span>Inferenza</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Lo studio</div><div class="detail-block-main"><h2>I consumi di ChatGPT e Codex</h2><div class="research-note-copy"><p>Il 9 dicembre 2026 <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noreferrer noopener">OpenAI</a> ha pubblicato uno studio sui consumi energetici e idrici di ChatGPT e Codex, analizzando un campione dello 0,1% delle richieste effettuate nel luglio 2026.</p><p>La ricerca combina misurazioni delle GPU e dati infrastrutturali forniti da Google Cloud, Microsoft Azure e CoreWeave.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / I dati</div><div class="detail-block-main"><h2>Quanto consuma una richiesta?</h2><div class="research-note-copy"><p>La distanza tra media e mediana mostra quanto le attività più impegnative incidano sui consumi complessivi.</p><p>Una richiesta di traduzione e un agente incaricato di analizzare un intero repository software vengono entrambi conteggiati come richieste, nonostante comportino quantità di elaborazione molto diverse.</p></div><ul><li>Elettricità: mediana 0,33 Wh; media 2,9 Wh.</li><li>Acqua nel data center: mediana 0,002 ml; media 0,97 ml.</li><li>Acqua per produrre elettricità (siti statunitensi): mediana 0,91 ml; media 11 ml.</li><li>Emissioni di CO₂ equivalente (siti statunitensi): mediana 0,15 g; media 1,5 g.</li></ul></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Efficienza</div><div class="detail-block-main"><h2>Il ruolo del software</h2><div class="research-note-copy"><p>Tra marzo e luglio 2026, OpenAI riporta una riduzione del 27% del consumo elettrico medio per richiesta e del 49% del consumo idrico diretto, attribuendo gran parte del miglioramento alle ottimizzazioni software.</p><p>Per chi sviluppa sistemi AI aziendali, questo suggerisce di valutare l'efficienza dell'intero processo: scelta del modello, quantità di informazioni elaborate, chiamate agli strumenti e numero di operazioni necessarie per completare un'attività.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Limiti</div><div class="detail-block-main"><h2>I limiti dello studio</h2><div class="research-note-copy"><p>Il <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" target="_blank" rel="noreferrer noopener">rapporto tecnico</a> riguarda prevalentemente l'inferenza, ovvero l'esecuzione dei modelli, e copre poco più di un quarto della capacità infrastrutturale di inferenza di OpenAI.</p><p>Le cifre principali non comprendono l'addestramento, la produzione dei chip, la costruzione dei data center e il traffico API.</p><p>Inoltre, una maggiore efficienza per singola richiesta non implica necessariamente una riduzione dei consumi complessivi, soprattutto quando aumenta il numero di attività affidate all'intelligenza artificiale.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>Per valutare un sistema AI aziendale, una metrica utile potrebbe quindi essere il consumo per attività completata, anziché per singolo prompt.</p></section><section class="research-note-end"><a class="research-note-back" href="/it/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Condividi questa Research Note"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/?share=20261212a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fconsumi-chatgpt-codex-energia-acqua%2F%3Fshare%3D20261212a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Quanto%20consuma%20davvero%20ChatGPT%3F%20I%20dati%20di%20OpenAI%20su%20energia%20e%20acqua%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fconsumi-chatgpt-codex-energia-acqua%2F%3Fshare%3D20261212a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Quanto%20consuma%20davvero%20ChatGPT%3F%20I%20dati%20di%20OpenAI%20su%20energia%20e%20acqua%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fconsumi-chatgpt-codex-energia-acqua%2F%3Fshare%3D20261212a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/?share=20261212a">Copia link</a></div></section></main></div></div>
+  </body>
+</html>

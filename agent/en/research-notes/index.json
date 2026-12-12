@@ -1,0 +1,69 @@
+{
+  "url": "https://empv.it/en/research-notes/",
+  "language": "en",
+  "type": "notesIndex",
+  "title": "Research Notes — Systems, AI and automation | EMPV",
+  "description": "EMPV technical notes on digital systems, automation, local AI, integrations and business operations.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/research-notes/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Notes on systems, AI and operations.\n\nTechnical and operational notes on what we build, test and learn: architectures, automation, local AI, integrations and product decisions.\n\nNOTE / 040\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## How much energy and water does ChatGPT actually use?\n\nOpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity.\n\n12/12/2026 3 min OpenAI ChatGPT Codex\n\n[NOTE / 040 NEWS NOTE / AI INFRASTRUCTURE How much energy and water does ChatGPT actually use? OpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity. 12/12/2026 3 min OpenAI ChatGPT Codex](<https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/>)\n\nNOTE / 039\n\nTECH NOTE / AUTOMATION\n\n## How to automate an ERP system without APIs\n\nUiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs.\n\n12/12/2026 5 min SMEs ERP RPA\n\n[NOTE / 039 TECH NOTE / AUTOMATION How to automate an ERP system without APIs UiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs. 12/12/2026 5 min SMEs ERP RPA](<https://empv.it/en/research-notes/automate-erp-without-api/>)\n\nNOTE / 038\n\nSYSTEMS NOTE / AI AGENTS\n\n## Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents\n\nOpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative.\n\n11/12/2026 6 min AI agents Dots Muse\n\n[NOTE / 038 SYSTEMS NOTE / AI AGENTS Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents OpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative. 11/12/2026 6 min AI agents Dots Muse](<https://empv.it/en/research-notes/always-on-ai-agents/>)\n\nNOTE / 037\n\nSYSTEMS NOTE / SECURITY\n\n## OpenAI and Anthropic accelerate the transition to post-quantum cryptography\n\nBoth companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies.\n\n09/12/2026 4 min OpenAI Anthropic Post-quantum cryptography\n\n[NOTE / 037 SYSTEMS NOTE / SECURITY OpenAI and Anthropic accelerate the transition to post-quantum cryptography Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies. 09/12/2026 4 min OpenAI Anthropic Post-quantum cryptography](<https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/>)\n\nNOTE / 036\n\nTECH NOTE / LOCAL AI\n\n## MedGemma 2: Google's medical AI can run offline\n\nTwo specialized models for healthcare applications with tool use and local inference.\n\n09/12/2026 4 min MedGemma 2 Healthcare AI Local AI\n\n[NOTE / 036 TECH NOTE / LOCAL AI MedGemma 2: Google's medical AI can run offline Two specialized models for healthcare applications with tool use and local inference. 09/12/2026 4 min MedGemma 2 Healthcare AI Local AI](<https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/>)\n\nNOTE / 035\n\nFIELD NOTE / BUSINESS OPERATIONS\n\n## Digital field service reports: connecting technicians, office and ERP\n\nFrom recording hours to documenting materials, photographs and site measurements. How to digitize field service work without duplicating administrative tasks.\n\n07/12/2026 4 min Digital field reports Construction management Field service\n\n[NOTE / 035 FIELD NOTE / BUSINESS OPERATIONS Digital field service reports: connecting technicians, office and ERP From recording hours to documenting materials, photographs and site measurements. How to digitize field service work without duplicating administrative tasks. 07/12/2026 4 min Digital field reports Construction management Field service](<https://empv.it/en/research-notes/digital-field-service-reports/>)\n\nNOTE / 034\n\nTECH NOTE / LOCAL AI\n\n## MiniCPM5: local AI agents on phones and PCs\n\nOpenBMB releases a 15-billion-parameter model with 2.5 billion active parameters. iPhone inference uses flash storage to reduce RAM pressure; connecting business tools still requires a separate application layer.\n\n07/12/2026 4 min MiniCPM5 OpenBMB Local AI\n\n[NOTE / 034 TECH NOTE / LOCAL AI MiniCPM5: local AI agents on phones and PCs OpenBMB releases a 15-billion-parameter model with 2.5 billion active parameters. iPhone inference uses flash storage to reduce RAM pressure; connecting business tools still requires a separate application layer. 07/12/2026 4 min MiniCPM5 OpenBMB Local AI](<https://empv.it/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/>)\n\nNOTE / 033\n\nTECH NOTE / LOCAL AI\n\n## Qwen4-35B-A3B: how much memory does local AI need?\n\nAlibaba releases open Qwen4 weights. Three billion active parameters do not mean three billion to load: embedding tables change the hardware requirements.\n\n05/12/2026 3 min Qwen4 Local AI Quantization\n\n[NOTE / 033 TECH NOTE / LOCAL AI Qwen4-35B-A3B: how much memory does local AI need? Alibaba releases open Qwen4 weights. Three billion active parameters do not mean three billion to load: embedding tables change the hardware requirements. 05/12/2026 3 min Qwen4 Local AI Quantization](<https://empv.it/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/>)\n\nNOTE / 032\n\nTECH NOTE / AI INFRASTRUCTURE\n\n## Tokedex: choosing AI models and controlling costs\n\nArtificial Analysis introduces an open-source gateway that selects models using benchmarks and prices. Cost effectiveness still needs to be measured against the business workflow, not just tokens.\n\n03/12/2026 3 min Tokedex Artificial Analysis LLM routing\n\n[NOTE / 032 TECH NOTE / AI INFRASTRUCTURE Tokedex: choosing AI models and controlling costs Artificial Analysis introduces an open-source gateway that selects models using benchmarks and prices. Cost effectiveness still needs to be measured against the business workflow, not just tokens. 03/12/2026 3 min Tokedex Artificial Analysis LLM routing](<https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/>)\n\nNOTE / 031\n\nTECH NOTE / AI AGENTS\n\n## Gemini 4 Live: latency and costs for voice agents\n\nGoogle updates its real-time speech models. Reported performance and API rates inform voice-agent design, but do not measure the cost or latency of the complete system.\n\n03/12/2026 3 min Gemini 4 Live Voice agents Contact centers\n\n[NOTE / 031 TECH NOTE / AI AGENTS Gemini 4 Live: latency and costs for voice agents Google updates its real-time speech models. Reported performance and API rates inform voice-agent design, but do not measure the cost or latency of the complete system. 03/12/2026 3 min Gemini 4 Live Voice agents Contact centers](<https://empv.it/en/research-notes/gemini-4-live-voice-agents-latency-cost/>)\n\n[1](<https://empv.it/en/research-notes/>)[2](<https://empv.it/en/research-notes/page/2/>)[3](<https://empv.it/en/research-notes/page/3/>)[4](<https://empv.it/en/research-notes/page/4/>)[Next](<https://empv.it/en/research-notes/page/2/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/",
+      "label": "NOTE / 040 NEWS NOTE / AI INFRASTRUCTURE How much energy and water does ChatGPT actually use? OpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity. 12/12/2026 3 min OpenAI ChatGPT Codex"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/automate-erp-without-api/",
+      "label": "NOTE / 039 TECH NOTE / AUTOMATION How to automate an ERP system without APIs UiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs. 12/12/2026 5 min SMEs ERP RPA"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/always-on-ai-agents/",
+      "label": "NOTE / 038 SYSTEMS NOTE / AI AGENTS Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents OpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative. 11/12/2026 6 min AI agents Dots Muse"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/",
+      "label": "NOTE / 037 SYSTEMS NOTE / SECURITY OpenAI and Anthropic accelerate the transition to post-quantum cryptography Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies. 09/12/2026 4 min OpenAI Anthropic Post-quantum cryptography"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/",
+      "label": "NOTE / 036 TECH NOTE / LOCAL AI MedGemma 2: Google's medical AI can run offline Two specialized models for healthcare applications with tool use and local inference. 09/12/2026 4 min MedGemma 2 Healthcare AI Local AI"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/digital-field-service-reports/",
+      "label": "NOTE / 035 FIELD NOTE / BUSINESS OPERATIONS Digital field service reports: connecting technicians, office and ERP From recording hours to documenting materials, photographs and site measurements. How to digitize field service work without duplicating administrative tasks. 07/12/2026 4 min Digital field reports Construction management Field service"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/",
+      "label": "NOTE / 034 TECH NOTE / LOCAL AI MiniCPM5: local AI agents on phones and PCs OpenBMB releases a 15-billion-parameter model with 2.5 billion active parameters. iPhone inference uses flash storage to reduce RAM pressure; connecting business tools still requires a separate application layer. 07/12/2026 4 min MiniCPM5 OpenBMB Local AI"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/",
+      "label": "NOTE / 033 TECH NOTE / LOCAL AI Qwen4-35B-A3B: how much memory does local AI need? Alibaba releases open Qwen4 weights. Three billion active parameters do not mean three billion to load: embedding tables change the hardware requirements. 05/12/2026 3 min Qwen4 Local AI Quantization"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/",
+      "label": "NOTE / 032 TECH NOTE / AI INFRASTRUCTURE Tokedex: choosing AI models and controlling costs Artificial Analysis introduces an open-source gateway that selects models using benchmarks and prices. Cost effectiveness still needs to be measured against the business workflow, not just tokens. 03/12/2026 3 min Tokedex Artificial Analysis LLM routing"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/gemini-4-live-voice-agents-latency-cost/",
+      "label": "NOTE / 031 TECH NOTE / AI AGENTS Gemini 4 Live: latency and costs for voice agents Google updates its real-time speech models. Reported performance and API rates inform voice-agent design, but do not measure the cost or latency of the complete system. 03/12/2026 3 min Gemini 4 Live Voice agents Contact centers"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/4/",
+      "label": "4"
+    }
+  ]
+}

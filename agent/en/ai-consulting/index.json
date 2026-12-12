@@ -1,0 +1,45 @@
+{
+  "url": "https://empv.it/en/ai-consulting/",
+  "language": "en",
+  "type": "aiConsultingPage",
+  "title": "AI Consulting for Businesses in Bergamo | EMPV",
+  "description": "AI consulting for SMEs and businesses: workflow assessment, automation opportunities, training, integrations and local or cloud AI evaluation.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/ai-consulting/index.md",
+  "jsonUrl": "https://empv.it/agent/en/ai-consulting/index.json",
+  "markdown": "EMPV / AI consulting\n\n# How much time could your company save with artificial intelligence?\n\nWe assess departments and business workflows to identify where AI could reduce manual work, time and costs. We start with the way you work today, even if you have not adopted AI tools yet.\n\n[Request a meeting](<mailto:hello@empv.it?subject=AI%20consulting%20meeting%20request>)[Estimate recoverable time](<https://empv.it/en/ai-consulting/#ai-calculator>)\n\nBergamo and surrounding area · SMEs and industrial businesses\n\n01 / Productivity example\n\n### Half an hour a day. Ten people.\n\n1,100\n\npotentially recovered hours per year\n\n€33,000\n\ntheoretical value of time at €30/hour\n\nEstimated value of recoverable time over 220 working days, before project costs.\n\n01 / Calculator\n\n## What is your company's time worth?\n\nChange the values to estimate the potential value of recovered time. During consulting we measure actual times and assess whether the candidate tasks are feasible.\n\n### Set a scenario\n\nPeople involved 10\n\nMinutes recovered per day / person 30 min\n\nHourly business cost €30\n\nWorking days per year 220\n\nAnnual estimate / Hypothetical scenario\n\n1,100\n\nhours of potentially recovered capacity\n\n€33,000\n\npotential value of recovered time\n\nEstimate the value of time that can be recovered in your business processes. Investment and financial return are assessed during the consultation.\n\n02 / Applications\n\n## Where AI can help.\n\nNot every process needs artificial intelligence. We also evaluate traditional automation and integrations when they are more suitable.\n\n01\n\n### Sales\n\nQuote requests, email, order entry, information retrieval and CRM updates.\n\n02\n\n### Administration\n\nDocument data extraction, checks, report preparation and reduced manual re-entry.\n\n03\n\n### Production\n\nAccess to technical instructions, job information and operational data analysis.\n\n04\n\n### Quality\n\nSearching procedures, supporting non-conformity management and document control.\n\n05\n\n### Human resources\n\nTraining, policy retrieval and administrative support, respecting applicable constraints.\n\n06\n\n### Management\n\nInformation gathering, report summaries and decision support with human oversight.\n\n03 / EMPV Discovery method\n\n## From department assessment to an action plan.\n\nBefore proposing software or a subscription, we understand where work is concentrated, how long it takes and which systems the company already uses.\n\n01\n\n### Process mapping\n\nInterviews with managers, recurring tasks, tools, constraints and processing times.\n\n02\n\n### Opportunity assessment\n\nWe identify candidate activities, estimate benefits and assess costs, risks and feasibility.\n\n03\n\n### Roadmap and priorities\n\nWe deliver an overview of opportunities and an agreed action plan with measures to track.\n\n04\n\n### Implementation and verification\n\nIf the project proceeds, we can build integrations or prototypes, train staff and measure results against the starting point.\n\n04 / Experience and further reading\n\n## We start with the systems you already use.\n\nWe evaluate local, cloud or hybrid AI, data access and integration options. Replacing the ERP is not always necessary.\n\n[Quote requests An example of a system to organise sales requests.](<https://empv.it/en/projects/richieste-preventivi/>)[Job management Organisation of workflows and operational information.](<https://empv.it/en/projects/commesse-posa/>)[Local and private AI Assessment of models and business infrastructure.](<https://empv.it/en/on-premise-ai-business/>)[AI Act consulting Obligations, risks and rules for AI tools.](<https://empv.it/en/ai-act-consulting/>)\n\n05 / FAQ\n\n## Frequently asked questions.\n\n### Do we need to use AI already?\n\nNo. We can start by assessing workflows and needs before any AI tools are adopted.\n\n### How do we know if the investment makes sense?\n\nWe define measures such as time per task, errors and operating costs. Pilot results are compared with the baseline and project costs.\n\n### Do we need to replace our ERP?\n\nNot necessarily. We first assess integration options and constraints of the existing system.\n\n### Do you also provide training?\n\nYes. We can organise practical training for employees, managers and leadership according to needs and approved tools.\n\nEMPV / Contact\n\n## Which process should we start with?\n\nTell us how you work today. In an introductory meeting we can identify activities that deserve a closer assessment.\n\n[Request a meeting](<mailto:hello@empv.it?subject=AI%20consulting%20meeting%20request>)[Message us on WhatsApp](<https://wa.me/393792438705?text=Hello%2C%20I%20would%20like%20information%20about%20AI%20consulting.>)[Call us](<tel:+393792438705>)",
+  "links": [
+    {
+      "url": "mailto:hello@empv.it?subject=AI%20consulting%20meeting%20request",
+      "label": "Request a meeting"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/#ai-calculator",
+      "label": "Estimate recoverable time"
+    },
+    {
+      "url": "https://empv.it/en/projects/richieste-preventivi/",
+      "label": "Quote requests An example of a system to organise sales requests."
+    },
+    {
+      "url": "https://empv.it/en/projects/commesse-posa/",
+      "label": "Job management Organisation of workflows and operational information."
+    },
+    {
+      "url": "https://empv.it/en/on-premise-ai-business/",
+      "label": "Local and private AI Assessment of models and business infrastructure."
+    },
+    {
+      "url": "https://empv.it/en/ai-act-consulting/",
+      "label": "AI Act consulting Obligations, risks and rules for AI tools."
+    },
+    {
+      "url": "https://wa.me/393792438705?text=Hello%2C%20I%20would%20like%20information%20about%20AI%20consulting.",
+      "label": "Message us on WhatsApp"
+    },
+    {
+      "url": "tel:+393792438705",
+      "label": "Call us"
+    }
+  ]
+}

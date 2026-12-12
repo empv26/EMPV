@@ -1,0 +1,33 @@
+{
+  "url": "https://empv.it/it/formazione-ai-aziendale/",
+  "language": "it",
+  "type": "commercial",
+  "title": "Formazione AI per aziende a Bergamo | EMPV",
+  "description": "Corsi di intelligenza artificiale per aziende: formazione pratica per dipendenti e responsabili, strumenti AI, verifica delle risposte e uso responsabile.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/formazione-ai-aziendale/index.md",
+  "jsonUrl": "https://empv.it/agent/it/formazione-ai-aziendale/index.json",
+  "markdown": "EMPV / AI TRAINING\n\n# Formazione intelligenza artificiale per aziende\n\nCorsi pratici per direzione, responsabili e dipendenti. Impariamo a usare l'AI nelle attività quotidiane, con attenzione ai dati, agli errori e alle esigenze di ogni reparto.\n\n01\n\n## Dalle basi ai casi pratici\n\nSpieghiamo come funzionano i modelli, come formulare richieste efficaci e come verificare le risposte. Esercitazioni su email, documenti, analisi e attività del proprio ruolo. Per chi parte da zero il percorso introduce concetti e limiti; per chi usa già questi strumenti si approfondiscono metodi di verifica e flussi di lavoro ripetibili.\n\n02\n\n## Un percorso adatto all'azienda\n\nDefiniamo contenuti e durata in base alle competenze, agli strumenti autorizzati e ai processi del team. Gli esempi non richiedono l'inserimento di dati riservati in servizi non approvati. Prima del corso raccogliamo esigenze e casi d'uso dei reparti per scegliere esercitazioni pertinenti, ad esempio preparare una bozza di risposta, riassumere un documento o controllare un risultato.\n\n03\n\n## Uso responsabile dell'AI\n\nAffrontiamo qualità delle risposte, riservatezza, supervisione e regole interne. Per una valutazione degli obblighi normativi offriamo il servizio dedicato AI Act.\n\n[Scopri anche l'automazione dei processi](<https://empv.it/it/automazione-processi-aziendali/>)[Consulenza AI per aziende](<https://empv.it/it/consulenza-intelligenza-artificiale/>)[Consulenza AI Act](<https://empv.it/it/consulenza-ai-act/>)\n\n## Parliamo della formazione del tuo team\n\n[Scrivici](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Richiesta%20consulenza>)[WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "label": "Scopri anche l'automazione dei processi"
+    },
+    {
+      "url": "https://empv.it/it/consulenza-intelligenza-artificiale/",
+      "label": "Consulenza AI per aziende"
+    },
+    {
+      "url": "https://empv.it/it/consulenza-ai-act/",
+      "label": "Consulenza AI Act"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Richiesta%20consulenza",
+      "label": "Scrivici"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

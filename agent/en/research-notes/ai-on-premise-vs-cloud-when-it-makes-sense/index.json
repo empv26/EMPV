@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/",
+  "language": "en",
+  "type": "note",
+  "title": "On-premise vs cloud AI: when each makes sense | EMPV",
+  "description": "How to choose between local, on-premise and cloud AI based on data, control, latency, workload and operational dependencies.",
+  "updated": "2026-09-29",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 002\n\nTECH NOTE / AI INFRASTRUCTURE\n\n# On-premise vs cloud AI: how to choose\n\nRunning a model inside the company is not automatically safer, cheaper or more useful. It makes sense when control, latency, data ownership and workload justify the infrastructure.\n\nPublished 2026-09-29 · 6 min\n\nOn-premise AI Cloud Privacy Infrastructure\n\n01 / Not a religion\n\n## Cloud and on-premise are different tools.\n\nRunning AI locally can provide more control over data paths, the execution environment and system availability. It also introduces hardware, updates, monitoring, security and operational capacity that someone has to manage.\n\nCloud services remove much of that complexity and make powerful models easy to access. In exchange, the company depends on an external service and needs to design data handling carefully.\n\n02 / When local makes sense\n\n## Local deployment makes sense when there is a specific constraint.\n\nA local deployment becomes interesting when data or documents must stay inside a defined boundary, latency needs to be predictable, offline operation matters or the workload is stable enough to justify dedicated infrastructure.\n\n- data with control or segregation requirements\n\n- repeatable and frequent workloads\n\n- operation without Internet dependency\n\n- tight integration with internal systems\n\n- need to pin model and runtime\n\n03 / When cloud is better\n\n## Cloud offers elasticity and fast access to larger models.\n\nIf workloads are irregular, change frequently or need very large models, cloud can be more efficient. It is also useful during discovery, when we do not yet know which workload deserves dedicated infrastructure.\n\nThe architecture can also be hybrid; it does not need to fit one category permanently.\n\n04 / The decision\n\n## Define the data boundary first, then decide where execution belongs.\n\nA useful decision starts with four questions: what data enters, what data leaves, what capability is required and what level of external dependency is acceptable.\n\nOnly then does it make sense to compare costs, hardware, APIs and models.\n\nEMPV / TAKEAWAY\n\nOn-premise is an architectural choice driven by control, latency or dependency requirements.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

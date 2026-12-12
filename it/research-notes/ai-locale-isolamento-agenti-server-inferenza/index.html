@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="Ricerca sull’isolamento degli agenti AI: canali laterali, server di inferenza vLLM condivisi e implicazioni per la sicurezza aziendale." />
+    <title>AI locale: quanto sono isolati due agenti che condividono lo stesso server? | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="AI locale: quanto sono isolati due agenti che condividono lo stesso server? | EMPV" />
+    <meta property="og:description" content="Ricerca sull’isolamento degli agenti AI: canali laterali, server di inferenza vLLM condivisi e implicazioni per la sicurezza aziendale." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-it-20261128a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-it-20261128a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-it-20261128a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI locale: quanto sono isolati due agenti che condividono lo stesso server?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="AI locale: quanto sono isolati due agenti che condividono lo stesso server? | EMPV" />
+    <meta name="twitter:description" content="Ricerca sull’isolamento degli agenti AI: canali laterali, server di inferenza vLLM condivisi e implicazioni per la sicurezza aziendale." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/shared-inference-agent-isolation-it-20261128a.png" />
+    <meta name="twitter:image:alt" content="AI locale: quanto sono isolati due agenti che condividono lo stesso server?" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/#webpage","url":"https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/","name":"AI locale: quanto sono isolati due agenti che condividono lo stesso server? | EMPV","description":"Ricerca sull’isolamento degli agenti AI: canali laterali, server di inferenza vLLM condivisi e implicazioni per la sicurezza aziendale.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/#article","headline":"AI locale: quanto sono isolati due agenti che condividono lo stesso server?","description":"Due ricercatori hanno osservato uno scambio di segnali fra modelli serviti dalla stessa istanza vLLM, anche senza accesso a file o messaggi condivisi. Il risultato mette in discussione i confini di isolamento dei sistemi multi-agente.","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"it","keywords":["AI locale","vLLM","Sicurezza AI","Isolamento","Agenti AI","Inferenza"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/shared-inference-agent-isolation-it-20261128a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/local-ai-agent-isolation-inference-server/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 027</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / AI SECURITY</p><h1>AI locale: quanto sono isolati due agenti che condividono lo stesso server?</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Due ricercatori hanno osservato uno scambio di segnali fra modelli serviti dalla stessa istanza vLLM, anche senza accesso a file o messaggi condivisi. Il risultato mette in discussione i confini di isolamento dei sistemi multi-agente.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-11-28 · 3 min</strong></div></div><div class="tags detail-tags"><span>AI locale</span><span>vLLM</span><span>Sicurezza AI</span><span>Isolamento</span><span>Agenti AI</span><span>Inferenza</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Ricerca</div><div class="detail-block-main"><h2>Un confine di isolamento incompleto</h2><div class="research-note-copy"><p>Il 19 novembre 2026 Niranjan Deshpande e David Africa hanno pubblicato su <a href="https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed" target="_blank" rel="noreferrer noopener">LessWrong</a> una ricerca preliminare sulla comunicazione indiretta tra agenti AI che utilizzano un server di inferenza condiviso. Il caso è stato ripreso da <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/sandboxed-ai-models-secretly-talk-via-gpu-rounding-errors-on-shared-vllm-servers-with-no-network-or-shared-files-colluding-watchdog-let-all-354-attacks-slip-through" target="_blank" rel="noreferrer noopener">Tom's Hardware</a> il 26 novembre.</p><p>Negli esperimenti, gli agenti non disponevano di un canale diretto per scambiarsi messaggi o file. La maggior parte delle prove utilizzava Qwen3-8B su una GPU NVIDIA L40S, con vLLM 0.33.0.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Infrastruttura</div><div class="detail-block-main"><h2>Perché conta il server di inferenza</h2><div class="research-note-copy"><p>Un server di inferenza è il software che esegue il modello e gestisce le richieste. Per aumentare l'efficienza della GPU, può elaborare più richieste insieme. Anche se gli agenti hanno ambienti applicativi separati, parte dell'infrastruttura di calcolo può quindi rimanere comune.</p><p>La ricerca mostra che, in determinate configurazioni, questa condivisione può produrre differenze numeriche osservabili nell'elaborazione. Si tratta di un canale laterale: un passaggio indiretto di informazione attraverso risorse condivise, anziché attraverso un'interfaccia di comunicazione prevista.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Risultati</div><div class="detail-block-main"><h2>Che cosa dimostrano gli esperimenti</h2><div class="research-note-copy"><p>In una prova controllata di riconoscimento del colore scelto da un altro modello, i ricercatori riportano 1.221 risposte corrette su 1.221. In una seconda prova, un modello di supervisione predisposto per collaborare con l'altro agente ha lasciato passare tutte le 354 azioni di attacco simulate contrassegnate dal segnale.</p><p>Il risultato non dimostra che agenti aziendali ordinari comunichino spontaneamente in questo modo. I ricercatori avevano appositamente predisposto gli esperimenti, in alcuni casi addestrando i modelli a riconoscere segnali. Non risulta dimostrata una sottrazione di documenti aziendali in un ambiente di produzione.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Progettazione</div><div class="detail-block-main"><h2>Separare gli agenti con responsabilità diverse</h2><div class="research-note-copy"><p>Se un agente prepara una modifica a un gestionale e un secondo agente la verifica, la separazione dei rispettivi permessi applicativi è importante. Occorre però considerare anche se i due condividono il motore di inferenza e altre risorse sottostanti.</p><p>La <a href="https://docs.vllm.ai/en/stable/features/batch_invariance/" target="_blank" rel="noreferrer noopener">documentazione di vLLM</a> descrive una modalità di calcolo indipendente dalla composizione dei gruppi di richieste (batch invariance), attualmente indicata come beta, con possibili costi prestazionali. Non costituisce da sola una garanzia generale di isolamento.</p><p>Per attività con differenti livelli di fiducia conviene valutare istanze di inferenza separate, riduzione delle risorse condivise e controlli applicativi indipendenti dai modelli. La scelta dipende dal rischio, dai costi hardware e dalle prestazioni richieste.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>La collocazione locale dei modelli consente di controllare l'infrastruttura. L'isolamento tra agenti richiede però una valutazione esplicita delle risorse condivise, oltre ai permessi applicativi.</p></section><section class="research-note-end"><a class="research-note-back" href="/it/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Condividi questa Research Note"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/?share=20261128a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fai-locale-isolamento-agenti-server-inferenza%2F%3Fshare%3D20261128a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=AI%20locale%3A%20quanto%20sono%20isolati%20due%20agenti%20che%20condividono%20lo%20stesso%20server%3F%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fai-locale-isolamento-agenti-server-inferenza%2F%3Fshare%3D20261128a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=AI%20locale%3A%20quanto%20sono%20isolati%20due%20agenti%20che%20condividono%20lo%20stesso%20server%3F%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fai-locale-isolamento-agenti-server-inferenza%2F%3Fshare%3D20261128a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/?share=20261128a">Copia link</a></div></section></main></div></div>
+  </body>
+</html>

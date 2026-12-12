@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/it/lab/vertical-operations/",
+  "language": "it",
+  "type": "lab",
+  "title": "Vertical Operations — AI Lab | EMPV",
+  "description": "Ricerca su sistemi operativi verticali in cui prenotazioni, capacità, servizi e attività del team appartengono allo stesso dominio.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/lab/vertical-operations/index.md",
+  "jsonUrl": "https://empv.it/agent/it/lab/vertical-operations/index.json",
+  "markdown": "EMPV / AI Lab D\n\nProduct direction / vertical SaaS\n\n# Vertical Operations\n\nUna direzione prodotto: sistemi verticali in cui ciò che il cliente compra o prenota genera direttamente il lavoro che lo staff deve svolgere.\n\nPrimo test Il primo verticale completo è stato costruito attorno alla pet hospitality.\n\nVertical SaaS Operations Product\n\nSoftware verticale classico\n\n## Moduli che convivono\n\nCRM, booking, pagamenti e task spesso esistono come funzioni separate che richiedono ancora riconciliazione operativa.\n\nDirezione\n\n## Una sola catena operativa\n\nDisponibilità, acquisto/prenotazione, configurazione del servizio e attività dello staff condividono lo stesso dominio e generano lavoro coerente.\n\n01 / La tesi\n\n## Il prodotto deve modellare il lavoro, non solo registrarlo.\n\nQuando il cliente acquista un servizio, quel fatto dovrebbe produrre automaticamente disponibilità occupata, attività, responsabilità e stato operativo per il team.\n\n02 / Primo verticale\n\n## Pet resort come banco di prova.\n\nIl V1 multi-tenant include booking engine, area cliente, team/ruoli, strutture e alloggi, task, soggiorni, grooming, documenti, pagamenti base e reporting operativo.\n\n03 / Cosa stiamo cercando\n\n## Capire quanto del modello sia riutilizzabile.\n\nIl test successivo è capire quali primitive operative possono essere riutilizzate in altri verticali di servizio senza trasformare il prodotto in un gestionale generico.\n\nEMPV / NOTE\n\nIl primo prodotto è funzionalmente completo a livello V1, ma la production readiness e l'estensione ad altri verticali restano fasi separate.\n\n[AI Lab](<https://empv.it/it/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

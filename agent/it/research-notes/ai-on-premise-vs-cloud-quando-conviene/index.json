@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/",
+  "language": "it",
+  "type": "note",
+  "title": "AI on-premise vs cloud: quando conviene | EMPV",
+  "description": "Come scegliere tra AI locale, on-premise e cloud partendo da dati, controllo, latenza, workload e dipendenze operative.",
+  "updated": "2026-09-29",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 002\n\nTECH NOTE / AI INFRASTRUCTURE\n\n# AI on-premise vs cloud: come scegliere\n\nTenere un modello in azienda non è automaticamente più sicuro, economico o utile. La scelta ha senso quando controllo, latenza, proprietà del dato e workload giustificano l'infrastruttura.\n\nPubblicata 2026-09-29 · 6 min\n\nAI on-premise Cloud Privacy Infrastruttura\n\n01 / Non è una religione\n\n## Cloud e on-premise sono strumenti diversi.\n\nPortare l'AI in locale può dare più controllo sul percorso dei dati, sull'ambiente di esecuzione e sulla disponibilità del sistema. Ma introduce anche hardware, aggiornamenti, monitoraggio, sicurezza e capacità operative da gestire.\n\nIl cloud riduce molta di questa complessità e rende facile accedere a modelli molto capaci. In cambio, l'azienda dipende da un servizio esterno e deve progettare con attenzione il trattamento dei dati.\n\n02 / Quando il locale ha senso\n\n## Il locale ha senso quando esiste un vincolo preciso.\n\nUn deployment locale è interessante quando dati o documenti non devono lasciare un perimetro definito, quando la latenza deve essere prevedibile, quando serve operare offline o quando il workload è abbastanza stabile da giustificare un'infrastruttura dedicata.\n\n- dati con requisiti di controllo o segregazione\n\n- workload ripetibili e frequenti\n\n- necessità di funzionare senza dipendere da Internet\n\n- integrazione stretta con sistemi interni\n\n- esigenza di fissare modello e runtime\n\n03 / Quando il cloud è migliore\n\n## Il cloud offre elasticità e accesso rapido a modelli più capaci.\n\nSe i carichi sono irregolari, cambiano spesso o richiedono modelli molto grandi, il cloud può essere la scelta più efficiente. È anche utile durante la fase di scoperta, quando non sappiamo ancora quale workload meriti una infrastruttura dedicata.\n\nL'architettura può anche essere ibrida: non serve scegliere una categoria una volta per tutte.\n\n04 / La decisione\n\n## Prima si definisce il confine del dato, poi si sceglie dove eseguire.\n\nUna decisione utile parte da quattro domande: quali dati entrano, quali dati escono, quale capacità serve e quale livello di dipendenza esterna è accettabile.\n\nSolo dopo ha senso confrontare costi, hardware, API e modelli.\n\nEMPV / TAKEAWAY\n\nOn-premise è una scelta architetturale dettata da requisiti di controllo, latenza o dipendenza.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

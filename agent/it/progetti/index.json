@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/it/progetti/",
+  "language": "it",
+  "type": "sectionIndex",
+  "title": "Progetti — Sistemi digitali costruiti sui processi reali | EMPV",
+  "description": "Progetti EMPV: sistemi digitali, automazioni e strumenti operativi costruiti intorno a processi, ruoli e vincoli reali delle organizzazioni.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/progetti/index.md",
+  "jsonUrl": "https://empv.it/agent/it/progetti/index.json",
+  "markdown": "EMPV / PROGETTI\n\n# Progetti costruiti sui processi reali.\n\nUna raccolta dei sistemi realizzati da EMPV partendo da flussi di lavoro, strumenti, ruoli e vincoli già presenti nelle organizzazioni.\n\n01 / Progetto / Serramenti\n\n## Sistema operativo per commesse e posa\n\nDa informazioni distribuite tra cartelle, ufficio, officina e sopralluoghi a un unico sistema che accompagna la commessa dal rilievo alla posa.\n\nCommesse Campo → officina Dati condivisi Automazioni\n\nScopri il progetto\n\n[01 / Progetto / Serramenti Sistema operativo per commesse e posa Da informazioni distribuite tra cartelle, ufficio, officina e sopralluoghi a un unico sistema che accompagna la commessa dal rilievo alla posa. Commesse Campo → officina Dati condivisi Automazioni Scopri il progetto](<https://empv.it/it/progetti/commesse-posa/>)\n\n02 / Progetto / Psicologia\n\n## Gestione operativa per uno studio psicologico\n\nUn unico sistema per coordinare pazienti, professionisti, appuntamenti, sedute e amministrazione, rispettando ruoli e responsabilità differenti.\n\nOperations Scheduling Ruoli Amministrazione\n\nScopri il progetto\n\n[02 / Progetto / Psicologia Gestione operativa per uno studio psicologico Un unico sistema per coordinare pazienti, professionisti, appuntamenti, sedute e amministrazione, rispettando ruoli e responsabilità differenti. Operations Scheduling Ruoli Amministrazione Scopri il progetto](<https://empv.it/it/progetti/psicologia-operations/>)\n\n03 / Progetto / Pet hospitality\n\n## Piattaforma operativa per una struttura pet\n\nPrenotazione cliente e lavoro quotidiano dello staff nello stesso sistema: soggiorni, disponibilità, attività, grooming, documenti e pagamenti.\n\nHospitality ops Booking Area cliente Daily operations\n\nScopri il progetto\n\n[03 / Progetto / Pet hospitality Piattaforma operativa per una struttura pet Prenotazione cliente e lavoro quotidiano dello staff nello stesso sistema: soggiorni, disponibilità, attività, grooming, documenti e pagamenti. Hospitality ops Booking Area cliente Daily operations Scopri il progetto](<https://empv.it/it/progetti/pet-resort-operations/>)\n\n04 / Progetto / Audio & eventi\n\n## Sistema di qualificazione richieste e preventivi\n\nDa richieste libere e difficili da valutare a un percorso guidato che raccoglie le informazioni necessarie prima della preparazione del preventivo.\n\nLead flow Richiesta guidata Website Human review\n\nScopri il progetto\n\n[04 / Progetto / Audio & eventi Sistema di qualificazione richieste e preventivi Da richieste libere e difficili da valutare a un percorso guidato che raccoglie le informazioni necessarie prima della preparazione del preventivo. Lead flow Richiesta guidata Website Human review Scopri il progetto](<https://empv.it/it/progetti/richieste-preventivi/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/progetti/commesse-posa/",
+      "label": "01 / Progetto / Serramenti Sistema operativo per commesse e posa Da informazioni distribuite tra cartelle, ufficio, officina e sopralluoghi a un unico sistema che accompagna la commessa dal rilievo alla posa. Commesse Campo → officina Dati condivisi Automazioni Scopri il progetto"
+    },
+    {
+      "url": "https://empv.it/it/progetti/psicologia-operations/",
+      "label": "02 / Progetto / Psicologia Gestione operativa per uno studio psicologico Un unico sistema per coordinare pazienti, professionisti, appuntamenti, sedute e amministrazione, rispettando ruoli e responsabilità differenti. Operations Scheduling Ruoli Amministrazione Scopri il progetto"
+    },
+    {
+      "url": "https://empv.it/it/progetti/pet-resort-operations/",
+      "label": "03 / Progetto / Pet hospitality Piattaforma operativa per una struttura pet Prenotazione cliente e lavoro quotidiano dello staff nello stesso sistema: soggiorni, disponibilità, attività, grooming, documenti e pagamenti. Hospitality ops Booking Area cliente Daily operations Scopri il progetto"
+    },
+    {
+      "url": "https://empv.it/it/progetti/richieste-preventivi/",
+      "label": "04 / Progetto / Audio & eventi Sistema di qualificazione richieste e preventivi Da richieste libere e difficili da valutare a un percorso guidato che raccoglie le informazioni necessarie prima della preparazione del preventivo. Lead flow Richiesta guidata Website Human review Scopri il progetto"
+    }
+  ]
+}

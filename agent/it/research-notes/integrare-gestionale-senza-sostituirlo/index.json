@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/",
+  "language": "it",
+  "type": "note",
+  "title": "Integrare un gestionale invece di sostituirlo | EMPV",
+  "description": "Quando conviene costruire un layer operativo intorno a ERP e gestionali esistenti invece di riscrivere software, dati e dipendenze.",
+  "updated": "2026-09-29",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/integrare-gestionale-senza-sostituirlo/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/integrare-gestionale-senza-sostituirlo/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 005\n\nSYSTEMS NOTE / INTEGRATION\n\n# Quando conviene integrare un gestionale invece di sostituirlo\n\nUn software vecchio o scomodo può comunque contenere regole, dati e dipendenze essenziali. Prima di riscrivere tutto, conviene capire quale parte del lavoro richiede un nuovo layer.\n\nPubblicata 2026-09-29 · 6 min\n\nGestionale ERP Integrazione Software su misura\n\n01 / Il rischio\n\n## Riscrivere un sistema significa riscrivere anche ciò che non si vede.\n\nUn gestionale può sembrare soltanto un'interfaccia poco moderna, ma spesso contiene anni di dati, regole, esportazioni, abitudini operative e collegamenti con contabilità, magazzino o produzione.\n\nSostituirlo significa migrare anche queste dipendenze. Il costo non è soltanto sviluppare una nuova UI.\n\n02 / Il layer\n\n## A volte serve un sistema intorno al gestionale, non al posto del gestionale.\n\nSe il problema è il lavoro che avviene prima, dopo o tra più strumenti, un layer operativo può unificare viste, raccogliere dati, orchestrare attività e inviare al gestionale soltanto ciò che deve restare autorevole lì.\n\nIn questo modo il sistema esistente conserva il proprio ruolo mentre l'esperienza quotidiana cambia.\n\n03 / Cosa verificare\n\n## L'integrazione va progettata partendo da interfacce e vincoli del software esistente.\n\nPrima di promettere una integrazione bisogna verificare API, formati di import/export, database, webhook, permessi e limiti di licenza. Dove non esiste un punto di integrazione affidabile, bisogna dirlo.\n\nUna automazione fragile che simula click può essere accettabile per un prototipo, ma non dovrebbe diventare invisibilmente infrastruttura critica.\n\n- chi è la fonte autorevole per ogni dato\n\n- quali scritture devono essere transazionali\n\n- come vengono gestiti errori e duplicati\n\n- quali integrazioni sono supportate dal vendor\n\n- cosa succede quando uno dei sistemi non è disponibile\n\n04 / La decisione\n\n## Sostituire solo quando integrare costa più di ciò che si conserva.\n\nCi sono casi in cui una riscrittura è corretta: tecnologia non più supportata, impossibilità di integrare, vincoli di sicurezza o costi operativi diventati insostenibili.\n\nLa decisione dovrebbe arrivare dopo aver mappato il sistema esistente. Il principio resta semplice: conservare ciò che funziona, costruire ciò che manca.\n\nEMPV / TAKEAWAY\n\nPrima di sostituire un gestionale, separa ciò che è vecchio da ciò che è ancora autorevole.\n\nEMPV / Un passo in più\n\nQuando questo passaggio coinvolge più strumenti e persone, il singolo automatismo non basta sempre. [Come affrontiamo l'automazione dei processi aziendali](<https://empv.it/it/automazione-processi-aziendali/>)\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "label": "Come affrontiamo l'automazione dei processi aziendali"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

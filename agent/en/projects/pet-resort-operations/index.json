@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/projects/pet-resort-operations/",
+  "language": "en",
+  "type": "project",
+  "title": "Operations platform for a pet facility | EMPV",
+  "description": "Booking, customer area and daily operations in one system, from availability through arrivals, departures and services.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/projects/pet-resort-operations/index.md",
+  "jsonUrl": "https://empv.it/agent/en/projects/pet-resort-operations/index.json",
+  "markdown": "EMPV / Project 03\n\nBooking and operations on one platform\n\nOperations platform for a pet facility\n\n# A booking is not simply a date on a calendar.\n\nEvery booking consumes available capacity and carries customer, animal, document, deposit, add-on service and stay-related work. If those facts live in separate modules, staff must continuously reconcile them.\n\nWhat we changed We designed booking and operations as one system.\n\nHospitality ops Booking Area cliente Daily operations\n\nProblem\n\n## Booking and operations cannot live separately\n\nA pet resort must coordinate accommodation availability, customer and dog data, arrivals, departures, add-on services, documents and deposit state. A booking form alone is not enough.\n\nSystem\n\n## One domain from request to stay\n\nBooking, customer area and back office share the same data. Staff see current guests, arrivals, departures and tasks; customers access their profile and bookings without duplicate identities.\n\n01 / The core\n\n## Booking is the beginning, not the end.\n\nAccommodation availability, booking lifecycle, dog data, grooming, agreements, payments and daily operations are treated as parts of the same product.\n\n02 / The customer\n\n## One identity even when staff created the record first.\n\nIf staff already created the customer, dog and bookings, online activation recovers that identity instead of creating a duplicate. The account remains connected to existing history.\n\n03 / Operations\n\n## Staff work from current stays and expected arrivals.\n\nThe system separates accommodation availability from the daily operations view and handles arrivals, departures, grooming, documents and confirmation state tied to the deposit.\n\n04 / Architecture\n\n## Web product with domain rules enforced server-side.\n\nLaravel, dedicated platform components, an admin surface and myPOS integration form the technical core. Exposed APIs remain limited to flows required by the product.\n\n[Back to projects](<https://empv.it/en/projects/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/projects/",
+      "label": "Back to projects"
+    }
+  ]
+}

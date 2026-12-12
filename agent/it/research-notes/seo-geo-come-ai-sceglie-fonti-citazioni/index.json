@@ -1,0 +1,33 @@
+{
+  "url": "https://empv.it/it/research-notes/seo-geo-come-ai-sceglie-fonti-citazioni/",
+  "language": "it",
+  "type": "note",
+  "title": "SEO e GEO: come i motori AI scelgono le fonti da citare | EMPV",
+  "description": "Come ChatGPT e i motori AI scelgono le fonti da citare: uno studio su 468.037 citazioni analizza retrieval, contenuti e visibilità GEO.",
+  "updated": "2026-10-19",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/seo-geo-come-ai-sceglie-fonti-citazioni/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/seo-geo-come-ai-sceglie-fonti-citazioni/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 011\n\nTECH NOTE / AI SEARCH\n\n# SEO e GEO: come i motori AI scelgono le fonti da citare\n\nUno studio su oltre 468.000 citazioni analizza come ChatGPT, Gemini e Perplexity selezionano le fonti. I risultati mostrano quanto contano il recupero delle pagine, la pertinenza dei contenuti e la conoscenza dei brand.\n\nPubblicata 2026-10-19 · 3 min\n\nSEO GEO AI Search Citazioni AI\n\n01 / Lo studio\n\n## Essere ben posizionati non garantisce una citazione AI\n\nIl 10 ottobre 2026, Mahe Chen e Nick Koudas hanno pubblicato su [arXiv](<https://arxiv.org/abs/2610.15033>) uno studio dedicato alla Generative Engine Optimization (GEO).\n\nLa ricerca analizza 158.099 risposte e 468.037 citazioni raccolte in due mercati statunitensi.\n\nNel campione ChatGPT, le informazioni sul recupero delle pagine spiegano il 32% della variabilità delle citazioni tra pagine dello stesso sito. Le caratteristiche osservate delle pagine ne spiegano il 2,8%.\n\nNon significa che la qualità dei contenuti conti soltanto per il 2,8%. Significa che il sistema di ricerca utilizzato dall'AI ha un peso importante nel determinare quali documenti entrano nella risposta.\n\n02 / Come vengono selezionate le fonti\n\n## Una domanda può generare ricerche completamente diverse\n\nI motori AI possono scomporre una domanda in più ricerche, recuperare documenti e selezionare quelli da citare. Google descrive questo meccanismo come [query fan-out](<https://developers.google.com/search/docs/appearance/ai-features>).\n\nNegli esperimenti, ChatGPT consulta mediamente 26 pagine per domanda e ne cita circa tre. Ripetendo la stessa domanda nello stesso giorno, la sovrapposizione media tra le pagine citate è appena del 15%.\n\nLe caratteristiche dei contenuti hanno comunque un ruolo: titoli e paragrafi che corrispondono semanticamente alle domande sono associati a più citazioni.\n\nFAQ, box riassuntivi e markup strutturato non mostrano invece vantaggi robusti nel confronto tra pagine dello stesso sito.\n\n03 / Il ruolo dei brand\n\n## Un'azienda può comparire anche senza essere citata come fonte\n\nLa ricerca evidenzia un secondo meccanismo: la conoscenza già presente nel modello.\n\nNel campione analizzato, il 46% delle menzioni di brand introdotte spontaneamente da ChatGPT non è supportato da una pagina citata che riporti quel nome.\n\nIl modello può quindi menzionare un'azienda perché la conosce già, indipendentemente dalle fonti recuperate per quella risposta. Per le aziende meno note, la disponibilità di documentazione pertinente e fonti esterne può assumere maggiore importanza.\n\n04 / Cosa cambia per le aziende\n\n## SEO e GEO richiedono informazioni accessibili e specifiche\n\nLa Search Engine Optimization (SEO) resta la base tecnica: pagine indicizzabili, contenuti utili e collegamenti chiari. [Google conferma](<https://developers.google.com/search/docs/appearance/ai-features>) che AI Overviews e AI Mode non richiedono ottimizzazioni speciali.\n\nPer la GEO diventa importante anche osservare come le informazioni aziendali vengono recuperate e utilizzate nelle risposte AI.\n\nUna documentazione che descrive prodotti, processi, integrazioni e limiti operativi offre informazioni più precise di una pagina costruita soltanto su affermazioni commerciali generiche.\n\nLa misurazione sta evolvendo: [Google Search Console](<https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports>) espone dati sulle impression nelle funzioni AI, mentre [Bing Webmaster Tools](<https://blogs.bing.com/webmaster/2026/10/introducing-topics-portfolio-beta-in-ai-performance/>) permette di analizzare citazioni e argomenti.\n\nLo studio resta un preprint osservazionale, basato su mercati e configurazioni specifiche. Non dimostra che una singola tecnica possa garantire citazioni. Distingue però tre aspetti che le aziende possono iniziare a misurare separatamente: contenuti disponibili, pagine recuperate e fonti effettivamente citate.\n\nEMPV / TAKEAWAY\n\nContenuti disponibili, pagine recuperate e citazioni sono tre livelli distinti della visibilità AI.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://arxiv.org/abs/2610.15033",
+      "label": "arXiv"
+    },
+    {
+      "url": "https://developers.google.com/search/docs/appearance/ai-features",
+      "label": "query fan-out"
+    },
+    {
+      "url": "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports",
+      "label": "Google Search Console"
+    },
+    {
+      "url": "https://blogs.bing.com/webmaster/2026/10/introducing-topics-portfolio-beta-in-ai-performance/",
+      "label": "Bing Webmaster Tools"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

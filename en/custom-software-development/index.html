@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="Tailored business software, dashboards and integrations designed around real operational workflows." />
+    <title>Custom software development in Bergamo | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/en/custom-software-development/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/sviluppo-software-su-misura/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/custom-software-development/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/sviluppo-software-su-misura/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Custom software development in Bergamo | EMPV" />
+    <meta property="og:description" content="Tailored business software, dashboards and integrations designed around real operational workflows." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://empv.it/en/custom-software-development/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Custom software development in Bergamo | EMPV" />
+    <meta name="twitter:description" content="Tailored business software, dashboards and integrations designed around real operational workflows." />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/en/custom-software-development/#webpage","url":"https://empv.it/en/custom-software-development/","name":"Custom software development in Bergamo | EMPV","description":"Tailored business software, dashboards and integrations designed around real operational workflows.","inLanguage":"en","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Service","@id":"https://empv.it/en/custom-software-development/#service","name":"Custom software development","description":"Tailored business software, dashboards and integrations designed around real operational workflows.","serviceType":"Custom software development","url":"https://empv.it/en/custom-software-development/","provider":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/en/">EMPV</a><a class="detail-nav-back" href="/en/what-we-do/">What we do</a><a class="lang-switch" href="/it/sviluppo-software-su-misura/" hreflang="it">IT</a></header><main><section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / SOFTWARE</div><h1>Software should fit your business. Not the other way around.</h1><p>When data and work are scattered across spreadsheets, email and business systems, operations become harder. EMPV designs tailored software around your actual workflows.</p></div></section><section class="detail-blocks section-pad"><article class="detail-block"><div class="eyebrow">01</div><div class="detail-block-main"><h2>Custom software and dashboards</h2><p>We build tools to manage customers, quotes, jobs and tasks with role-appropriate access.</p></div></article><article class="detail-block"><div class="eyebrow">02</div><div class="detail-block-main"><h2>Integrate existing systems</h2><p>Before replacing an ERP, we check whether it can be connected to other tools to reduce duplicate data entry. We review available APIs, imports and exports, access permissions and the rules of the existing system. Integrations may cover orders, price lists, customer records or documents, retaining the existing system as the source of reference where appropriate.</p></div></article><article class="detail-block"><div class="eyebrow">03</div><div class="detail-block-main"><h2>Discovery comes first</h2><p>We map workflows, constraints and goals before defining development. For example, quote requests from email can be structured while commercial decisions remain with your team. During discovery we distinguish manual from automatable tasks and agree acceptance criteria, priorities and the scope of the first release.</p></div></article></section><section class="process-related section-pad"><div class="process-related-list"><a class="process-related-item" href="/en/business-process-automation/"><span><strong>Explore process automation</strong></span> ↗</a><a class="process-related-item" href="/en/ai-consulting/"><span><strong>AI consulting for businesses</strong></span> ↗</a></div></section><section class="process-contact section-pad"><div class="process-contact-main"><h2>Discuss your project</h2><div class="process-contact-actions"><a data-contact-placement="commercial_page" href="mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request">Email us ↗</a><a data-contact-placement="commercial_page" href="https://wa.me/393792438705">WhatsApp ↗</a></div></div></section></main><footer class="empv-glass-footer"><div class="empv-glass-panel"><div class="empv-glass-content"><div class="empv-glass-grid"><div class="empv-glass-identity"><a class="empv-glass-logo" href="/en/">EMPV</a><p class="empv-glass-tagline">Systems · Products · AI · Research</p><p class="empv-glass-manifesto">Your company. First mapped. Then evolved.</p><div class="empv-glass-socials" aria-label="EMPV social and contacts"><a href="https://www.linkedin.com/company/emp26/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn EMPV"><span class="empv-glass-in">in</span></a><a href="https://x.com/EMPV26" target="_blank" rel="noopener noreferrer" aria-label="X EMPV"><span class="empv-glass-x">𝕏</span></a><a href="https://wa.me/393792438705" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp EMPV"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></a><a href="mailto:hello@empv.it" aria-label="Email EMPV"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div><p class="empv-glass-location">Bergamo, Italy</p></div><nav class="empv-glass-links" aria-label="Explore EMPV"><h2>Explore</h2><a href="/en/#people">Team</a><a href="/en/projects/">Projects</a><a href="/en/lab/">AI Lab</a><a href="/en/research-notes/">Research Notes</a></nav><nav class="empv-glass-links" aria-label="Legal information"><h2>Legal</h2><a href="/en/privacy/">Privacy policy</a><a href="/en/cookie-storage/">Cookie policy</a><a href="/en/legal-notice/">Legal notice</a><button type="button">Cookie settings</button></nav><div class="empv-glass-links empv-glass-contact"><h2>Contact</h2><a href="mailto:hello@empv.it">hello@empv.it</a><a href="https://wa.me/393792438705">WhatsApp</a><a href="https://www.linkedin.com/company/emp26/">LinkedIn</a><a href="https://x.com/EMPV26">X / @EMPV26</a></div></div><div class="empv-glass-bottom"><div><span>P.IVA 04942220163</span><span>© 2026 EMPV</span></div><strong>Bergamo, Italy</strong></div></div></div></footer></div></div>
+  </body>
+</html>

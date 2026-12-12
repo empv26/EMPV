@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/en/on-premise-ai-business/",
+  "language": "en",
+  "type": "commercial",
+  "title": "On-premise AI for businesses | EMPV",
+  "description": "Assess local AI, infrastructure, data controls and business integrations with a feasibility-first approach.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/on-premise-ai-business/index.md",
+  "jsonUrl": "https://empv.it/agent/en/on-premise-ai-business/index.json",
+  "markdown": "EMPV / LOCAL AI\n\n# Artificial intelligence, also within your business.\n\nLocal AI can run selected models on infrastructure controlled by your organization. We assess when it makes sense compared with cloud services.\n\n01\n\n## Local, cloud or hybrid?\n\nThe right choice depends on use cases, data sensitivity, performance and cost. On-premise is not automatically more secure or compliant.\n\n02\n\n## Internal documents and systems\n\nWe assess assistants for internal knowledge and workflows with suitable permissions, controls and system boundaries. For example, a document assistant can retrieve information from authorised manuals and procedures, identify its sources and leave decisions to the responsible staff.\n\n03\n\n## Feasibility before investment\n\nWe evaluate models, hardware, infrastructure, maintenance and integrations before recommending purchases or development. The assessment considers memory, response times, concurrent requests, output quality on representative examples and operating costs. It may recommend a local, cloud or hybrid approach, or conclude that proceeding is not worthwhile.\n\n[Explore process automation](<https://empv.it/en/business-process-automation/>)[AI consulting for businesses](<https://empv.it/en/ai-consulting/>)\n\n## Request a local AI assessment\n\n[Email us](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request>)[WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "Explore process automation"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "AI consulting for businesses"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request",
+      "label": "Email us"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

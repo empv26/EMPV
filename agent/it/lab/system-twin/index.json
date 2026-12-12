@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/it/lab/system-twin/",
+  "language": "it",
+  "type": "lab",
+  "title": "System Twin — AI Lab | EMPV",
+  "description": "Ricerca su una rappresentazione interrogabile dei sistemi digitali che colleghi codice, runtime, configurazioni, API, documentazione ed evidenze.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/lab/system-twin/index.md",
+  "jsonUrl": "https://empv.it/agent/it/lab/system-twin/index.json",
+  "markdown": "EMPV / AI Lab A\n\nExploration / systems intelligence\n\n# System Twin\n\nUn esperimento su come ricostruire automaticamente un sistema digitale in esercizio in una rappresentazione interrogabile, mantenendo insieme codice, runtime, configurazioni, API, documentazione ed evidenze.\n\nStato repo Research / model-definition. Nessuno schema canonico o stack implementativo è ancora congelato.\n\nSystem understanding Evidence Architecture\n\nOggi\n\n## La conoscenza del sistema è frammentata\n\nRepository, deploy, telemetria, documenti e API descrivono parti diverse dello stesso sistema e spesso si riferiscono a momenti diversi.\n\nDirezione\n\n## Un modello semantico con evidenza e tempo\n\nLa ricerca prova a collegare quelle fonti in un modello comune capace di distinguere ciò che è osservato, dichiarato, derivato o inferito.\n\n01 / Cosa stiamo esplorando\n\n## Un gemello semantico, non un generatore di diagrammi.\n\nL'obiettivo è rappresentare cosa fa un sistema, cosa ne modifica il comportamento, dove gira, come si muovono i dati e quanto è supportata ogni affermazione.\n\n02 / Perché potrebbe contare\n\n## Comprendere sistemi complessi è ancora un lavoro ad alta intensità umana.\n\nDebug, audit, migrazioni, incident response e onboarding richiedono spesso di ricostruire manualmente relazioni distribuite tra molte fonti. Un modello ricostruito e interrogabile potrebbe cambiare quel lavoro.\n\n03 / Cosa stiamo verificando\n\n## Identità, provenance, tempo e riconciliazione.\n\nLa ricerca si concentra sul livello che manca tra parser/telemetria già maturi e una rappresentazione causale utilizzabile: identità cross-source, conflitti, versioni, confidence e proiezioni diverse dello stesso modello.\n\nEMPV / NOTE\n\nIl progetto è ancora in fase di ricerca e definizione del modello. Non stiamo pubblicando schema definitivo, implementazione completa o roadmap commerciale.\n\n[AI Lab](<https://empv.it/it/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

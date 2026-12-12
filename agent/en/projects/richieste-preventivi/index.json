@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/en/projects/richieste-preventivi/",
+  "language": "en",
+  "type": "project",
+  "title": "Request qualification and quoting system | EMPV",
+  "description": "A digital flow that structures requests before evaluation, automating information collection while keeping the final decision human.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/projects/richieste-preventivi/index.md",
+  "jsonUrl": "https://empv.it/agent/en/projects/richieste-preventivi/index.json",
+  "markdown": "EMPV / Project 04\n\nMore structured requests, human decision retained\n\nRequest qualification and quoting system\n\n# Requests arrived, but the team had to reconstruct which services the customer needed and under what conditions before evaluating them.\n\nEvent type, audience size, venue, access constraints, equipment, transport, setup and technical support could emerge at different moments in the conversation. Before quoting, the team first had to rebuild the context.\n\nWhat we changed We did not automate the quote. We automated the information collection needed to prepare it well.\n\nLead flow Richiesta guidata Website Human review\n\nBefore\n\n## Requests were hard to compare\n\nWhen information arrives in free form, the team must first reconstruct category, venue, participants, services, access constraints, logistics and contacts.\n\nSystem\n\n## A flow that prepares human evaluation\n\nThe flow collects a compact set of information and adapts some questions to event type. No public pricing and no automatic quotation: the final decision stays with the team.\n\n01 / The problem\n\n## Before quoting, the event has to be understood.\n\nConferences, weddings, DJ sets and private parties do not need the same information. A generic form can create leads that still require the team to reconstruct the request before evaluating it.\n\n02 / The decision\n\n## Structure the request without turning it into an endless configurator.\n\nThe V1 keeps a small number of main paths and gathers event type, date, location, participants, services, power, access, logistics and contact details.\n\n03 / The boundary\n\n## Technology prepares; the team decides.\n\nThe summary is indicative, prices are not public and every request is evaluated directly by the team. That is a product choice, not missing automation.\n\n04 / The outcome\n\n## A digital presence that produces more usable requests.\n\nThe website and guided flow become one commercial entry point: the customer describes the event, the system structures the data and the team receives a more consistent context to work from.\n\nEMPV / A broader view\n\nCollecting quote details is only one part of the workflow: review steps, handoffs and responsibilities must also be clear. [How we approach business process automation](<https://empv.it/en/business-process-automation/>)\n\n[Back to projects](<https://empv.it/en/projects/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "How we approach business process automation"
+    },
+    {
+      "url": "https://empv.it/en/projects/",
+      "label": "Back to projects"
+    }
+  ]
+}

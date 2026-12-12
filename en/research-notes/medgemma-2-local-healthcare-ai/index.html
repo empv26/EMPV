@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="MedGemma 2 E4B and 26B MoE: local inference, health record tools, reported benchmarks and clinical validation limits." />
+    <title>MedGemma 2: local and offline healthcare AI | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/medgemma-2-ai-sanitaria-locale/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/medgemma-2-ai-sanitaria-locale/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="MedGemma 2: local and offline healthcare AI | EMPV" />
+    <meta property="og:description" content="MedGemma 2 E4B and 26B MoE: local inference, health record tools, reported benchmarks and clinical validation limits." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/medgemma-2-en-20261209a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/medgemma-2-en-20261209a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/medgemma-2-en-20261209a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MedGemma 2: Google's medical AI can run offline" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="MedGemma 2: local and offline healthcare AI | EMPV" />
+    <meta name="twitter:description" content="MedGemma 2 E4B and 26B MoE: local inference, health record tools, reported benchmarks and clinical validation limits." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/medgemma-2-en-20261209a.png" />
+    <meta name="twitter:image:alt" content="MedGemma 2: Google's medical AI can run offline" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/#webpage","url":"https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/","name":"MedGemma 2: local and offline healthcare AI | EMPV","description":"MedGemma 2 E4B and 26B MoE: local inference, health record tools, reported benchmarks and clinical validation limits.","inLanguage":"en","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/#article","headline":"MedGemma 2: Google's medical AI can run offline","description":"Two specialized models for healthcare applications with tool use and local inference.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"en","keywords":["MedGemma 2","Healthcare AI","Local AI","Google"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/medgemma-2-en-20261209a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/en/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/en/research-notes/">Research Notes</a><a class="lang-switch" href="/it/research-notes/medgemma-2-ai-sanitaria-locale/" hreflang="it">IT</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 036</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / LOCAL AI</p><h1>MedGemma 2: Google's medical AI can run offline</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Two specialized models for healthcare applications with tool use and local inference.</p><div class="detail-status"><span>Published</span><strong>2026-12-09 · 4 min</strong></div></div><div class="tags detail-tags"><span>MedGemma 2</span><span>Healthcare AI</span><span>Local AI</span><span>Google</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Models</div><div class="detail-block-main"><h2>From answers to tools</h2><div class="research-note-copy"><p>On December 3, 2026, <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noreferrer noopener">Google announced MedGemma 2</a>, based on Gemma 4. Native tool calling enables developers to build applications that consult authorized health records and documents.</p><p>The model can generate FHIR or SQL queries and ground answers in supplied references. Actual access depends on application connectors and permissions.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Hardware</div><div class="detail-block-main"><h2>Two variants for local inference</h2><div class="research-note-copy"><p>The <a href="https://huggingface.co/google/medgemma-2-E4B-it" target="_blank" rel="noreferrer noopener">E4B variant</a> has roughly four billion effective parameters and targets mobile and local deployments. Its stated context window reaches 128K tokens. Google also provides LiteRT-LM checkpoints designed for on-device inference.</p><p>The <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noreferrer noopener">26B MoE variant</a> activates about four billion parameters per token and supports up to 256K tokens. It targets hospital servers and private clouds. Active parameters are not equivalent to memory requirements: weight precision, cache and runtime determine actual consumption. The maximum stated context does not guarantee that every local configuration can use it.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Evaluation</div><div class="detail-block-main"><h2>Results and limitations</h2><div class="research-note-copy"><p>The <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank" rel="noreferrer noopener">model card</a> reports MedAgentBench success rates of 53.3% for E4B and 86.3% for 26B, compared with 48.7% and 81.3% for their Gemma 4 counterparts. These are Google-reported results on simulated tasks, not independent clinical validation.</p><p>Weights are distributed under Health AI Developer Foundations terms, with access subject to acceptance of those terms. Google states that model outputs are not intended to directly determine diagnosis, treatment, clinical calculations or patient management decisions. Downstream applications require adaptation, use-case-specific validation and independent verification.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Integration</div><div class="detail-block-main"><h2>The EMPV perspective</h2><div class="research-note-copy"><p>Healthcare organizations need to map information flows, permissions and systems before introducing an assistant. Local inference can reduce transfers to external services but does not automatically ensure security or GDPR compliance.</p><p>A starting use case to assess in a test environment is information retrieval from synthetic documents, with read-only access and human verification of results. The security, data quality and workload checks described in our <a href="https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/" target="_blank" rel="noreferrer noopener">on-premise vs cloud AI note</a> still apply. EMPV has not yet conducted clinical tests or independent benchmarks on MedGemma 2.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>MedGemma 2 expands local healthcare AI options, but clinical suitability depends on validation of the entire system.</p></section><section class="research-note-end"><a class="research-note-back" href="/en/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Share this Research Note"><a class="research-note-share-primary" href="https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/?share=20261209a">Share</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fmedgemma-2-local-healthcare-ai%2F%3Fshare%3D20261209a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=MedGemma%202%3A%20Google's%20medical%20AI%20can%20run%20offline%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fmedgemma-2-local-healthcare-ai%2F%3Fshare%3D20261209a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=MedGemma%202%3A%20Google's%20medical%20AI%20can%20run%20offline%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fmedgemma-2-local-healthcare-ai%2F%3Fshare%3D20261209a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/?share=20261209a">Copy link</a></div></section></main></div></div>
+  </body>
+</html>

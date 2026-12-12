@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/en/projects/commesse-posa/",
+  "language": "en",
+  "type": "project",
+  "title": "Job and installation operating system | EMPV",
+  "description": "A shared operating system connecting field surveys, office, workshop and installation while reducing re-entry and lost context.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/projects/commesse-posa/index.md",
+  "jsonUrl": "https://empv.it/agent/en/projects/commesse-posa/index.json",
+  "markdown": "EMPV / Project 01\n\nOperating system for job workflows\n\nJob and installation operating system\n\n# The information did not move with the job.\n\nA job moved from site survey to office, then workshop and installation. But customers, documents, measurements and operational status did not live in the same place: some were in Windows folders, some in specialist software and some in the people following the work.\n\nWhat we changed We turned the job itself into the shared source of work.\n\nCommesse Campo → officina Dati condivisi Automazioni\n\nBefore\n\n## Distributed information\n\nCustomers and documents mainly lived in Windows folders, while operational work moved through site surveys, administration, workshop activity and separate specialist software.\n\nSystem\n\n## One job as the shared source\n\nA web platform centralizes customers, measurements, progress, materials, missing actions and assisted automation while keeping human control over external actions.\n\n01 / The problem\n\n## The same job existed in several places at once.\n\nThe challenge was not to replace every tool. It was to reduce re-entry, informal handoffs and loss of context as the same job moved from field work to office, workshop and installation.\n\n- distributed data and documents\n\n- different roles using different slices of the same job\n\n- specialist software to preserve and understand\n\n- machine integrations to verify before promising\n\n02 / The decision\n\n## Build around the process, not around the existing software.\n\nThe new platform becomes the shared operational layer. Specialist tools stay where they are useful and are connected only after technical feasibility and operational benefit have been verified.\n\n03 / The system\n\n## Field, office and workshop read the same job state.\n\nThe core covers customers and jobs, guided measurements, role-specific views, progress and priorities, material status, reminders, checklists and assisted preparation of communications and orders.\n\n04 / What matters to us\n\n## Reduce how often information has to be recreated.\n\nThe method is straightforward: reconstruct the flow first, then decide what to centralize, what to integrate and what should remain a human decision.\n\nEMPV / A broader view\n\nContinuity between fieldwork, office and workshop is one example of a broader workflow problem. [How we approach business process automation](<https://empv.it/en/business-process-automation/>)\n\n[Back to projects](<https://empv.it/en/projects/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "How we approach business process automation"
+    },
+    {
+      "url": "https://empv.it/en/projects/",
+      "label": "Back to projects"
+    }
+  ]
+}

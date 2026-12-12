@@ -1,0 +1,37 @@
+{
+  "url": "https://empv.it/en/research-notes/connect-chatgpt-erp-api-mcp/",
+  "language": "en",
+  "type": "note",
+  "title": "How to connect ChatGPT to an ERP system: APIs, MCP and security | EMPV",
+  "description": "How to connect ChatGPT to an ERP using APIs and MCP. Architecture, permissions, security and practical business integration examples.",
+  "updated": "2026-10-19",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/connect-chatgpt-erp-api-mcp/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/connect-chatgpt-erp-api-mcp/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 012\n\nTECH NOTE / AI INTEGRATION\n\n# How to connect ChatGPT to an ERP system: APIs, MCP and security\n\nConnecting ChatGPT to an ERP or CRM system makes it possible to query business data and prepare operations using natural language. APIs and Model Context Protocol provide the integration layer, while access rights and changes must remain under the business system's control.\n\nPublished 2026-10-19 · 3 min\n\nChatGPT ERP MCP API integration Security\n\n01 / The integration\n\n## ChatGPT can work with an existing ERP system\n\nConnecting ChatGPT to an ERP or CRM does not necessarily require replacing the software a company already uses.\n\nAn integration can enable users to check orders, retrieve inventory information, look up customer records or prepare document drafts.\n\nIn 2026, OpenAI supports [custom MCP servers in ChatGPT](<https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt>). Write actions depend on workspace permissions and server configuration; custom server connections are available to Business and Enterprise/Edu workspaces.\n\n[Odoo 20 also documents an MCP server](<https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html>) for connecting AI clients to its ERP environment.\n\nHowever, the availability of a connector does not mean every business operation is automatically supported or safe.\n\n02 / How it works\n\n## APIs and MCP serve different purposes\n\nAPIs allow applications to retrieve or modify information through interfaces provided by business software.\n\nModel Context Protocol (MCP) is a standard for exposing tools to AI assistants. An MCP server can call an ERP's existing APIs while enforcing the required permissions.\n\nConsider a request: “Check order 125 and confirm whether the products are available.”\n\nIn a system designed for this task, ChatGPT requests a tool call, the server retrieves authorized information and returns structured data. The model then uses that result to prepare its answer.\n\nThere is also another approach for building an independent business application: using the [OpenAI API with function calling](<https://developers.openai.com/api/docs/guides/function-calling>), where the application's backend executes the requested operations.\n\nMCP and function calling are different integration mechanisms, although they can address similar use cases.\n\n03 / Security\n\n## Reading an order and changing it require different permissions\n\nAn integration should separate read-only tools from actions that modify records or produce financial consequences.\n\nChecking an order's status is different from confirming it. Preparing a quotation draft is different from sending it to a customer.\n\n[OpenAI's MCP server documentation](<https://developers.openai.com/plugins/build/mcp-server>) requires authorization checks on the server for every request, rather than relying on the model to decide what users can access.\n\nSensitive workflows also need identity verification, limited permissions, input validation, audit logs and approval before consequential actions.\n\nPrompt injection is another concern. Malicious instructions embedded in retrieved content can attempt to influence the assistant's behavior.\n\nRestricting available tools and avoiding unrestricted database access helps reduce that risk.\n\n04 / When integration makes sense\n\n## Start with one workflow, not the entire ERP\n\nFor a small or medium-sized company, an initial integration might cover only order-status queries, inventory lookups or quotation drafts that require human review.\n\nBefore implementation, the team should verify available APIs, data exposure, access controls and the handling of errors and duplicate requests.\n\nIf the existing ERP lacks suitable interfaces, MCP alone will not solve that limitation.\n\nWe explored this boundary in our Research Note on [when to integrate an ERP instead of replacing it](<https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/>).\n\nA carefully designed integration gives AI access to specific business functions while keeping the ERP responsible for authoritative data and operational rules.\n\nEMPV / TAKEAWAY\n\nAI can use ERP functions, but access control, approvals and data integrity must remain enforced by the business system.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+      "label": "custom MCP servers in ChatGPT"
+    },
+    {
+      "url": "https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html",
+      "label": "Odoo 20 also documents an MCP server"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "label": "OpenAI API with function calling"
+    },
+    {
+      "url": "https://developers.openai.com/plugins/build/mcp-server",
+      "label": "OpenAI's MCP server documentation"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/",
+      "label": "when to integrate an ERP instead of replacing it"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

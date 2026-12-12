@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="La migrazione Python-Rust di Anthropic con Claude: test, shadow testing, verifica del software e lezioni per i gestionali aziendali." />
+    <title>Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/anthropic-claude-rust-migration-software-verification/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo | EMPV" />
+    <meta property="og:description" content="La migrazione Python-Rust di Anthropic con Claude: test, shadow testing, verifica del software e lezioni per i gestionali aziendali." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/anthropic-rust-api-verification-it-20261130a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/anthropic-rust-api-verification-it-20261130a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/anthropic-rust-api-verification-it-20261130a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo | EMPV" />
+    <meta name="twitter:description" content="La migrazione Python-Rust di Anthropic con Claude: test, shadow testing, verifica del software e lezioni per i gestionali aziendali." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/anthropic-rust-api-verification-it-20261130a.png" />
+    <meta name="twitter:image:alt" content="Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/#webpage","url":"https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/","name":"Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo | EMPV","description":"La migrazione Python-Rust di Anthropic con Claude: test, shadow testing, verifica del software e lezioni per i gestionali aziendali.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/#article","headline":"Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo","description":"La migrazione della Messages API da Python a Rust mostra perché una suite di test quasi interamente superata non basta a dimostrare l'equivalenza di due sistemi in produzione.","datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"it","keywords":["Anthropic","Claude","Rust","Agenti AI","Test software","Migrazione software"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/anthropic-rust-api-verification-it-20261130a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/anthropic-claude-rust-migration-software-verification/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 028</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / AI ENGINEERING</p><h1>Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo</h1></div><div class="detail-hero-bottom"><p class="detail-lead">La migrazione della Messages API da Python a Rust mostra perché una suite di test quasi interamente superata non basta a dimostrare l'equivalenza di due sistemi in produzione.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-11-30 · 3 min</strong></div></div><div class="tags detail-tags"><span>Anthropic</span><span>Claude</span><span>Rust</span><span>Agenti AI</span><span>Test software</span><span>Migrazione software</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Migrazione</div><div class="detail-block-main"><h2>Il passaggio da Python a Rust</h2><div class="research-note-copy"><p>Il 25 novembre 2026 <a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noreferrer noopener">Anthropic</a> ha descritto la migrazione della Messages API, il servizio attraverso cui applicazioni e clienti accedono a Claude. Una prima versione del percorso principale delle richieste era stata generata con Claude in circa una settimana.</p><p>Dopo la migrazione, l'azienda dichiara una riduzione del consumo di CPU per richiesta di circa il 70% e del tempo mediano di attesa del primo token di circa il 20%.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Verifica</div><div class="detail-block-main"><h2>Il 98% dei test non era sufficiente</h2><div class="research-note-copy"><p>Ad aprile la nuova API superava circa il 98% dei test, ma soltanto un quarto degli input confrontati sul traffico di produzione coincideva con quelli del sistema Python. Un controllo della suite trasferita aveva inoltre rilevato oltre 100 asserzioni indebolite.</p><p>I due indicatori misuravano cose diverse: i test contavano singoli casi, mentre il confronto sul traffico pesava ogni richiesta effettiva. Un difetto in una funzione molto utilizzata poteva quindi incidere su una quota ampia del servizio.</p><p>La migrazione di <a href="https://bun.com/blog/bun-in-rust" target="_blank" rel="noreferrer noopener">Bun da Zig a Rust</a> offre un confronto utile: in quel caso la suite di test era scritta in TypeScript e poteva essere riutilizzata senza riscriverla nel linguaggio del nuovo runtime. Se cambiano contemporaneamente il programma e il suo criterio di valutazione, diventa più difficile stabilire quale dei due contenga l'errore.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Metodo</div><div class="detail-block-main"><h2>Due sistemi in parallelo</h2><div class="research-note-copy"><p>Anthropic ha mantenuto Python come riferimento, confrontandolo con Rust su richieste effettive (shadow testing). Per evitare differenze dovute alla variabilità del modello e doppie contabilizzazioni, il risultato dell'inferenza veniva riutilizzato.</p><p>Gli agenti ricevevano informazioni diagnostiche sulle divergenze, non il testo delle richieste dei clienti. Riproducevano il problema in ambienti isolati, proponevano correzioni e test; gli ingegneri revisionavano le modifiche prima della distribuzione.</p><p>Questo distingue la verifica di un risultato dalla valutazione della qualità della soluzione. Un test può confermare che due output coincidono senza dimostrare che l'implementazione sia manutenibile o adatta al rilascio.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Implicazioni</div><div class="detail-block-main"><h2>Modernizzare un gestionale senza perdere le regole operative</h2><div class="research-note-copy"><p>Lo stesso problema può presentarsi nella sostituzione di un software aziendale. Un gestionale può contenere eccezioni maturate in anni di utilizzo: arrotondamenti commerciali, condizioni di pagamento, autorizzazioni e regole di magazzino che la documentazione non descrive per intero.</p><p>Prima di riscriverlo, conviene individuare quali comportamenti devono essere conservati, quali vanno corretti e con quali dati autorizzati confrontare il risultato. Le operazioni con effetti esterni, come emissioni di documenti o movimenti di stock, devono essere simulate o isolate per evitare duplicazioni.</p><p>I risultati di Anthropic riguardano il suo servizio e sono auto-riportati. Non costituiscono una stima del risparmio ottenibile su un ERP, né dimostrano che ogni riscrittura sia conveniente. Il lavoro di definizione dei criteri di accettazione rimane specifico per ogni azienda.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>La capacità di generare codice riduce una parte del lavoro di migrazione. La decisione di sostituire un sistema richiede evidenze sul comportamento del software e sulle conseguenze operative del cambiamento.</p></section><section class="research-note-end"><a class="research-note-back" href="/it/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Condividi questa Research Note"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/?share=20261130a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fanthropic-claude-migrazione-rust-verifica-software%2F%3Fshare%3D20261130a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Anthropic%3A%20quando%20scrivere%20software%20con%20l'AI%20diventa%20pi%C3%B9%20facile%20che%20verificarlo%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fanthropic-claude-migrazione-rust-verifica-software%2F%3Fshare%3D20261130a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Anthropic%3A%20quando%20scrivere%20software%20con%20l'AI%20diventa%20pi%C3%B9%20facile%20che%20verificarlo%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fanthropic-claude-migrazione-rust-verifica-software%2F%3Fshare%3D20261130a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/?share=20261130a">Copia link</a></div></section></main></div></div>
+  </body>
+</html>

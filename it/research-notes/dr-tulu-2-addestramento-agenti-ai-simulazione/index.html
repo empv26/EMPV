@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="DR Tulu 2 e DR-Anything: ricerca simulata, costi delle API, benchmark e possibili applicazioni alla documentazione aziendale." />
+    <title>DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/dr-tulu-2-ai-agent-training-simulation/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati | EMPV" />
+    <meta property="og:description" content="DR Tulu 2 e DR-Anything: ricerca simulata, costi delle API, benchmark e possibili applicazioni alla documentazione aziendale." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/dr-tulu-2-it-20261202a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/dr-tulu-2-it-20261202a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/dr-tulu-2-it-20261202a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati | EMPV" />
+    <meta name="twitter:description" content="DR Tulu 2 e DR-Anything: ricerca simulata, costi delle API, benchmark e possibili applicazioni alla documentazione aziendale." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/dr-tulu-2-it-20261202a.png" />
+    <meta name="twitter:image:alt" content="DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/#webpage","url":"https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/","name":"DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati | EMPV","description":"DR Tulu 2 e DR-Anything: ricerca simulata, costi delle API, benchmark e possibili applicazioni alla documentazione aziendale.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/#article","headline":"DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati","description":"AllenAI addestra un modello da 4 miliardi di parametri su ambienti simulati. Il metodo riduce la dipendenza dalle API di ricerca durante il training, ma restano i costi di calcolo.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"it","keywords":["AllenAI","DR Tulu 2","Agenti AI","Reinforcement learning"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/dr-tulu-2-it-20261202a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/dr-tulu-2-ai-agent-training-simulation/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 029</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / AI ENGINEERING</p><h1>DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati</h1></div><div class="detail-hero-bottom"><p class="detail-lead">AllenAI addestra un modello da 4 miliardi di parametri su ambienti simulati. Il metodo riduce la dipendenza dalle API di ricerca durante il training, ma restano i costi di calcolo.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-12-02 · 3 min</strong></div></div><div class="tags detail-tags"><span>AllenAI</span><span>DR Tulu 2</span><span>Agenti AI</span><span>Reinforcement learning</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Il modello</div><div class="detail-block-main"><h2>La ricerca simulata</h2><div class="research-note-copy"><p>Il 1° dicembre 2026 <a href="https://allenai.org/blog/dr-tulu2" target="_blank" rel="noreferrer noopener">AllenAI</a> ha presentato DR Tulu 2, un agente progettato per consultare documenti, confrontare fonti ed elaborare risposte. Il modello da 4 miliardi di parametri viene addestrato in ambienti di ricerca simulati.</p><p>Il modello deriva da Qwen3.5-4B e viene specializzato tramite reinforcement learning, cioè addestramento basato sulla valutazione delle risposte, senza distillazione da un modello più grande.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Metodo</div><div class="detail-block-main"><h2>Come funziona DR-Anything</h2><div class="research-note-copy"><p>DR-Anything costruisce ambienti di addestramento a partire da raccolte documentali. L'agente impara a distinguere informazioni pertinenti e distrattori, modificare le ricerche e individuare evidenze utili.</p><p>Da una raccolta di documenti e alcune domande iniziali, il framework ricava nuovi quesiti, criteri di valutazione e un indice locale BM25, basato sulla corrispondenza delle parole. L'agente può effettuare ricerche successive e leggere i documenti completi. AllenAI ha sperimentato tre ambienti: web generalista, ricerca scientifica e finanza.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Costi</div><div class="detail-block-main"><h2>Il costo delle ricerche</h2><div class="research-note-copy"><p>AllenAI riporta costi delle API di ricerca pari a 17,52 dollari contro 4.548 dollari nell'esperimento con il web. Queste cifre non rappresentano il costo complessivo dell'addestramento: rimangono i costi computazionali e di preparazione dei dati.</p><p>La spesa di 17,52 dollari comprende le ricerche utilizzate per costruire l'ambiente. L'attesa media per la ricerca scende da 186 a 0,8 secondi nel confronto pubblicato. La <a href="https://huggingface.co/allenai/DR-Tulu2-4B" target="_blank" rel="noreferrer noopener">scheda del modello</a> riporta circa 100.000 ore GPU NVIDIA B300 per l'addestramento: il costo delle API non va confuso con il costo del progetto.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Prestazioni</div><div class="detail-block-main"><h2>I limiti del confronto</h2><div class="research-note-copy"><p>Nella <a href="https://huggingface.co/allenai/DR-Tulu2-4B" target="_blank" rel="noreferrer noopener">scheda del modello</a> AllenAI riporta una media di 49,3 su dieci benchmark, rispetto a 39,6 per Tongyi DeepResearch con summarizer e 30,8 per il modello di partenza Qwen3.5-4B. Il vantaggio riguarda i compiti di ricerca valutati dagli autori; non dimostra equivalenza con modelli più grandi in altre attività.</p><p>I test di sicurezza, svolti senza strumenti di ricerca, registrano anche un calo medio nelle risposte sicure ai quesiti dannosi rispetto al modello di partenza. Non misurano quindi il comportamento dell'agente collegato a strumenti e dati aziendali.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">05 / Imprese</div><div class="detail-block-main"><h2>Documentazione aziendale</h2><div class="research-note-copy"><p>Un'impresa manifatturiera potrebbe studiare un ambiente analogo basato su manuali, cataloghi e procedure interne, includendo documenti obsoleti e specifiche contrastanti.</p><p>Prima di investire nell'addestramento conviene verificare se un modello esistente collegato ai documenti tramite RAG (retrieval-augmented generation) soddisfi già le esigenze operative. Il <a href="https://github.com/allenai/dr-tulu2" target="_blank" rel="noreferrer noopener">codice sorgente</a> permette di approfondire il metodo.</p><p>La lingua dichiarata è l'inglese. Per una sessione alla volta in BF16 con contesto da 128.000 token, gli autori consigliano una GPU con 24 GB di VRAM e 32 GB di RAM. Le prestazioni sui documenti privati e in italiano, la qualità delle citazioni e il costo per ricerca completata richiedono una valutazione specifica prima di un impiego aziendale.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>La simulazione offre un metodo per addestrare agenti specializzati; la convenienza aziendale va verificata sui dati e sui compiti effettivi.</p></section><section class="research-note-end"><a class="research-note-back" href="/it/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Condividi questa Research Note"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/?share=20261202a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fdr-tulu-2-addestramento-agenti-ai-simulazione%2F%3Fshare%3D20261202a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=DR%20Tulu%202%3A%20addestrare%20agenti%20AI%20in%20ambienti%20di%20ricerca%20simulati%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fdr-tulu-2-addestramento-agenti-ai-simulazione%2F%3Fshare%3D20261202a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=DR%20Tulu%202%3A%20addestrare%20agenti%20AI%20in%20ambienti%20di%20ricerca%20simulati%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fdr-tulu-2-addestramento-agenti-ai-simulazione%2F%3Fshare%3D20261202a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/?share=20261202a">Copia link</a></div></section></main></div></div>
+  </body>
+</html>

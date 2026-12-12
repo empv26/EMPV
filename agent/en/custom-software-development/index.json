@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/en/custom-software-development/",
+  "language": "en",
+  "type": "commercial",
+  "title": "Custom software development in Bergamo | EMPV",
+  "description": "Tailored business software, dashboards and integrations designed around real operational workflows.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/custom-software-development/index.md",
+  "jsonUrl": "https://empv.it/agent/en/custom-software-development/index.json",
+  "markdown": "EMPV / SOFTWARE\n\n# Software should fit your business. Not the other way around.\n\nWhen data and work are scattered across spreadsheets, email and business systems, operations become harder. EMPV designs tailored software around your actual workflows.\n\n01\n\n## Custom software and dashboards\n\nWe build tools to manage customers, quotes, jobs and tasks with role-appropriate access.\n\n02\n\n## Integrate existing systems\n\nBefore replacing an ERP, we check whether it can be connected to other tools to reduce duplicate data entry. We review available APIs, imports and exports, access permissions and the rules of the existing system. Integrations may cover orders, price lists, customer records or documents, retaining the existing system as the source of reference where appropriate.\n\n03\n\n## Discovery comes first\n\nWe map workflows, constraints and goals before defining development. For example, quote requests from email can be structured while commercial decisions remain with your team. During discovery we distinguish manual from automatable tasks and agree acceptance criteria, priorities and the scope of the first release.\n\n[Explore process automation](<https://empv.it/en/business-process-automation/>)[AI consulting for businesses](<https://empv.it/en/ai-consulting/>)\n\n## Discuss your project\n\n[Email us](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request>)[WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "Explore process automation"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "AI consulting for businesses"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request",
+      "label": "Email us"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

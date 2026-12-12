@@ -1,0 +1,61 @@
+{
+  "url": "https://empv.it/en/what-we-do/",
+  "language": "en",
+  "type": "servicesPage",
+  "title": "Custom software, automation and AI in Bergamo | EMPV",
+  "description": "Custom software and integrations for businesses in Bergamo. EMPV maps workflows and evaluates automation, applied AI and local AI when useful.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/what-we-do/index.md",
+  "jsonUrl": "https://empv.it/agent/en/what-we-do/index.json",
+  "markdown": "EMPV / What we do\n\n# From understanding workflows to building the systems that support them.\n\nBased in Bergamo, we build custom business software and integrations between ERPs, documents and existing tools. We start from real workflows to determine when an application, automation or AI capability is useful—and when the systems already in place should remain.\n\n01 / Method\n\n## AI consulting & process assessment\n\nWe examine how a business operates, which tools it uses and where information gets lost, duplicated or slows down everyday work.\n\n- When it helps: Before deciding what to build or automate.\n\n- What we define: Problems, constraints and implementation priorities.\n\n[Explore AI consulting](<https://empv.it/en/ai-consulting/>)\n\n02 / Development\n\n## Custom software\n\nWe design applications, business platforms and management systems around an organization's workflows, responsibilities and operational needs.\n\n- When it helps: When existing tools cannot adequately support the work.\n\n- What we build: Internal applications, platforms and management systems.\n\n[Explore software development](<https://empv.it/en/custom-software-development/>)\n\n03 / Integrations\n\n## Automation & integrations\n\nWe connect software and information to reduce repetitive tasks, manual data entry and handoffs between disconnected tools.\n\n- Where we work: Email, documents, spreadsheets and business software.\n\n- What we check: Available integrations, data quality and necessary controls.\n\n04 / Applied AI\n\n## AI for business\n\nWe build AI capabilities to process documents, retrieve information and support operational tasks, with human review where needed.\n\n- When it helps: When traditional rules and software cannot adequately handle complex information.\n\n- How we work: Testing, error evaluation and supervision.\n\n[AI training for businesses](<https://empv.it/en/ai-training-businesses/>)\n\n05 / Local AI\n\n## Private & on-premise AI\n\nWe design and evaluate AI solutions on controlled infrastructure when data handling and reduced cloud dependence are important requirements.\n\n- When it helps: When privacy, control or operational requirements call for a different deployment approach.\n\n- What we assess: Models, infrastructure, security, performance and costs.\n\n[Explore on-premise AI](<https://empv.it/en/on-premise-ai-business/>)\n\n06 / Regulatory compliance\n\n## AI Act consulting and compliance\n\nWe support businesses throughout the process of adapting to the AI Act, from assessing the artificial intelligence tools they use to implementing the measures needed to comply with the regulation.\n\n- When it helps: When a business uses or plans to introduce artificial intelligence into its workflows.\n\n- What we do: Assessment, risk evaluation, documentation, training and ongoing support.\n\n[Explore the service](<https://empv.it/en/ai-act-consulting/>)\n\nEMPV / From services to projects\n\n## Four different workflows, four different systems.\n\nThese projects show how we approach different operating problems. They are not off-the-shelf solutions or guaranteed outcomes for other businesses.\n\n[Job and installation operating system From information split across folders, office, workshop and site surveys to one system that follows each job from measurement to installation.](<https://empv.it/en/projects/commesse-posa/>)[Operations platform for a psychology practice One operating system for patients, professionals, appointments, sessions and administration, while preserving distinct roles and responsibilities.](<https://empv.it/en/projects/psicologia-operations/>)[Operations platform for a pet facility Customer booking and staff operations in the same system: stays, availability, tasks, grooming, documents and payments.](<https://empv.it/en/projects/pet-resort-operations/>)[Request qualification and quoting system From unstructured requests that were hard to evaluate to a guided flow that collects the information needed before preparing a quote.](<https://empv.it/en/projects/richieste-preventivi/>)\n\nEMPV / Our approach\n\n## The workflow comes before the technology.\n\nEvery project starts from a specific situation: people, tools, data and operational handoffs. Our process guide explains how we assess integrations, automation and controls before building.\n\n[How we approach business process automation](<https://empv.it/en/business-process-automation/>)\n\nEMPV / Let's talk\n\n## Which process should we start with?\n\nTell us how your team works today and what you would like to improve. We'll assess together whether and how we can help.\n\n[Tell us about the process](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Let's%20discuss%20a%20business%20process>)[Message us on WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "Explore AI consulting"
+    },
+    {
+      "url": "https://empv.it/en/custom-software-development/",
+      "label": "Explore software development"
+    },
+    {
+      "url": "https://empv.it/en/ai-training-businesses/",
+      "label": "AI training for businesses"
+    },
+    {
+      "url": "https://empv.it/en/on-premise-ai-business/",
+      "label": "Explore on-premise AI"
+    },
+    {
+      "url": "https://empv.it/en/ai-act-consulting/",
+      "label": "Explore the service"
+    },
+    {
+      "url": "https://empv.it/en/projects/commesse-posa/",
+      "label": "Job and installation operating system From information split across folders, office, workshop and site surveys to one system that follows each job from measurement to installation."
+    },
+    {
+      "url": "https://empv.it/en/projects/psicologia-operations/",
+      "label": "Operations platform for a psychology practice One operating system for patients, professionals, appointments, sessions and administration, while preserving distinct roles and responsibilities."
+    },
+    {
+      "url": "https://empv.it/en/projects/pet-resort-operations/",
+      "label": "Operations platform for a pet facility Customer booking and staff operations in the same system: stays, availability, tasks, grooming, documents and payments."
+    },
+    {
+      "url": "https://empv.it/en/projects/richieste-preventivi/",
+      "label": "Request qualification and quoting system From unstructured requests that were hard to evaluate to a guided flow that collects the information needed before preparing a quote."
+    },
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "How we approach business process automation"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Let's%20discuss%20a%20business%20process",
+      "label": "Tell us about the process"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "Message us on WhatsApp"
+    }
+  ]
+}

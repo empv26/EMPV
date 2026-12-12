@@ -1,0 +1,37 @@
+{
+  "url": "https://empv.it/michele/",
+  "language": "it",
+  "type": "businessCard",
+  "title": "Michele Valleri — AI Product & Process Design | EMPV",
+  "description": "Michele Valleri, AI Product & Process Design at EMPV. Contatti, WhatsApp, email, LinkedIn e vCard in un'unica pagina.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/michele/index.md",
+  "jsonUrl": "https://empv.it/agent/michele/index.json",
+  "markdown": "Michele Valleri\n\nEMPV / CONTACT\n\n# Michele Valleri\n\nAI Product & Process Design\n\nProdotti AI, processi e workflow progettati intorno alle attività operative.\n\n[Salva contatto](<https://empv.it/contacts/michele-valleri.vcf>)[WhatsApp](<https://wa.me/393792438705>)[M.valleri@empv.it](<mailto:M.valleri@empv.it>)[LinkedIn](<https://www.linkedin.com/company/emp26/posts/?viewAsMember=true>)[X / @EMPV26](<https://x.com/EMPV26>)[Visita EMPV](<https://empv.it/>)\n\nEMPV Systems · Products · AI · Research\n\n[empv.it](<https://empv.it/>)\n\nQR code per Michele Valleri\n\nQR personale\n\nScansiona per aprire questa e-card su un altro dispositivo.\n\nempv.it/michele/",
+  "links": [
+    {
+      "url": "https://empv.it/contacts/michele-valleri.vcf",
+      "label": "Salva contatto"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    },
+    {
+      "url": "mailto:M.valleri@empv.it",
+      "label": "M.valleri@empv.it"
+    },
+    {
+      "url": "https://www.linkedin.com/company/emp26/posts/?viewAsMember=true",
+      "label": "LinkedIn"
+    },
+    {
+      "url": "https://x.com/EMPV26",
+      "label": "X / @EMPV26"
+    },
+    {
+      "url": "https://empv.it/",
+      "label": "Visita EMPV"
+    }
+  ]
+}

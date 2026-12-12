@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/en/research-notes/browser-use-1-ai-agents-python-browser/",
+  "language": "en",
+  "type": "note",
+  "title": "Browser Use 1.0: web agents with Python and CDP | EMPV",
+  "description": "Browser Use 1.0 rebuilds web agents with persistent Python and direct CDP control. Architecture, benchmarks, costs and limitations.",
+  "updated": "2026-11-10",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/browser-use-1-ai-agents-python-browser/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/browser-use-1-ai-agents-python-browser/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 020\n\nTECH NOTE / AI AGENTS\n\n# Browser Use 1.0 rebuilds web agents around Python and direct browser control\n\nVersion 1.0 replaces fixed actions and DOM serialization with Python in a persistent environment and direct CDP control. Its benchmarks suggest lower costs, but not a conclusive task-success advantage.\n\nPublished 2026-11-10 · 4 min\n\nBrowser Use AI agents Browser automation Python Chrome DevTools Protocol\n\n01 / Architecture\n\n## From fixed actions to generated Python\n\nOn November 10, 2026, [Browser Use released version 1.0](<https://github.com/browser-use/browser-use/releases/tag/1.0.0>), changing how its AI agents interact with web pages.\n\nThe library moves away from DOM serialization and a fixed action schema. Instead, the model generates Python code executed in a persistent REPL, keeping variables, objects and state available across steps.\n\nBrowser operations use the [Chrome DevTools Protocol (CDP)](<https://chromedevtools.github.io/devtools-protocol/>). According to the release notes, the rewrite removes 136,866 lines of code, approximately 80% of the previous library. A smaller codebase does not, by itself, establish greater reliability.\n\n02 / Execution\n\n## What changes for developers\n\nAn agent can combine Python instructions, persistent state and browser operations without selecting each step from a rigid set of commands. This increases flexibility while making controls over generated code, permissions and consequential actions more important.\n\nDefaults have also changed: \\`Browser()\\` now uses Browser Use Cloud, while \\`Browser('chromium')\\` selects local execution. The default model is \\`bu-fast\\` through the Browser Use gateway, although other model providers can be configured.\n\nThe default step limit drops from 500 to 100, with a stated timeout of 1,700 seconds. The release includes structured outputs, uploads and downloads, secret redaction and domain restrictions. The [migration guide](<https://github.com/browser-use/browser-use/blob/main/MIGRATING.md>) documents compatibility changes for existing integrations.\n\n03 / Benchmarks\n\n## Lower cost and latency, less certain success gains\n\nIn the [BU Bench v2 results](<https://github.com/browser-use/browser-use/releases/tag/1.0.0>) accompanying the release, 60 tasks were each run three times. Browser Use 1.0 ultrafast achieved a 62.5% success rate, compared with 56.3% for Browser Use Pi.\n\nReported average cost was $0.070 per task versus $0.082, and average duration was 650 seconds versus 743. These figures describe the tested configurations and conditions, not every deployment.\n\nA provider outage affected the comparison. After excluding provider errors, the reported success-rate gap narrowed to 1.1 percentage points, with an interval from -3.2 to +5.7: not a statistically significant difference. The default \\`bu-fast\\` model was not the model evaluated in this comparison.\n\n04 / Implications\n\n## Where it may help and what still needs testing\n\nBrowser agents can support enterprise workflows performed through web interfaces without suitable APIs: checking portals, retrieving information, filling forms and coordinating repetitive steps.\n\nDynamically generated code and direct browser access still require safeguards, including isolated sessions, least-privilege credentials, approval gates for irreversible actions and tests against changing page layouts.\n\nVersion 1.0 simplifies the framework architecture. Production suitability still depends on task-level reliability, error handling and the total cost of human oversight.\n\nEMPV / TAKEAWAY\n\nBrowser Use 1.0 simplifies web-agent architecture with persistent Python and CDP; cost and speed improvements still need to be assessed alongside reliability and operational safeguards.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://github.com/browser-use/browser-use/releases/tag/1.0.0",
+      "label": "Browser Use released version 1.0"
+    },
+    {
+      "url": "https://chromedevtools.github.io/devtools-protocol/",
+      "label": "Chrome DevTools Protocol (CDP)"
+    },
+    {
+      "url": "https://github.com/browser-use/browser-use/blob/main/MIGRATING.md",
+      "label": "migration guide"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

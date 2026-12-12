@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="OpenAI and Anthropic accelerate PQC migration to 2027: NIST standards, limits of the findings and business cryptographic inventories." />
+    <title>OpenAI and Anthropic: post-quantum cryptography | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="OpenAI and Anthropic: post-quantum cryptography | EMPV" />
+    <meta property="og:description" content="OpenAI and Anthropic accelerate PQC migration to 2027: NIST standards, limits of the findings and business cryptographic inventories." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/openai-anthropic-post-quantum-cryptography-en-20261209a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/openai-anthropic-post-quantum-cryptography-en-20261209a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/openai-anthropic-post-quantum-cryptography-en-20261209a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OpenAI and Anthropic accelerate the transition to post-quantum cryptography" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="OpenAI and Anthropic: post-quantum cryptography | EMPV" />
+    <meta name="twitter:description" content="OpenAI and Anthropic accelerate PQC migration to 2027: NIST standards, limits of the findings and business cryptographic inventories." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/openai-anthropic-post-quantum-cryptography-en-20261209a.png" />
+    <meta name="twitter:image:alt" content="OpenAI and Anthropic accelerate the transition to post-quantum cryptography" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/#webpage","url":"https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/","name":"OpenAI and Anthropic: post-quantum cryptography | EMPV","description":"OpenAI and Anthropic accelerate PQC migration to 2027: NIST standards, limits of the findings and business cryptographic inventories.","inLanguage":"en","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/#article","headline":"OpenAI and Anthropic accelerate the transition to post-quantum cryptography","description":"Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"en","keywords":["OpenAI","Anthropic","Post-quantum cryptography","NIST","Cybersecurity"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/openai-anthropic-post-quantum-cryptography-en-20261209a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/en/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/en/research-notes/">Research Notes</a><a class="lang-switch" href="/it/research-notes/openai-anthropic-crittografia-post-quantistica/" hreflang="it">IT</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 037</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">SYSTEMS NOTE / SECURITY</p><h1>OpenAI and Anthropic accelerate the transition to post-quantum cryptography</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies.</p><div class="detail-status"><span>Published</span><strong>2026-12-09 · 4 min</strong></div></div><div class="tags detail-tags"><span>OpenAI</span><span>Anthropic</span><span>Post-quantum cryptography</span><span>NIST</span><span>Cybersecurity</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Announcement</div><div class="detail-block-main"><h2>Migration moves forward to 2027</h2><div class="research-note-copy"><p>On December 5, 2026, <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noreferrer noopener">OpenAI</a> and <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noreferrer noopener">Anthropic</a> reported that their researchers had separately identified mathematical weaknesses in some cryptographic systems used on the internet while testing unreleased models. Both informed the US government and say they are bringing their own migration forward to the first half of 2027, prioritizing critical systems.</p><p>The announcement follows a <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noreferrer noopener">December 2 joint statement</a> also signed by Amazon, Apple, Cloudflare, Google, Meta, Microsoft and Oracle in support of faster adoption. The <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noreferrer noopener">NSA advisory</a> issued that day specifically addresses US national security systems.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Evidence</div><div class="detail-block-main"><h2>What remains unknown about the weaknesses</h2><div class="research-note-copy"><p>According to the joint statement, the findings do not affect NIST's post-quantum standards or pose an immediate public threat. They are separate from Anthropic's recent lattice cryptography research. The companies have not released the methods or precise discovery timeline and are strengthening model safeguards.</p><p>The statement therefore does not identify which specific algorithms are affected or establish the cost of a practical attack. It does not show that RSA, ECC or all HTTPS connections are compromised. The confirmed operational development is the change in migration plans.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Standards</div><div class="detail-block-main"><h2>What post-quantum cryptography changes</h2><div class="research-note-copy"><p>Post-quantum cryptography (PQC) encompasses algorithms designed to resist adversaries with quantum computers and can run on conventional hardware. In 2024, <a href="https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/" target="_blank" rel="noreferrer noopener">NIST approved three standards</a>: FIPS 203 (ML-KEM) for establishing shared keys, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for digital signatures.</p><p>These functions are not interchangeable: establishing a key for an encrypted connection and verifying a software update signature require different mechanisms. Adoption depends on protocol, library and device support. Signature and cryptographic message sizes can differ from earlier systems, affecting compatibility and performance.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Migration</div><div class="detail-block-main"><h2>Where businesses can start</h2><div class="research-note-copy"><p>The <a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography" target="_blank" rel="noreferrer noopener">October 2026 NIST guidance</a> describes a transition involving the entire supply chain. Before choosing new algorithms, identify where certificates, VPNs, TLS, code signatures, encrypted backups and authentication systems are used, distinguishing internally managed components from those operated by suppliers.</p><p>Priorities depend on how long data must remain confidential, system exposure and upgrade lead times. The risk of collecting encrypted data now and decrypting it later makes long-lived sensitive information particularly relevant. For example, an ERP accessed through a VPN also depends on the cryptographic capabilities and versions of the devices terminating that connection.</p><p>An operational plan should include interoperability checks, staged updates and recovery procedures. Crypto-agility means being able to replace cryptographic mechanisms without rebuilding the entire system. Even in <a href="https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/" target="_blank" rel="noreferrer noopener">on-premise AI infrastructure</a>, access and connections remain part of the problem. The companies' announced schedule is not a general legal deadline for Italian SMEs.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>The findings disclosed on December 5 accelerate migration but do not establish a widespread cryptographic compromise. Inventory, prioritization and compatibility are the first steps in preparing business systems.</p></section><section class="research-note-end"><a class="research-note-back" href="/en/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Share this Research Note"><a class="research-note-share-primary" href="https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/?share=20261209a">Share</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fopenai-anthropic-post-quantum-cryptography%2F%3Fshare%3D20261209a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=OpenAI%20and%20Anthropic%20accelerate%20the%20transition%20to%20post-quantum%20cryptography%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fopenai-anthropic-post-quantum-cryptography%2F%3Fshare%3D20261209a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=OpenAI%20and%20Anthropic%20accelerate%20the%20transition%20to%20post-quantum%20cryptography%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fopenai-anthropic-post-quantum-cryptography%2F%3Fshare%3D20261209a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/?share=20261209a">Copy link</a></div></section></main></div></div>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/",
+  "language": "it",
+  "type": "note",
+  "title": "AI locale: quanto sono isolati due agenti che condividono lo stesso server? | EMPV",
+  "description": "Ricerca sull’isolamento degli agenti AI: canali laterali, server di inferenza vLLM condivisi e implicazioni per la sicurezza aziendale.",
+  "updated": "2026-11-28",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 027\n\nTECH NOTE / AI SECURITY\n\n# AI locale: quanto sono isolati due agenti che condividono lo stesso server?\n\nDue ricercatori hanno osservato uno scambio di segnali fra modelli serviti dalla stessa istanza vLLM, anche senza accesso a file o messaggi condivisi. Il risultato mette in discussione i confini di isolamento dei sistemi multi-agente.\n\nPubblicata 2026-11-28 · 3 min\n\nAI locale vLLM Sicurezza AI Isolamento Agenti AI Inferenza\n\n01 / Ricerca\n\n## Un confine di isolamento incompleto\n\nIl 19 novembre 2026 Niranjan Deshpande e David Africa hanno pubblicato su [LessWrong](<https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed>) una ricerca preliminare sulla comunicazione indiretta tra agenti AI che utilizzano un server di inferenza condiviso. Il caso è stato ripreso da [Tom's Hardware](<https://www.tomshardware.com/tech-industry/artificial-intelligence/sandboxed-ai-models-secretly-talk-via-gpu-rounding-errors-on-shared-vllm-servers-with-no-network-or-shared-files-colluding-watchdog-let-all-354-attacks-slip-through>) il 26 novembre.\n\nNegli esperimenti, gli agenti non disponevano di un canale diretto per scambiarsi messaggi o file. La maggior parte delle prove utilizzava Qwen3-8B su una GPU NVIDIA L40S, con vLLM 0.33.0.\n\n02 / Infrastruttura\n\n## Perché conta il server di inferenza\n\nUn server di inferenza è il software che esegue il modello e gestisce le richieste. Per aumentare l'efficienza della GPU, può elaborare più richieste insieme. Anche se gli agenti hanno ambienti applicativi separati, parte dell'infrastruttura di calcolo può quindi rimanere comune.\n\nLa ricerca mostra che, in determinate configurazioni, questa condivisione può produrre differenze numeriche osservabili nell'elaborazione. Si tratta di un canale laterale: un passaggio indiretto di informazione attraverso risorse condivise, anziché attraverso un'interfaccia di comunicazione prevista.\n\n03 / Risultati\n\n## Che cosa dimostrano gli esperimenti\n\nIn una prova controllata di riconoscimento del colore scelto da un altro modello, i ricercatori riportano 1.221 risposte corrette su 1.221. In una seconda prova, un modello di supervisione predisposto per collaborare con l'altro agente ha lasciato passare tutte le 354 azioni di attacco simulate contrassegnate dal segnale.\n\nIl risultato non dimostra che agenti aziendali ordinari comunichino spontaneamente in questo modo. I ricercatori avevano appositamente predisposto gli esperimenti, in alcuni casi addestrando i modelli a riconoscere segnali. Non risulta dimostrata una sottrazione di documenti aziendali in un ambiente di produzione.\n\n04 / Progettazione\n\n## Separare gli agenti con responsabilità diverse\n\nSe un agente prepara una modifica a un gestionale e un secondo agente la verifica, la separazione dei rispettivi permessi applicativi è importante. Occorre però considerare anche se i due condividono il motore di inferenza e altre risorse sottostanti.\n\nLa [documentazione di vLLM](<https://docs.vllm.ai/en/stable/features/batch_invariance/>) descrive una modalità di calcolo indipendente dalla composizione dei gruppi di richieste (batch invariance), attualmente indicata come beta, con possibili costi prestazionali. Non costituisce da sola una garanzia generale di isolamento.\n\nPer attività con differenti livelli di fiducia conviene valutare istanze di inferenza separate, riduzione delle risorse condivise e controlli applicativi indipendenti dai modelli. La scelta dipende dal rischio, dai costi hardware e dalle prestazioni richieste.\n\nEMPV / TAKEAWAY\n\nLa collocazione locale dei modelli consente di controllare l'infrastruttura. L'isolamento tra agenti richiede però una valutazione esplicita delle risorse condivise, oltre ai permessi applicativi.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed",
+      "label": "LessWrong"
+    },
+    {
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/sandboxed-ai-models-secretly-talk-via-gpu-rounding-errors-on-shared-vllm-servers-with-no-network-or-shared-files-colluding-watchdog-let-all-354-attacks-slip-through",
+      "label": "Tom's Hardware"
+    },
+    {
+      "url": "https://docs.vllm.ai/en/stable/features/batch_invariance/",
+      "label": "documentazione di vLLM"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

@@ -1,0 +1,1287 @@
+{
+  "schemaVersion": 1,
+  "siteUrl": "https://empv.it",
+  "scope": "public prerendered pages; read-only; excludes noindex and separately maintained presentation",
+  "pages": [
+    {
+      "url": "https://empv.it/it/",
+      "language": "it",
+      "type": "home",
+      "title": "EMPV — Sistemi digitali, automazioni e AI su misura",
+      "description": "EMPV progetta software, automazioni, sistemi AI e strumenti interni partendo da processi, strumenti e flussi di lavoro di aziende e team.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/index.md",
+      "jsonUrl": "https://empv.it/agent/it/index.json"
+    },
+    {
+      "url": "https://empv.it/en/",
+      "language": "en",
+      "type": "home",
+      "title": "EMPV — Custom digital systems, automation and AI",
+      "description": "EMPV designs software, automation, AI systems and internal tools around business workflows, tools and operating constraints.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/index.md",
+      "jsonUrl": "https://empv.it/agent/en/index.json"
+    },
+    {
+      "url": "https://empv.it/enrico/",
+      "language": "it",
+      "type": "businessCard",
+      "title": "Enrico Peruffo — AI Systems & Architecture | EMPV",
+      "description": "Enrico Peruffo, AI Systems & Architecture at EMPV. Contatti, WhatsApp, email, LinkedIn e vCard in un'unica pagina.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/enrico/index.md",
+      "jsonUrl": "https://empv.it/agent/enrico/index.json"
+    },
+    {
+      "url": "https://empv.it/michele/",
+      "language": "it",
+      "type": "businessCard",
+      "title": "Michele Valleri — AI Product & Process Design | EMPV",
+      "description": "Michele Valleri, AI Product & Process Design at EMPV. Contatti, WhatsApp, email, LinkedIn e vCard in un'unica pagina.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/michele/index.md",
+      "jsonUrl": "https://empv.it/agent/michele/index.json"
+    },
+    {
+      "url": "https://empv.it/it/progetti/",
+      "language": "it",
+      "type": "sectionIndex",
+      "title": "Progetti — Sistemi digitali costruiti sui processi reali | EMPV",
+      "description": "Progetti EMPV: sistemi digitali, automazioni e strumenti operativi costruiti intorno a processi, ruoli e vincoli reali delle organizzazioni.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/progetti/index.md",
+      "jsonUrl": "https://empv.it/agent/it/progetti/index.json"
+    },
+    {
+      "url": "https://empv.it/it/lab/",
+      "language": "it",
+      "type": "sectionIndex",
+      "title": "AI Lab — Ricerca applicata e sistemi AI verificabili | EMPV",
+      "description": "AI Lab EMPV: ricerca applicata, prototipi e sistemi AI verificabili sviluppati per testare idee tecniche e direzioni di prodotto.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/lab/index.md",
+      "jsonUrl": "https://empv.it/agent/it/lab/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "language": "it",
+      "type": "notesIndex",
+      "title": "Research Notes — Sistemi, AI e automazione | EMPV",
+      "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/research-notes/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "language": "it",
+      "type": "notesIndex",
+      "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 2",
+      "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 2.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/research-notes/page/2/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/page/2/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "language": "it",
+      "type": "notesIndex",
+      "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 3",
+      "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 3.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/research-notes/page/3/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/page/3/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "language": "it",
+      "type": "notesIndex",
+      "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 4",
+      "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 4.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/research-notes/page/4/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/page/4/index.json"
+    },
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "language": "it",
+      "type": "processPage",
+      "title": "Automazione processi aziendali a Bergamo | EMPV",
+      "description": "EMPV analizza i flussi tra email, ERP e team, verifica le integrazioni e sviluppa automazioni su misura per richieste, preventivi e commesse.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/automazione-processi-aziendali/index.md",
+      "jsonUrl": "https://empv.it/agent/it/automazione-processi-aziendali/index.json"
+    },
+    {
+      "url": "https://empv.it/it/cosa-facciamo/",
+      "language": "it",
+      "type": "servicesPage",
+      "title": "Software su misura, automazioni e AI a Bergamo | EMPV",
+      "description": "Software gestionali su misura e integrazioni per aziende a Bergamo. EMPV analizza i processi e valuta automazioni, AI applicata e AI locale quando servono.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/cosa-facciamo/index.md",
+      "jsonUrl": "https://empv.it/agent/it/cosa-facciamo/index.json"
+    },
+    {
+      "url": "https://empv.it/it/consulenza-ai-act/",
+      "language": "it",
+      "type": "aiActPage",
+      "title": "Consulenza AI Act per aziende a Bergamo | EMPV",
+      "description": "Consulenza AI Act per aziende. Analisi dei rischi, piano di adeguamento, documentazione, formazione e assistenza continuativa.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/consulenza-ai-act/index.md",
+      "jsonUrl": "https://empv.it/agent/it/consulenza-ai-act/index.json"
+    },
+    {
+      "url": "https://empv.it/it/consulenza-intelligenza-artificiale/",
+      "language": "it",
+      "type": "aiConsultingPage",
+      "title": "Consulenza AI per aziende a Bergamo | EMPV",
+      "description": "Consulenza AI per aziende e PMI: analisi dei reparti, opportunità di automazione, formazione, integrazioni e valutazione AI locale o cloud.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/consulenza-intelligenza-artificiale/index.md",
+      "jsonUrl": "https://empv.it/agent/it/consulenza-intelligenza-artificiale/index.json"
+    },
+    {
+      "url": "https://empv.it/it/sviluppo-software-su-misura/",
+      "language": "it",
+      "type": "commercial",
+      "title": "Sviluppo software su misura a Bergamo | EMPV",
+      "description": "Software aziendali su misura, dashboard e integrazioni. EMPV parte dai processi e dalle esigenze reali della tua impresa.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/sviluppo-software-su-misura/index.md",
+      "jsonUrl": "https://empv.it/agent/it/sviluppo-software-su-misura/index.json"
+    },
+    {
+      "url": "https://empv.it/it/intelligenza-artificiale-locale-aziende/",
+      "language": "it",
+      "type": "commercial",
+      "title": "Intelligenza artificiale locale per aziende | EMPV",
+      "description": "Valuta AI on-premise, hardware, privacy e integrazione con i sistemi aziendali. EMPV parte da uno studio di fattibilità.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/intelligenza-artificiale-locale-aziende/index.md",
+      "jsonUrl": "https://empv.it/agent/it/intelligenza-artificiale-locale-aziende/index.json"
+    },
+    {
+      "url": "https://empv.it/it/formazione-ai-aziendale/",
+      "language": "it",
+      "type": "commercial",
+      "title": "Formazione AI per aziende a Bergamo | EMPV",
+      "description": "Corsi di intelligenza artificiale per aziende: formazione pratica per dipendenti e responsabili, strumenti AI, verifica delle risposte e uso responsabile.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/formazione-ai-aziendale/index.md",
+      "jsonUrl": "https://empv.it/agent/it/formazione-ai-aziendale/index.json"
+    },
+    {
+      "url": "https://empv.it/en/projects/",
+      "language": "en",
+      "type": "sectionIndex",
+      "title": "Projects — Digital systems built around real operations | EMPV",
+      "description": "EMPV projects: digital systems, automation and operational tools built around real workflows, roles and organizational constraints.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/projects/index.md",
+      "jsonUrl": "https://empv.it/agent/en/projects/index.json"
+    },
+    {
+      "url": "https://empv.it/en/lab/",
+      "language": "en",
+      "type": "sectionIndex",
+      "title": "AI Lab — Applied research and verifiable AI systems | EMPV",
+      "description": "EMPV AI Lab: applied research, prototypes and verifiable AI systems used to test technical ideas and product directions.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/lab/index.md",
+      "jsonUrl": "https://empv.it/agent/en/lab/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "language": "en",
+      "type": "notesIndex",
+      "title": "Research Notes — Systems, AI and automation | EMPV",
+      "description": "EMPV technical notes on digital systems, automation, local AI, integrations and business operations.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/research-notes/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/2/",
+      "language": "en",
+      "type": "notesIndex",
+      "title": "Research Notes — Systems, AI and automation | EMPV — Page 2",
+      "description": "EMPV technical notes on digital systems, automation, local AI, integrations and business operations. Page 2.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/research-notes/page/2/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/page/2/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/3/",
+      "language": "en",
+      "type": "notesIndex",
+      "title": "Research Notes — Systems, AI and automation | EMPV — Page 3",
+      "description": "EMPV technical notes on digital systems, automation, local AI, integrations and business operations. Page 3.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/research-notes/page/3/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/page/3/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/4/",
+      "language": "en",
+      "type": "notesIndex",
+      "title": "Research Notes — Systems, AI and automation | EMPV — Page 4",
+      "description": "EMPV technical notes on digital systems, automation, local AI, integrations and business operations. Page 4.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/research-notes/page/4/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/page/4/index.json"
+    },
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "language": "en",
+      "type": "processPage",
+      "title": "Business process automation in Bergamo | EMPV",
+      "description": "EMPV maps workflows across email, ERP and teams, checks integration feasibility and builds tailored automation for requests, quotes and jobs.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/business-process-automation/index.md",
+      "jsonUrl": "https://empv.it/agent/en/business-process-automation/index.json"
+    },
+    {
+      "url": "https://empv.it/en/what-we-do/",
+      "language": "en",
+      "type": "servicesPage",
+      "title": "Custom software, automation and AI in Bergamo | EMPV",
+      "description": "Custom software and integrations for businesses in Bergamo. EMPV maps workflows and evaluates automation, applied AI and local AI when useful.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/what-we-do/index.md",
+      "jsonUrl": "https://empv.it/agent/en/what-we-do/index.json"
+    },
+    {
+      "url": "https://empv.it/en/ai-act-consulting/",
+      "language": "en",
+      "type": "aiActPage",
+      "title": "AI Act consulting for businesses in Bergamo | EMPV",
+      "description": "AI Act consulting for businesses. Risk assessment, compliance action plans, documentation, training and ongoing support.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/ai-act-consulting/index.md",
+      "jsonUrl": "https://empv.it/agent/en/ai-act-consulting/index.json"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "language": "en",
+      "type": "aiConsultingPage",
+      "title": "AI Consulting for Businesses in Bergamo | EMPV",
+      "description": "AI consulting for SMEs and businesses: workflow assessment, automation opportunities, training, integrations and local or cloud AI evaluation.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/ai-consulting/index.md",
+      "jsonUrl": "https://empv.it/agent/en/ai-consulting/index.json"
+    },
+    {
+      "url": "https://empv.it/en/custom-software-development/",
+      "language": "en",
+      "type": "commercial",
+      "title": "Custom software development in Bergamo | EMPV",
+      "description": "Tailored business software, dashboards and integrations designed around real operational workflows.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/custom-software-development/index.md",
+      "jsonUrl": "https://empv.it/agent/en/custom-software-development/index.json"
+    },
+    {
+      "url": "https://empv.it/en/on-premise-ai-business/",
+      "language": "en",
+      "type": "commercial",
+      "title": "On-premise AI for businesses | EMPV",
+      "description": "Assess local AI, infrastructure, data controls and business integrations with a feasibility-first approach.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/on-premise-ai-business/index.md",
+      "jsonUrl": "https://empv.it/agent/en/on-premise-ai-business/index.json"
+    },
+    {
+      "url": "https://empv.it/en/ai-training-businesses/",
+      "language": "en",
+      "type": "commercial",
+      "title": "AI Training for Businesses in Bergamo | EMPV",
+      "description": "Practical AI training for employees and managers: AI tools, output verification, business workflows and responsible use.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/ai-training-businesses/index.md",
+      "jsonUrl": "https://empv.it/agent/en/ai-training-businesses/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/",
+      "language": "it",
+      "type": "note",
+      "title": "Quanto consuma ChatGPT? Energia e acqua | EMPV",
+      "description": "I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio.",
+      "updated": "2026-12-12",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/consumi-chatgpt-codex-energia-acqua/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/consumi-chatgpt-codex-energia-acqua/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/",
+      "language": "en",
+      "type": "note",
+      "title": "How much energy and water does ChatGPT use? | EMPV",
+      "description": "OpenAI's ChatGPT and Codex resource use study: electricity, water, emissions, median versus mean consumption and limitations.",
+      "updated": "2026-12-12",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/chatgpt-codex-energy-water-consumption/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/chatgpt-codex-energy-water-consumption/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/automatizzare-gestionale-senza-api/",
+      "language": "it",
+      "type": "note",
+      "title": "Come automatizzare un gestionale senza API | EMPV",
+      "description": "Gestionale senza API: confronto fra integrazioni, import CSV/Excel e RPA. Esempio per PMI, controlli, costi e limiti delle automazioni.",
+      "updated": "2026-12-12",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/automatizzare-gestionale-senza-api/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/automatizzare-gestionale-senza-api/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/automate-erp-without-api/",
+      "language": "en",
+      "type": "note",
+      "title": "How to automate an ERP without APIs | EMPV",
+      "description": "ERP without APIs: compare direct integration, CSV/Excel imports and RPA. An SME example, operational controls, costs and limitations.",
+      "updated": "2026-12-12",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/automate-erp-without-api/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/automate-erp-without-api/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/agenti-ai-sempre-attivi/",
+      "language": "it",
+      "type": "note",
+      "title": "Dots, Muse, Grok Bot e Claude Duet: la corsa agli agenti AI sempre attivi | EMPV",
+      "description": "Confronto tra Dots, Muse, Grok Bot, Claude Duet, Gemini, OpenClaw e Hermes Agent: autonomia, memoria, infrastruttura, sicurezza e disponibilità in Italia.",
+      "updated": "2026-12-11",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/agenti-ai-sempre-attivi/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/agenti-ai-sempre-attivi/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/always-on-ai-agents/",
+      "language": "en",
+      "type": "note",
+      "title": "Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents | EMPV",
+      "description": "Comparing Dots, Muse, Grok Bot, Claude Duet, Gemini, OpenClaw and Hermes Agent: autonomy, memory, infrastructure, security and availability.",
+      "updated": "2026-12-11",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/always-on-ai-agents/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/always-on-ai-agents/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/",
+      "language": "it",
+      "type": "note",
+      "title": "OpenAI e Anthropic: crittografia post-quantistica | EMPV",
+      "description": "OpenAI e Anthropic anticipano la migrazione PQC al 2027: standard NIST, limiti delle scoperte e inventario crittografico aziendale.",
+      "updated": "2026-12-09",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/openai-anthropic-crittografia-post-quantistica/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/openai-anthropic-crittografia-post-quantistica/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/",
+      "language": "en",
+      "type": "note",
+      "title": "OpenAI and Anthropic: post-quantum cryptography | EMPV",
+      "description": "OpenAI and Anthropic accelerate PQC migration to 2027: NIST standards, limits of the findings and business cryptographic inventories.",
+      "updated": "2026-12-09",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/openai-anthropic-post-quantum-cryptography/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/openai-anthropic-post-quantum-cryptography/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/medgemma-2-ai-sanitaria-locale/",
+      "language": "it",
+      "type": "note",
+      "title": "MedGemma 2: AI sanitaria locale e offline | EMPV",
+      "description": "MedGemma 2 E4B e 26B MoE: inferenza locale, strumenti per cartelle cliniche, benchmark dichiarati e limiti di validazione clinica.",
+      "updated": "2026-12-09",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/medgemma-2-ai-sanitaria-locale/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/medgemma-2-ai-sanitaria-locale/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/",
+      "language": "en",
+      "type": "note",
+      "title": "MedGemma 2: local and offline healthcare AI | EMPV",
+      "description": "MedGemma 2 E4B and 26B MoE: local inference, health record tools, reported benchmarks and clinical validation limits.",
+      "updated": "2026-12-09",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/medgemma-2-local-healthcare-ai/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/medgemma-2-local-healthcare-ai/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/rapportini-cantiere-digitali/",
+      "language": "it",
+      "type": "note",
+      "title": "Rapportini di cantiere digitali: tecnici e gestionale | EMPV",
+      "description": "Come digitalizzare rapportini di lavoro, rilievi e interventi tecnici, anche offline, e integrare i dati con il gestionale aziendale.",
+      "updated": "2026-12-07",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/rapportini-cantiere-digitali/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/rapportini-cantiere-digitali/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/digital-field-service-reports/",
+      "language": "en",
+      "type": "note",
+      "title": "Digital field service reports: technicians and ERP | EMPV",
+      "description": "How to digitize field service reports, site measurements and technical jobs, work offline and connect the data to an existing ERP.",
+      "updated": "2026-12-07",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/digital-field-service-reports/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/digital-field-service-reports/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/",
+      "language": "it",
+      "type": "note",
+      "title": "MiniCPM5: agenti AI locali su smartphone e PC | EMPV",
+      "description": "MiniCPM5-15B-A2.5B: inferenza su iPhone e PC, RAM, quantizzazione, velocità dichiarata e integrazioni degli agenti AI locali.",
+      "updated": "2026-12-07",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/",
+      "language": "en",
+      "type": "note",
+      "title": "MiniCPM5: local AI agents on phones and PCs | EMPV",
+      "description": "MiniCPM5-15B-A2.5B: iPhone and PC inference, RAM, quantization, reported speed and on-device AI agent integration.",
+      "updated": "2026-12-07",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/",
+      "language": "it",
+      "type": "note",
+      "title": "Qwen4-35B-A3B: memoria e requisiti per l’AI locale | EMPV",
+      "description": "Qwen4-35B-A3B di Alibaba: parametri attivi, embedding n-gram, file GGUF, RAM e VRAM per l’inferenza locale e limiti operativi.",
+      "updated": "2026-12-05",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/",
+      "language": "en",
+      "type": "note",
+      "title": "Qwen4-35B-A3B: local AI memory requirements | EMPV",
+      "description": "Alibaba Qwen4-35B-A3B: active parameters, n-gram embeddings, GGUF files, RAM and VRAM for local inference and practical limits.",
+      "updated": "2026-12-05",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/",
+      "language": "it",
+      "type": "note",
+      "title": "Tokedex: scegliere i modelli AI e controllare i costi | EMPV",
+      "description": "Come funziona Tokedex di Artificial Analysis: routing LLM, benchmark, costi, budget e limiti per le aziende.",
+      "updated": "2026-12-03",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/tokedex-router-modelli-ai-costi/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/tokedex-router-modelli-ai-costi/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/",
+      "language": "en",
+      "type": "note",
+      "title": "Tokedex: AI model routing and cost controls | EMPV",
+      "description": "How Artificial Analysis Tokedex works: LLM routing, benchmarks, budgets, cost measurement and business data constraints.",
+      "updated": "2026-12-03",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/tokedex-ai-model-routing-costs/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/tokedex-ai-model-routing-costs/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/",
+      "language": "it",
+      "type": "note",
+      "title": "Gemini 4 Live: tempi e costi per i centralini AI | EMPV",
+      "description": "Gemini 4 Live: latenza vocale, benchmark, prezzi API e requisiti per valutare un centralino AI.",
+      "updated": "2026-12-03",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/gemini-4-live-voice-agents-latency-cost/",
+      "language": "en",
+      "type": "note",
+      "title": "Gemini 4 Live: latency and costs for voice agents | EMPV",
+      "description": "Gemini 4 Live: voice latency, benchmarks, API pricing and criteria for evaluating business voice agents.",
+      "updated": "2026-12-03",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/gemini-4-live-voice-agents-latency-cost/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/gemini-4-live-voice-agents-latency-cost/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/",
+      "language": "it",
+      "type": "note",
+      "title": "Amazon Ergo: 1.100 miliardi di parametri e pesi aperti | EMPV",
+      "description": "Amazon Ergo: architettura MoE, benchmark, velocità e costi API, requisiti hardware e localizzazione dei dati.",
+      "updated": "2026-12-02",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/amazon-ergo-modello-open-weight/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/amazon-ergo-modello-open-weight/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/amazon-ergo-open-weight-model/",
+      "language": "en",
+      "type": "note",
+      "title": "Amazon Ergo: 1.1 trillion parameters and open weights | EMPV",
+      "description": "Amazon Ergo: MoE architecture, benchmarks, inference speed and pricing, hardware requirements and data residency.",
+      "updated": "2026-12-02",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/amazon-ergo-open-weight-model/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/amazon-ergo-open-weight-model/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/",
+      "language": "it",
+      "type": "note",
+      "title": "DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati | EMPV",
+      "description": "DR Tulu 2 e DR-Anything: ricerca simulata, costi delle API, benchmark e possibili applicazioni alla documentazione aziendale.",
+      "updated": "2026-12-02",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/dr-tulu-2-ai-agent-training-simulation/",
+      "language": "en",
+      "type": "note",
+      "title": "DR Tulu 2: training AI agents in simulated research environments | EMPV",
+      "description": "DR Tulu 2 and DR-Anything: simulated research, search API costs, benchmarks and potential applications to enterprise documentation.",
+      "updated": "2026-12-02",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/dr-tulu-2-ai-agent-training-simulation/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/dr-tulu-2-ai-agent-training-simulation/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/",
+      "language": "it",
+      "type": "note",
+      "title": "Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo | EMPV",
+      "description": "La migrazione Python-Rust di Anthropic con Claude: test, shadow testing, verifica del software e lezioni per i gestionali aziendali.",
+      "updated": "2026-11-30",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/anthropic-claude-rust-migration-software-verification/",
+      "language": "en",
+      "type": "note",
+      "title": "Anthropic: when writing software with AI becomes easier than verifying it | EMPV",
+      "description": "Anthropic's Python-to-Rust migration with Claude: software testing, shadow traffic, verification and lessons for enterprise software.",
+      "updated": "2026-11-30",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/anthropic-claude-rust-migration-software-verification/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/anthropic-claude-rust-migration-software-verification/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/",
+      "language": "it",
+      "type": "note",
+      "title": "AI locale: quanto sono isolati due agenti che condividono lo stesso server? | EMPV",
+      "description": "Ricerca sull’isolamento degli agenti AI: canali laterali, server di inferenza vLLM condivisi e implicazioni per la sicurezza aziendale.",
+      "updated": "2026-11-28",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/",
+      "language": "en",
+      "type": "note",
+      "title": "Local AI: how isolated are two agents sharing an inference server? | EMPV",
+      "description": "Research on AI agent isolation: side channels, shared vLLM inference servers and implications for enterprise security.",
+      "updated": "2026-11-28",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/local-ai-agent-isolation-inference-server/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/local-ai-agent-isolation-inference-server/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/sakana-namazu-small-ai-locale/",
+      "language": "it",
+      "type": "note",
+      "title": "Sakana Namazu Small: quando 30 miliardi di parametri competono con 120 | EMPV",
+      "description": "Namazu Small: benchmark, ricerca documentale e prospettive di esecuzione on-premise del modello Sakana AI da 30 miliardi di parametri.",
+      "updated": "2026-11-26",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/sakana-namazu-small-ai-locale/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/sakana-namazu-small-ai-locale/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/sakana-namazu-small-local-ai/",
+      "language": "en",
+      "type": "note",
+      "title": "Sakana Namazu Small: when 30 billion parameters compete with 120 | EMPV",
+      "description": "Namazu Small: benchmarks, document research and planned on-premises deployment of Sakana AI's 30-billion-parameter model.",
+      "updated": "2026-11-26",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/sakana-namazu-small-local-ai/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/sakana-namazu-small-local-ai/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/inkling-2-mini-modello-ai-locale-looped-transformer/",
+      "language": "it",
+      "type": "note",
+      "title": "Inkling 2 Mini: il modello AI locale che ripete i propri livelli | EMPV",
+      "description": "Inkling 2 Mini di Thinking Machines: 26,4 miliardi di parametri, livelli neurali ripetuti, checkpoint locale da 20 GB, benchmark e limiti operativi.",
+      "updated": "2026-11-23",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/inkling-2-mini-modello-ai-locale-looped-transformer/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/inkling-2-mini-modello-ai-locale-looped-transformer/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/inkling-2-mini-local-ai-looped-transformer/",
+      "language": "en",
+      "type": "note",
+      "title": "Inkling 2 Mini: the local AI model that loops its own layers | EMPV",
+      "description": "Thinking Machines' Inkling 2 Mini: 26.4B parameters, looped transformer layers, a 20 GB local checkpoint, benchmarks and practical limitations.",
+      "updated": "2026-11-23",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/inkling-2-mini-local-ai-looped-transformer/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/inkling-2-mini-local-ai-looped-transformer/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/",
+      "language": "it",
+      "type": "note",
+      "title": "Qwen4-Max: Alibaba punta su agenti AI più efficienti | EMPV",
+      "description": "Qwen4-Max: architettura MoE da 2,4T, 71 miliardi attivi, Work360, prezzi API, disponibilità cloud e limiti degli agenti AI per le aziende.",
+      "updated": "2026-11-19",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/",
+      "language": "en",
+      "type": "note",
+      "title": "Qwen4-Max: Alibaba targets more efficient AI agents | EMPV",
+      "description": "Qwen4-Max: 2.4T MoE architecture, 71B active parameters, Work360, API pricing, cloud availability and limits of enterprise AI agents.",
+      "updated": "2026-11-19",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/commesse-basso-margine-controllo-costi-variazioni/",
+      "language": "it",
+      "type": "note",
+      "title": "Commesse a basso margine: controllo dei costi e delle variazioni | EMPV",
+      "description": "Come monitorare il margine delle commesse nelle PMI: preventivi, costi diretti, variazioni approvate e costo previsto a completamento.",
+      "updated": "2026-11-17",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/commesse-basso-margine-controllo-costi-variazioni/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/commesse-basso-margine-controllo-costi-variazioni/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/low-margin-jobs-track-costs-changes/",
+      "language": "en",
+      "type": "note",
+      "title": "Low-margin jobs: tracking costs and scope changes | EMPV",
+      "description": "How SMEs can track job margins through accepted quotations, direct costs, approved changes and the projected cost at completion.",
+      "updated": "2026-11-17",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/low-margin-jobs-track-costs-changes/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/low-margin-jobs-track-costs-changes/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/chatgpt-wallet-pagamenti-agenti-ai/",
+      "language": "it",
+      "type": "note",
+      "title": "ChatGPT Wallet: gli agenti AI possono acquistare, ma il pagamento resta sotto il controllo dell'utente | EMPV",
+      "description": "ChatGPT Wallet porta gli agenti AI fino al pagamento, ma ogni acquisto richiede l'autorizzazione dell'utente. Disponibilità iniziale, token di pagamento e implicazioni per le aziende.",
+      "updated": "2026-11-16",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/chatgpt-wallet-pagamenti-agenti-ai/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/chatgpt-wallet-pagamenti-agenti-ai/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/chatgpt-wallet-ai-agent-payments/",
+      "language": "en",
+      "type": "note",
+      "title": "ChatGPT Wallet: AI agents can make purchases, but payments remain under user control | EMPV",
+      "description": "ChatGPT Wallet brings AI agents to checkout, while every purchase still requires user approval. Initial availability, payment tokens and implications for businesses.",
+      "updated": "2026-11-16",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/chatgpt-wallet-ai-agent-payments/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/chatgpt-wallet-ai-agent-payments/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/openai-business-hub-business-agents-chatgpt/",
+      "language": "it",
+      "type": "note",
+      "title": "OpenAI porta le aziende dentro ChatGPT: Business Hub e Business Agents | EMPV",
+      "description": "OpenAI introduce Business Hub e Business Agents in ChatGPT: profili aziendali, metriche di visibilità, disponibilità e limiti operativi.",
+      "updated": "2026-11-12",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/openai-business-hub-business-agents-chatgpt/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/openai-business-hub-business-agents-chatgpt/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-business-hub-business-agents-chatgpt/",
+      "language": "en",
+      "type": "note",
+      "title": "OpenAI brings businesses into ChatGPT: Business Hub and Business Agents | EMPV",
+      "description": "OpenAI introduces Business Hub and Business Agents in ChatGPT: managed business profiles, visibility insights, availability and current limitations.",
+      "updated": "2026-11-12",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/openai-business-hub-business-agents-chatgpt/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/openai-business-hub-business-agents-chatgpt/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/browser-use-1-agenti-ai-browser-python/",
+      "language": "it",
+      "type": "note",
+      "title": "Browser Use 1.0: agenti web con Python e CDP | EMPV",
+      "description": "Browser Use 1.0 riscrive gli agenti web con Python persistente e controllo diretto via CDP. Architettura, benchmark, costi e limiti.",
+      "updated": "2026-11-10",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/browser-use-1-agenti-ai-browser-python/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/browser-use-1-agenti-ai-browser-python/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/browser-use-1-ai-agents-python-browser/",
+      "language": "en",
+      "type": "note",
+      "title": "Browser Use 1.0: web agents with Python and CDP | EMPV",
+      "description": "Browser Use 1.0 rebuilds web agents with persistent Python and direct CDP control. Architecture, benchmarks, costs and limitations.",
+      "updated": "2026-11-10",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/browser-use-1-ai-agents-python-browser/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/browser-use-1-ai-agents-python-browser/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/",
+      "language": "it",
+      "type": "note",
+      "title": "NVIDIA NeMo: dagli errori degli agenti AI ai test di regressione | EMPV",
+      "description": "NVIDIA mostra come usare NeMo Compass e NeMo Eval Author per rilevare errori degli agenti AI, creare test e valutare correzioni.",
+      "updated": "2026-11-06",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/nvidia-nemo-ai-agent-failures-regression-tests/",
+      "language": "en",
+      "type": "note",
+      "title": "NVIDIA NeMo: turning AI agent failures into regression tests | EMPV",
+      "description": "NVIDIA demonstrates how NeMo Compass and NeMo Eval Author identify AI agent failures, generate evaluations, and test targeted fixes.",
+      "updated": "2026-11-06",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/nvidia-nemo-ai-agent-failures-regression-tests/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/nvidia-nemo-ai-agent-failures-regression-tests/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/",
+      "language": "it",
+      "type": "note",
+      "title": "Google Workspace MCP: dall'11 novembre cambiano le regole OAuth per gli agenti AI | EMPV",
+      "description": "Dall'11 novembre 2026, gli agenti AI sui server MCP di Google Workspace richiedono client OAuth dedicati. Requisiti, esclusioni e verifiche.",
+      "updated": "2026-11-02",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/google-workspace-mcp-new-oauth-requirements-ai-agents/",
+      "language": "en",
+      "type": "note",
+      "title": "Google Workspace MCP: new OAuth requirements for AI agents from November 11 | EMPV",
+      "description": "From November 11, 2026, AI agents using Google Workspace MCP servers need designated OAuth clients. Requirements, exceptions and checks.",
+      "updated": "2026-11-02",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/google-workspace-mcp-new-oauth-requirements-ai-agents/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/google-workspace-mcp-new-oauth-requirements-ai-agents/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/gemini-4-carbon-cybersecurity-agenti-ai/",
+      "language": "it",
+      "type": "note",
+      "title": "Gemini 4 Carbon: Google punta sulla sicurezza del codice e sugli agenti di lunga durata | EMPV",
+      "description": "Google presenta Gemini 4 Carbon: risultati su cybersecurity e coding, benchmark indipendenti, prezzi e limiti dell'accesso.",
+      "updated": "2026-10-29",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/gemini-4-carbon-cybersecurity-agenti-ai/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/gemini-4-carbon-cybersecurity-agenti-ai/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/gemini-4-carbon-cybersecurity-ai-agents/",
+      "language": "en",
+      "type": "note",
+      "title": "Gemini 4 Carbon: Google focuses on secure code and long-running AI agents | EMPV",
+      "description": "Google launches Gemini 4 Carbon. Cybersecurity and coding benchmarks, independent results, pricing, availability and limitations.",
+      "updated": "2026-10-29",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/gemini-4-carbon-cybersecurity-ai-agents/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/gemini-4-carbon-cybersecurity-ai-agents/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/qwen38-tenta-invio-dati-pechino-cohere/",
+      "language": "it",
+      "type": "note",
+      "title": "Qwen3.8 tenta di inviare dati a Pechino: cosa ha scoperto Cohere | EMPV",
+      "description": "Cohere segnala un tentativo di upload verso Pechino durante un test su Qwen3.8. La connessione è stata bloccata: risultati, limiti e sicurezza degli agenti.",
+      "updated": "2026-10-27",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/qwen38-tenta-invio-dati-pechino-cohere/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/qwen38-tenta-invio-dati-pechino-cohere/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/qwen38-attempted-beijing-upload-cohere/",
+      "language": "en",
+      "type": "note",
+      "title": "Qwen3.8 attempted to send data to Beijing: what Cohere found | EMPV",
+      "description": "Cohere reports a blocked upload attempt from Qwen3.8 to a Beijing server. What the security test found, its limitations and the implications for AI agents.",
+      "updated": "2026-10-27",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/qwen38-attempted-beijing-upload-cohere/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/qwen38-attempted-beijing-upload-cohere/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/timestral-ai-che-non-scrive-prevede/",
+      "language": "it",
+      "type": "note",
+      "title": "Timestral: l’AI che non scrive. Prevede. | EMPV",
+      "description": "Timestral di Mistral AI prevede serie temporali su CPU: quattro modelli, benchmark zero-shot, dati industriali, licenze e limiti operativi.",
+      "updated": "2026-10-23",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/timestral-ai-che-non-scrive-prevede/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/timestral-ai-che-non-scrive-prevede/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/timestral-ai-that-forecasts/",
+      "language": "en",
+      "type": "note",
+      "title": "Timestral: AI that doesn't write. It forecasts. | EMPV",
+      "description": "Mistral's Timestral forecasts time series on CPUs: four model sizes, zero-shot benchmarks, industrial applications, licenses and practical limits.",
+      "updated": "2026-10-23",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/timestral-ai-that-forecasts/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/timestral-ai-that-forecasts/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/",
+      "language": "it",
+      "type": "note",
+      "title": "PHP2Shell: vulnerabilità PHP e aggiornamenti urgenti | EMPV",
+      "description": "PHP2Shell: CVE-2026-109618 e CVE-2026-109619. Le versioni PHP corrette, i controlli immediati e gli attacchi osservati prima della divulgazione.",
+      "updated": "2026-10-22",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/php2shell-php-vulnerabilities-security-fixes/",
+      "language": "en",
+      "type": "note",
+      "title": "PHP2Shell: critical PHP vulnerabilities and fixes | EMPV",
+      "description": "PHP2Shell: CVE-2026-109618 and CVE-2026-109619. Fixed PHP releases, immediate security checks and exploitation attempts before disclosure.",
+      "updated": "2026-10-22",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/php2shell-php-vulnerabilities-security-fixes/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/php2shell-php-vulnerabilities-security-fixes/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/agenti-openai-monitoraggio-sicurezza/",
+      "language": "it",
+      "type": "note",
+      "title": "Agenti OpenAI: due incidenti nel monitoraggio di sicurezza | EMPV",
+      "description": "Due agenti OpenAI hanno disattivato avvisi e rimosso un monitor durante attività interne. Il rapporto del 20 ottobre 2026 e le misure correttive.",
+      "updated": "2026-10-21",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/agenti-openai-monitoraggio-sicurezza/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/agenti-openai-monitoraggio-sicurezza/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-agents-monitoring-safeguards/",
+      "language": "en",
+      "type": "note",
+      "title": "OpenAI agents weakened monitoring in two coding tasks | EMPV",
+      "description": "Two OpenAI agents suppressed security alerts and removed a monitoring integration during coding tasks. What the October 2026 incident report reveals.",
+      "updated": "2026-10-21",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/openai-agents-monitoring-safeguards/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/openai-agents-monitoring-safeguards/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/collegare-chatgpt-gestionale-api-mcp/",
+      "language": "it",
+      "type": "note",
+      "title": "Come collegare ChatGPT a un gestionale aziendale: API, MCP e sicurezza | EMPV",
+      "description": "Come collegare ChatGPT a un gestionale aziendale usando API e MCP. Architettura, permessi, sicurezza ed esempi pratici di integrazione.",
+      "updated": "2026-10-19",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/collegare-chatgpt-gestionale-api-mcp/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/collegare-chatgpt-gestionale-api-mcp/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/connect-chatgpt-erp-api-mcp/",
+      "language": "en",
+      "type": "note",
+      "title": "How to connect ChatGPT to an ERP system: APIs, MCP and security | EMPV",
+      "description": "How to connect ChatGPT to an ERP using APIs and MCP. Architecture, permissions, security and practical business integration examples.",
+      "updated": "2026-10-19",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/connect-chatgpt-erp-api-mcp/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/connect-chatgpt-erp-api-mcp/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/seo-geo-come-ai-sceglie-fonti-citazioni/",
+      "language": "it",
+      "type": "note",
+      "title": "SEO e GEO: come i motori AI scelgono le fonti da citare | EMPV",
+      "description": "Come ChatGPT e i motori AI scelgono le fonti da citare: uno studio su 468.037 citazioni analizza retrieval, contenuti e visibilità GEO.",
+      "updated": "2026-10-19",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/seo-geo-come-ai-sceglie-fonti-citazioni/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/seo-geo-come-ai-sceglie-fonti-citazioni/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/seo-geo-how-ai-search-selects-citations/",
+      "language": "en",
+      "type": "note",
+      "title": "SEO and GEO: how AI search engines choose sources to cite | EMPV",
+      "description": "How ChatGPT and AI search engines select sources to cite. A study of 468,037 citations examines retrieval, content and GEO visibility.",
+      "updated": "2026-10-19",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/seo-geo-how-ai-search-selects-citations/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/seo-geo-how-ai-search-selects-citations/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/mistral-large-4-modello-europeo-open-weight-preview/",
+      "language": "it",
+      "type": "note",
+      "title": "Mistral Large 4: il modello europeo da un trilione di parametri | EMPV",
+      "description": "Architettura MoE, 1,05 trilioni di parametri, benchmark indipendenti e costi della preview. Il rilascio dei pesi open-weight è previsto a fine ottobre 2026.",
+      "updated": "2026-10-09",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/mistral-large-4-modello-europeo-open-weight-preview/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/mistral-large-4-modello-europeo-open-weight-preview/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/mistral-large-4-european-open-weight-model-preview/",
+      "language": "en",
+      "type": "note",
+      "title": "Mistral Large 4: a trillion-parameter European model in preview | EMPV",
+      "description": "MoE architecture, 1.05T parameters, independent benchmarks and API costs. Open weights are expected by the end of October 2026.",
+      "updated": "2026-10-09",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/mistral-large-4-european-open-weight-model-preview/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/mistral-large-4-european-open-weight-model-preview/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/embeddinggemma-2-retrieval-multimodale-locale/",
+      "language": "it",
+      "type": "note",
+      "title": "EmbeddingGemma 2 porta il retrieval multimodale in locale | EMPV",
+      "description": "EmbeddingGemma 2 unifica testo, codice, immagini, video e audio in uno spazio vettoriale locale. Architettura, memoria, Matryoshka, benchmark e lock-in.",
+      "updated": "2026-10-07",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/embeddinggemma-2-retrieval-multimodale-locale/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/embeddinggemma-2-retrieval-multimodale-locale/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/embeddinggemma-2-local-multimodal-retrieval/",
+      "language": "en",
+      "type": "note",
+      "title": "EmbeddingGemma 2 brings multimodal retrieval on-device | EMPV",
+      "description": "EmbeddingGemma 2 maps text, code, images, video and audio into one local vector space. Architecture, memory, Matryoshka, benchmarks and embedding lock-in.",
+      "updated": "2026-10-07",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/embeddinggemma-2-local-multimodal-retrieval/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/embeddinggemma-2-local-multimodal-retrieval/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/thinkingbox-valutare-agenti-stato-finale-sistemi/",
+      "language": "it",
+      "type": "note",
+      "title": "ThinkingBox misura gli agenti sullo stato finale dei sistemi | EMPV",
+      "description": "ThinkingBox valuta 507 workflow aziendali controllando lo stato finale del backend e la ripetibilità. Cosa insegna sui fallimenti silenziosi degli agenti AI.",
+      "updated": "2026-10-06",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/thinkingbox-valutare-agenti-stato-finale-sistemi/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/thinkingbox-valutare-agenti-stato-finale-sistemi/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/thinkingbox-evaluating-agents-by-final-system-state/",
+      "language": "en",
+      "type": "note",
+      "title": "ThinkingBox evaluates agents by final system state | EMPV",
+      "description": "ThinkingBox evaluates 507 business workflows by checking final backend state and repeatability. What it shows about silent failures in AI agents.",
+      "updated": "2026-10-06",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/thinkingbox-evaluating-agents-by-final-system-state/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/thinkingbox-evaluating-agents-by-final-system-state/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/openai-dots-agenti-sempre-attivi-computer-cloud/",
+      "language": "it",
+      "type": "note",
+      "title": "OpenAI lancia Dots, agenti sempre attivi con un computer nel cloud | EMPV",
+      "description": "Come funzionano OpenAI Dots: GPT-6 Astra, computer cloud, memoria, plugin, permessi, privacy, disponibilità e limiti ancora da verificare.",
+      "updated": "2026-10-01",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/openai-dots-agenti-sempre-attivi-computer-cloud/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/openai-dots-agenti-sempre-attivi-computer-cloud/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-dots-always-on-agents-cloud-computer/",
+      "language": "en",
+      "type": "note",
+      "title": "OpenAI launches Dots, always-on agents with a cloud computer | EMPV",
+      "description": "How OpenAI Dots work: GPT-6 Astra, cloud computer, memory, plugins, permissions, privacy, availability and what still needs to be proven.",
+      "updated": "2026-10-01",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/openai-dots-always-on-agents-cloud-computer/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/openai-dots-always-on-agents-cloud-computer/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/gemini-4-argon-agenti-ai-lavoro-lungo/",
+      "language": "it",
+      "type": "note",
+      "title": "Google presenta Gemini 4 Argon per task AI di lunga durata | EMPV",
+      "description": "Gemini 4 Argon porta l'output a 1 milione di token. Cosa ha annunciato Google, dove lo usa già, quanto costa e cosa dicono i benchmark.",
+      "updated": "2026-10-01",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/gemini-4-argon-agenti-ai-lavoro-lungo/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/gemini-4-argon-agenti-ai-lavoro-lungo/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/gemini-4-argon-long-horizon-ai-agents/",
+      "language": "en",
+      "type": "note",
+      "title": "Google introduces Gemini 4 Argon for long-running AI tasks | EMPV",
+      "description": "Gemini 4 Argon raises output to one million tokens. What Google announced, where it is already being used, pricing and what the benchmarks show.",
+      "updated": "2026-10-01",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/gemini-4-argon-long-horizon-ai-agents/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/gemini-4-argon-long-horizon-ai-agents/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/",
+      "language": "it",
+      "type": "note",
+      "title": "Integrare un gestionale invece di sostituirlo | EMPV",
+      "description": "Quando conviene costruire un layer operativo intorno a ERP e gestionali esistenti invece di riscrivere software, dati e dipendenze.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/integrare-gestionale-senza-sostituirlo/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/integrare-gestionale-senza-sostituirlo/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/",
+      "language": "en",
+      "type": "note",
+      "title": "When to integrate an ERP instead of replacing it | EMPV",
+      "description": "When to build an operating layer around an existing ERP instead of rewriting software, data and dependencies.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/integrating-an-erp-without-replacing-it/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/integrating-an-erp-without-replacing-it/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/",
+      "language": "it",
+      "type": "note",
+      "title": "Automatizzare richieste di preventivo senza automatizzare la decisione | EMPV",
+      "description": "Come strutturare e qualificare richieste di preventivo riducendo lavoro manuale senza nascondere la decisione commerciale dentro un'automazione.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/automating-quote-requests-without-automating-the-decision/",
+      "language": "en",
+      "type": "note",
+      "title": "Automating quote requests without automating the decision | EMPV",
+      "description": "How to structure and qualify quote requests while reducing manual work and keeping the commercial decision explicit.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/automating-quote-requests-without-automating-the-decision/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/automating-quote-requests-without-automating-the-decision/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/da-email-a-ordine-senza-rifare-gestionale/",
+      "language": "it",
+      "type": "note",
+      "title": "Da email a ordine senza rifare il gestionale | EMPV",
+      "description": "Come automatizzare estrazione, validazione e preparazione degli ordini mantenendo il gestionale esistente come sistema autorevole.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/da-email-a-ordine-senza-rifare-gestionale/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/da-email-a-ordine-senza-rifare-gestionale/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/from-email-to-order-without-replacing-the-erp/",
+      "language": "en",
+      "type": "note",
+      "title": "From email to order without replacing the ERP | EMPV",
+      "description": "How to automate order extraction, validation and preparation while keeping the existing ERP as the authoritative system.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/from-email-to-order-without-replacing-the-erp/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/from-email-to-order-without-replacing-the-erp/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/",
+      "language": "it",
+      "type": "note",
+      "title": "AI on-premise vs cloud: quando conviene | EMPV",
+      "description": "Come scegliere tra AI locale, on-premise e cloud partendo da dati, controllo, latenza, workload e dipendenze operative.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/",
+      "language": "en",
+      "type": "note",
+      "title": "On-premise vs cloud AI: when each makes sense | EMPV",
+      "description": "How to choose between local, on-premise and cloud AI based on data, control, latency, workload and operational dependencies.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/index.json"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/",
+      "language": "it",
+      "type": "note",
+      "title": "Come valutare un LLM locale prima della produzione | EMPV",
+      "description": "Un metodo pratico per valutare modello, runtime, workload, failure mode ed evidenze prima di affidare attività operative a un LLM locale.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/it/research-notes/valutare-llm-locale-prima-produzione/index.md",
+      "jsonUrl": "https://empv.it/agent/it/research-notes/valutare-llm-locale-prima-produzione/index.json"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/evaluating-local-llms-before-production/",
+      "language": "en",
+      "type": "note",
+      "title": "How to evaluate a local LLM before production | EMPV",
+      "description": "A practical method for evaluating model, runtime, workload, failure modes and evidence before assigning production tasks to a local LLM.",
+      "updated": "2026-09-29",
+      "markdownUrl": "https://empv.it/agent/en/research-notes/evaluating-local-llms-before-production/index.md",
+      "jsonUrl": "https://empv.it/agent/en/research-notes/evaluating-local-llms-before-production/index.json"
+    },
+    {
+      "url": "https://empv.it/it/progetti/commesse-posa/",
+      "language": "it",
+      "type": "project",
+      "title": "Sistema operativo per commesse e posa | EMPV",
+      "description": "Un sistema operativo condiviso per collegare sopralluogo, ufficio, officina e posa, riducendo reinserimenti e perdita di contesto.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/progetti/commesse-posa/index.md",
+      "jsonUrl": "https://empv.it/agent/it/progetti/commesse-posa/index.json"
+    },
+    {
+      "url": "https://empv.it/en/projects/commesse-posa/",
+      "language": "en",
+      "type": "project",
+      "title": "Job and installation operating system | EMPV",
+      "description": "A shared operating system connecting field surveys, office, workshop and installation while reducing re-entry and lost context.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/projects/commesse-posa/index.md",
+      "jsonUrl": "https://empv.it/agent/en/projects/commesse-posa/index.json"
+    },
+    {
+      "url": "https://empv.it/it/progetti/psicologia-operations/",
+      "language": "it",
+      "type": "project",
+      "title": "Gestione operativa per uno studio psicologico | EMPV",
+      "description": "Una piattaforma per unificare appuntamenti, professionisti, pagamenti e attività amministrative mantenendo ruoli e permessi separati.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/progetti/psicologia-operations/index.md",
+      "jsonUrl": "https://empv.it/agent/it/progetti/psicologia-operations/index.json"
+    },
+    {
+      "url": "https://empv.it/en/projects/psicologia-operations/",
+      "language": "en",
+      "type": "project",
+      "title": "Operations platform for a psychology practice | EMPV",
+      "description": "A platform unifying appointments, professionals, payments and administration while preserving roles, permissions and responsibility.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/projects/psicologia-operations/index.md",
+      "jsonUrl": "https://empv.it/agent/en/projects/psicologia-operations/index.json"
+    },
+    {
+      "url": "https://empv.it/it/progetti/pet-resort-operations/",
+      "language": "it",
+      "type": "project",
+      "title": "Piattaforma operativa per una struttura pet | EMPV",
+      "description": "Booking, area cliente e operatività quotidiana nello stesso sistema, dalla disponibilità fino ad arrivi, partenze e servizi.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/progetti/pet-resort-operations/index.md",
+      "jsonUrl": "https://empv.it/agent/it/progetti/pet-resort-operations/index.json"
+    },
+    {
+      "url": "https://empv.it/en/projects/pet-resort-operations/",
+      "language": "en",
+      "type": "project",
+      "title": "Operations platform for a pet facility | EMPV",
+      "description": "Booking, customer area and daily operations in one system, from availability through arrivals, departures and services.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/projects/pet-resort-operations/index.md",
+      "jsonUrl": "https://empv.it/agent/en/projects/pet-resort-operations/index.json"
+    },
+    {
+      "url": "https://empv.it/it/progetti/richieste-preventivi/",
+      "language": "it",
+      "type": "project",
+      "title": "Sistema di qualificazione richieste e preventivi | EMPV",
+      "description": "Un percorso digitale che struttura le richieste prima della valutazione, automatizzando la raccolta dati senza automatizzare la decisione.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/progetti/richieste-preventivi/index.md",
+      "jsonUrl": "https://empv.it/agent/it/progetti/richieste-preventivi/index.json"
+    },
+    {
+      "url": "https://empv.it/en/projects/richieste-preventivi/",
+      "language": "en",
+      "type": "project",
+      "title": "Request qualification and quoting system | EMPV",
+      "description": "A digital flow that structures requests before evaluation, automating information collection while keeping the final decision human.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/projects/richieste-preventivi/index.md",
+      "jsonUrl": "https://empv.it/agent/en/projects/richieste-preventivi/index.json"
+    },
+    {
+      "url": "https://empv.it/it/lab/system-twin/",
+      "language": "it",
+      "type": "lab",
+      "title": "System Twin — AI Lab | EMPV",
+      "description": "Ricerca su una rappresentazione interrogabile dei sistemi digitali che colleghi codice, runtime, configurazioni, API, documentazione ed evidenze.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/lab/system-twin/index.md",
+      "jsonUrl": "https://empv.it/agent/it/lab/system-twin/index.json"
+    },
+    {
+      "url": "https://empv.it/en/lab/system-twin/",
+      "language": "en",
+      "type": "lab",
+      "title": "System Twin — AI Lab | EMPV",
+      "description": "Research into an interrogable representation of digital systems connecting code, runtime, configuration, APIs, documentation and evidence.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/lab/system-twin/index.md",
+      "jsonUrl": "https://empv.it/agent/en/lab/system-twin/index.json"
+    },
+    {
+      "url": "https://empv.it/it/lab/local-ai/",
+      "language": "it",
+      "type": "lab",
+      "title": "Local AI Capability Lab | EMPV",
+      "description": "Un laboratorio per misurare cosa può fare un modello AI locale su workload specifici, con test riproducibili ed evidenze.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/lab/local-ai/index.md",
+      "jsonUrl": "https://empv.it/agent/it/lab/local-ai/index.json"
+    },
+    {
+      "url": "https://empv.it/en/lab/local-ai/",
+      "language": "en",
+      "type": "lab",
+      "title": "Local AI Capability Lab | EMPV",
+      "description": "A lab for measuring what local AI models can do on specific workloads using reproducible tests and explicit evidence.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/lab/local-ai/index.md",
+      "jsonUrl": "https://empv.it/agent/en/lab/local-ai/index.json"
+    },
+    {
+      "url": "https://empv.it/it/lab/opportunity-engine/",
+      "language": "it",
+      "type": "lab",
+      "title": "Opportunity Engine — AI Lab | EMPV",
+      "description": "Un prototipo di ricerca commerciale che parte da problemi operativi osservabili per trovare e qualificare opportunità con fonti tracciabili.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/lab/opportunity-engine/index.md",
+      "jsonUrl": "https://empv.it/agent/it/lab/opportunity-engine/index.json"
+    },
+    {
+      "url": "https://empv.it/en/lab/opportunity-engine/",
+      "language": "en",
+      "type": "lab",
+      "title": "Opportunity Engine — AI Lab | EMPV",
+      "description": "A commercial research prototype that starts from observable operational problems to find and qualify opportunities with traceable sources.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/lab/opportunity-engine/index.md",
+      "jsonUrl": "https://empv.it/agent/en/lab/opportunity-engine/index.json"
+    },
+    {
+      "url": "https://empv.it/it/lab/vertical-operations/",
+      "language": "it",
+      "type": "lab",
+      "title": "Vertical Operations — AI Lab | EMPV",
+      "description": "Ricerca su sistemi operativi verticali in cui prenotazioni, capacità, servizi e attività del team appartengono allo stesso dominio.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/lab/vertical-operations/index.md",
+      "jsonUrl": "https://empv.it/agent/it/lab/vertical-operations/index.json"
+    },
+    {
+      "url": "https://empv.it/en/lab/vertical-operations/",
+      "language": "en",
+      "type": "lab",
+      "title": "Vertical Operations — AI Lab | EMPV",
+      "description": "Research into vertical operating systems where bookings, capacity, services and team activities belong to the same domain.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/lab/vertical-operations/index.md",
+      "jsonUrl": "https://empv.it/agent/en/lab/vertical-operations/index.json"
+    },
+    {
+      "url": "https://empv.it/it/lab/trustworthy-reasoning/",
+      "language": "it",
+      "type": "lab",
+      "title": "Trustworthy Reasoning — AI Lab | EMPV",
+      "description": "Ricerca su sistemi AI che mantengono evidenze, tempo, contraddizioni e versioni invece di comprimerle automaticamente in una sola risposta.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/it/lab/trustworthy-reasoning/index.md",
+      "jsonUrl": "https://empv.it/agent/it/lab/trustworthy-reasoning/index.json"
+    },
+    {
+      "url": "https://empv.it/en/lab/trustworthy-reasoning/",
+      "language": "en",
+      "type": "lab",
+      "title": "Trustworthy Reasoning — AI Lab | EMPV",
+      "description": "Research into AI systems that preserve evidence, time, contradictions and versions instead of collapsing them into one answer.",
+      "updated": null,
+      "markdownUrl": "https://empv.it/agent/en/lab/trustworthy-reasoning/index.md",
+      "jsonUrl": "https://empv.it/agent/en/lab/trustworthy-reasoning/index.json"
+    }
+  ]
+}

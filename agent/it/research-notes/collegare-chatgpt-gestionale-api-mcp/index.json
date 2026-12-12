@@ -1,0 +1,37 @@
+{
+  "url": "https://empv.it/it/research-notes/collegare-chatgpt-gestionale-api-mcp/",
+  "language": "it",
+  "type": "note",
+  "title": "Come collegare ChatGPT a un gestionale aziendale: API, MCP e sicurezza | EMPV",
+  "description": "Come collegare ChatGPT a un gestionale aziendale usando API e MCP. Architettura, permessi, sicurezza ed esempi pratici di integrazione.",
+  "updated": "2026-10-19",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/collegare-chatgpt-gestionale-api-mcp/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/collegare-chatgpt-gestionale-api-mcp/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 012\n\nTECH NOTE / AI INTEGRATION\n\n# Come collegare ChatGPT a un gestionale aziendale: API, MCP e sicurezza\n\nCollegare ChatGPT a un gestionale permette di interrogare dati aziendali e preparare operazioni in linguaggio naturale. API e Model Context Protocol rendono possibile l'integrazione, ma accessi, permessi e modifiche devono rimanere sotto il controllo del software aziendale.\n\nPubblicata 2026-10-19 · 3 min\n\nChatGPT Gestionale MCP API Integrazione ERP\n\n01 / L'integrazione\n\n## ChatGPT può lavorare con un gestionale già esistente\n\nCollegare ChatGPT a un ERP o a un CRM non richiede necessariamente di sostituire il software aziendale.\n\nL'integrazione può consentire di consultare ordini, verificare disponibilità di magazzino, recuperare informazioni sui clienti o preparare bozze di documenti.\n\nNel 2026 OpenAI supporta [server MCP personalizzati in ChatGPT](<https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt>). Le azioni di scrittura dipendono dai permessi del workspace e dalla configurazione del server; il supporto ai server personalizzati è disponibile per Business ed Enterprise/Edu.\n\nAnche [Odoo 20 documenta un server MCP](<https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html>) per collegare client AI al proprio sistema.\n\nLa disponibilità di un connettore, però, non significa che qualunque operazione aziendale sia automaticamente supportata o sicura.\n\n02 / Come funziona\n\n## API e MCP hanno compiti differenti\n\nLe API permettono a un'applicazione di leggere o modificare dati attraverso interfacce definite dal software gestionale.\n\nIl Model Context Protocol (MCP) è uno standard per esporre strumenti utilizzabili dagli assistenti AI. Un server MCP può richiamare le API del gestionale, applicando le autorizzazioni necessarie.\n\nConsideriamo una richiesta: «Controlla l'ordine 125 e verifica se i prodotti sono disponibili».\n\nIn un'architettura progettata per questo scopo, ChatGPT può richiedere l'esecuzione di uno strumento, il server recupera i dati autorizzati e restituisce un risultato strutturato. Il modello lo utilizza per formulare la risposta.\n\nPer creare un'applicazione AI aziendale autonoma esiste anche un percorso differente: la [OpenAI API con function calling](<https://developers.openai.com/api/docs/guides/function-calling>), che lascia al backend dell'applicazione l'esecuzione delle operazioni.\n\nMCP e function calling non sono quindi sinonimi, anche se possono essere utilizzati per risolvere problemi simili.\n\n03 / Sicurezza\n\n## Leggere un ordine e modificarlo richiede permessi diversi\n\nUn'integrazione dovrebbe distinguere gli strumenti di lettura dalle operazioni che cambiano dati o producono effetti economici.\n\nConsultare lo stato di un ordine non equivale a confermarlo. Preparare una bozza di preventivo non equivale a inviarla al cliente.\n\nLa [documentazione OpenAI sui server MCP](<https://developers.openai.com/plugins/build/mcp-server>) richiede di verificare le autorizzazioni sul server per ogni richiesta, senza delegare questa decisione al modello.\n\nPer le operazioni più delicate servono controlli aggiuntivi: identità dell'utente, permessi limitati, validazione dei dati, registrazione delle modifiche e conferma prima delle azioni importanti.\n\nUn altro rischio riguarda le prompt injection: istruzioni malevole presenti nei contenuti consultati dall'assistente possono tentare di influenzarne il comportamento.\n\nIl modello deve quindi operare attraverso funzioni circoscritte, evitando accessi indiscriminati al database aziendale.\n\n04 / Quando conviene\n\n## Partire da una sola operazione, non dall'intero gestionale\n\nPer una PMI, il primo progetto può essere molto limitato: consultare lo stato degli ordini, recuperare disponibilità o preparare una richiesta di preventivo da sottoporre a verifica.\n\nPrima di sviluppare il collegamento bisogna accertare quali API siano disponibili, quali dati possano essere esposti, chi sia autorizzato a utilizzarli e come vengano gestiti errori e duplicati.\n\nSe il gestionale non dispone di interfacce adeguate, MCP non risolve automaticamente il problema.\n\nAbbiamo già affrontato questa distinzione nella Research Note su [quando conviene integrare un gestionale invece di sostituirlo](<https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/>).\n\nL'obiettivo di un'integrazione ben progettata è consentire all'AI di utilizzare funzioni aziendali specifiche, lasciando al gestionale la responsabilità dei dati e delle regole operative.\n\nEMPV / TAKEAWAY\n\nL'AI può usare funzioni del gestionale; permessi, approvazioni e integrità dei dati devono restare nelle regole del sistema aziendale.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+      "label": "server MCP personalizzati in ChatGPT"
+    },
+    {
+      "url": "https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html",
+      "label": "Odoo 20 documenta un server MCP"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "label": "OpenAI API con function calling"
+    },
+    {
+      "url": "https://developers.openai.com/plugins/build/mcp-server",
+      "label": "documentazione OpenAI sui server MCP"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/",
+      "label": "quando conviene integrare un gestionale invece di sostituirlo"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

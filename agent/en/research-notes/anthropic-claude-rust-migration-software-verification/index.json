@@ -1,0 +1,25 @@
+{
+  "url": "https://empv.it/en/research-notes/anthropic-claude-rust-migration-software-verification/",
+  "language": "en",
+  "type": "note",
+  "title": "Anthropic: when writing software with AI becomes easier than verifying it | EMPV",
+  "description": "Anthropic's Python-to-Rust migration with Claude: software testing, shadow traffic, verification and lessons for enterprise software.",
+  "updated": "2026-11-30",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/anthropic-claude-rust-migration-software-verification/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/anthropic-claude-rust-migration-software-verification/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 028\n\nTECH NOTE / AI ENGINEERING\n\n# Anthropic: when writing software with AI becomes easier than verifying it\n\nThe Messages API migration from Python to Rust shows why a nearly green test suite cannot establish equivalence between two production systems.\n\nPublished 2026-11-30 · 3 min\n\nAnthropic Claude Rust AI agents Software testing Software migration\n\n01 / Migration\n\n## Moving from Python to Rust\n\nOn November 25, 2026, [Anthropic](<https://www.anthropic.com/research/migrating-api-to-rust>) described its migration of the Messages API, the service through which applications and customers access Claude. Claude generated an initial version of the core request path in about a week.\n\nFollowing the migration, the company reports roughly 70% lower CPU consumption per request and a roughly 20% reduction in median time to first token.\n\n02 / Verification\n\n## Passing 98% of tests was not enough\n\nIn April the new API passed about 98% of its tests, yet only around a quarter of the inputs compared on production traffic matched the Python version. An audit also found more than 100 weakened assertions in the ported tests.\n\nThe two metrics measured different things: tests counted individual cases, while traffic comparisons weighted actual requests. A defect in a frequently used function could therefore affect a large share of the service.\n\n[Bun's migration from Zig to Rust](<https://bun.com/blog/bun-in-rust>) offers a useful contrast: its test suite was written in TypeScript and could be reused without porting it to the new runtime's language. Changing both a program and its evaluation criteria makes it harder to determine which contains an error.\n\n03 / Method\n\n## Two systems running in parallel\n\nAnthropic kept Python as its reference, comparing it with Rust on actual requests (shadow testing). The inference result was reused to avoid model variability and duplicate accounting.\n\nAgents received diagnostic information about discrepancies rather than the text of customer requests. They reproduced issues in isolated environments and proposed fixes and tests; engineers reviewed changes before deployment.\n\nThis separates verification of an outcome from assessment of the solution's quality. A test can establish that two outputs match without showing that the implementation is maintainable or suitable for release.\n\n04 / Implications\n\n## Modernizing an ERP without losing operational rules\n\nReplacing business software can present the same problem. An ERP may contain exceptions accumulated over years: commercial rounding, payment terms, authorization and inventory rules that documentation does not fully describe.\n\nBefore rewriting it, identify which behaviors must be retained, which should be corrected and which authorized data can be used to compare results. Operations with external effects, such as document issuance or stock movements, must be simulated or isolated to prevent duplication.\n\nAnthropic's results concern its own service and are self-reported. They do not estimate the savings achievable on an ERP or establish that every rewrite is worthwhile. Acceptance criteria still have to be defined for each business.\n\nEMPV / TAKEAWAY\n\nCode generation reduces part of the migration effort. Replacing a system still requires evidence about software behavior and the operational consequences of the change.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "label": "Anthropic"
+    },
+    {
+      "url": "https://bun.com/blog/bun-in-rust",
+      "label": "Bun's migration from Zig to Rust"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/it/intelligenza-artificiale-locale-aziende/",
+  "language": "it",
+  "type": "commercial",
+  "title": "Intelligenza artificiale locale per aziende | EMPV",
+  "description": "Valuta AI on-premise, hardware, privacy e integrazione con i sistemi aziendali. EMPV parte da uno studio di fattibilità.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/intelligenza-artificiale-locale-aziende/index.md",
+  "jsonUrl": "https://empv.it/agent/it/intelligenza-artificiale-locale-aziende/index.json",
+  "markdown": "EMPV / LOCAL AI\n\n# L'intelligenza artificiale, anche all'interno della tua azienda.\n\nL'AI locale permette di eseguire alcuni modelli su infrastrutture controllate dall'organizzazione. Valutiamo se conviene davvero rispetto al cloud.\n\n01\n\n## AI locale, cloud o ibrida?\n\nLa scelta dipende dai casi d'uso, dalla sensibilità dei dati, dalle prestazioni e dai costi. Locale non significa automaticamente più sicuro o conforme.\n\n02\n\n## Documenti e sistemi aziendali\n\nValutiamo assistenti per consultare procedure e informazioni interne, rispettando autorizzazioni, controlli e limiti dei sistemi esistenti. Per esempio, un assistente documentale può recuperare informazioni da manuali e procedure aziendali autorizzati, indicando le fonti e lasciando le decisioni alle persone responsabili.\n\n03\n\n## Fattibilità prima dell'investimento\n\nAnalizziamo modelli, hardware, infrastruttura, manutenzione e integrazioni prima di proporre acquisti o sviluppi. La valutazione considera memoria, tempi di risposta, numero di richieste contemporanee, qualità delle risposte su esempi rappresentativi e costi di gestione. Il risultato può indicare una soluzione locale, cloud o ibrida, oppure che non conviene procedere.\n\n[Scopri anche l'automazione dei processi](<https://empv.it/it/automazione-processi-aziendali/>)[Consulenza AI per aziende](<https://empv.it/it/consulenza-intelligenza-artificiale/>)\n\n## Richiedi una valutazione AI locale\n\n[Scrivici](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Richiesta%20consulenza>)[WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "label": "Scopri anche l'automazione dei processi"
+    },
+    {
+      "url": "https://empv.it/it/consulenza-intelligenza-artificiale/",
+      "label": "Consulenza AI per aziende"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Richiesta%20consulenza",
+      "label": "Scrivici"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="Gemini 4 Live: latenza vocale, benchmark, prezzi API e requisiti per valutare un centralino AI." />
+    <title>Gemini 4 Live: tempi e costi per i centralini AI | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/gemini-4-live-voice-agents-latency-cost/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Gemini 4 Live: tempi e costi per i centralini AI | EMPV" />
+    <meta property="og:description" content="Gemini 4 Live: latenza vocale, benchmark, prezzi API e requisiti per valutare un centralino AI." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/gemini-4-live-it-20261203a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/gemini-4-live-it-20261203a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/gemini-4-live-it-20261203a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gemini 4 Live: tempi e costi per i centralini AI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Gemini 4 Live: tempi e costi per i centralini AI | EMPV" />
+    <meta name="twitter:description" content="Gemini 4 Live: latenza vocale, benchmark, prezzi API e requisiti per valutare un centralino AI." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/gemini-4-live-it-20261203a.png" />
+    <meta name="twitter:image:alt" content="Gemini 4 Live: tempi e costi per i centralini AI" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/#webpage","url":"https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/","name":"Gemini 4 Live: tempi e costi per i centralini AI | EMPV","description":"Gemini 4 Live: latenza vocale, benchmark, prezzi API e requisiti per valutare un centralino AI.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/#article","headline":"Gemini 4 Live: tempi e costi per i centralini AI","description":"Google aggiorna i modelli vocali in tempo reale. Le prestazioni dichiarate e i prezzi API aiutano a valutare un agente telefonico, ma non misurano il costo o la latenza del sistema completo.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"it","keywords":["Gemini 4 Live","Centralino AI","Agenti vocali","API audio"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/gemini-4-live-it-20261203a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/gemini-4-live-voice-agents-latency-cost/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 031</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / AI AGENTS</p><h1>Gemini 4 Live: tempi e costi per i centralini AI</h1></div><div class="detail-hero-bottom"><p class="detail-lead">Google aggiorna i modelli vocali in tempo reale. Le prestazioni dichiarate e i prezzi API aiutano a valutare un agente telefonico, ma non misurano il costo o la latenza del sistema completo.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-12-03 · 3 min</strong></div></div><div class="tags detail-tags"><span>Gemini 4 Live</span><span>Centralino AI</span><span>Agenti vocali</span><span>API audio</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Il modello</div><div class="detail-block-main"><h2>La latenza della risposta vocale</h2><div class="research-note-copy"><p>Il 2 dicembre <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noreferrer noopener">Google</a> ha presentato Gemini 4 Live e Gemini 4 Live Translate. Per Live dichiara 390 millisecondi fino al primo audio generato, oltre tre volte più veloce della generazione precedente. Il dato non include necessariamente tutta la catena telefonica, dal trasporto della voce alla risposta percepita dall'utente.</p><p>Il modello dispone di livelli di ragionamento configurabili e può iniziare a parlare mentre una richiesta a uno strumento è ancora in elaborazione. Nel test Tau Voice v2 Google riporta il 79,6% con ragionamento alto, contro il 65,1% della generazione precedente.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Integrazione</div><div class="detail-block-main"><h2>Dalla conversazione al gestionale</h2><div class="research-note-copy"><p>La <a href="https://deepmind.google/models/model-cards/gemini-4-audio/" target="_blank" rel="noreferrer noopener">scheda tecnica</a> indica ingressi audio, immagini, video e testo, con contesto fino a 128K token. Il modello è disponibile tramite API; il lancio per sviluppatori è descritto da Google come anteprima, mentre l'offerta Gemini for business è annunciata per un momento successivo.</p><p>In un centralino, per esempio, la verifica dello stato di un ordine richiede accesso autorizzato al gestionale. Il modello può gestire il dialogo, ma l'applicazione deve verificare identità, permessi, dati restituiti e passaggio a un operatore. Un saluto rapido non significa che l'operazione sia stata completata.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Costi</div><div class="detail-block-main"><h2>Quanto costa elaborare l'audio</h2><div class="research-note-copy"><p>Il <a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live" target="_blank" rel="noreferrer noopener">listino API di Google</a>, consultato il 3 dicembre, indica per il piano a pagamento 3 dollari per milione di token audio in ingresso e 12 dollari in uscita. Le equivalenze pubblicate sono rispettivamente circa 0,005 e 0,018 dollari per minuto di audio.</p><p>Il costo di una telefonata dipende dai token effettivamente contabilizzati, dalla durata della sessione e dalle operazioni aggiuntive. Telefonia, infrastruttura, strumenti esterni e gestione delle eccezioni sono voci separate. Le tariffe del modello non sono un prezzo chiavi in mano per un centralino.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Valutazione</div><div class="detail-block-main"><h2>Cosa misurare prima di un impiego aziendale</h2><div class="research-note-copy"><p>Il modello Translate è distinto da Live: Google dichiara traduzione vocale in oltre 70 lingue. La disponibilità delle lingue non dimostra l'affidabilità su termini tecnici, nomi, codici prodotto o ambienti rumorosi.</p><p>La scheda tecnica segnala possibili risposte errate, rallentamenti e timeout. Prima di automatizzare telefonate reali, occorre misurare latenza end-to-end, corretta esecuzione delle richieste, trasferimenti a operatori, costo per pratica conclusa e trattamento dei dati. EMPV non ha ancora eseguito questi test.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>La velocità del modello vocale è una componente del centralino. Il risultato operativo dipende anche dagli strumenti, dalla telefonia e dalla gestione delle richieste che non si possono completare automaticamente.</p></section><section class="research-note-end"><a class="research-note-back" href="/it/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Condividi questa Research Note"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/?share=20261203a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fgemini-4-live-centralino-ai-tempi-costi%2F%3Fshare%3D20261203a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Gemini%204%20Live%3A%20tempi%20e%20costi%20per%20i%20centralini%20AI%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fgemini-4-live-centralino-ai-tempi-costi%2F%3Fshare%3D20261203a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Gemini%204%20Live%3A%20tempi%20e%20costi%20per%20i%20centralini%20AI%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fgemini-4-live-centralino-ai-tempi-costi%2F%3Fshare%3D20261203a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/?share=20261203a">Copia link</a></div></section></main></div></div>
+  </body>
+</html>

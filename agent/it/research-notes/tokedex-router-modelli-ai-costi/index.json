@@ -1,0 +1,41 @@
+{
+  "url": "https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/",
+  "language": "it",
+  "type": "note",
+  "title": "Tokedex: scegliere i modelli AI e controllare i costi | EMPV",
+  "description": "Come funziona Tokedex di Artificial Analysis: routing LLM, benchmark, costi, budget e limiti per le aziende.",
+  "updated": "2026-12-03",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/tokedex-router-modelli-ai-costi/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/tokedex-router-modelli-ai-costi/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 032\n\nTECH NOTE / AI INFRASTRUCTURE\n\n# Tokedex: come scegliere il modello AI e controllare i costi\n\nArtificial Analysis presenta un gateway open source che usa benchmark e prezzi per selezionare i modelli. La convenienza va misurata sul processo aziendale, non soltanto sui token.\n\nPubblicata 2026-12-03 · 3 min\n\nTokedex Artificial Analysis Routing LLM Costi AI\n\n01 / Gateway\n\n## Un punto di accesso per più modelli\n\nIl 3 dicembre [Artificial Analysis](<https://www.linkedin.com/posts/artificial-analysis_announcing-tokedex-artificial-analysis-activity-7534292561721733121-a2UT>) ha annunciato Tokedex, un router e gateway per richieste ai modelli linguistici distribuito con licenza MIT. La [documentazione ufficiale](<https://tokedex.artificialanalysis.ai/>) indica la versione 0.1.1; il pacchetto Python 0.1.0 era già [disponibile dal 24 novembre](<https://pypi.org/project/tokedex/0.1.0/>).\n\nIl gateway si colloca tra applicazioni e fornitori dei modelli, conserva le credenziali dei provider ed espone chiavi di accesso proprie. Supporta diverse interfacce API, tra cui OpenAI Responses e Anthropic Messages. È possibile eseguirlo sulla propria infrastruttura o usare gli SDK direttamente nel codice.\n\n02 / Routing\n\n## Selezionare per qualità, costo e vincoli\n\nLa [documentazione delle strategie](<https://tokedex.artificialanalysis.ai/gateway/router>) descrive regole basate sull'ordine dei modelli, sul prezzo di listino, sull'Intelligence Index o su condizioni personalizzate. Una strategia predefinita, per esempio, esclude i modelli con un punteggio inferiore a 40 e ordina gli altri per costo medio delle attività del benchmark.\n\nIl costo usato per questa graduatoria deriva dalle prove di Artificial Analysis, non dall'elaborazione dei documenti di una specifica azienda. In caso di alcuni errori il router può passare al modello successivo; questo non equivale a riconoscere automaticamente una risposta sbagliata.\n\n03 / Costi\n\n## Dal prezzo dei token al costo del lavoro\n\nConsideriamo un flusso che estrae righe da richieste di preventivo ricevute per email. Un modello economico potrebbe bastare per le email con una struttura regolare, mentre i casi ambigui potrebbero richiedere un modello diverso oppure una verifica umana. Questa è un'ipotesi di progettazione, non un test svolto da EMPV.\n\nPer confrontare le alternative serve un campione di richieste rappresentative: misurare la correttezza dei campi estratti, i tempi, i tentativi aggiuntivi e le correzioni dell'operatore. Il costo per preventivo correttamente acquisito è più informativo del solo prezzo per milione di token. La distinzione tra prezzo e costo per attività emerge anche nella [Research Note su Qwen4-Max](<https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/>).\n\nTokedex documenta budget per team e [tracce delle richieste](<https://tokedex.artificialanalysis.ai/gateway/requests-and-sessions>) con modello, token, latenza e costo stimato. Questi dati possono contribuire alla misurazione; non sostituiscono il controllo della qualità dell'output.\n\n04 / Dati e limiti\n\n## Gestire il gateway non significa eseguire i modelli in locale\n\nIl self-hosting permette di controllare l'infrastruttura del gateway. Se una richiesta viene inoltrata a un modello ospitato da un provider esterno, i dati necessari all'inferenza vengono comunque trasmessi a quel provider. Vanno valutati accessi, registrazione del contenuto, conservazione e destinazioni consentite.\n\nLa documentazione dichiara che il progetto non accetta pull request esterne, pur consentendo segnalazioni e richieste tramite issue. Non abbiamo effettuato test indipendenti di affidabilità o risparmio su Tokedex. Prima dell'adozione conviene confrontare le regole del router con un modello fisso su attività aziendali reali.\n\nEMPV / TAKEAWAY\n\nPer scegliere un modello AI, misura il costo per attività completata correttamente, con vincoli espliciti su qualità e trattamento dei dati.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://www.linkedin.com/posts/artificial-analysis_announcing-tokedex-artificial-analysis-activity-7534292561721733121-a2UT",
+      "label": "Artificial Analysis"
+    },
+    {
+      "url": "https://tokedex.artificialanalysis.ai/",
+      "label": "documentazione ufficiale"
+    },
+    {
+      "url": "https://pypi.org/project/tokedex/0.1.0/",
+      "label": "disponibile dal 24 novembre"
+    },
+    {
+      "url": "https://tokedex.artificialanalysis.ai/gateway/router",
+      "label": "documentazione delle strategie"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/",
+      "label": "Research Note su Qwen4-Max"
+    },
+    {
+      "url": "https://tokedex.artificialanalysis.ai/gateway/requests-and-sessions",
+      "label": "tracce delle richieste"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

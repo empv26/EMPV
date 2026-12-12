@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="How to digitize field service reports, site measurements and technical jobs, work offline and connect the data to an existing ERP." />
+    <title>Digital field service reports: technicians and ERP | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/en/research-notes/digital-field-service-reports/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/rapportini-cantiere-digitali/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/digital-field-service-reports/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/rapportini-cantiere-digitali/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="Digital field service reports: technicians and ERP | EMPV" />
+    <meta property="og:description" content="How to digitize field service reports, site measurements and technical jobs, work offline and connect the data to an existing ERP." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/en/research-notes/digital-field-service-reports/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/digital-field-service-reports-en-20261207a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/digital-field-service-reports-en-20261207a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/digital-field-service-reports-en-20261207a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Digital field service reports: connecting technicians, office and ERP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="Digital field service reports: technicians and ERP | EMPV" />
+    <meta name="twitter:description" content="How to digitize field service reports, site measurements and technical jobs, work offline and connect the data to an existing ERP." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/digital-field-service-reports-en-20261207a.png" />
+    <meta name="twitter:image:alt" content="Digital field service reports: connecting technicians, office and ERP" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/en/research-notes/digital-field-service-reports/#webpage","url":"https://empv.it/en/research-notes/digital-field-service-reports/","name":"Digital field service reports: technicians and ERP | EMPV","description":"How to digitize field service reports, site measurements and technical jobs, work offline and connect the data to an existing ERP.","inLanguage":"en","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/en/research-notes/digital-field-service-reports/#article","headline":"Digital field service reports: connecting technicians, office and ERP","description":"From recording hours to documenting materials, photographs and site measurements. How to digitize field service work without duplicating administrative tasks.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"en","keywords":["Digital field reports","Construction management","Field service","ERP","Automation"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/digital-field-service-reports-en-20261207a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/en/research-notes/digital-field-service-reports/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/en/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/en/research-notes/">Research Notes</a><a class="lang-switch" href="/it/research-notes/rapportini-cantiere-digitali/" hreflang="it">IT</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 035</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">FIELD NOTE / BUSINESS OPERATIONS</p><h1>Digital field service reports: connecting technicians, office and ERP</h1></div><div class="detail-hero-bottom"><p class="detail-lead">From recording hours to documenting materials, photographs and site measurements. How to digitize field service work without duplicating administrative tasks.</p><div class="detail-status"><span>Published</span><strong>2026-12-07 · 4 min</strong></div></div><div class="tags detail-tags"><span>Digital field reports</span><span>Construction management</span><span>Field service</span><span>ERP</span><span>Automation</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Field to office</div><div class="detail-block-main"><h2>From the job site to the office</h2><div class="research-note-copy"><p>A technician finishes a job, records the hours worked, takes photographs and tells the office which materials were used. The information may arrive on paper, in an Excel file, over the phone or in a WhatsApp message.</p><p>Someone in the office then has to collect it, match it to the correct job and enter it into the company's management software.</p><p>Problems arise when information is incomplete, late or scattered across channels. Reconstructing a service visit becomes another administrative task, particularly when several technicians work at different customer sites at the same time.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Report</div><div class="detail-block-main"><h2>What a digital field report should contain</h2><div class="research-note-copy"><p>A field service application can let employees record information directly on their phones:</p><p>Information is associated with the job as it is captured, rather than reconstructed later. ERP systems such as <a href="https://docs.frappe.io/erpnext/maintenance-visit" target="_blank" rel="noreferrer noopener">ERPNext</a> already provide structured maintenance visit records, including the customer, product, work performed and completion status.</p></div><ul><li>Customer and job reference.</li><li>Working hours and travel.</li><li>Materials and quantities.</li><li>Description of the work performed.</li><li>Photographs and site measurements.</li><li>Outstanding tasks.</li><li>Customer confirmation, where required.</li></ul></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / Integration</div><div class="detail-block-main"><h2>Integrating the existing ERP</h2><div class="research-note-copy"><p>Digitizing field reports does not necessarily require replacing the company's existing software.</p><p>A dedicated application can connect to the ERP through application programming interfaces (APIs), or through data import and export procedures where APIs are unavailable.</p><p>The office can assign jobs, while technicians receive the information they need on their devices. Once the job is completed, the collected data can feed job costing, inventory and invoice preparation after the appropriate checks.</p><p>Whether integration is feasible depends on the capabilities of the company's existing software.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Offline</div><div class="detail-block-main"><h2>Working without an internet connection</h2><div class="research-note-copy"><p>Construction sites, plant rooms and industrial facilities do not always have reliable connectivity.</p><p>A system designed for these conditions must be able to store data temporarily on the device and synchronize it when connectivity returns.</p><p>The <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/work-offline" target="_blank" rel="noreferrer noopener">Microsoft Dynamics 365 Field Service documentation</a> describes this approach, which requires specific configuration of the data available offline.</p><p>Synchronization must also handle duplicates, concurrent edits and failed submissions. Microsoft documents <a href="https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/field-service/mobile-app/duplicate-inspection-responses" target="_blank" rel="noreferrer noopener">scenarios that can create duplicate records</a>.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">05 / AI</div><div class="detail-block-main"><h2>Where artificial intelligence can help</h2><div class="research-note-copy"><p>In some circumstances, AI can make data collection easier.</p><p>A technician could describe the completed work in a voice message, leaving the system to transcribe it and suggest values for the report fields.</p><p>Image and document recognition could help identify product codes, labels or technical information.</p><p>Quantities, hours, materials and other data affecting job costs must still be confirmed before final recording.</p><p>For many businesses, a well-designed digital form is already sufficient.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">06 / Time</div><div class="detail-block-main"><h2>How much administrative work could be recovered?</h2><div class="research-note-copy"><p>Consider a hypothetical business with five technicians, three reports per technician per day and ten minutes of administrative work per report.</p><p>Over twenty working days, transcription takes a total of 50 hours per month.</p><p>The time that can actually be recovered depends on integration quality, the checks required and staff working practices.</p><p>Before introducing new software, it is worth measuring how much time is currently spent collecting, correcting and transferring this information.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>This process is where system design should begin.</p></section><section class="research-note-end"><a class="research-note-back" href="/en/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Share this Research Note"><a class="research-note-share-primary" href="https://empv.it/en/research-notes/digital-field-service-reports/?share=20261207a">Share</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fdigital-field-service-reports%2F%3Fshare%3D20261207a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=Digital%20field%20service%20reports%3A%20connecting%20technicians%2C%20office%20and%20ERP%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fdigital-field-service-reports%2F%3Fshare%3D20261207a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=Digital%20field%20service%20reports%3A%20connecting%20technicians%2C%20office%20and%20ERP%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fen%2Fresearch-notes%2Fdigital-field-service-reports%2F%3Fshare%3D20261207a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/en/research-notes/digital-field-service-reports/?share=20261207a">Copy link</a></div></section></main></div></div>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const validBackgrounds = new Set([
+          "none", "particles", "aero", "beams", "threads", "waves", "galaxy",
+          "orb", "silk", "sliced-waves", "side-rays", "light-tunnel",
+          "scanner", "prism", "dither"
+        ]);
+        const validPalettes = new Set([
+          "mist", "zinc", "mauve", "olive", "taupe", "amber", "blue", "indigo"
+        ]);
+        const aliases = { steel: "mist", sage: "olive" };
+
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("empv-visual-preferences") || "{}") || {};
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const requestedBackground = params.get("bg");
+        const requestedPalette = params.get("palette");
+        const aliasedPalette = requestedPalette && aliases[requestedPalette]
+          ? aliases[requestedPalette]
+          : requestedPalette;
+
+        const background = validBackgrounds.has(requestedBackground)
+          ? requestedBackground
+          : validBackgrounds.has(stored.background)
+            ? stored.background
+            : "scanner";
+
+        const palette = validPalettes.has(aliasedPalette)
+          ? aliasedPalette
+          : validPalettes.has(stored.palette)
+            ? stored.palette
+            : "blue";
+
+        root.dataset.visualTheme = background === "none" ? "default" : "galaxy";
+        root.dataset.galaxyPalette = palette;
+
+      })();
+    </script>
+    <meta name="theme-color" content="#ecebe5" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="google-site-verification" content="UnScA5DO68Suf6LYORZ-bKoSW_KV0KH6diJ9HCuVAqg" />
+    <meta name="description" content="MiniCPM5-15B-A2.5B: inferenza su iPhone e PC, RAM, quantizzazione, velocità dichiarata e integrazioni degli agenti AI locali." />
+    <title>MiniCPM5: agenti AI locali su smartphone e PC | EMPV</title>
+    <script type="module" crossorigin src="/assets/index-CzND8mlY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq7u7Te-.css">
+      <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/" />
+    <link rel="alternate" hreflang="it" href="https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/" />
+    <link rel="alternate" hreflang="en" href="https://empv.it/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/" />
+    <link rel="alternate" hreflang="x-default" href="https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/" />
+    <link rel="describedby" href="https://empv.it/llms.txt" type="text/markdown" />
+    <meta property="og:title" content="MiniCPM5: agenti AI locali su smartphone e PC | EMPV" />
+    <meta property="og:description" content="MiniCPM5-15B-A2.5B: inferenza su iPhone e PC, RAM, quantizzazione, velocità dichiarata e integrazioni degli agenti AI locali." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/" />
+    <meta property="og:site_name" content="EMPV" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://empv.it/social/research-notes/minicpm5-on-device-agents-it-20261207a.png" />
+    <meta property="og:image:url" content="https://empv.it/social/research-notes/minicpm5-on-device-agents-it-20261207a.png" />
+    <meta property="og:image:secure_url" content="https://empv.it/social/research-notes/minicpm5-on-device-agents-it-20261207a.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MiniCPM5: agenti AI locali su smartphone e PC" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@EMPV26" />
+    <meta name="twitter:title" content="MiniCPM5: agenti AI locali su smartphone e PC | EMPV" />
+    <meta name="twitter:description" content="MiniCPM5-15B-A2.5B: inferenza su iPhone e PC, RAM, quantizzazione, velocità dichiarata e integrazioni degli agenti AI locali." />
+    <meta name="twitter:image" content="https://empv.it/social/research-notes/minicpm5-on-device-agents-it-20261207a.png" />
+    <meta name="twitter:image:alt" content="MiniCPM5: agenti AI locali su smartphone e PC" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://empv.it/#organization","name":"EMPV","url":"https://empv.it","email":"hello@empv.it","telephone":"+39 379 243 8705","logo":{"@type":"ImageObject","@id":"https://empv.it/#logo","url":"https://empv.it/empv-logo-192.png","contentUrl":"https://empv.it/empv-logo-192.png","width":192,"height":192},"image":{"@id":"https://empv.it/#logo"},"sameAs":["https://www.linkedin.com/company/emp26/","https://x.com/EMPV26","https://github.com/empv26"],"address":{"@type":"PostalAddress","addressLocality":"Bergamo","addressCountry":"IT"},"member":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}]},{"@type":"Person","@id":"https://empv.it/#enrico-peruffo","name":"Enrico Peruffo","jobTitle":"AI Systems & Architecture","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"Person","@id":"https://empv.it/#michele-valleri","name":"Michele Valleri","jobTitle":"AI Product & Process Design","memberOf":{"@id":"https://empv.it/#organization"}},{"@type":"WebSite","@id":"https://empv.it/#website","name":"EMPV","url":"https://empv.it","inLanguage":["it","en"],"publisher":{"@id":"https://empv.it/#organization"}},{"@type":"WebPage","@id":"https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/#webpage","url":"https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/","name":"MiniCPM5: agenti AI locali su smartphone e PC | EMPV","description":"MiniCPM5-15B-A2.5B: inferenza su iPhone e PC, RAM, quantizzazione, velocità dichiarata e integrazioni degli agenti AI locali.","inLanguage":"it","isPartOf":{"@id":"https://empv.it/#website"},"about":{"@id":"https://empv.it/#organization"}},{"@type":"Article","@id":"https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/#article","headline":"MiniCPM5: agenti AI locali su smartphone e PC","description":"OpenBMB pubblica un modello da 15 miliardi di parametri con 2,5 miliardi attivi. L'inferenza su iPhone usa la memoria flash per ridurre la RAM occupata; integrare strumenti aziendali richiede un livello applicativo separato.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"it","keywords":["MiniCPM5","OpenBMB","AI locale","Agenti AI","iPhone","MoE"],"image":{"@type":"ImageObject","url":"https://empv.it/social/research-notes/minicpm5-on-device-agents-it-20261207a.png","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/#webpage"},"author":[{"@id":"https://empv.it/#enrico-peruffo"},{"@id":"https://empv.it/#michele-valleri"}],"publisher":{"@id":"https://empv.it/#organization"}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="detail-shell notes-shell" data-prerendered="true"><header class="topbar detail-topbar"><a class="wordmark" href="/it/" aria-label="EMPV home">EMPV</a><a class="detail-nav-back" href="/it/research-notes/">Research Notes</a><a class="lang-switch" href="/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/" hreflang="en">EN</a></header><main><section class="detail-hero research-note-hero"><div class="detail-hero-inner"><div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / 034</span></div><div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">TECH NOTE / LOCAL AI</p><h1>MiniCPM5: agenti AI locali su smartphone e PC</h1></div><div class="detail-hero-bottom"><p class="detail-lead">OpenBMB pubblica un modello da 15 miliardi di parametri con 2,5 miliardi attivi. L'inferenza su iPhone usa la memoria flash per ridurre la RAM occupata; integrare strumenti aziendali richiede un livello applicativo separato.</p><div class="detail-status"><span>Pubblicata</span><strong>2026-12-07 · 4 min</strong></div></div><div class="tags detail-tags"><span>MiniCPM5</span><span>OpenBMB</span><span>AI locale</span><span>Agenti AI</span><span>iPhone</span><span>MoE</span></div></div></section><section class="detail-blocks section-pad research-note-blocks"><article class="detail-block research-note-block"><div class="eyebrow">01 / Modello</div><div class="detail-block-main"><h2>Un modello progettato per gli agenti sul dispositivo</h2><div class="research-note-copy"><p>Il 3 dicembre 2026 <a href="https://github.com/OpenBMB/MiniCPM/" target="_blank" rel="noreferrer noopener">OpenBMB</a> ha pubblicato MiniCPM5-15B-A2.5B, un modello linguistico a pesi aperti con licenza Apache 2.0. Il nome distingue i 15 miliardi di parametri complessivi dai circa 2,5 miliardi utilizzati per elaborare ciascun token. Questa variante lavora su testo e supporta un contesto dichiarato di 524.288 token.</p><p>Nei livelli Mixture of Experts (MoE), una rete di instradamento seleziona 16 esperti tra 160, affiancati da un esperto condiviso. La selezione riduce il calcolo necessario a ogni passaggio. Per eseguire il modello occorre comunque rendere accessibili tutti i pesi, in memoria oppure attraverso il caricamento da disco.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">02 / Smartphone</div><div class="detail-block-main"><h2>Come funziona l'inferenza su iPhone</h2><div class="research-note-copy"><p>La <a href="https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md" target="_blank" rel="noreferrer noopener">guida iOS di OpenBMB</a> descrive due modalità che utilizzano lo stesso file quantizzato da circa 6,8 GB. La modalità Memory saver recupera dalla memoria flash gli esperti necessari e anticipa parte dei caricamenti. La modalità Fastest mappa il file e sfrutta la cache di sistema.</p><p>Su iPhone 18 Pro Max con 12 GB di RAM, OpenBMB riporta circa 30 token al secondo in modalità Memory saver e 52 in modalità Fastest, con richieste brevi. Il primo test registra un picco di memoria dell'app di 3,1 GB; nel secondo, oltre alla memoria contabilizzata per l'app, bisogna considerare il file da 6,8 GB mappato in memoria. Questi numeri non descrivono il consumo complessivo del telefono.</p><p>L'app è distribuita tramite TestFlight. La documentazione indica almeno 8 GB di RAM per Memory saver, 12 GB consigliati per Fastest e 10 GB di spazio libero. Su iPhone 17 da 8 GB il produttore riporta circa 10 token al secondo. Il contesto dell'app è limitato a circa 8.000 token, molto meno del massimo dichiarato per il modello.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">03 / PC</div><div class="detail-block-main"><h2>Requisiti e compatibilità dei runtime</h2><div class="research-note-copy"><p>La <a href="https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md" target="_blank" rel="noreferrer noopener">guida llama.cpp</a> indica file GGUF da 27,97 GiB in BF16, 14,87 GiB in Q8_0 e 8,49 GiB in Q4_K_M. Il formato a precisione ridotta permette di ridurre il fabbisogno hardware, ma cache e buffer di calcolo richiedono memoria aggiuntiva. Per il Q4_K_M la <a href="https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/ollama.md" target="_blank" rel="noreferrer noopener">guida Ollama</a> propone un computer da 16 GB con contesto iniziale di 8.192 token.</p><p>Il supporto dell'architettura è arrivato in llama.cpp il 29 novembre. OpenBMB segnala che le versioni di Ollama fino alla 0.40.19 non incorporano ancora il motore necessario: scaricare il file non garantisce quindi che il programma installato possa caricarlo. Sono disponibili anche formati MLX e GPTQ.</p></div></div></article><article class="detail-block research-note-block"><div class="eyebrow">04 / Operazioni</div><div class="detail-block-main"><h2>Dalla conversazione all'attività aziendale</h2><div class="research-note-copy"><p>Il <a href="https://github.com/OpenBMB/MiniCPM/#tool-usage--agentic-integration" target="_blank" rel="noreferrer noopener">repository del modello</a> documenta integrazioni con strumenti di coding e orchestrazione. Il modello può proporre chiamate a funzioni; è l'applicazione che deve eseguirle, controllare le autorizzazioni e restituire i risultati. La demo mobile non dimostra che tutte queste integrazioni funzionino direttamente su iOS.</p><p>Un possibile utilizzo è preparare un riepilogo di intervento a partire dagli appunti testuali di un tecnico, anche senza connettività. Il salvataggio nel gestionale quando torna la rete richiederebbe un connettore dedicato, validazione dei campi e regole per evitare duplicazioni. È un esempio di architettura, non una funzionalità già collaudata da EMPV.</p><p>L'inferenza locale può evitare l'invio del testo a un servizio di modelli remoto. Eventuali strumenti web, sincronizzazioni, telemetria e API aziendali vanno però valutati separatamente. Prima di adottare MiniCPM5 occorre misurare qualità in italiano, correttezza delle chiamate, latenza completa, autonomia e temperatura del dispositivo, seguendo i criteri della nota <a href="https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/" target="_blank" rel="noreferrer noopener">sulla valutazione degli LLM locali</a>. EMPV non ha ancora effettuato questi test.</p></div></div></article></section><section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>MiniCPM5 rende plausibile l'inferenza agentica sul dispositivo; per trasformarla in automazione aziendale servono strumenti autorizzati, integrazioni e verifiche sul carico di lavoro.</p></section><section class="research-note-end"><a class="research-note-back" href="/it/research-notes/"><span aria-hidden="true">←</span><span>Research Notes</span></a><div role="group" class="research-note-share-actions" aria-label="Condividi questa Research Note"><a class="research-note-share-primary" href="https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/?share=20261207a">Condividi</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fminicpm5-agenti-ai-locali-smartphone-pc%2F%3Fshare%3D20261207a" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=MiniCPM5%3A%20agenti%20AI%20locali%20su%20smartphone%20e%20PC%20%E2%80%94%20EMPV%20Research%20Notes&amp;url=https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fminicpm5-agenti-ai-locali-smartphone-pc%2F%3Fshare%3D20261207a" target="_blank" rel="noreferrer noopener">X</a><a href="https://wa.me/?text=MiniCPM5%3A%20agenti%20AI%20locali%20su%20smartphone%20e%20PC%20%E2%80%94%20EMPV%20Research%20Notes%20https%3A%2F%2Fempv.it%2Fit%2Fresearch-notes%2Fminicpm5-agenti-ai-locali-smartphone-pc%2F%3Fshare%3D20261207a" target="_blank" rel="noreferrer noopener">WhatsApp</a><a href="https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/?share=20261207a">Copia link</a></div></section></main></div></div>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/lab/trustworthy-reasoning/",
+  "language": "en",
+  "type": "lab",
+  "title": "Trustworthy Reasoning — AI Lab | EMPV",
+  "description": "Research into AI systems that preserve evidence, time, contradictions and versions instead of collapsing them into one answer.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/lab/trustworthy-reasoning/index.md",
+  "jsonUrl": "https://empv.it/agent/en/lab/trustworthy-reasoning/index.json",
+  "markdown": "EMPV / AI Lab E\n\nResearch / epistemic AI\n\n# Trustworthy Reasoning\n\nResearch into AI systems that do not automatically compress conflicting evidence into one answer, but preserve history, contradictions, versions and the reasons behind conclusions.\n\nPhase Phase 0 — Call decomposition and research governance. No novelty claim is considered validated.\n\nReasoning Evidence Trust\n\nProblem\n\n## An answer can hide the path that produced it\n\nWhen sources, time or context conflict, merging everything into a single representation can erase important information.\n\nDirection\n\n## Reasoning that carries its evidence\n\nThe research explores versioned graphs, epistemic branching, temporal contradiction, belief revision and planning that seeks new evidence when what is available is insufficient.\n\n01 / The question\n\n## How should a system reason when sources disagree?\n\nThe aim is to treat disagreement and change as part of the problem, rather than noise to be removed before reasoning starts.\n\n02 / The research\n\n## Evidence graphs, time and belief revision.\n\nThe work combines versioned knowledge, temporality, contextual contradictions, proof-carrying merge, abstraction and evidence-seeking planning.\n\n03 / Why it stays in the Lab\n\n## This is a scientific direction, not a feature to sell.\n\nBefore product claims come novelty, benchmarks and falsification. Psychology and education are possible validation domains, not automatic proof of the project.\n\nEMPV / NOTE\n\nThe project is in an early research and scientific-governance phase. No breakthrough or novelty claim is presented as already validated.\n\n[AI Lab](<https://empv.it/en/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}
