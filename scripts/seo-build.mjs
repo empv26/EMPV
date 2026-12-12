@@ -89,6 +89,18 @@ function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
 
+  if (noteId === "openai-chatgpt-codex-energy-water") {
+    return `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif">
+      <circle r="126" fill="none" stroke="#d8d6cf" stroke-width="2"/>
+      <circle r="103" fill="none" stroke="#d8d6cf" stroke-dasharray="5 8"/>
+      <circle r="78" fill="#f3dfce"/>
+      <path d="M8 -56 L-34 7 H-2 L-13 57 L38 -17 H6 Z" fill="#b96732"/>
+      <text y="174" text-anchor="middle" font-size="39" font-weight="700" fill="#171715">${lang === "it" ? "0,33" : "0.33"} Wh</text>
+      <text y="200" text-anchor="middle" font-size="15" letter-spacing="1.5" fill="#696862">${lang === "it" ? "RICHIESTA MEDIANA" : "MEDIAN QUERY"}</text>
+    </g>`;
+  }
+
+
 
   if (noteId === "digital-field-service-reports") {
     const copy = lang === "it"
@@ -943,7 +955,9 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "erp-automation-without-api"
+  const lines = note.id === "openai-chatgpt-codex-energy-water"
+    ? (lang === "it" ? ["Quanto consuma", "davvero ChatGPT?", "Energia e acqua"] : ["How much energy", "and water does", "ChatGPT use?"])
+    : note.id === "erp-automation-without-api"
     ? (lang === "it" ? ["Come automatizzare", "un gestionale", "senza API"] : ["How to automate", "an ERP system", "without APIs"])
     : note.id === "medgemma-2"
     ? (lang === "it" ? ["MedGemma 2:", "l’AI sanitaria di Google", "può funzionare", "anche offline"] : ["MedGemma 2:", "Google's medical AI", "can run offline"])

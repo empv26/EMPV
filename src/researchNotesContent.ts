@@ -26,6 +26,138 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "openai-chatgpt-codex-energy-water",
+    "index": "040",
+    "slugs": {
+      "it": "consumi-chatgpt-codex-energia-acqua",
+      "en": "chatgpt-codex-energy-water-consumption"
+    },
+    "title": {
+      "it": "Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua",
+      "en": "How much energy and water does ChatGPT actually use?"
+    },
+    "dek": {
+      "it": "Un nuovo studio quantifica i consumi di ChatGPT e Codex, evidenziando quanto la complessità delle richieste incida sull'utilizzo delle risorse.",
+      "en": "OpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "OpenAI",
+        "ChatGPT",
+        "Codex",
+        "Energia",
+        "Acqua",
+        "Inferenza"
+      ],
+      "en": [
+        "OpenAI",
+        "ChatGPT",
+        "Codex",
+        "Energy",
+        "Water",
+        "Inference"
+      ]
+    },
+    "published": "2026-12-12",
+    "readingTime": {
+      "it": "3 min",
+      "en": "3 min"
+    },
+    "socialVersion": "20261212a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Lo studio",
+          "title": "I consumi di ChatGPT e Codex",
+          "paragraphs": [
+            "Il 9 dicembre 2026 [OpenAI](https://openai.com/index/how-much-water-and-electricity-does-ai-use/) ha pubblicato uno studio sui consumi energetici e idrici di ChatGPT e Codex, analizzando un campione dello 0,1% delle richieste effettuate nel luglio 2026.",
+            "La ricerca combina misurazioni delle GPU e dati infrastrutturali forniti da Google Cloud, Microsoft Azure e CoreWeave."
+          ]
+        },
+        {
+          "label": "02 / I dati",
+          "title": "Quanto consuma una richiesta?",
+          "paragraphs": [
+            "La distanza tra media e mediana mostra quanto le attività più impegnative incidano sui consumi complessivi.",
+            "Una richiesta di traduzione e un agente incaricato di analizzare un intero repository software vengono entrambi conteggiati come richieste, nonostante comportino quantità di elaborazione molto diverse."
+          ],
+          "bullets": [
+            "Elettricità: mediana 0,33 Wh; media 2,9 Wh.",
+            "Acqua nel data center: mediana 0,002 ml; media 0,97 ml.",
+            "Acqua per produrre elettricità (siti statunitensi): mediana 0,91 ml; media 11 ml.",
+            "Emissioni di CO₂ equivalente (siti statunitensi): mediana 0,15 g; media 1,5 g."
+          ]
+        },
+        {
+          "label": "03 / Efficienza",
+          "title": "Il ruolo del software",
+          "paragraphs": [
+            "Tra marzo e luglio 2026, OpenAI riporta una riduzione del 27% del consumo elettrico medio per richiesta e del 49% del consumo idrico diretto, attribuendo gran parte del miglioramento alle ottimizzazioni software.",
+            "Per chi sviluppa sistemi AI aziendali, questo suggerisce di valutare l'efficienza dell'intero processo: scelta del modello, quantità di informazioni elaborate, chiamate agli strumenti e numero di operazioni necessarie per completare un'attività."
+          ]
+        },
+        {
+          "label": "04 / Limiti",
+          "title": "I limiti dello studio",
+          "paragraphs": [
+            "Il [rapporto tecnico](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) riguarda prevalentemente l'inferenza, ovvero l'esecuzione dei modelli, e copre poco più di un quarto della capacità infrastrutturale di inferenza di OpenAI.",
+            "Le cifre principali non comprendono l'addestramento, la produzione dei chip, la costruzione dei data center e il traffico API.",
+            "Inoltre, una maggiore efficienza per singola richiesta non implica necessariamente una riduzione dei consumi complessivi, soprattutto quando aumenta il numero di attività affidate all'intelligenza artificiale."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Study",
+          "title": "ChatGPT and Codex resource use",
+          "paragraphs": [
+            "On December 9, 2026, [OpenAI](https://openai.com/index/how-much-water-and-electricity-does-ai-use/) published a study examining the energy and water consumption of ChatGPT and Codex, based on a 0.1% sample of requests processed in July 2026.",
+            "The research combines GPU measurements with infrastructure data from Google Cloud, Microsoft Azure and CoreWeave."
+          ]
+        },
+        {
+          "label": "02 / Data",
+          "title": "Resource consumption per query",
+          "paragraphs": [
+            "The gap between median and mean consumption illustrates the disproportionate impact of computationally demanding workloads.",
+            "A translation request and an AI agent analysing an entire software repository both count as queries, despite requiring very different amounts of computation."
+          ],
+          "bullets": [
+            "Electricity: median 0.33 Wh; mean 2.9 Wh.",
+            "Onsite water: median 0.002 ml; mean 0.97 ml.",
+            "Water for electricity generation (US sites): median 0.91 ml; mean 11 ml.",
+            "CO₂-equivalent emissions (US sites): median 0.15 g; mean 1.5 g."
+          ]
+        },
+        {
+          "label": "03 / Efficiency",
+          "title": "The role of software efficiency",
+          "paragraphs": [
+            "Between March and July 2026, OpenAI reports a 27% reduction in average electricity consumption per query and a 49% reduction in direct water consumption, largely attributed to software improvements.",
+            "For enterprise AI developers, this suggests evaluating the efficiency of the entire workflow, including model selection, context size, tool calls and the number of operations required to complete a task."
+          ]
+        },
+        {
+          "label": "04 / Limitations",
+          "title": "What the study excludes",
+          "paragraphs": [
+            "The [technical report](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) primarily examines inference and covers slightly more than a quarter of OpenAI's inference capacity.",
+            "Its headline figures exclude model training, chip manufacturing, data centre construction and API traffic.",
+            "Lower consumption per query does not necessarily mean lower overall consumption, particularly as organisations delegate more work to AI systems."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Per valutare un sistema AI aziendale, una metrica utile potrebbe quindi essere il consumo per attività completata, anziché per singolo prompt.",
+      "en": "For enterprise AI, resource consumption per completed task may therefore be a more useful metric than consumption per prompt."
+    }
+  },
+  {
     "id": "erp-automation-without-api",
     "index": "039",
     "slugs": {
