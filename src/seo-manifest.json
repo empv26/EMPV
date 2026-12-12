@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "openai-chatgpt-codex-energy-water": {
+        "it": {
+          "title": "Quanto consuma ChatGPT? Energia e acqua | EMPV",
+          "description": "I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio."
+        },
+        "en": {
+          "title": "How much energy and water does ChatGPT use? | EMPV",
+          "description": "OpenAI's ChatGPT and Codex resource use study: electricity, water, emissions, median versus mean consumption and limitations."
+        }
+      },
       "erp-automation-without-api": {
         "it": {
           "title": "Come automatizzare un gestionale senza API | EMPV",
