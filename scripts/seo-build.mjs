@@ -309,6 +309,23 @@ function cardVisual(noteId, lang = "it") {
       </g>`;
   }
 
+  if (noteId === "erp-automation-without-api") {
+    const labels = lang === "it"
+      ? { heading: "TRE PERCORSI", api: "API / DIRETTE", file: "FILE / CSV", ui: "INTERFACCIA / RPA", end: "GESTIONALE" }
+      : { heading: "THREE PATHS", api: "DIRECT / API", file: "FILES / CSV", ui: "INTERFACE / RPA", end: "ERP SYSTEM" };
+    return `
+      <g transform="translate(824 148)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="16" font-weight="700" letter-spacing="1.4" fill="#171715">${xml(labels.heading)}</text>
+        ${[labels.api,labels.file,labels.ui].map((label,i)=>`<rect x="0" y="${29+i*62}" width="246" height="46" rx="6" fill="${i===2?"#ff5a24":"#e2dfd8"}"/><text x="14" y="${58+i*62}" font-size="15" font-weight="700" fill="${i===2?"#fff8ee":"#171715"}">${xml(label)}</text><path d="M246 ${52+i*62} H269 V228 H123" fill="none" stroke="#77746e" stroke-width="1.5"/>`).join("")}
+        <path d="M123 228 V244 M117 238 L123 245 L129 238" fill="none" stroke="#ff5a24" stroke-width="2.5"/>
+        <rect x="0" y="247" width="246" height="87" rx="9" fill="#f7f5ee" stroke="#171715" stroke-width="2"/>
+        <path d="M0 267 H246" stroke="#171715" stroke-width="1.5"/>
+        <circle cx="12" cy="257" r="3" fill="#ff5a24"/>
+        <text x="14" y="298" font-size="20" font-weight="700" fill="#171715">${xml(labels.end)}</text>
+        <path d="M14 313 H177 M14 321 H113" stroke="#96938c" stroke-width="1.6"/>
+      </g>`;
+  }
+
   if (noteId === "medgemma-2") {
     const labels = lang === "it"
       ? { heading: "INFERENZA LOCALE", mobile: "DISPOSITIVI / EDGE", server: "SERVER / CLOUD PRIVATO", end: "CONNETTORI AUTORIZZATI", foot: "SCHEMA / NON IN SCALA" }
@@ -926,7 +943,9 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "medgemma-2"
+  const lines = note.id === "erp-automation-without-api"
+    ? (lang === "it" ? ["Come automatizzare", "un gestionale", "senza API"] : ["How to automate", "an ERP system", "without APIs"])
+    : note.id === "medgemma-2"
     ? (lang === "it" ? ["MedGemma 2:", "l’AI sanitaria di Google", "può funzionare", "anche offline"] : ["MedGemma 2:", "Google's medical AI", "can run offline"])
     : note.id === "openai-anthropic-post-quantum-cryptography"
     ? (lang === "it" ? ["OpenAI e Anthropic:", "la transizione alla", "crittografia", "post-quantistica"] : ["OpenAI and Anthropic:", "the transition to", "post-quantum", "cryptography"])

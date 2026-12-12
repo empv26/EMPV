@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "erp-automation-without-api": {
+        "it": {
+          "title": "Come automatizzare un gestionale senza API | EMPV",
+          "description": "Gestionale senza API: confronto fra integrazioni, import CSV/Excel e RPA. Esempio per PMI, controlli, costi e limiti delle automazioni."
+        },
+        "en": {
+          "title": "How to automate an ERP without APIs | EMPV",
+          "description": "ERP without APIs: compare direct integration, CSV/Excel imports and RPA. An SME example, operational controls, costs and limitations."
+        }
+      },
       "medgemma-2": {
         "it": {
           "title": "MedGemma 2: AI sanitaria locale e offline | EMPV",
