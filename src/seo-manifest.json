@@ -3,12 +3,12 @@
   "basePath": "/EMPV",
   "home": {
     "it": {
-      "title": "EMPV — Sistemi digitali, automazioni e AI su misura",
-      "description": "EMPV progetta software, automazioni, sistemi AI e strumenti interni partendo da processi, strumenti e flussi di lavoro di aziende e team."
+      "title": "EMPV Bergamo | Software su Misura, Automazione e AI Locale",
+      "description": "Studio di ingegneria software a Bergamo: integriamo gestionali ERP, automatizziamo processi aziendali e progettiamo sistemi AI on-premise."
     },
     "en": {
-      "title": "EMPV — Custom digital systems, automation and AI",
-      "description": "EMPV designs software, automation, AI systems and internal tools around business workflows, tools and operating constraints."
+      "title": "EMPV Bergamo | Custom Software, Automation & Local AI",
+      "description": "Software engineering studio in Bergamo, Italy: we integrate existing ERPs, automate business workflows, and deploy on-premise local AI systems."
     }
   },
   "processPage": {
@@ -34,12 +34,12 @@
   "commercial": {
     "software": {
       "it": {
-        "title": "Sviluppo software su misura a Bergamo | EMPV",
-        "description": "Software aziendali su misura, dashboard e integrazioni. EMPV parte dai processi e dalle esigenze reali della tua impresa."
+        "title": "Software su Misura e Integrazione ERP a Bergamo | EMPV",
+        "description": "Sviluppiamo software su misura collegati a gestionali esistenti, anche senza API o plugin nativi, per commesse, preventivi e produzione a Bergamo."
       },
       "en": {
-        "title": "Custom software development in Bergamo | EMPV",
-        "description": "Tailored business software, dashboards and integrations designed around real operational workflows."
+        "title": "Custom Software & ERP Integration in Bergamo | EMPV",
+        "description": "We build custom software connected to existing ERPs, even without native APIs or plugins, to unify quotes, job orders, and production workflows."
       }
     },
     "local-ai": {
