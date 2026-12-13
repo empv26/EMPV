@@ -114,7 +114,45 @@ for (const [lang, html] of [["it", itServices], ["en", enServices]]) {
   assert.ok(html.includes('id="services-evidence-title"'), lang + ": project evidence absent");
 }
 
-console.log("SEO/GEO crawl-readiness checks PASS: discoverable localized pages, crawler robots groups, canonical/hreflang, HTML text, sitemap and Organization context.");
+// Milestone 1 SEO/GEO assertions: og:image, team portrait alt, 100% sitemap lastmod,
+// Organization entity fields, llms-full.txt, and bilingual RSS feeds.
+for (const [it, en] of pairs) {
+  for (const path of [it, en]) {
+    const html = await read(path.slice(1) + "index.html");
+    assert.match(html, /property="og:image" content="https:\/\/empv\.it\/social\//, path + ": missing og:image");
+    assert.match(html, /name="twitter:image" content="https:\/\/empv\.it\/social\//, path + ": missing twitter:image");
+    assert.match(html, /type="application\/rss\+xml"/, path + ": missing RSS discovery link");
+  }
+}
+
+for (const [lang, html] of [["it", italianHome], ["en", englishHome]]) {
+  assert.match(html, /enrico-peruffo\.webp" alt="Enrico Peruffo — /, lang + ": Enrico portrait missing descriptive alt");
+  assert.match(html, /michele-valleri\.avif" alt="Michele Valleri — /, lang + ": Michele portrait missing descriptive alt");
+  assert.ok(html.includes('"vatID":"IT04942220163"'), lang + ": Organization missing vatID");
+  assert.ok(html.includes('"areaServed"'), lang + ": Organization missing areaServed");
+  assert.ok(html.includes('"hasOfferCatalog"'), lang + ": Organization missing hasOfferCatalog");
+}
+
+const sitemapUrls = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+assert.ok(sitemapUrls.length > 0, "Sitemap has no <url> entries");
+for (const match of sitemapUrls) {
+  assert.match(match[1], /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, "Sitemap entry missing ISO <lastmod>: " + match[1].slice(0, 120));
+}
+
+const llmsFull = await read("llms-full.txt");
+assert.ok(llms.includes(origin + "/llms-full.txt"), "llms.txt must link to llms-full.txt");
+assert.ok(llmsFull.length > llms.length, "llms-full.txt should be more comprehensive than concise llms.txt");
+assert.ok(llmsFull.includes("## Research Notes (Full Archive)"), "llms-full.txt missing full archive section");
+
+for (const lang of ["it", "en"]) {
+  const feed = await read(lang + "/feed.xml");
+  assert.match(feed, /^<\?xml version="1\.0" encoding="UTF-8"\?>/, lang + "/feed.xml: invalid XML header");
+  assert.ok(feed.includes("<rss version=\"2.0\""), lang + "/feed.xml: missing RSS 2.0 root");
+  assert.ok(feed.includes(origin + "/" + lang + "/feed.xml"), lang + "/feed.xml: missing self link");
+  assert.match(feed, /<item>[\s\S]*?<guid isPermaLink="true">/, lang + "/feed.xml: missing RSS items");
+}
+
+console.log("SEO/GEO crawl-readiness checks PASS: discoverable localized pages, crawler robots groups, canonical/hreflang, HTML text, sitemap lastmod, og:image, RSS, llms-full and Organization context.");
 
 // Verify the new static agent export in existing production-like gates.
 await import("./check-agent-export.mjs");

@@ -100,8 +100,8 @@ function PersonProfile({
         onPointerCancel={handleCardPointerLeave}
       >
         <div className="team-card-content">
-          <div className="team-portrait" role="img" aria-label={name}>
-            <img src={photoSrc} alt="" loading="lazy" decoding="async" />
+          <div className="team-portrait">
+            <img src={photoSrc} alt={`${name} — ${role}, EMPV`} loading="lazy" decoding="async" />
           </div>
           <h3 className="team-name">{name}</h3>
           <p className="team-role">{role}</p>

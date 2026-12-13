@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile, copyFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -1052,6 +1053,16 @@ function routePath(route) {
 
 const canonical = route => siteUrl + routePath(route);
 
+// Canonical landing path for each homepage service card (shared by JSON-LD and llms.txt).
+function servicePath(slug, lang) {
+  if (slug === "software-su-misura") return routePath({ kind: "commercial", lang, slug: "software" });
+  if (slug === "ai-locale-privata") return routePath({ kind: "commercial", lang, slug: "local-ai" });
+  if (slug === "automazioni-integrazioni") return routePath({ kind: "processPage", lang });
+  if (slug === "empv-discovery") return routePath({ kind: "aiConsultingPage", lang });
+  if (slug === "consulenza-ai-act") return routePath({ kind: "aiActPage", lang });
+  return routePath({ kind: "servicesPage", lang }) + "#" + slug;
+}
+
 function researchNoteSocialVersion(note) {
   return note.socialVersion || String(note.updated || note.published).replaceAll("-", "");
 }
@@ -1252,8 +1263,8 @@ function homeMarkup(lang) {
     '<article class="person team-person person--', variant, '">',
     '<div class="team-card-surface">',
     '<div class="team-card-content">',
-    '<div class="team-portrait" role="img" aria-label="', esc(name), '">',
-    '<img src="', esc(withBase("/team/" + portrait)), '" alt="" width="170" height="170" loading="lazy" decoding="async">',
+    '<div class="team-portrait">',
+    '<img src="', esc(withBase("/team/" + portrait)), '" alt="', esc(name + " — " + role + ", EMPV"), '" width="170" height="170" loading="lazy" decoding="async">',
     '</div>',
     '<h3 class="team-name">', esc(name), '</h3>',
     '<p class="team-role">', esc(role), '</p>',
@@ -1767,7 +1778,30 @@ function structuredData(route) {
       },
       image: { "@id": siteUrl + "/#logo" },
       sameAs: ["https://www.linkedin.com/company/emp26/", "https://x.com/EMPV26", "https://github.com/empv26"],
-      address: { "@type": "PostalAddress", addressLocality: "Bergamo", addressCountry: "IT" },
+      address: { "@type": "PostalAddress", addressLocality: "Bergamo", addressRegion: "BG", addressCountry: "IT" },
+      vatID: "IT04942220163",
+      areaServed: [
+        { "@type": "City", name: "Bergamo" },
+        { "@type": "AdministrativeArea", name: "Lombardia" },
+        { "@type": "Country", name: "Italia" }
+      ],
+      knowsAbout: services[route.lang].map(service => service.name),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: route.lang === "it" ? "informazioni commerciali" : "sales",
+        email: "hello@empv.it",
+        telephone: "+39 379 243 8705",
+        availableLanguage: ["Italian", "English"]
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: route.lang === "it" ? "Servizi EMPV" : "EMPV services",
+        itemListElement: services[route.lang].map(service => ({
+          "@type": "Offer",
+          name: service.name,
+          url: siteUrl + servicePath(service.slug, route.lang)
+        }))
+      },
       member: [{ "@id": enricoId }, { "@id": micheleId }]
     },
     {
@@ -2009,6 +2043,37 @@ function structuredData(route) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
+// Default 1200x630 social card for indexable pages without a dedicated image
+// (homepage, services, commercial landings, projects, AI Lab, archives).
+// Research Notes and business cards keep their own approved images.
+const defaultSocialVersion = "20261211";
+const defaultSocialImagePath = lang => "/social/empv-default-" + lang + "-" + defaultSocialVersion + ".png";
+const defaultSocialHeadline = lang => manifest.home[lang].title.replace(/^EMPV\s+—\s+/, "");
+
+async function writeDefaultSocialCards() {
+  const dir = new URL("../dist/social/", import.meta.url);
+  await mkdir(dir, { recursive: true });
+  for (const lang of ["it", "en"]) {
+    const lines = wrapCardTitle(defaultSocialHeadline(lang), 24, 3);
+    const servicesLine = services[lang].map(item => item.name).slice(1, 5).join("  ·  ");
+    const svg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">',
+      '<rect width="1200" height="630" fill="#ecebe5"/>',
+      '<rect x="72" y="72" width="56" height="6" fill="#ff5a24"/>',
+      '<text x="72" y="150" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" letter-spacing="6" fill="#1f1f1c">EMPV</text>',
+      lines.map((line, i) => '<text x="72" y="' + (270 + i * 74) + '" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" fill="#1f1f1c">' + xml(line) + '</text>').join(""),
+      '<path d="M72 500 H1128" stroke="#c9c7bf" stroke-width="2"/>',
+      '<text x="72" y="545" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#55534c">' + xml(servicesLine) + '</text>',
+      '<text x="72" y="585" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1f1f1c">Bergamo  ·  empv.it</text>',
+      '</svg>'
+    ].join("");
+    await writeFile(
+      new URL("empv-default-" + lang + "-" + defaultSocialVersion + ".png", dir),
+      await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer()
+    );
+  }
+}
+
 function inject(html, route) {
   const pageCopy = copyFor(route);
   const url = canonical(route);
@@ -2022,7 +2087,7 @@ function inject(html, route) {
     ? shareBase + "/" + card.photo
     : note
       ? shareBase + researchNoteSocialImage(note, route.lang)
-      : null;
+      : shareBase + defaultSocialImagePath(route.lang);
   const shareImageType = shareImage?.toLowerCase().endsWith(".jpg") || shareImage?.toLowerCase().endsWith(".jpeg")
     ? "image/jpeg"
     : "image/png";
@@ -2030,7 +2095,7 @@ function inject(html, route) {
     ? card.name
     : note
       ? note.title[route.lang]
-      : "EMPV";
+      : "EMPV — " + defaultSocialHeadline(route.lang);
 
   html = html
     .replace(/\s*<meta name="robots"[^>]*>/g, "")
@@ -2057,6 +2122,7 @@ function inject(html, route) {
   }
   headParts.push(
     '    <link rel="describedby" href="' + siteUrl + '/llms.txt" type="text/markdown" />',
+    '    <link rel="alternate" type="application/rss+xml" title="EMPV Research Notes (' + route.lang.toUpperCase() + ')" href="' + siteUrl + '/' + route.lang + '/feed.xml" />',
     '    <meta property="og:title" content="' + esc(pageCopy.title) + '" />',
     '    <meta property="og:description" content="' + esc(pageCopy.description) + '" />',
     '    <meta property="og:type" content="' + (route.kind === "businessCard" ? "profile" : route.kind === "detail" || route.kind === "note" ? "article" : "website") + '" />',
@@ -2124,9 +2190,11 @@ for (const slug of ["privacy", "cookies", "legal"]) {
   for (const lang of ["it", "en"]) routes.push({ kind: "legal", lang, slug });
 }
 
+await writeDefaultSocialCards();
+
 for (const route of routes) {
   const path = routePath(route);
-  const dir = join(new URL("../dist/", import.meta.url).pathname, path.replace(/^\//, ""));
+  const dir = join(fileURLToPath(new URL("../dist/", import.meta.url)), path.replace(/^\//, ""));
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "index.html"), inject(template, route), "utf8");
 }
@@ -2218,14 +2286,44 @@ const latestResearchNoteDate = researchNotes
   .sort()
   .at(-1);
 
+const repoRootDir = fileURLToPath(new URL("..", import.meta.url));
+const gitLastmodCache = new Map();
+function gitLastmod(files) {
+  const key = files.join("|");
+  if (gitLastmodCache.has(key)) return gitLastmodCache.get(key);
+  let date = null;
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
+      cwd: repoRootDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) date = out;
+  } catch {
+    date = null;
+  }
+  const resolved = date || latestResearchNoteDate || new Date().toISOString().slice(0, 10);
+  gitLastmodCache.set(key, resolved);
+  return resolved;
+}
+
 function sitemapLastmod(route) {
   if (route.kind === "note") {
     const note = getResearchNoteById(route.noteId);
-    return note?.updated || note?.published || null;
+    return note?.updated || note?.published || latestResearchNoteDate;
   }
-  if (route.kind === "notesIndex") return latestResearchNoteDate || null;
-  return null;
+  if (route.kind === "notesIndex") return latestResearchNoteDate || gitLastmod(["src/researchNotesContent.ts"]);
+  if (route.kind === "home") return gitLastmod(["src/homeContent.ts", "src/servicesContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "servicesPage") return gitLastmod(["src/servicesContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "processPage") return gitLastmod(["src/processPageContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "aiConsultingPage") return gitLastmod(["src/aiConsultingContent.ts", "src/consultationMarkup.ts", "src/seo-manifest.json"]);
+  if (route.kind === "aiActPage") return gitLastmod(["src/aiActContent.ts", "src/consultationMarkup.ts", "src/seo-manifest.json"]);
+  if (route.kind === "commercial") return gitLastmod(["src/commercialContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "businessCard") return gitLastmod(["src/businessCardData.ts"]);
+  return gitLastmod(["src/detailContent.ts", "src/homeContent.ts", "src/seo-manifest.json"]);
 }
+
+const presentationLastmod = gitLastmod(["public/presentazione/index.html"]);
 
 const urls = indexable.map(route => {
   const loc = canonical(route);
@@ -2247,7 +2345,7 @@ await writeFile(
   new URL("../dist/sitemap.xml", import.meta.url),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-    urls + '\n  <url><loc>' + siteUrl + '/presentazione/</loc></url>\n</urlset>\n',
+    urls + '\n  <url>\n    <loc>' + siteUrl + '/presentazione/</loc>\n    <lastmod>' + xml(presentationLastmod) + '</lastmod>\n  </url>\n</urlset>\n',
   "utf8"
 );
 
@@ -2272,79 +2370,130 @@ await writeFile(
   "utf8"
 );
 
-const llmsLines = [
-  "# EMPV",
-  "",
-  "> EMPV is the bilingual portfolio of Enrico Peruffo and Michele Valleri in Bergamo, Italy. It documents systems, products, automation, AI and applied research built around business workflows and operating constraints.",
-  "",
-  "EMPV starts from people, handoffs, tools, data, constraints and decisions inside a workflow. The public site separates delivered projects from AI Lab research and keeps claims evidence-led.",
-  "",
-  "## Primary",
-  "",
-  "- [EMPV — Italiano](" + siteUrl + "/it/): Progetti, team, servizi EMPV e FAQ in italiano.",
-  "- [EMPV — English](" + siteUrl + "/en/): Projects, team, EMPV services and FAQ in English.",
-  "- [Progetti — Italiano](" + siteUrl + "/it/progetti/): Indice dei progetti EMPV.",
-  "- [Projects — English](" + siteUrl + "/en/projects/): EMPV project index.",
-  "- [AI Lab — Italiano](" + siteUrl + "/it/lab/): Indice delle linee di ricerca e dei prototipi AI.",
-  "- [AI Lab — English](" + siteUrl + "/en/lab/): AI research and prototype index.",
-  "",
-  "## Projects"
-];
+function buildLlmsDocument({ includeAllNotes }) {
+  const lines = [
+    "# EMPV",
+    "",
+    "> EMPV is the bilingual software, automation and applied AI studio of Enrico Peruffo and Michele Valleri in Bergamo, Italy (P.IVA IT04942220163). EMPV maps real business workflows and builds custom software, ERP/CRM integrations, applied AI, private on-premise AI and EU AI Act readiness support.",
+    "",
+    "EMPV operates from Bergamo across Lombardy and Italy (remote and on-site). The public site separates commercial services, delivered projects, AI Lab prototypes and evidence-led Research Notes.",
+    "",
+    "## Primary",
+    "",
+    "- [EMPV — Italiano](" + siteUrl + "/it/): Progetti, team, servizi EMPV e FAQ in italiano.",
+    "- [EMPV — English](" + siteUrl + "/en/): Projects, team, EMPV services and FAQ in English.",
+    "- [Progetti — Italiano](" + siteUrl + "/it/progetti/): Indice dei progetti EMPV.",
+    "- [Projects — English](" + siteUrl + "/en/projects/): EMPV project index.",
+    "- [AI Lab — Italiano](" + siteUrl + "/it/lab/): Indice delle linee di ricerca e dei prototipi AI.",
+    "- [AI Lab — English](" + siteUrl + "/en/lab/): AI research and prototype index.",
+    "- [Research Notes — Italiano](" + siteUrl + "/it/research-notes/): Archivio completo delle note tecniche in italiano.",
+    "- [Research Notes — English](" + siteUrl + "/en/research-notes/): Full archive of technical notes in English.",
+    "",
+    "## Services and processes",
+    ""
+  ];
 
-for (const project of selected.it) {
-  llmsLines.push("- [" + project.name + "](" + siteUrl + "/it/progetti/" + project.slug + "/): " + project.description);
-}
-for (const project of selected.en) {
-  llmsLines.push("- [" + project.name + "](" + siteUrl + "/en/projects/" + project.slug + "/): " + project.description);
-}
-
-llmsLines.push("", "## AI Lab", "");
-for (const lab of labs.it) {
-  llmsLines.push("- [" + lab.name + " — IT](" + siteUrl + "/it/lab/" + lab.slug + "/): " + lab.description);
-}
-for (const lab of labs.en) {
-  llmsLines.push("- [" + lab.name + " — EN](" + siteUrl + "/en/lab/" + lab.slug + "/): " + lab.description);
-}
-
-llmsLines.push("", "## Services and processes", "");
-for (const lang of ["it", "en"]) {
-  llmsLines.push("- [" + manifest.servicesPage[lang].title + "](" + siteUrl + routePath({ kind: "servicesPage", lang }) + "): " + manifest.servicesPage[lang].description);
-  for (const service of services[lang]) {
-    const servicePath = service.slug === "software-su-misura" ? routePath({kind:"commercial",lang,slug:"software"}) : service.slug === "ai-locale-privata" ? routePath({kind:"commercial",lang,slug:"local-ai"}) : service.slug === "automazioni-integrazioni" ? routePath({kind:"processPage",lang}) : service.slug === "empv-discovery" ? routePath({ kind: "aiConsultingPage", lang }) : service.slug === "consulenza-ai-act" ? routePath({ kind: "aiActPage", lang }) : routePath({ kind: "servicesPage", lang }) + "#" + service.slug;
-    llmsLines.push("- [" + service.name + " — " + lang.toUpperCase() + "](" + siteUrl + servicePath + "): " + service.description);
+  for (const lang of ["it", "en"]) {
+    lines.push("- [" + manifest.servicesPage[lang].title + "](" + siteUrl + routePath({ kind: "servicesPage", lang }) + "): " + manifest.servicesPage[lang].description);
+    for (const service of services[lang]) {
+      lines.push("- [" + service.name + " — " + lang.toUpperCase() + "](" + siteUrl + servicePath(service.slug, lang) + "): " + service.description);
+    }
+    lines.push("- [" + manifest.processPage[lang].title + "](" + siteUrl + routePath({ kind: "processPage", lang }) + "): " + manifest.processPage[lang].description);
+    lines.push("- [" + manifest.commercial.training[lang].title + "](" + siteUrl + routePath({ kind: "commercial", lang, slug: "training" }) + "): " + manifest.commercial.training[lang].description);
   }
-  llmsLines.push("- [" + manifest.processPage[lang].title + "](" + siteUrl + routePath({ kind: "processPage", lang }) + "): " + manifest.processPage[lang].description);
-  llmsLines.push("- [" + manifest.commercial.training[lang].title + "](" + siteUrl + routePath({ kind: "commercial", lang, slug: "training" }) + "): " + manifest.commercial.training[lang].description);
+
+  lines.push("", "## Projects", "");
+  for (const project of selected.it) {
+    lines.push("- [" + project.name + "](" + siteUrl + "/it/progetti/" + project.slug + "/): " + project.description);
+  }
+  for (const project of selected.en) {
+    lines.push("- [" + project.name + "](" + siteUrl + "/en/projects/" + project.slug + "/): " + project.description);
+  }
+
+  lines.push("", "## AI Lab", "");
+  for (const lab of labs.it) {
+    lines.push("- [" + lab.name + " — IT](" + siteUrl + "/it/lab/" + lab.slug + "/): " + lab.description);
+  }
+  for (const lab of labs.en) {
+    lines.push("- [" + lab.name + " — EN](" + siteUrl + "/en/lab/" + lab.slug + "/): " + lab.description);
+  }
+
+  const notesForDoc = includeAllNotes ? researchNotes : researchNotes.slice(0, 10);
+  lines.push("", includeAllNotes ? "## Research Notes (Full Archive)" : "## Latest Research Notes", "");
+  for (const note of notesForDoc) {
+    lines.push("- [" + note.title.it + " — IT](" + siteUrl + routePath({ kind: "note", lang: "it", noteId: note.id }) + "): " + note.dek.it);
+    lines.push("- [" + note.title.en + " — EN](" + siteUrl + routePath({ kind: "note", lang: "en", noteId: note.id }) + "): " + note.dek.en);
+  }
+  if (!includeAllNotes && researchNotes.length > notesForDoc.length) {
+    lines.push("- [Full Research Notes index (llms-full.txt)](" + siteUrl + "/llms-full.txt): Complete bilingual list of all " + researchNotes.length + " published Research Notes.");
+  }
+
+  lines.push(
+    "",
+    "## People",
+    "",
+    "- [Enrico Peruffo — AI Systems & Architecture](" + siteUrl + "/enrico/): digital business card and contact details.",
+    "- [Michele Valleri — AI Product & Process Design](" + siteUrl + "/michele/): digital business card and contact details.",
+    "",
+    "## Contact",
+    "",
+    "- [LinkedIn](https://www.linkedin.com/company/emp26/): EMPV company profile.",
+    "- [X](https://x.com/EMPV26): EMPV profile on X.",
+    "- [GitHub](https://github.com/empv26): Official EMPV GitHub organization.",
+    "- Email: hello@empv.it",
+    "- WhatsApp: +39 379 243 8705",
+    "",
+    "## Discovery",
+    "",
+    "- [Full LLM index (llms-full.txt)](" + siteUrl + "/llms-full.txt): Complete bilingual index including all Research Notes.",
+    "- [Agent content index](" + siteUrl + "/agent/index.json): Public page catalog with Markdown and JSON representations.",
+    "- [Public MCP server (read-only)](https://mcp.empv.it/mcp): Remote Streamable HTTP MCP endpoint serving only the public EMPV catalog and authorized documents via six read-only tools (`get_company`, `get_services`, `search_projects`, `search_research`, `search_public_content`, `get_document`). Requires manual client configuration; AI assistants do not automatically discover or use it.",
+    "- [RSS Feed — Italiano](" + siteUrl + "/it/feed.xml): Feed RSS delle Research Notes in italiano.",
+    "- [RSS Feed — English](" + siteUrl + "/en/feed.xml): RSS feed of Research Notes in English.",
+    "- [Sitemap](" + siteUrl + "/sitemap.xml): Indexable localized pages.",
+    "- [Robots](" + siteUrl + "/robots.txt): Crawler access rules.",
+    ""
+  );
+  return lines.join("\n");
 }
 
-llmsLines.push("", "## Research Notes", "");
-for (const note of researchNotes) {
-  llmsLines.push("- [" + note.title.it + " — IT](" + siteUrl + routePath({ kind: "note", lang: "it", noteId: note.id }) + "): " + note.dek.it);
-  llmsLines.push("- [" + note.title.en + " — EN](" + siteUrl + routePath({ kind: "note", lang: "en", noteId: note.id }) + "): " + note.dek.en);
+function buildRssFeed(lang) {
+  const isIt = lang === "it";
+  const feedUrl = siteUrl + "/" + lang + "/feed.xml";
+  const channelLink = siteUrl + routePath({ kind: "notesIndex", lang });
+  const channelTitle = isIt ? "EMPV — Research Notes (IT)" : "EMPV — Research Notes (EN)";
+  const channelDesc = copyFor({ kind: "notesIndex", lang, page: 1 }).description;
+  const lastBuild = new Date((latestResearchNoteDate || new Date().toISOString().slice(0, 10)) + "T09:00:00Z").toUTCString();
+  const items = researchNotes.map(note => {
+    const link = siteUrl + routePath({ kind: "note", lang, noteId: note.id });
+    const pubDate = new Date((note.updated || note.published) + "T09:00:00Z").toUTCString();
+    return [
+      "    <item>",
+      "      <title>" + xml(note.title[lang]) + "</title>",
+      "      <link>" + xml(link) + "</link>",
+      "      <guid isPermaLink=\"true\">" + xml(link) + "</guid>",
+      "      <pubDate>" + xml(pubDate) + "</pubDate>",
+      "      <category>" + xml(note.category[lang]) + "</category>",
+      "      <description>" + xml(note.dek[lang]) + "</description>",
+      "    </item>"
+    ].join("\n");
+  }).join("\n");
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    "  <channel>",
+    "    <title>" + xml(channelTitle) + "</title>",
+    "    <link>" + xml(channelLink) + "</link>",
+    '    <atom:link href="' + xml(feedUrl) + '" rel="self" type="application/rss+xml" />',
+    "    <description>" + xml(channelDesc) + "</description>",
+    "    <language>" + (isIt ? "it-IT" : "en-GB") + "</language>",
+    "    <lastBuildDate>" + xml(lastBuild) + "</lastBuildDate>",
+    items,
+    "  </channel>",
+    "</rss>",
+    ""
+  ].join("\n");
 }
-
-llmsLines.push(
-  "",
-  "## People",
-  "",
-  "- [Enrico Peruffo — AI Systems & Architecture](" + siteUrl + "/enrico/): digital business card and contact details.",
-  "- [Michele Valleri — AI Product & Process Design](" + siteUrl + "/michele/): digital business card and contact details.",
-  "",
-  "## Contact",
-  "",
-  "- [LinkedIn](https://www.linkedin.com/company/emp26/): EMPV company profile.",
-  "- [X](https://x.com/EMPV26): EMPV profile on X.",
-  "- Email: hello@empv.it",
-  "- WhatsApp: +39 379 243 8705",
-  "",
-  "## Discovery",
-  "",
-  "- [Agent content index](" + siteUrl + "/agent/index.json): Public page catalog with Markdown and JSON representations.",
-  "- [Public MCP server (read-only)](https://mcp.empv.it/mcp): Remote Streamable HTTP MCP endpoint serving only the public EMPV catalog and authorized documents via six read-only tools (`get_company`, `get_services`, `search_projects`, `search_research`, `search_public_content`, `get_document`). Requires manual client configuration; AI assistants do not automatically discover or use it.",
-  "- [Sitemap](" + siteUrl + "/sitemap.xml): Indexable localized pages.",
-  "- [Robots](" + siteUrl + "/robots.txt): Crawler access rules.",
-  ""
-);
 
 await writeFile(
   new URL("../dist/favicon-96x96.png", import.meta.url),
@@ -2363,10 +2512,22 @@ await writeFile(
 
 await writeFile(
   new URL("../dist/llms.txt", import.meta.url),
-  llmsLines.join("\n"),
+  buildLlmsDocument({ includeAllNotes: false }),
   "utf8"
 );
 
+await writeFile(
+  new URL("../dist/llms-full.txt", import.meta.url),
+  buildLlmsDocument({ includeAllNotes: true }),
+  "utf8"
+);
+
+for (const lang of ["it", "en"]) {
+  const feedDir = join(fileURLToPath(new URL("../dist/", import.meta.url)), lang);
+  await mkdir(feedDir, { recursive: true });
+  await writeFile(join(feedDir, "feed.xml"), buildRssFeed(lang), "utf8");
+}
+
 await writeAgentMode({ basePath, siteUrl, output: new URL("../dist/", import.meta.url) });
 
-console.log("SEO/GEO build: generated " + routes.length + " localized routes with static HTML, JSON-LD and llms.txt");
+console.log("SEO/GEO build: generated " + routes.length + " localized routes with static HTML, JSON-LD, llms.txt, llms-full.txt and RSS feeds");
