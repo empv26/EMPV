@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "openai-skydive-chatgpt-macos-computer-use": {
+        "it": {
+          "title": "OpenAI Skydive: ChatGPT controlla il Mac in tempo | EMPV",
+          "description": "Basata su GPT-6.1 Terra, la nuova interfaccia dell'app desktop ChatGPT sostituisce il ciclo a screenshot con lo streaming continuo dello schermo. Cosa."
+        },
+        "en": {
+          "title": "OpenAI Skydive: ChatGPT controls macOS in real time | EMPV",
+          "description": "Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise."
+        }
+      },
       "openai-chatgpt-codex-energy-water": {
         "it": {
           "title": "Quanto consuma ChatGPT? Energia e acqua | EMPV",
