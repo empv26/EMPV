@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "nvidia-nemotron-3-5-decision-8b-ai-agents": {
+        "it": {
+          "title": "NVIDIA Nemotron 3.5 Decision: un modello open da 8B | EMPV",
+          "description": "Invece di generare testo, il nuovo modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in un singolo passaggio restituendo."
+        },
+        "en": {
+          "title": "NVIDIA Nemotron 3.5 Decision: an open 8B model for | EMPV",
+          "description": "Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit."
+        }
+      },
       "openai-skydive-chatgpt-macos-computer-use": {
         "it": {
           "title": "OpenAI Skydive: ChatGPT controlla il Mac in tempo | EMPV",

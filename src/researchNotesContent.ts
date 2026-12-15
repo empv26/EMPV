@@ -26,6 +26,146 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "nvidia-nemotron-3-5-decision-8b-ai-agents",
+    "index": "042",
+    "slugs": {
+      "it": "nvidia-nemotron-3-5-decision-8b-micro-decisioni-agenti-ai",
+      "en": "nvidia-nemotron-3-5-decision-8b-ai-agent-decisions"
+    },
+    "title": {
+      "it": "NVIDIA Nemotron 3.5 Decision: un modello open da 8B per le micro-decisioni degli agenti AI in 18 ms",
+      "en": "NVIDIA Nemotron 3.5 Decision: an open 8B model for AI agent decisions in 18 ms"
+    },
+    "dek": {
+      "it": "Invece di generare testo, il nuovo modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in un singolo passaggio restituendo probabilità esplicite. Come funziona e cosa cambia per gli agenti in produzione.",
+      "en": "Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit probabilities. How it works and what it changes for production agent architectures."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "NVIDIA",
+        "Nemotron 3.5 Decision",
+        "Agenti AI",
+        "Decision Models",
+        "Open Weight",
+        "Inferenza"
+      ],
+      "en": [
+        "NVIDIA",
+        "Nemotron 3.5 Decision",
+        "AI Agents",
+        "Decision Models",
+        "Open Weight",
+        "Inference"
+      ]
+    },
+    "published": "2026-12-15",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261215a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Perché NVIDIA ha sviluppato un modello dedicato alle decisioni",
+          "paragraphs": [
+            "Il 15 dicembre 2026 [NVIDIA](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents) ha rilasciato Nemotron 3.5 Decision, il suo primo *decision model* open-weight da 8 miliardi di parametri. I pesi sono distribuiti su Hugging Face con licenza OpenMDW 1.1 in due versioni: [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) per personalizzazione e post-training, e [NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) per l'inferenza a bassa latenza.",
+            "Il rilascio affronta un collo di bottiglia preciso degli agenti AI multi-step: le micro-decisioni a opzioni chiuse. Scegliere quale tool invocare, verificare che un'azione non sia esposta a prompt injection, valutare la pertinenza di un documento recuperato o decidere se inoltrare una richiesta a un modello più grande o a un operatore umano sono scelte che si moltiplicano a ogni passaggio. Secondo i dati citati da NVIDIA, tra metà settembre e fine ottobre 2026 i decision model sono passati dall'essere una categoria emergente a superare il 20% di tutte le richieste su OpenRouter, secondi per volume solo ai modelli di generazione testuale."
+          ]
+        },
+        {
+          "label": "02 / Architettura",
+          "title": "Valutazione bidirezionale in un singolo passaggio invece della generazione di testo",
+          "paragraphs": [
+            "I modelli conversazionali tradizionali rispondono a compiti di classificazione o routing generando testo token per token: l'applicazione deve poi estrarre un sì, un no o un'etichetta dal paragrafo generato, senza sapere quanto il modello fosse certo della scelta. Nemotron 3.5 Decision elimina del tutto la generazione di testo. Riceve tre input strutturati in testo semplice o JSON — uno stato (documento, ticket o traccia di esecuzione), una domanda e un insieme chiuso di opzioni — e li valuta in un singolo passaggio bidirezionale (*single forward pass*).",
+            "Il risultato è una distribuzione di probabilità esplicita sulle opzioni definite. Non dovendo generare testo né token di formattazione, il tempo di risposta resta contenuto e prevedibile anche quando un agente esegue più controlli di sicurezza e pertinenza prima di ogni azione esterna."
+          ],
+          "bullets": [
+            "Architettura e contesto: modello denso da 8B basato su backbone Ministral 3 con attenzione bidirezionale e finestra di contesto fino a 128K token supportata da scaling YaRN RoPE.",
+            "Modalità operative: in Fast Mode legge lo stato una sola volta per rispondere in parallelo a più domande o verifiche di policy sullo stesso payload; in Accurate Mode rilegge lo stato insieme a ciascuna domanda per preservare l'accuratezza su documenti lunghi.",
+            "Prestazioni e benchmark dichiarati: NVIDIA riporta una latenza mediana di circa 18 ms per decisione su una singola RTX PRO 6000, il tempo più basso nella fascia 5B–10B sul Decision Index di Hugging Face, e colloca il modello sulla frontiera velocità-accuratezza del benchmark local.ai di EXO Labs su NVIDIA DGX Spark.",
+            "Stack di distribuzione: eseguibile tramite NVIDIA NIM, vLLM, SGLang e llama.cpp, con integrazione nativa in architetture di routing come NVIDIA NeMo Switchyard."
+          ]
+        },
+        {
+          "label": "03 / Agenti aziendali",
+          "title": "Separare il piano di controllo dal ragionamento generativo",
+          "paragraphs": [
+            "Nei flussi agentici aziendali in produzione una quota rilevante di costi e latenza deriva dal piano di controllo più che dalla risposta finale. Spostare routing, validazione dei tool, filtro del retrieval e guardrail su un modello da 8B specializzato consente di riservare i modelli frontier alle fasi in cui serve ragionamento aperto o sintesi.",
+            "La disponibilità di probabilità esplicite cambia anche il modo in cui si progetta l'escalation. Invece di affidarsi a istruzioni nel prompt per intercettare l'incertezza, l'applicazione può applicare soglie deterministiche: esecuzione automatica sopra una confidenza elevata, passaggio a un modello frontier nella fascia intermedia e invio a un operatore umano nei casi incerti o sensibili. Inoltre, i pesi aperti in formato NVFP4 permettono di ospitare il livello decisionale on-premise accanto a database interni o gestionali, mantenendo in sede i dati usati per triage e controlli di sicurezza."
+          ]
+        },
+        {
+          "label": "04 / Limiti",
+          "title": "Cosa resta da verificare in produzione",
+          "paragraphs": [
+            "I numeri pubblicati da NVIDIA mostrano un riferimento chiaro su hardware workstation di fascia alta, ma diversi aspetti operativi restano da verificare sul campo prima di assumere i 18 ms come valore standard per ambienti aziendali ordinari.",
+            "Per flussi a basso volume o prototipi in cui la latenza non è il vincolo principale, introdurre un secondo modello e curarne la calibrazione può richiedere più lavoro ingegneristico rispetto a regole deterministiche o a una singola chiamata LLM. Il ritorno architetturale diventa evidente quando un agente esegue decine di controlli di sicurezza, pertinenza e selezione dei tool per ciascuna operazione."
+          ],
+          "bullets": [
+            "Hardware di riferimento del benchmark: la latenza mediana di circa 18 ms è misurata da NVIDIA su una RTX PRO 6000 (96 GB di VRAM GDDR7) in formato NVFP4. Mancano ancora dati indipendenti su GPU aziendali più diffuse (come L4, L40S o A100) e su deploy locali via llama.cpp.",
+            "Calibrazione delle probabilità fuori dominio: l'escalation basata su soglie funziona solo se le probabilità restano ben calibrate su input reali di produzione, inclusi documenti aziendali in italiano e lessico di settore non coperto in modo uniforme dal pre-training.",
+            "Impegno operativo del post-training: NVIDIA prevede l'adattamento tramite stack NeMo sul checkpoint BF16, ma addestrare, versionare e monitorare un secondo modello dedicato accanto all'LLM principale introduce complessità che si ripaga soprattutto con volumi sostenuti di chiamate decisionali."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Why NVIDIA built a dedicated decision model",
+          "paragraphs": [
+            "On December 15, 2026, [NVIDIA](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents) released Nemotron 3.5 Decision, its first open-weight decision model with 8 billion parameters. The weights are published under the OpenMDW 1.1 license on Hugging Face in two checkpoints: [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) for customization and post-training, and [NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) for low-latency inference.",
+            "The release targets a specific bottleneck in multi-step AI agents: small bounded judgment calls. Selecting a tool, screening an action for prompt injection, judging whether a retrieved passage is relevant, or routing a request to a larger model or a human operator all require choosing from a short list of options. According to NVIDIA, decision models grew from a new category in mid-September 2026 to over 20% of all requests on OpenRouter by late October 2026, trailing only text-generation models in volume."
+          ]
+        },
+        {
+          "label": "02 / Architecture",
+          "title": "Single-pass bidirectional scoring instead of text generation",
+          "paragraphs": [
+            "Standard chat models answer classification or routing prompts by generating tokens autoregressively, forcing the application to parse a yes, no, or label out of prose without a reliable measure of certainty. Nemotron 3.5 Decision skips text generation altogether. It takes three structured inputs in plain text or JSON—a state (such as a document, ticket, or execution trace), a question, and a closed set of options—and evaluates them in a single bidirectional forward pass.",
+            "The output is an explicit probability distribution over the provided options. Because the model does not spend compute generating reasoning text or formatting tokens, latency stays bounded and predictable even when an agent runs several checks before executing a single external action."
+          ],
+          "bullets": [
+            "Architecture and context: 8B dense model built on a Ministral 3 backbone with bidirectional attention and a 128K-token context window supported by YaRN RoPE scaling.",
+            "Execution modes: Fast Mode reads the state once to score multiple questions or policy checks in parallel; Accurate Mode re-reads the state alongside each question to preserve precision on long documents.",
+            "Reported speed and benchmarks: NVIDIA reports a median latency of roughly 18 ms per decision on a single RTX PRO 6000, placing it as the fastest 5B–10B model on Hugging Face's Decision Index and on the speed-accuracy frontier of EXO Labs' local.ai benchmark on NVIDIA DGX Spark.",
+            "Deployment stack: deployable through NVIDIA NIM, vLLM, SGLang, and llama.cpp, with native integration into routing setups such as NVIDIA NeMo Switchyard."
+          ]
+        },
+        {
+          "label": "03 / Enterprise agents",
+          "title": "Separating control-plane choices from generative reasoning",
+          "paragraphs": [
+            "In production agentic workflows, a large share of token spend and wall-clock delay goes into control-plane decisions rather than final generation. Offloading routing, tool validation, retrieval filtering, and safety guardrails to a compact 8B decision model lets teams reserve frontier LLMs for synthesis and open-ended reasoning.",
+            "Explicit probability scores also change how escalation is engineered. Rather than relying on brittle prompt instructions to detect uncertainty, an application can enforce deterministic thresholds: execute automatically when confidence exceeds a high bar, escalate to a frontier model in the middle band, and route low-confidence or sensitive actions to a human operator. Because the weights are open and available in NVFP4, the decision layer can run on-premise alongside internal databases or ERP systems, keeping triage and security payloads inside company infrastructure."
+          ]
+        },
+        {
+          "label": "04 / Limitations",
+          "title": "What remains to be verified in production",
+          "paragraphs": [
+            "The reported figures establish a clear ceiling on high-end workstation hardware, but several practical aspects remain to be tested outside NVIDIA's benchmark setup before treating 18 ms as a baseline for general enterprise deployments.",
+            "For low-volume workflows or prototypes where latency is secondary, adding a second model and maintaining its calibration may cost more engineering effort than keeping routing inside a single LLM or deterministic rules. The architectural payoff becomes clear once an agent executes dozens of guardrails, retrieval checks, and tool-selection steps per task."
+          ],
+          "bullets": [
+            "Benchmark hardware gap: the ~18 ms median latency is measured by NVIDIA on an RTX PRO 6000 (96 GB GDDR7 VRAM) using NVFP4. Independent latency and throughput numbers on more common enterprise GPUs (such as L4, L40S, or A100) or on edge setups via llama.cpp still need verification.",
+            "Probability calibration out of domain: threshold-based escalation only works if confidence scores remain well calibrated on real production inputs, including non-English documents and vertical enterprise terminology outside the base training distribution.",
+            "Post-training and operational overhead: NVIDIA supports domain adaptation via the NeMo stack on the BF16 checkpoint, but maintaining, versioning, and monitoring a dedicated decision model alongside a primary LLM adds infrastructure complexity that pays off mainly at sustained decision volumes."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Nemotron 3.5 Decision trasforma le micro-decisioni degli agenti — routing, scelta dei tool, filtro del retrieval e guardrail — in un singolo passaggio da 8B con probabilità esplicite. Per le aziende che gestiscono agenti ad alto volume il vantaggio concreto sta nelle soglie deterministiche di escalation e nell'esecuzione on-premise, a patto di verificare latenza reale e calibrazione delle probabilità sul proprio hardware e sui propri documenti.",
+      "en": "Nemotron 3.5 Decision turns routine agentic choices—routing, tool selection, retrieval checks, and guardrails—into a single-pass 8B scoring step with explicit probabilities. For enterprise teams running high-volume agents, the practical gain lies in deterministic escalation thresholds and on-premise deployment, provided latency and probability calibration hold on their target GPUs and domain data."
+    }
+  },
+  {
     "id": "openai-skydive-chatgpt-macos-computer-use",
     "index": "041",
     "slugs": {
