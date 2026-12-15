@@ -67,7 +67,7 @@ export const researchNotes: ResearchNote[] = [
       "it": "4 min",
       "en": "4 min"
     },
-    "socialVersion": "20261215a",
+    "socialVersion": "20261215b",
     "sections": {
       "it": [
         {
