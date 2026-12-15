@@ -90,6 +90,52 @@ function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
 
+  if (noteId === "openai-skydive-chatgpt-macos-computer-use") {
+    const copy = lang === "it"
+      ? { badge: "FLUSSO LIVE", mode: "VIDEO CONTINUO", sub: "CONTROLLO DESKTOP MACOS", action: "AZIONE DIRETTA" }
+      : { badge: "LIVE STREAM", mode: "CONTINUOUS VIDEO", sub: "MACOS DESKTOP CONTROL", action: "DIRECT ACTION" };
+    return `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif">
+      <!-- Subtle backdrop frame -->
+      <rect x="-156" y="-142" width="312" height="202" rx="16" fill="#f7f5ee" stroke="#171715" stroke-width="2.2"/>
+      <!-- macOS top bar -->
+      <path d="M-156 -110 H156" stroke="#d8d6cf" stroke-width="1.5"/>
+      <circle cx="-136" cy="-126" r="4.5" fill="#ff5a24"/>
+      <circle cx="-121" cy="-126" r="4.5" fill="#b96732"/>
+      <circle cx="-106" cy="-126" r="4.5" fill="#d8d6cf"/>
+      <!-- Live video stream pill -->
+      <rect x="44" y="-135" width="98" height="18" rx="9" fill="#f3dfce"/>
+      <circle cx="57" cy="-126" r="3.5" fill="#ff5a24"/>
+      <text x="67" y="-122" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#b96732">${xml(copy.badge)}</text>
+      <!-- Left app pane -->
+      <rect x="-138" y="-92" width="114" height="134" rx="8" fill="#efede6" stroke="#d8d6cf" stroke-width="1.2"/>
+      <rect x="-126" y="-76" width="66" height="8" rx="4" fill="#d8d6cf"/>
+      <rect x="-126" y="-58" width="90" height="7" rx="3.5" fill="#d8d6cf"/>
+      <rect x="-126" y="-42" width="76" height="7" rx="3.5" fill="#d8d6cf"/>
+      <rect x="-126" y="-14" width="90" height="40" rx="6" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.2"/>
+      <path d="M-114 14 L-96 -2 L-78 8 L-52 -6" fill="none" stroke="#b96732" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Right active target pane -->
+      <rect x="-10" y="-92" width="148" height="134" rx="8" fill="#ffffff" stroke="#d8d6cf" stroke-width="1.2"/>
+      <rect x="4" y="-76" width="120" height="44" rx="6" fill="#f3dfce" stroke="#ff5a24" stroke-width="1.6"/>
+      <text x="64" y="-50" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.8" fill="#171715">${xml(copy.action)}</text>
+      <!-- Focus scan brackets around live target -->
+      <path d="M-1 -66 V-81 H14 M114 -81 H129 V-66 M-1 -42 V-27 H14 M114 -27 H129 V-42" fill="none" stroke="#ff5a24" stroke-width="2" stroke-linecap="round"/>
+      <!-- Minimal timeline / frame strip inside window -->
+      <rect x="4" y="-12" width="120" height="10" rx="5" fill="#efede6"/>
+      <rect x="4" y="-12" width="84" height="10" rx="5" fill="#b96732"/>
+      <circle cx="88" cy="-7" r="6" fill="#ff5a24"/>
+      <text x="64" y="22" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.6" fill="#696862">GPT-6.1 TERRA</text>
+      <!-- Precision pointer cursor -->
+      <path d="M98 -44 L98 -16 L106 -23 L113 -12 L118 -15 L111 -26 L121 -27 Z" fill="#171715" stroke="#f7f5ee" stroke-width="1.5"/>
+      <!-- Stream feedback connector -->
+      <path d="M0 60 V96" stroke="#ff5a24" stroke-width="2.2" stroke-dasharray="5 5"/>
+      <circle cx="0" cy="96" r="4.5" fill="#ff5a24"/>
+      <!-- Bottom editorial metric / caption -->
+      <rect x="-112" y="106" width="224" height="36" rx="18" fill="#171715"/>
+      <text x="0" y="129" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.4" fill="#f7f5ee">${xml(copy.mode)}</text>
+      <text x="0" y="170" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#696862">${xml(copy.sub)}</text>
+    </g>`;
+  }
+
   if (noteId === "openai-chatgpt-codex-energy-water") {
     return `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif">
       <circle r="126" fill="none" stroke="#d8d6cf" stroke-width="2"/>
@@ -956,7 +1002,11 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "openai-chatgpt-codex-energy-water"
+  const lines = note.id === "openai-skydive-chatgpt-macos-computer-use"
+    ? (lang === "it"
+      ? ["OpenAI Skydive:", "ChatGPT controlla il Mac", "in tempo reale tramite", "flusso video"]
+      : ["OpenAI Skydive:", "ChatGPT controls macOS", "in real time over a", "live video feed"])
+    : note.id === "openai-chatgpt-codex-energy-water"
     ? (lang === "it" ? ["Quanto consuma", "davvero ChatGPT?", "Energia e acqua"] : ["How much energy", "and water does", "ChatGPT use?"])
     : note.id === "erp-automation-without-api"
     ? (lang === "it" ? ["Come automatizzare", "un gestionale", "senza API"] : ["How to automate", "an ERP system", "without APIs"])
