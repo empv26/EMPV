@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "gemini-decision-2-multimodal-decision-model": {
+        "it": {
+          "title": "Gemini Decision 2: classificazione e micro-decisioni | EMPV",
+          "description": "Il nuovo decision model di Google DeepMind valuta fino a 1.000 domande tipizzate su testo, immagini, audio, video e PDF in un singolo passaggio fino a."
+        },
+        "en": {
+          "title": "Gemini Decision 2: multimodal classification and | EMPV",
+          "description": "Google DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to."
+        }
+      },
       "nvidia-nemotron-3-5-decision-8b-ai-agents": {
         "it": {
           "title": "NVIDIA Nemotron 3.5 Decision: un modello open da 8B | EMPV",
