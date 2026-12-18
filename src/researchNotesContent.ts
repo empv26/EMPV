@@ -26,6 +26,148 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "nvidia-auto-ontology-business-context-agents",
+    "index": "044",
+    "slugs": {
+      "it": "nvidia-auto-ontology-contesto-aziendale-agenti-ai",
+      "en": "nvidia-auto-ontology-business-context-ai-agents"
+    },
+    "title": {
+      "it": "NVIDIA Auto-Ontology: dare contesto aziendale certificato agli agenti AI di analytics",
+      "en": "NVIDIA Auto-Ontology: giving AI analytics agents certified business context"
+    },
+    "dek": {
+      "it": "NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla certificazione degli esperti di dominio e le espone agli agenti di analytics tramite MCP, REST e CLI.",
+      "en": "NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "NVIDIA",
+        "Auto-Ontology",
+        "Agenti AI",
+        "Text-to-SQL",
+        "MCP",
+        "Strato semantico"
+      ],
+      "en": [
+        "NVIDIA",
+        "Auto-Ontology",
+        "AI Agents",
+        "Text-to-SQL",
+        "MCP",
+        "Semantic Layer"
+      ]
+    },
+    "published": "2026-12-18",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261218a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Perché dare lo schema SQL a un agente di analytics non basta",
+          "paragraphs": [
+            "Il 17 dicembre 2026 [NVIDIA](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology) ha pubblicato **NVIDIA Auto-Ontology**, un framework open source in Python rilasciato con licenza Apache 2.0 nel repository [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology). Il progetto fa parte della **NVIDIA Agent Knowledge Foundation**, l'insieme di modelli aperti e toolkit con cui NVIDIA punta a collegare i foundation model ai dati aziendali.",
+            "Il rilascio affronta uno dei fallimenti più ricorrenti negli agenti AI di analytics e text-to-SQL. Anche quando un agente accede allo schema completo del database, scrive spesso query sintatticamente corrette ma semanticamente sbagliate rispetto alle regole aziendali. In molte imprese vendite, finanza e operations usano criteri diversi per contare i clienti attivi, escludere ordini annullati, trattare i resi o distinguere i ricavi fatturati da quelli riconosciuti: regole che lo schema SQL da solo non contiene.",
+            "Invece di inserire la logica di business dentro prompt di sistema fragili e difficili da governare, Auto-Ontology introduce uno strato semantico intermedio tra database e agenti. Il flusso separa in modo netto la generazione automatica di una bozza dai metadati, la certificazione umana da parte degli esperti di dominio e l'esposizione programmatica delle definizioni agli agenti."
+          ]
+        },
+        {
+          "label": "02 / Come funziona",
+          "title": "Bozza automatica, certificazione umana ed esposizione via MCP",
+          "paragraphs": [
+            "Auto-Ontology organizza il contesto aziendale in tre elementi fondamentali: **Terms** (concetti di business con descrizioni e sinonimi mappati direttamente sulle colonne del database), **SQL Attributes** (espressioni SQL verificate per metriche ricorrenti, come margini netti o calcolo dei ricavi) e **Relationships** (percorsi espliciti di join tra tabelle, incluse le tabelle ponte, dedotti da chiavi e profilazione dei dati).",
+            "Il ciclo operativo si articola in quattro passaggi. Nel primo, il toolkit analizza schemi, metadati del catalogo e query storiche — ad esempio i log `QUERY_HISTORY` nei data warehouse cloud — per ricostruire come gli analisti uniscono e aggregano i dati, generando una bozza di ontologia. Nel secondo passaggio, gli esperti di dominio (data engineer, finanza, controllo di gestione) rivedono, correggono e certificano le definizioni prima che vengano rese disponibili agli agenti.",
+            "Nel terzo passaggio, l'ontologia certificata viene servita agli agenti tramite **Model Context Protocol (MCP)**, **API REST** o **CLI**: quando riceve una domanda analitica, l'agente interroga prima l'ontologia per recuperare metriche e join approvati, poi genera e valida la query SQL sul database. Il quarto passaggio integra un toolkit di valutazione per confrontare le risposte con una baseline basata sul solo schema e supporta lo scambio delle definizioni tra piattaforme tramite [Apache Ossie](https://ossie.apache.org/) (in incubazione, codice su [apache/ossie](https://github.com/apache/ossie)), la specifica aperta precedentemente nota come Open Semantic Interchange (OSI)."
+          ]
+        },
+        {
+          "label": "03 / Benchmark e stack",
+          "title": "I numeri dei benchmark e i requisiti infrastrutturali",
+          "paragraphs": [
+            "Nell'esempio documentato sul database di prova *Wide World Importers*, NVIDIA mostra l'ontologia restituire **588,80 dollari** di ricavi per uno specifico prodotto insieme alla query SQL di supporto e ai passaggi di esecuzione. Sui benchmark pubblici citati nel [post tecnico del 17 dicembre](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology), Auto-Ontology abbinato a **Claude Opus 5.5** si è classificato **secondo su BIRD-Interact** con un **tasso di successo del 24,9%** e **primo su BEAVER** — un benchmark enterprise di text-to-SQL costruito su data warehouse reali — con **14,1% di execution accuracy**.",
+            "Sul piano infrastrutturale, lo stack open source si distribuisce tramite Docker Compose o Helm chart su Kubernetes. Internamente Auto-Ontology utilizza **PostgreSQL con estensione `pgvector`** come archivio di stato e vettoriale per grafi di entità, definizioni ontologiche ed embedding dei metadati. La pipeline richiede endpoint separati per il modello di ragionamento (di default su NVIDIA NIM come `nvidia/nemotron-3-nano-30b-a3b`, oppure endpoint compatibili OpenAI), per gli embedding e per il reranker.",
+            "Lato sorgenti dati, il framework supporta motori locali come SQLite e PostgreSQL per sviluppo e test, insieme a data warehouse enterprise tra cui Snowflake, Databricks, BigQuery e ClickHouse. L'estrazione dallo storico delle query risulta utile soprattutto su ambienti come Snowflake e BigQuery, dove i log degli analisti racchiudono già gran parte dei pattern di join reali."
+          ]
+        },
+        {
+          "label": "04 / Implicazioni per le aziende",
+          "title": "Spostare la logica di business fuori dai prompt verso uno strato governato",
+          "paragraphs": [
+            "Per i team tecnici e di data engineering che costruiscono assistenti analitici interni, il valore principale del rilascio è architetturale. Scrivere le definizioni dei KPI nei prompt di sistema genera deriva silenziosa: basta affiancare due agenti diversi o cambiare modello per ottenere numeri incompatibili sulla stessa metrica. Esporre un'unica ontologia certificata via MCP disaccoppia la semantica aziendale sia dal prompt sia dal fornitore del modello.",
+            "Altrettanto rilevante è la distinzione tra bozza automatica e approvazione umana. Generare una prima mappatura da schemi e log riduce il costo iniziale di documentazione su ERP e database stratificati negli anni, mentre la fase di certificazione mantiene in capo alle funzioni aziendali la responsabilità su definizioni sensibili come fatturato, marginalità o clienti attivi. Per chi usa già strumenti di BI e semantic layer, il supporto a [Apache Ossie](https://ossie.apache.org/) indica il tentativo di rendere portabili le definizioni senza creare un altro catalogo proprietario isolato."
+          ]
+        },
+        {
+          "label": "05 / Limiti e nodi aperti",
+          "title": "Accuratezza assoluta ancora bassa, costi di governance e sovrapposizioni di stack",
+          "paragraphs": [
+            "I risultati pubblicati dalla stessa NVIDIA impongono realismo. Arrivare primi su BEAVER con il **14,1% di execution accuracy** e secondi su BIRD-Interact con il **24,9%** indica che uno strato semantico migliora rispetto al solo schema SQL, ma conferma che anche le configurazioni migliori falliscono ancora sulla grande maggioranza delle query enterprise complesse. Mancano inoltre benchmark indipendenti di terze parti che verifichino questi miglioramenti su basi dati di produzione.",
+            "Il secondo nodo è il costo operativo di manutenzione. Generare la bozza iniziale è automatico, ma aggiornare l'ontologia quando cambiano le tabelle del gestionale, le politiche di sconto o i criteri contabili richiede un processo di governance continuo tra IT, finanza e vendite. Senza una proprietà organizzativa chiara, anche un'ontologia certificata invecchia rapidamente.",
+            "Resta infine da valutare il peso infrastrutturale e la sovrapposizione con lo stack esistente. Gestire un servizio dedicato con PostgreSQL, `pgvector`, modelli di reasoning/embedding/reranking e server MCP introduce componenti aggiuntivi da presidiare. Le aziende che mantengono già un semantic layer consolidato su dbt, Snowflake o strumenti di BI dovranno verificare nella pratica la maturità dell'interoperabilità via Apache Ossie prima di aggiungere un ulteriore livello."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Why raw SQL schema access breaks enterprise analytics agents",
+          "paragraphs": [
+            "On December 17, 2026, [NVIDIA](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology) introduced **NVIDIA Auto-Ontology**, an open-source Python framework released under the Apache 2.0 license in the [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) repository. The project sits inside the **NVIDIA Agent Knowledge Foundation**, NVIDIA's suite of open models and toolkits connecting foundation models to enterprise data.",
+            "The release targets a recurring failure mode in enterprise analytics and text-to-SQL agents. Even when an agent can inspect tables and columns, it frequently writes syntactically valid SQL that answers the wrong business question. In most companies, sales, finance, and operations apply different rules to count active customers, exclude canceled orders, handle refunds, or distinguish billed revenue from recognized revenue. Raw database schemas do not encode those rules.",
+            "Instead of stuffing business rules into fragile system prompts, Auto-Ontology introduces a governed semantic layer between databases and AI agents. The framework splits the work into automated drafting from existing metadata, explicit human certification by domain experts, and programmatic delivery to any agent harness."
+          ]
+        },
+        {
+          "label": "02 / How it works",
+          "title": "Automated drafting, human certification, and MCP serving",
+          "paragraphs": [
+            "Auto-Ontology models business context around three core primitives: **Terms** (business concepts with descriptions and synonyms mapped directly to database columns), **SQL Attributes** (pre-reviewed SQL expressions for recurring metrics such as net margin or revenue calculations), and **Relationships** (explicit join paths across tables, including bridge tables, inferred from keys and data profiles).",
+            "The operational workflow follows four stages. First, the toolkit inspects database schemas, catalog metadata, and historical execution logs—such as `QUERY_HISTORY` on cloud data warehouses—to infer how analysts actually join and aggregate tables, producing a draft ontology. Second, domain experts in finance, data engineering, or operations review, edit, and certify those definitions so edge cases and accounting rules are approved before reaching agents.",
+            "Third, the certified ontology is served to agents via **Model Context Protocol (MCP)**, **REST API**, or **CLI**. When an analytics agent receives a question, it retrieves the approved definitions and join paths before generating and validating SQL against the database. Fourth, NVIDIA includes an evaluation toolkit to compare ontology-grounded responses against a schema-only baseline, alongside support for exchanging semantic definitions across platforms via [Apache Ossie](https://ossie.apache.org/) (incubating, available at [apache/ossie](https://github.com/apache/ossie)), the vendor-neutral specification formerly known as Open Semantic Interchange (OSI)."
+          ]
+        },
+        {
+          "label": "03 / Benchmarks and stack",
+          "title": "Reported benchmark scores and infrastructure requirements",
+          "paragraphs": [
+            "In the documented quickstart example running on the *Wide World Importers* sample database, NVIDIA shows the ontology returning **$588.80** in product revenue together with the exact supporting SQL and execution trace. On external benchmarks reported in the [December 17 technical post](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology), Auto-Ontology paired with **Claude Opus 5.5** ranked **second on BIRD-Interact** with a **24.9% success rate**, and ranked **first on BEAVER**—an enterprise text-to-SQL benchmark built on real-world data warehouses—with **14.1% execution accuracy**.",
+            "From an infrastructure standpoint, the open-source stack is deployed via Docker Compose or Kubernetes Helm charts. Internally, Auto-Ontology relies on **PostgreSQL with `pgvector`** to store entity graphs, ontology definitions, and catalog metadata embeddings. The pipeline uses separate model endpoints for reasoning (defaulting to NVIDIA NIM such as `nvidia/nemotron-3-nano-30b-a3b`, or OpenAI-compatible endpoints), embeddings, and reranking.",
+            "On the data-source side, the framework supports local engines such as SQLite and PostgreSQL for testing and evaluation, alongside enterprise warehouses including Snowflake, Databricks, BigQuery, and ClickHouse. Mining historical query logs is particularly relevant on platforms like Snowflake and BigQuery, where analyst queries already capture implicit join patterns."
+          ]
+        },
+        {
+          "label": "04 / Implications for companies",
+          "title": "Moving business logic out of prompts into a governed layer",
+          "paragraphs": [
+            "For engineering and data teams building internal AI assistants, the practical takeaway is architectural rather than model-centric. Encoding KPI definitions inside prompt templates creates silent drift: as soon as two teams deploy separate agents or switch underlying LLMs, the same revenue question produces conflicting numbers. Exposing a single certified ontology over MCP decouples business semantics from both the prompt and the model vendor.",
+            "Equally important is the explicit separation between automated drafting and human sign-off. Generating a draft from schemas and query history lowers the cold-start cost of documenting legacy ERP and warehouse tables, while keeping certification in human hands preserves accountability for financial and operational metrics. Where organizations already invest in semantic models across BI and data warehouse tools, compatibility with [Apache Ossie](https://ossie.apache.org/) signals an attempt to avoid locking definitions into yet another proprietary catalog."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "Low absolute accuracy, governance overhead, and stack overlap",
+          "paragraphs": [
+            "The benchmark numbers published by NVIDIA themselves warrant caution. Ranking first on BEAVER at **14.1% execution accuracy** and second on BIRD-Interact at **24.9%** confirms that an ontology improves over schema-only baselines, yet even top-performing systems still fail on the vast majority of complex, multi-table enterprise queries. Independent third-party evaluations reproducing these gains on production warehouses are not yet available.",
+            "Operational maintenance remains the main hidden cost. Drafting an initial ontology can be automated, but keeping definitions aligned when ERP schemas change, new discount rules are introduced, or finance revises revenue recognition requires continuous governance across departments. Without clear ownership, a certified ontology decays into stale documentation.",
+            "Finally, teams must weigh stack overhead. Operating a dedicated service with PostgreSQL and `pgvector`, reasoning/embedding/reranker endpoints, and an MCP server adds infrastructure to monitor. Organizations that already maintain a mature semantic layer in dbt, Snowflake, or their BI suite will need to verify how cleanly Apache Ossie interchange works in practice before introducing another component into their data stack."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Dare a un agente di analytics l'accesso diretto allo schema SQL non basta in produzione: NVIDIA Auto-Ontology separa bozza automatica dai metadati, certificazione umana delle metriche ed esposizione via MCP, ma i risultati sui benchmark enterprise (24,9% su BIRD-Interact, 14,1% su BEAVER) confermano che il text-to-SQL complesso richiede ancora supervisione stretta.",
+      "en": "Giving an analytics agent raw SQL schema access is rarely enough in production: NVIDIA Auto-Ontology separates automated metadata drafting, human metric certification, and MCP serving, though enterprise benchmark accuracy (24.9% on BIRD-Interact, 14.1% on BEAVER) shows complex text-to-SQL still requires tight supervision."
+    }
+  },
+  {
     "id": "gemini-decision-2-multimodal-decision-model",
     "index": "043",
     "slugs": {

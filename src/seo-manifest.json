@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "nvidia-auto-ontology-business-context-agents": {
+        "it": {
+          "title": "NVIDIA Auto-Ontology: dare contesto aziendale | EMPV",
+          "description": "NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla."
+        },
+        "en": {
+          "title": "NVIDIA Auto-Ontology: giving AI analytics agents | EMPV",
+          "description": "NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify."
+        }
+      },
       "gemini-decision-2-multimodal-decision-model": {
         "it": {
           "title": "Gemini Decision 2: classificazione e micro-decisioni | EMPV",
