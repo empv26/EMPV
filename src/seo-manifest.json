@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "mistral-5-nano-flash-nemochonks-open-weight": {
+        "it": {
+          "title": "Mistral 5 Nano e Flash: modelli aperti MoE con | EMPV",
+          "description": "Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con."
+        },
+        "en": {
+          "title": "Mistral 5 Nano and Flash: open-weight MoE models | EMPV",
+          "description": "Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE."
+        }
+      },
       "nvidia-auto-ontology-business-context-agents": {
         "it": {
           "title": "NVIDIA Auto-Ontology: dare contesto aziendale | EMPV",

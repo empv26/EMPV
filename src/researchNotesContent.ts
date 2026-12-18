@@ -26,6 +26,150 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "mistral-5-nano-flash-nemochonks-open-weight",
+    "index": "045",
+    "slugs": {
+      "it": "mistral-5-nano-flash-modelli-aperti-efficienza",
+      "en": "mistral-5-nano-flash-open-weight-efficiency"
+    },
+    "title": {
+      "it": "Mistral 5 Nano e Flash: modelli aperti MoE con contesto da 1 milione di token",
+      "en": "Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context"
+    },
+    "dek": {
+      "it": "Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con finestra di contesto da 1 milione di token, risultati mirati nella difesa cyber e una licenza open-weight con soglia a 1 miliardo di dollari di fatturato.",
+      "en": "Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "Mistral AI",
+        "Mistral 5",
+        "NVIDIA",
+        "Mixture-of-Experts",
+        "Open-weight",
+        "Cybersecurity"
+      ],
+      "en": [
+        "Mistral AI",
+        "Mistral 5",
+        "NVIDIA",
+        "Mixture-of-Experts",
+        "Open-weight",
+        "Cybersecurity"
+      ]
+    },
+    "published": "2026-12-18",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261218a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Due anteprime MoE sviluppate con NVIDIA e Nemotron Coalition",
+          "paragraphs": [
+            "Il 17 dicembre 2026 [Mistral AI](https://mistral.ai/it/news/mistral-5/) ha pubblicato l'anteprima della famiglia **Mistral 5**, battezzata **NemoChonks**. I modelli sono stati pre-addestrati in collaborazione con NVIDIA e la Nemotron Coalition sulla piattaforma NVIDIA DSX AI Factory tramite infrastruttura Megatron.",
+            "Il rilascio comprende due modelli multimodali (testo e immagini) con architettura Mixture-of-Experts (MoE) sparsa, finestra di contesto fino a **1 milione di token** e livelli configurabili di sforzo di ragionamento (low, high e max). **Mistral 5 Nano** ([NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)) conta circa 95,2 miliardi di parametri totali con 6,7-7 miliardi attivi per token. **Mistral 5 Flash** ([NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)) arriva a 422 miliardi di parametri totali con 24 miliardi attivi.",
+            "Invece di puntare su un unico modello denso di grandi dimensioni, Mistral posiziona Nano e Flash sul rapporto tra capacità, velocità e costo per token. Entrambi i checkpoint sono disponibili su Hugging Face e tramite le API Mistral."
+          ]
+        },
+        {
+          "label": "02 / Architettura e deployment",
+          "title": "Una singola GPU Hopper per Nano e quantizzazione sotto gli 8 bit",
+          "paragraphs": [
+            "I due modelli combinano routing MoE sparso, componenti di attenzione lineare e supporto Multi-Token Prediction (MTP) per la decodifica speculativa. Attivando solo una frazione ridotta dei parametri a ogni token, latenza e costo computazionale restano molto inferiori rispetto a modelli densi con lo stesso numero complessivo di pesi.",
+            "**Mistral 5 Nano** è progettato per girare su una singola GPU NVIDIA Hopper (come H100 o H200), mentre **Mistral 5 Flash** richiede nodi datacenter multi-GPU. Per contenere 95B o 422B parametri totali in memoria, il deployment si appoggia a quantizzazione sub-8-bit: formati FP4 (NVFP4/MXFP4) sui layer degli esperti combinati con FP8 per esperti condivisi, attenzione e KV cache, tramite motori come **vLLM**, **SGLang** o **TensorRT-LLM**.",
+            "Per chi preferisce l'uso via API, il [listino Mistral](https://mistral.ai/pricing) indica per l'anteprima di Nano **$0,105** per milione di token in ingresso (**$0,0125** in cache) e **$0,30** in uscita. Flash costa **$0,21** in ingresso (**$0,025** in cache) e **$0,60** in uscita, con una maggiorazione del 10% sugli endpoint di inferenza regionali."
+          ]
+        },
+        {
+          "label": "03 / Benchmark e difesa cyber",
+          "title": "Prestazioni di frontiera e rifiuto delle richieste malevole",
+          "paragraphs": [
+            "Secondo i dati diffusi da Mistral e le valutazioni di Artificial Analysis, **Mistral 5 Flash** raggiunge **40,4** sull'Artificial Analysis Intelligence Index, collocandosi nella fascia dei principali modelli aperti di grandi dimensioni e superando i precedenti flagship di Mistral. **Mistral 5 Nano** si attesta intorno a **36**, superando Mistral Large 4 con un ingombro hardware nettamente inferiore. Nei test interni di sviluppo software, Mistral dichiara inoltre un tasso del **77%** per Flash nella validazione di pull request su monorepo.",
+            "Un elemento centrale del rilascio riguarda la sicurezza informatica difensiva. Sull'Artificial Analysis Cyber Index, che misura individuazione, riproduzione e correzione di vulnerabilità reali, Mistral 5 Flash (Max) ottiene **65** e Nano (Max) **64**. Su CWE-Bench-AA, dedicato alla correzione di vulnerabilità di sicurezza della memoria in progetti C/C++ senza rompere i test esistenti, Flash raggiunge il **67,5%**.",
+            "Mistral affianca queste capacità a un allineamento più rigido sul rifiuto dei compiti offensivi. Nei test condotti su suite come CyberSecEval 4, StrongREJECT e JailbreakBench, l'azienda riporta tassi di rifiuto dell'**82,3%** per Flash e dell'**81,8%** per Nano, superiori a diversi modelli aperti concorrenti. Per i team di sicurezza questo rende più praticabile l'uso on-premise in ambienti isolati per attività di patching automatizzato."
+          ]
+        },
+        {
+          "label": "04 / Licenza e implicazioni aziendali",
+          "title": "Pesi aperti gratuiti fino a 1 miliardo di dollari di fatturato",
+          "paragraphs": [
+            "Mistral 5 Nano e Flash sono distribuiti con la **Mistral Ecosystem Open-Weight 5 License**, una licenza derivata dalla MIT. I pesi possono essere scaricati, modificati, adattati tramite fine-tuning e ospitati in proprio gratuitamente per ricerca, progetti individuali e uso commerciale.",
+            "La licenza introduce però due limiti espliciti. Le organizzazioni con un **fatturato annuo superiore a 1 miliardo di dollari** devono stipulare un accordo commerciale separato con Mistral, così come qualunque fornitore che offra i modelli in modalità **Model-as-a-Service (MaaS)**, indipendentemente dal proprio giro d'affari.",
+            "Per PMI, software house e team ingegneristici sotto la soglia del miliardo di dollari, il vantaggio pratico è concreto: accesso a modelli multimodali con contesto da 1 milione di token che possono essere validati a costi contenuti via API e, se necessario per requisiti di riservatezza, portati su infrastruttura propria partendo da una singola GPU H100 o H200 nel caso di Nano."
+          ]
+        },
+        {
+          "label": "05 / Limiti e punti aperti",
+          "title": "Stato di anteprima, requisiti reali e aspetti da verificare",
+          "paragraphs": [
+            "Entrambi i rilasci sono marcati esplicitamente come **Preview**. Pesi, stabilità nel tool calling e tariffe API possono cambiare prima della versione stabile: prima di adottarli in produzione conviene fissare le versioni dei checkpoint ed eseguire test di regressione sui propri flussi.",
+            "Il requisito di una singola GPU Hopper per Nano resta comunque legato a hardware datacenter (H100 o H200), non a schede consumer. Inoltre l'architettura Hopper non dispone di tensor core FP4 nativi, quindi le prestazioni effettive dipendono da kernel dedicati o percorsi W4A8 in vLLM, SGLang e TensorRT-LLM. Sfruttare davvero la finestra da 1 milione di token aumenta inoltre in modo significativo il consumo di memoria della KV cache, oltre lo spazio richiesto dai soli pesi quantizzati.",
+            "Restano infine da verificare sul campo due aspetti ancora poco coperti da test indipendenti: la precisione reale del recupero di informazioni vicino al limite di 1 milione di token e il rischio di falsi positivi nel rifiuto di richieste legittime durante attività di audit o penetration testing autorizzato. Per le aziende con policy rigide sull'open source OSI, va inoltre tenuto presente che i vincoli su fatturato e MaaS distinguono questa licenza open-weight da una Apache 2.0."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Two sparse MoE previews co-developed with NVIDIA",
+          "paragraphs": [
+            "On December 17, 2026, [Mistral AI](https://mistral.ai/news/mistral-5/) published the preview release of the **Mistral 5** family, codenamed **NemoChonks**. The models were pretrained jointly with NVIDIA and the Nemotron Coalition on NVIDIA's DSX AI Factory Platform using Megatron infrastructure.",
+            "The release includes two sparse Mixture-of-Experts (MoE) multimodal models accepting text and image inputs, both supporting a **1-million-token context window** and configurable reasoning effort levels (low, high, and max). **Mistral 5 Nano** ([NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)) has roughly 95.2 billion total parameters with 6.7 to 7 billion active per token. **Mistral 5 Flash** ([NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)) scales to 422 billion total parameters with 24 billion active per token.",
+            "Instead of launching a single dense flagship, Mistral positions Nano and Flash around throughput and cost per token. Both checkpoints are available immediately on Hugging Face and through Mistral's API."
+          ]
+        },
+        {
+          "label": "02 / Architecture and serving",
+          "title": "Single-GPU footprint for Nano and low-bit quantization",
+          "paragraphs": [
+            "Both models combine sparse MoE routing with linear attention components and Multi-Token Prediction (MTP) support for speculative decoding. Because only a small fraction of weights activates per token, inference latency and compute cost remain far below dense models of comparable total parameter counts.",
+            "Mistral designed **Mistral 5 Nano** to run on a single NVIDIA Hopper GPU (such as an H100 or H200), while **Mistral 5 Flash** targets multi-GPU datacenter nodes. Fitting 95B or 422B total parameters into practical VRAM budgets relies on sub-8-bit quantization: FP4 formats (NVFP4/MXFP4) for expert layers paired with FP8 for shared experts, attention blocks, and KV caches, served through **vLLM**, **SGLang**, or **TensorRT-LLM**.",
+            "For teams consuming the hosted service, [Mistral's API pricing](https://mistral.ai/pricing) lists preview rates of **$0.105** per million input tokens (**$0.0125** cached) and **$0.30** per million output tokens for Nano. Flash is priced at **$0.21** per million input tokens (**$0.025** cached) and **$0.60** per million output tokens, with a 10% surcharge for regional inference endpoints."
+          ]
+        },
+        {
+          "label": "03 / Benchmarks and cyber defense",
+          "title": "General intelligence gains paired with security guardrails",
+          "paragraphs": [
+            "According to Mistral's launch data and Artificial Analysis evaluations, **Mistral 5 Flash** reaches **40.4** on the Artificial Analysis Intelligence Index, placing it in the same tier as larger open-weight competitors while outperforming Mistral's prior flagships. **Mistral 5 Nano** scores around **36** on the same index, surpassing Mistral Large 4 at a fraction of the hardware footprint. In internal coding evaluations, Mistral also reports a **77%** pass rate for Flash on monorepo pull-request validation.",
+            "A central focus of the announcement is agentic cyber defense. On the Artificial Analysis Cyber Index, which measures vulnerability discovery, reproduction, and patching, Mistral 5 Flash (Max) scores **65** and Nano (Max) scores **64**. On CWE-Bench-AA, which evaluates memory-safety vulnerability repair in C/C++ repositories without breaking existing tests, Flash reaches **67.5%**.",
+            "Mistral pairs these defensive capabilities with stricter refusal alignment. Across suites including CyberSecEval 4, StrongREJECT, and JailbreakBench, Mistral reports malicious cyber task refusal rates of **82.3%** for Flash and **81.8%** for Nano, higher than several competing open-weight releases. This makes on-premise deployment more viable for security teams that need automated patching inside air-gapped environments."
+          ]
+        },
+        {
+          "label": "04 / License and enterprise fit",
+          "title": "Open weights with a $1B revenue boundary",
+          "paragraphs": [
+            "Mistral 5 Nano and Flash ship under the **Mistral Ecosystem Open-Weight 5 License**, a modified MIT-style license. Weights can be downloaded, modified, fine-tuned, and self-hosted free of charge for research, individual projects, and commercial production.",
+            "Two commercial restrictions apply. Organizations with **annual revenue exceeding $1 billion** must negotiate a separate commercial agreement with Mistral, and any company operating a **Model-as-a-Service (MaaS)** hosting business requires a commercial license regardless of revenue.",
+            "For small and mid-sized enterprises, software houses, and internal engineering teams below the $1 billion threshold, the practical result is direct access to a 1M-context multimodal model that can be self-hosted on a single H100/H200 (for Nano) or tested cheaply via API before committing to dedicated hardware."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "Preview status, hardware realities, and unverified edge cases",
+          "paragraphs": [
+            "Both checkpoints are explicitly labeled **Preview**. Model weights, tool-calling stability, and API pricing may shift before general availability, so production teams should pin versions and run regression suites before migrating critical workflows.",
+            "Running Nano on a single Hopper GPU still requires enterprise-grade datacenter hardware (H100 or H200) rather than consumer cards. Furthermore, Hopper lacks native FP4 tensor cores, which means achieving advertised throughput depends on specialized kernels or W4A8 execution paths in vLLM, SGLang, or TensorRT-LLM. Filling the 1-million-token context window also scales KV-cache memory aggressively, well beyond the static footprint of the quantized weights.",
+            "Finally, two areas still need independent production verification: long-context retrieval accuracy near the 1M-token limit and potential over-refusal in legitimate penetration testing or security auditing workflows, where high refusal rates can occasionally block benign defensive queries. Because of the $1B revenue cap and MaaS clause, teams with strict OSI open-source compliance policies should also distinguish this open-weight license from Apache 2.0."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Mistral 5 Nano e Flash alzano il rapporto tra prestazioni e costo nei modelli open-weight MoE, combinando contesto multimodale da 1 milione di token, tariffe API contenute e risultati solidi nella difesa cyber. Per aziende sotto il miliardo di dollari di fatturato, Nano è un candidato concreto da valutare sia via API sia su singola GPU Hopper in self-hosting, tenendo conto dello stato di anteprima e dell'impatto reale della KV cache su contesti molto lunghi.",
+      "en": "Mistral 5 Nano and Flash push open-weight MoE efficiency further by pairing a 1M-token multimodal context with low API pricing and strong cyber-defense benchmarks. For organizations under $1B in annual revenue, Nano is worth testing both via API and on single-Hopper self-hosted setups, keeping in mind its preview status and real KV-cache requirements at long context lengths."
+    }
+  },
+  {
     "id": "nvidia-auto-ontology-business-context-agents",
     "index": "044",
     "slugs": {
