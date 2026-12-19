@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/en/projects/",
+  "language": "en",
+  "type": "sectionIndex",
+  "title": "Projects — Digital systems built around real operations | EMPV",
+  "description": "EMPV projects: digital systems, automation and operational tools built around real workflows, roles and organizational constraints.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/projects/index.md",
+  "jsonUrl": "https://empv.it/agent/en/projects/index.json",
+  "markdown": "EMPV / PROJECTS\n\n# Projects built around real operating processes.\n\nA collection of systems built by EMPV around existing workflows, tools, roles and operating constraints.\n\n01 / Project / Windows & doors\n\n## Job and installation operating system\n\nFrom information split across folders, office, workshop and site surveys to one system that follows each job from measurement to installation.\n\nJobs Field → workshop Shared data Automation\n\nView project\n\n[01 / Project / Windows & doors Job and installation operating system From information split across folders, office, workshop and site surveys to one system that follows each job from measurement to installation. Jobs Field → workshop Shared data Automation View project](<https://empv.it/en/projects/commesse-posa/>)\n\n02 / Project / Psychology\n\n## Operations platform for a psychology practice\n\nOne operating system for patients, professionals, appointments, sessions and administration, while preserving distinct roles and responsibilities.\n\nOperations Scheduling Roles Administration\n\nView project\n\n[02 / Project / Psychology Operations platform for a psychology practice One operating system for patients, professionals, appointments, sessions and administration, while preserving distinct roles and responsibilities. Operations Scheduling Roles Administration View project](<https://empv.it/en/projects/psicologia-operations/>)\n\n03 / Project / Pet hospitality\n\n## Operations platform for a pet facility\n\nCustomer booking and staff operations in the same system: stays, availability, tasks, grooming, documents and payments.\n\nHospitality ops Booking Customer area Daily operations\n\nView project\n\n[03 / Project / Pet hospitality Operations platform for a pet facility Customer booking and staff operations in the same system: stays, availability, tasks, grooming, documents and payments. Hospitality ops Booking Customer area Daily operations View project](<https://empv.it/en/projects/pet-resort-operations/>)\n\n04 / Project / Audio & events\n\n## Request qualification and quoting system\n\nFrom unstructured requests that were hard to evaluate to a guided flow that collects the information needed before preparing a quote.\n\nLead flow Guided request Website Human review\n\nView project\n\n[04 / Project / Audio & events Request qualification and quoting system From unstructured requests that were hard to evaluate to a guided flow that collects the information needed before preparing a quote. Lead flow Guided request Website Human review View project](<https://empv.it/en/projects/richieste-preventivi/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/projects/commesse-posa/",
+      "label": "01 / Project / Windows & doors Job and installation operating system From information split across folders, office, workshop and site surveys to one system that follows each job from measurement to installation. Jobs Field → workshop Shared data Automation View project"
+    },
+    {
+      "url": "https://empv.it/en/projects/psicologia-operations/",
+      "label": "02 / Project / Psychology Operations platform for a psychology practice One operating system for patients, professionals, appointments, sessions and administration, while preserving distinct roles and responsibilities. Operations Scheduling Roles Administration View project"
+    },
+    {
+      "url": "https://empv.it/en/projects/pet-resort-operations/",
+      "label": "03 / Project / Pet hospitality Operations platform for a pet facility Customer booking and staff operations in the same system: stays, availability, tasks, grooming, documents and payments. Hospitality ops Booking Customer area Daily operations View project"
+    },
+    {
+      "url": "https://empv.it/en/projects/richieste-preventivi/",
+      "label": "04 / Project / Audio & events Request qualification and quoting system From unstructured requests that were hard to evaluate to a guided flow that collects the information needed before preparing a quote. Lead flow Guided request Website Human review View project"
+    }
+  ]
+}

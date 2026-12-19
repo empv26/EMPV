@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/projects/psicologia-operations/",
+  "language": "en",
+  "type": "project",
+  "title": "Operations platform for a psychology practice | EMPV",
+  "description": "A platform unifying appointments, professionals, payments and administration while preserving roles, permissions and responsibility.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/projects/psicologia-operations/index.md",
+  "jsonUrl": "https://empv.it/agent/en/projects/psicologia-operations/index.json",
+  "markdown": "EMPV / Project 02\n\nOperating platform for a psychology center\n\nOperations platform for a psychology practice\n\n# The problem was not booking. It was everything happening between one appointment and the next.\n\nPatients, appointments, professionals, payments and administrative work lived across multiple tools. The secretariat had to re-enter information, manually check status and repeatedly reconstruct what had happened.\n\nWhat we changed We brought those handoffs into one operating flow.\n\nOperations Scheduling Ruoli Amministrazione\n\nBefore\n\n## Multiple platforms, multiple manual handoffs\n\nData and activities were split across tools. The secretariat had to re-enter information, check states and manually reconstruct a significant part of daily operations.\n\nSystem\n\n## One operational identity\n\nPatients, professionals, appointments, settlement, packages and closure rules share one model, with server-side permissions and different views for each role.\n\n01 / The problem\n\n## Centralize without losing separation and responsibility.\n\nIn a psychology center, putting everything in one database is not enough. Secretariat, professionals and management need different access, and private professional notes cannot simply become generic center data.\n\n02 / The decision\n\n## One platform, explicit boundaries.\n\nThe design uses canonical patient and professional identities, center context, server-side authorization and audited corrections. Daily UX remains simple while rules and permissions stay authoritative in the backend.\n\n03 / The system\n\n## Scheduling, sessions and administration in one flow.\n\nAvailability, booking, moving and cancelling sessions, closure, payment status, packages, the 48-hour rule, reminders, reports and authorized corrections are handled as one operating system.\n\n04 / Architecture\n\n## Reuse mature foundations, build only the delta.\n\nThe technical direction starts from Frappe / ERPNext and Marley Healthcare, extending them with a dedicated layer where business rules, security or workflows cannot be represented correctly using native capabilities alone.\n\n[Back to projects](<https://empv.it/en/projects/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/projects/",
+      "label": "Back to projects"
+    }
+  ]
+}

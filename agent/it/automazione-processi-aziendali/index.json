@@ -1,0 +1,45 @@
+{
+  "url": "https://empv.it/it/automazione-processi-aziendali/",
+  "language": "it",
+  "type": "processPage",
+  "title": "Automazione processi aziendali a Bergamo | EMPV",
+  "description": "EMPV analizza i flussi tra email, ERP e team, verifica le integrazioni e sviluppa automazioni su misura per richieste, preventivi e commesse.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/automazione-processi-aziendali/index.md",
+  "jsonUrl": "https://empv.it/agent/it/automazione-processi-aziendali/index.json",
+  "markdown": "EMPV / Processi aziendali EMPV / BERGAMO\n\nAutomazione dei processi aziendali · Bergamo\n\n# Automazione dei processi aziendali: meno attività ripetitive, più tempo per il lavoro importante.\n\nUna richiesta arriva via email. Qualcuno la ricopia in Excel, un'altra persona apre il gestionale e un terzo collega cerca il documento aggiornato. Il problema non è quasi mai un singolo software: sono i passaggi che non si parlano.\n\nIl punto di partenza Capire il percorso di un'informazione prima di decidere quale parte del lavoro automatizzare.\n\nProcessi aziendali Integrazioni Software su misura AI quando serve\n\n01 / Dove guardare\n\n## Il tempo si perde spesso tra uno strumento e l'altro.\n\nNelle aziende che lavorano su commessa o gestiscono molte richieste, lo stesso dato può attraversare caselle email, fogli di calcolo, gestionali e messaggi. Ogni passaggio può richiedere una verifica, un reinserimento o una telefonata per ricostruire il contesto.\n\nPrima di parlare di automazione, seguiamo una pratica dall'inizio alla fine: chi la riceve, dove vengono raccolte le informazioni, chi può cambiarle e quando si considera conclusa. È qui che emergono le attività ripetute e le decisioni che non possono essere delegate.\n\n02 / Come interveniamo\n\n## Mappare il processo serve a non automatizzare l'errore.\n\nMettiamo a confronto il flusso attuale (AS-IS) con quello possibile (TO-BE). Identifichiamo gli strumenti da conservare, i dati da condividere e i punti in cui una persona deve confermare ciò che il sistema ha preparato.\n\nUn intervento può essere un'integrazione, una piccola applicazione interna, una regola deterministica oppure una funzione AI. Non scegliamo l'AI per principio: la utilizziamo soltanto quando aggiunge una capacità utile e verificabile. La ricognizione serve anche a rendere espliciti passaggi, responsabilità e vincoli prima di scegliere cosa sviluppare.\n\n- Una sola fonte autorevole per ogni dato importante\n\n- Passaggi automatici dove le regole sono chiare\n\n- Verifiche e autorizzazioni umane dove servono\n\n- Stati e responsabilità comprensibili al team\n\n03 / Cosa non serve rifare\n\n## Il gestionale esistente può rimanere al centro.\n\nSostituire un ERP non è sempre la soluzione al problema. Se il software già gestisce correttamente ordini, fatture o magazzino, può essere più sensato collegargli il pezzo mancante: raccolta delle richieste, controllo dei documenti, preparazione dei dati o avanzamento delle attività.\n\nL'integrazione va verificata prima di essere promessa. API disponibili, esportazioni, permessi e qualità dei dati determinano quello che si può fare davvero. Dove non esiste un'interfaccia affidabile, lo segnaliamo e valutiamo alternative.\n\n04 / Situazioni concrete\n\n## Preventivi, ordini e commesse sono punti di partenza diversi.\n\nUna richiesta di preventivo incompleta può diventare un percorso guidato che raccoglie prima i dati necessari, lasciando la valutazione commerciale a chi ne ha la responsabilità.\n\nUn ordine ricevuto per email può essere interpretato e preparato per il gestionale, ma deve esistere una verifica quando quantità, codici o condizioni non sono univoci. In una commessa, invece, la priorità può essere far seguire misure, documenti e aggiornamenti al lavoro, dal sopralluogo fino alla posa.\n\nQuesti esempi illustrano problemi e approcci diversi, non risultati standard promessi a qualsiasi azienda.\n\n05 / Come misuriamo\n\n## Una modifica ha senso se cambia qualcosa nel lavoro quotidiano.\n\nPrima dell'intervento scegliamo una misura comprensibile: quanti reinserimenti richiede una pratica, quanto tempo passa tra richiesta e presa in carico, quante verifiche manuali sono necessarie o quante informazioni mancano alla prima raccolta.\n\nConfrontiamo lo stesso processo prima e dopo, tenendo conto delle eccezioni. Non promettiamo percentuali di risparmio senza una base reale. Se il risultato non è misurabile o il cambiamento complica il lavoro, va rivisto. Per una prima valutazione bastano un caso rappresentativo, gli strumenti coinvolti e le eccezioni più frequenti; la fattibilità tecnica va poi verificata.\n\nEMPV / Approfondimenti e progetti\n\n## Quattro percorsi per entrare nel dettaglio.\n\nNelle Research Notes affrontiamo le scelte tecniche. Nei progetti mostriamo come un problema operativo può essere ricostruito e affrontato. [Vedi anche i servizi software e automazioni EMPV.](<https://empv.it/it/cosa-facciamo/>)\n\n[Richieste di preventivo Raccogliere informazioni senza automatizzare la decisione.](<https://empv.it/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/>)[Qualificazione richieste e preventivi Un progetto che struttura i dati prima della valutazione.](<https://empv.it/it/progetti/richieste-preventivi/>)[Da email a ordine Preparare i dati senza sostituire il gestionale.](<https://empv.it/it/research-notes/da-email-a-ordine-senza-rifare-gestionale/>)[Commesse e posa Collegare sopralluogo, ufficio e officina.](<https://empv.it/it/progetti/commesse-posa/>)\n\nEMPV / Da dove partire\n\n## Quale passaggio richiede oggi più lavoro manuale?\n\nBasta descriverci una situazione concreta: da dove arriva la richiesta, quali strumenti attraversa e chi deve intervenire. Valutiamo insieme se abbia senso modificare il processo e con quale priorità.\n\n[Scrivici](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Parliamo%20di%20un%20processo%20aziendale>)[WhatsApp](<https://wa.me/393792438705>)\n\n[Torna alle Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/cosa-facciamo/",
+      "label": "Vedi anche i servizi software e automazioni EMPV."
+    },
+    {
+      "url": "https://empv.it/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/",
+      "label": "Richieste di preventivo Raccogliere informazioni senza automatizzare la decisione."
+    },
+    {
+      "url": "https://empv.it/it/progetti/richieste-preventivi/",
+      "label": "Qualificazione richieste e preventivi Un progetto che struttura i dati prima della valutazione."
+    },
+    {
+      "url": "https://empv.it/it/research-notes/da-email-a-ordine-senza-rifare-gestionale/",
+      "label": "Da email a ordine Preparare i dati senza sostituire il gestionale."
+    },
+    {
+      "url": "https://empv.it/it/progetti/commesse-posa/",
+      "label": "Commesse e posa Collegare sopralluogo, ufficio e officina."
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Parliamo%20di%20un%20processo%20aziendale",
+      "label": "Scrivici"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Torna alle Research Notes"
+    }
+  ]
+}

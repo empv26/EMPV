@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/lab/system-twin/",
+  "language": "en",
+  "type": "lab",
+  "title": "System Twin — AI Lab | EMPV",
+  "description": "Research into an interrogable representation of digital systems connecting code, runtime, configuration, APIs, documentation and evidence.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/lab/system-twin/index.md",
+  "jsonUrl": "https://empv.it/agent/en/lab/system-twin/index.json",
+  "markdown": "EMPV / AI Lab A\n\nExploration / systems intelligence\n\n# System Twin\n\nAn experiment in reconstructing a digital system in operation into an interrogable representation while keeping code, runtime, configuration, APIs, documentation and evidence connected.\n\nRepository state Research / model-definition. No canonical schema or implementation stack is frozen yet.\n\nSystem understanding Evidence Architecture\n\nToday\n\n## System knowledge is fragmented\n\nRepositories, deployments, telemetry, documentation and APIs describe different parts of the same system and often refer to different moments in time.\n\nDirection\n\n## A semantic model with evidence and time\n\nThe research tries to connect those sources in a shared model that distinguishes what is observed, declared, derived or inferred.\n\n01 / What we are exploring\n\n## A semantic twin, not a diagram generator.\n\nThe goal is to represent what a system does, what can change its behavior, where it runs, how data moves and how strongly each claim is supported.\n\n02 / Why it may matter\n\n## Understanding complex systems is still highly manual work.\n\nDebugging, audits, migrations, incident response and onboarding often require humans to reconstruct relationships scattered across many sources. An evidence-backed model could change that work.\n\n03 / What we are testing\n\n## Identity, provenance, time and reconciliation.\n\nThe research focuses on the layer between mature parsers/telemetry and a useful causal representation: cross-source identity, conflicts, versions, confidence and multiple projections of one model.\n\nEMPV / NOTE\n\nThe project is still in research and model-definition phase. We are not publishing a final schema, full implementation or commercial roadmap.\n\n[AI Lab](<https://empv.it/en/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

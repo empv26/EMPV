@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/it/progetti/richieste-preventivi/",
+  "language": "it",
+  "type": "project",
+  "title": "Sistema di qualificazione richieste e preventivi | EMPV",
+  "description": "Un percorso digitale che struttura le richieste prima della valutazione, automatizzando la raccolta dati senza automatizzare la decisione.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/progetti/richieste-preventivi/index.md",
+  "jsonUrl": "https://empv.it/agent/it/progetti/richieste-preventivi/index.json",
+  "markdown": "EMPV / Progetto 04\n\nRichieste più strutturate, decisione ancora umana\n\nSistema di qualificazione richieste e preventivi\n\n# Le richieste arrivavano, ma prima di valutarle bisognava ricostruire quali servizi il cliente stesse chiedendo e in quali condizioni.\n\nTipo di evento, partecipanti, location, accessibilità, attrezzatura, trasporto, montaggio e assistenza potevano emergere in momenti diversi della conversazione. Prima ancora di quotare il lavoro, bisognava ricostruire il contesto.\n\nCosa abbiamo cambiato Non abbiamo automatizzato il preventivo. Abbiamo automatizzato la raccolta delle informazioni necessarie per farlo bene.\n\nLead flow Richiesta guidata Website Human review\n\nPrima\n\n## Richieste difficili da confrontare\n\nQuando le informazioni arrivano in forma libera, chi deve valutare l'evento deve prima ricostruire categoria, luogo, partecipanti, servizi, accessi, logistica e contatti.\n\nSistema\n\n## Un percorso che prepara la valutazione\n\nIl flusso raccoglie un set compatto di informazioni e adatta alcune domande al tipo di evento. Nessun prezzo pubblico e nessuna quotazione automatica: la decisione finale resta al team.\n\n01 / Perché era un problema\n\n## Ogni richiesta incompleta spostava lavoro di raccolta informazioni sul team.\n\nConferenze, matrimoni, DJ set e feste private non richiedono lo stesso tipo di informazione. Un form generico produce lead, ma non necessariamente richieste valutabili.\n\n02 / Come abbiamo ragionato\n\n## Chiedere prima solo ciò che serve per valutare l'evento.\n\nLa V1 mantiene poche diramazioni principali e raccoglie ciò che serve per una prima valutazione: tipo di evento, data, luogo, partecipanti, servizi, alimentazione, accessi, logistica e contatti.\n\n03 / Cosa abbiamo cambiato\n\n## La richiesta arriva già strutturata, ma la valutazione resta umana.\n\nIl riepilogo è indicativo, non vengono mostrati prezzi e ogni richiesta viene valutata direttamente dal team. È una scelta di prodotto, non una mancanza di automazione.\n\n04 / Come funziona adesso\n\n## Il sito raccoglie il contesto; il team parte da una richiesta già leggibile.\n\nIl sito e il percorso guidato diventano un unico ingresso commerciale: la persona racconta l'evento, il sistema struttura i dati e il team riceve un contesto più consistente su cui lavorare.\n\nEMPV / Un passo in più\n\nRaccogliere i dati per un preventivo è solo una parte del percorso: servono anche verifiche, passaggi e responsabilità chiari. [Come affrontiamo l'automazione dei processi aziendali](<https://empv.it/it/automazione-processi-aziendali/>)\n\n[Torna ai progetti](<https://empv.it/it/progetti/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "label": "Come affrontiamo l'automazione dei processi aziendali"
+    },
+    {
+      "url": "https://empv.it/it/progetti/",
+      "label": "Torna ai progetti"
+    }
+  ]
+}

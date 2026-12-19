@@ -1,0 +1,53 @@
+{
+  "url": "https://empv.it/it/research-notes/page/5/",
+  "language": "it",
+  "type": "notesIndex",
+  "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 5",
+  "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 5.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/research-notes/page/5/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/page/5/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Note su sistemi, AI e operazioni.\n\nAppunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto.\n\nNOTE / 005\n\nSYSTEMS NOTE / INTEGRATION\n\n## Quando conviene integrare un gestionale invece di sostituirlo\n\nUn software vecchio o scomodo può comunque contenere regole, dati e dipendenze essenziali. Prima di riscrivere tutto, conviene capire quale parte del lavoro richiede un nuovo layer.\n\n29/09/2026 6 min Gestionale ERP Integrazione\n\n[NOTE / 005 SYSTEMS NOTE / INTEGRATION Quando conviene integrare un gestionale invece di sostituirlo Un software vecchio o scomodo può comunque contenere regole, dati e dipendenze essenziali. Prima di riscrivere tutto, conviene capire quale parte del lavoro richiede un nuovo layer. 29/09/2026 6 min Gestionale ERP Integrazione](<https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/>)\n\nNOTE / 004\n\nFIELD NOTE / COMMERCIAL OPS\n\n## Automatizzare una richiesta di preventivo senza automatizzare la decisione\n\nIl collo di bottiglia non è sempre calcolare un prezzo. Spesso è raccogliere in modo coerente le informazioni necessarie perché una persona possa decidere rapidamente e bene.\n\n29/09/2026 5 min Preventivi Lead qualification Human review\n\n[NOTE / 004 FIELD NOTE / COMMERCIAL OPS Automatizzare una richiesta di preventivo senza automatizzare la decisione Il collo di bottiglia non è sempre calcolare un prezzo. Spesso è raccogliere in modo coerente le informazioni necessarie perché una persona possa decidere rapidamente e bene. 29/09/2026 5 min Preventivi Lead qualification Human review](<https://empv.it/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/>)\n\nNOTE / 003\n\nFIELD NOTE / OPERATIONS\n\n## Da email a ordine senza rifare il gestionale\n\nMolte automazioni falliscono perché provano a sostituire il sistema centrale. Spesso basta un layer che legge, struttura, valida e prepara il dato prima che entri nel gestionale.\n\n29/09/2026 5 min Ordini Email Data entry\n\n[NOTE / 003 FIELD NOTE / OPERATIONS Da email a ordine senza rifare il gestionale Molte automazioni falliscono perché provano a sostituire il sistema centrale. Spesso basta un layer che legge, struttura, valida e prepara il dato prima che entri nel gestionale. 29/09/2026 5 min Ordini Email Data entry](<https://empv.it/it/research-notes/da-email-a-ordine-senza-rifare-gestionale/>)\n\nNOTE / 002\n\nTECH NOTE / AI INFRASTRUCTURE\n\n## AI on-premise vs cloud: come scegliere\n\nTenere un modello in azienda non è automaticamente più sicuro, economico o utile. La scelta ha senso quando controllo, latenza, proprietà del dato e workload giustificano l'infrastruttura.\n\n29/09/2026 6 min AI on-premise Cloud Privacy\n\n[NOTE / 002 TECH NOTE / AI INFRASTRUCTURE AI on-premise vs cloud: come scegliere Tenere un modello in azienda non è automaticamente più sicuro, economico o utile. La scelta ha senso quando controllo, latenza, proprietà del dato e workload giustificano l'infrastruttura. 29/09/2026 6 min AI on-premise Cloud Privacy](<https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/>)\n\nNOTE / 001\n\nTECH NOTE / LOCAL AI\n\n## Come valutare un LLM locale prima di usarlo in produzione\n\nIl nome del modello e il benchmark non bastano. Prima di affidare a un modello locale attività operative bisogna testare workload, runtime, vincoli e failure mode.\n\n29/09/2026 6 min LLM locale Evaluation On-premise\n\n[NOTE / 001 TECH NOTE / LOCAL AI Come valutare un LLM locale prima di usarlo in produzione Il nome del modello e il benchmark non bastano. Prima di affidare a un modello locale attività operative bisogna testare workload, runtime, vincoli e failure mode. 29/09/2026 6 min LLM locale Evaluation On-premise](<https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/>)\n\n[← Precedente](<https://empv.it/it/research-notes/page/4/>)[1](<https://empv.it/it/research-notes/>)[2](<https://empv.it/it/research-notes/page/2/>)[3](<https://empv.it/it/research-notes/page/3/>)[4](<https://empv.it/it/research-notes/page/4/>)[5](<https://empv.it/it/research-notes/page/5/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/",
+      "label": "NOTE / 005 SYSTEMS NOTE / INTEGRATION Quando conviene integrare un gestionale invece di sostituirlo Un software vecchio o scomodo può comunque contenere regole, dati e dipendenze essenziali. Prima di riscrivere tutto, conviene capire quale parte del lavoro richiede un nuovo layer. 29/09/2026 6 min Gestionale ERP Integrazione"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/",
+      "label": "NOTE / 004 FIELD NOTE / COMMERCIAL OPS Automatizzare una richiesta di preventivo senza automatizzare la decisione Il collo di bottiglia non è sempre calcolare un prezzo. Spesso è raccogliere in modo coerente le informazioni necessarie perché una persona possa decidere rapidamente e bene. 29/09/2026 5 min Preventivi Lead qualification Human review"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/da-email-a-ordine-senza-rifare-gestionale/",
+      "label": "NOTE / 003 FIELD NOTE / OPERATIONS Da email a ordine senza rifare il gestionale Molte automazioni falliscono perché provano a sostituire il sistema centrale. Spesso basta un layer che legge, struttura, valida e prepara il dato prima che entri nel gestionale. 29/09/2026 5 min Ordini Email Data entry"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/",
+      "label": "NOTE / 002 TECH NOTE / AI INFRASTRUCTURE AI on-premise vs cloud: come scegliere Tenere un modello in azienda non è automaticamente più sicuro, economico o utile. La scelta ha senso quando controllo, latenza, proprietà del dato e workload giustificano l'infrastruttura. 29/09/2026 6 min AI on-premise Cloud Privacy"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/",
+      "label": "NOTE / 001 TECH NOTE / LOCAL AI Come valutare un LLM locale prima di usarlo in produzione Il nome del modello e il benchmark non bastano. Prima di affidare a un modello locale attività operative bisogna testare workload, runtime, vincoli e failure mode. 29/09/2026 6 min LLM locale Evaluation On-premise"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "label": "← Precedente"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/5/",
+      "label": "5"
+    }
+  ]
+}

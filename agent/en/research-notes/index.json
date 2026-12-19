@@ -1,0 +1,73 @@
+{
+  "url": "https://empv.it/en/research-notes/",
+  "language": "en",
+  "type": "notesIndex",
+  "title": "Research Notes — Systems, AI and automation | EMPV",
+  "description": "EMPV technical notes on digital systems, automation, local AI, integrations and business operations.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/research-notes/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Notes on systems, AI and operations.\n\nTechnical and operational notes on what we build, test and learn: architectures, automation, local AI, integrations and product decisions.\n\nNOTE / 045\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context\n\nMistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue.\n\n18/12/2026 5 min Mistral AI Mistral 5 NVIDIA\n\n[NOTE / 045 NEWS NOTE / AI INFRASTRUCTURE Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue. 18/12/2026 5 min Mistral AI Mistral 5 NVIDIA](<https://empv.it/en/research-notes/mistral-5-nano-flash-open-weight-efficiency/>)\n\nNOTE / 044\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## NVIDIA Auto-Ontology: giving AI analytics agents certified business context\n\nNVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI.\n\n18/12/2026 5 min NVIDIA Auto-Ontology AI Agents\n\n[NOTE / 044 NEWS NOTE / AI INFRASTRUCTURE NVIDIA Auto-Ontology: giving AI analytics agents certified business context NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI. 18/12/2026 5 min NVIDIA Auto-Ontology AI Agents](<https://empv.it/en/research-notes/nvidia-auto-ontology-business-context-ai-agents/>)\n\nNOTE / 043\n\nTECH NOTE / AI INFRASTRUCTURE\n\n## Gemini Decision 2: multimodal classification and micro-decisions without text generation\n\nGoogle DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to 262,144 tokens, returning calibrated probabilities at $0.10 per million input tokens.\n\n16/12/2026 5 min Google DeepMind Gemini Decision 2 Decision Models\n\n[NOTE / 043 TECH NOTE / AI INFRASTRUCTURE Gemini Decision 2: multimodal classification and micro-decisions without text generation Google DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to 262,144 tokens, returning calibrated probabilities at $0.10 per million input tokens. 16/12/2026 5 min Google DeepMind Gemini Decision 2 Decision Models](<https://empv.it/en/research-notes/gemini-decision-2-multimodal-decisions-without-text/>)\n\nNOTE / 042\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## NVIDIA Nemotron 3.5 Decision: an open 8B model for AI agent decisions in 18 ms\n\nInstead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit probabilities. How it works and what it changes for production agent architectures.\n\n15/12/2026 4 min NVIDIA Nemotron 3.5 Decision AI Agents\n\n[NOTE / 042 NEWS NOTE / AI INFRASTRUCTURE NVIDIA Nemotron 3.5 Decision: an open 8B model for AI agent decisions in 18 ms Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit probabilities. How it works and what it changes for production agent architectures. 15/12/2026 4 min NVIDIA Nemotron 3.5 Decision AI Agents](<https://empv.it/en/research-notes/nvidia-nemotron-3-5-decision-8b-ai-agent-decisions/>)\n\nNOTE / 041\n\nNEWS NOTE / AGENTS\n\n## OpenAI Skydive: ChatGPT controls macOS in real time over a live video feed\n\nPowered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise automation and what risks remain open.\n\n15/12/2026 4 min OpenAI Skydive GPT-6.1 Terra\n\n[NOTE / 041 NEWS NOTE / AGENTS OpenAI Skydive: ChatGPT controls macOS in real time over a live video feed Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise automation and what risks remain open. 15/12/2026 4 min OpenAI Skydive GPT-6.1 Terra](<https://empv.it/en/research-notes/openai-skydive-chatgpt-real-time-mac-control/>)\n\nNOTE / 040\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## How much energy and water does ChatGPT actually use?\n\nOpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity.\n\n12/12/2026 3 min OpenAI ChatGPT Codex\n\n[NOTE / 040 NEWS NOTE / AI INFRASTRUCTURE How much energy and water does ChatGPT actually use? OpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity. 12/12/2026 3 min OpenAI ChatGPT Codex](<https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/>)\n\nNOTE / 039\n\nTECH NOTE / AUTOMATION\n\n## How to automate an ERP system without APIs\n\nUiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs.\n\n12/12/2026 5 min SMEs ERP RPA\n\n[NOTE / 039 TECH NOTE / AUTOMATION How to automate an ERP system without APIs UiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs. 12/12/2026 5 min SMEs ERP RPA](<https://empv.it/en/research-notes/automate-erp-without-api/>)\n\nNOTE / 038\n\nSYSTEMS NOTE / AI AGENTS\n\n## Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents\n\nOpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative.\n\n11/12/2026 6 min AI agents Dots Muse\n\n[NOTE / 038 SYSTEMS NOTE / AI AGENTS Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents OpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative. 11/12/2026 6 min AI agents Dots Muse](<https://empv.it/en/research-notes/always-on-ai-agents/>)\n\nNOTE / 037\n\nSYSTEMS NOTE / SECURITY\n\n## OpenAI and Anthropic accelerate the transition to post-quantum cryptography\n\nBoth companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies.\n\n09/12/2026 4 min OpenAI Anthropic Post-quantum cryptography\n\n[NOTE / 037 SYSTEMS NOTE / SECURITY OpenAI and Anthropic accelerate the transition to post-quantum cryptography Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies. 09/12/2026 4 min OpenAI Anthropic Post-quantum cryptography](<https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/>)\n\nNOTE / 036\n\nTECH NOTE / LOCAL AI\n\n## MedGemma 2: Google's medical AI can run offline\n\nTwo specialized models for healthcare applications with tool use and local inference.\n\n09/12/2026 4 min MedGemma 2 Healthcare AI Local AI\n\n[NOTE / 036 TECH NOTE / LOCAL AI MedGemma 2: Google's medical AI can run offline Two specialized models for healthcare applications with tool use and local inference. 09/12/2026 4 min MedGemma 2 Healthcare AI Local AI](<https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/>)\n\n[1](<https://empv.it/en/research-notes/>)[2](<https://empv.it/en/research-notes/page/2/>)[3](<https://empv.it/en/research-notes/page/3/>)[4](<https://empv.it/en/research-notes/page/4/>)[5](<https://empv.it/en/research-notes/page/5/>)[Next](<https://empv.it/en/research-notes/page/2/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/research-notes/mistral-5-nano-flash-open-weight-efficiency/",
+      "label": "NOTE / 045 NEWS NOTE / AI INFRASTRUCTURE Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue. 18/12/2026 5 min Mistral AI Mistral 5 NVIDIA"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/nvidia-auto-ontology-business-context-ai-agents/",
+      "label": "NOTE / 044 NEWS NOTE / AI INFRASTRUCTURE NVIDIA Auto-Ontology: giving AI analytics agents certified business context NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI. 18/12/2026 5 min NVIDIA Auto-Ontology AI Agents"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/gemini-decision-2-multimodal-decisions-without-text/",
+      "label": "NOTE / 043 TECH NOTE / AI INFRASTRUCTURE Gemini Decision 2: multimodal classification and micro-decisions without text generation Google DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to 262,144 tokens, returning calibrated probabilities at $0.10 per million input tokens. 16/12/2026 5 min Google DeepMind Gemini Decision 2 Decision Models"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/nvidia-nemotron-3-5-decision-8b-ai-agent-decisions/",
+      "label": "NOTE / 042 NEWS NOTE / AI INFRASTRUCTURE NVIDIA Nemotron 3.5 Decision: an open 8B model for AI agent decisions in 18 ms Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit probabilities. How it works and what it changes for production agent architectures. 15/12/2026 4 min NVIDIA Nemotron 3.5 Decision AI Agents"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-skydive-chatgpt-real-time-mac-control/",
+      "label": "NOTE / 041 NEWS NOTE / AGENTS OpenAI Skydive: ChatGPT controls macOS in real time over a live video feed Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise automation and what risks remain open. 15/12/2026 4 min OpenAI Skydive GPT-6.1 Terra"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/",
+      "label": "NOTE / 040 NEWS NOTE / AI INFRASTRUCTURE How much energy and water does ChatGPT actually use? OpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity. 12/12/2026 3 min OpenAI ChatGPT Codex"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/automate-erp-without-api/",
+      "label": "NOTE / 039 TECH NOTE / AUTOMATION How to automate an ERP system without APIs UiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs. 12/12/2026 5 min SMEs ERP RPA"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/always-on-ai-agents/",
+      "label": "NOTE / 038 SYSTEMS NOTE / AI AGENTS Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents OpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative. 11/12/2026 6 min AI agents Dots Muse"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/",
+      "label": "NOTE / 037 SYSTEMS NOTE / SECURITY OpenAI and Anthropic accelerate the transition to post-quantum cryptography Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies. 09/12/2026 4 min OpenAI Anthropic Post-quantum cryptography"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/",
+      "label": "NOTE / 036 TECH NOTE / LOCAL AI MedGemma 2: Google's medical AI can run offline Two specialized models for healthcare applications with tool use and local inference. 09/12/2026 4 min MedGemma 2 Healthcare AI Local AI"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/4/",
+      "label": "4"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/page/5/",
+      "label": "5"
+    }
+  ]
+}

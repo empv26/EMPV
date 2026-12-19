@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/lab/local-ai/",
+  "language": "en",
+  "type": "lab",
+  "title": "Local AI Capability Lab | EMPV",
+  "description": "A lab for measuring what local AI models can do on specific workloads using reproducible tests and explicit evidence.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/lab/local-ai/index.md",
+  "jsonUrl": "https://empv.it/agent/en/lab/local-ai/index.json",
+  "markdown": "EMPV / AI Lab B\n\nApplied R&D / capability evaluation\n\n# Local AI\n\nA lab for measuring what a locally executed model can do on a specific workload, using reproducible evidence and explicit operating boundaries.\n\nRepository state Public Core 0.3.1 RC1 · hitch-local-ai==0.3.1 · schema 1.0.1.\n\nLocal models Evaluation Evidence\n\nProblem\n\n## The model name is not a guarantee\n\nTwo models with similar benchmark scores can behave very differently when tools, constraints, structured outputs and specific operational sequences are involved.\n\nDirection\n\n## Test the workload before deployment\n\nThe path separates discovery, observed candidate, test, preflight, bounded run, evidence and comparison without turning one successful test into operational authorization.\n\n01 / What exists\n\n## A versioned and verifiable public core.\n\nThe project exposes a Python package, CLI, schemas, job/test packs and output contracts for describing and verifying local-AI work reproducibly.\n\n02 / What we are looking for\n\n## A useful decision measure, not a model leaderboard.\n\nThe question is which model + runtime + workload combination satisfies an operational contract with measurable criteria and enough evidence.\n\n03 / Potential\n\n## A qualification layer for private and on-prem AI.\n\nIf the thesis holds across domains, it could become an independent layer between local models and enterprise workloads: test first, qualify separately, operate only within demonstrated boundaries.\n\nEMPV / NOTE\n\nThe public surface is intentionally separated from private R&D state, host inventories and operational recipes.\n\n[AI Lab](<https://empv.it/en/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

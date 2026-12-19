@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/it/lab/trustworthy-reasoning/",
+  "language": "it",
+  "type": "lab",
+  "title": "Trustworthy Reasoning — AI Lab | EMPV",
+  "description": "Ricerca su sistemi AI che mantengono evidenze, tempo, contraddizioni e versioni invece di comprimerle automaticamente in una sola risposta.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/lab/trustworthy-reasoning/index.md",
+  "jsonUrl": "https://empv.it/agent/it/lab/trustworthy-reasoning/index.json",
+  "markdown": "EMPV / AI Lab E\n\nResearch / epistemic AI\n\n# Trustworthy Reasoning\n\nRicerca su sistemi AI che non comprimono automaticamente evidenze contrastanti in una risposta unica, ma mantengono storia, contraddizioni, versioni e ragioni dietro le conclusioni.\n\nFase Phase 0 — Call decomposition and research governance. Nessun claim di novelty è considerato validato.\n\nReasoning Evidence Trust\n\nProblema\n\n## Una risposta può nascondere il percorso che l'ha prodotta\n\nQuando fonti, tempi o contesti sono in conflitto, fondere tutto in una singola rappresentazione può cancellare informazione importante.\n\nDirezione\n\n## Ragionamento che porta con sé l'evidenza\n\nLa ricerca esplora grafi versionati, branching epistemico, contraddizioni temporali, belief revision e planning che cerca nuova evidenza quando quella disponibile non basta.\n\n01 / La domanda\n\n## Come dovrebbe ragionare un sistema quando le fonti non concordano?\n\nL'obiettivo è trattare divergenze e aggiornamenti come parte del problema, non come rumore da eliminare prima del ragionamento.\n\n02 / La ricerca\n\n## Evidence graphs, tempo e revisione delle credenze.\n\nLa linea di lavoro combina conoscenza versionata, temporalità, contraddizioni contestuali, merge con prova, astrazione e pianificazione orientata alla ricerca di evidenza.\n\n03 / Perché la teniamo nel Lab\n\n## È una direzione scientifica, non una feature da vendere.\n\nPrima di parlare di prodotto servono novelty, benchmark e falsificazione. Psicologia ed educazione sono possibili domini di validazione, non la giustificazione automatica del progetto.\n\nEMPV / NOTE\n\nIl progetto è in fase iniziale di ricerca e governance scientifica. Nessun claim di breakthrough o novelty viene presentato come già validato.\n\n[AI Lab](<https://empv.it/it/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

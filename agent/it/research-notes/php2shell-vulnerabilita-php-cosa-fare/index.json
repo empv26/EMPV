@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/",
+  "language": "it",
+  "type": "note",
+  "title": "PHP2Shell: vulnerabilità PHP e aggiornamenti urgenti | EMPV",
+  "description": "PHP2Shell: CVE-2026-109618 e CVE-2026-109619. Le versioni PHP corrette, i controlli immediati e gli attacchi osservati prima della divulgazione.",
+  "updated": "2026-10-22",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 014\n\nTECH NOTE / SECURITY\n\n# PHP2Shell: due vulnerabilità critiche in PHP. Cosa aggiornare e come proteggere i server\n\nDue vulnerabilità PHP consentono potenzialmente l'esecuzione di codice senza autenticazione. Le versioni corrette, i controlli immediati e le evidenze degli attacchi rilevati prima dell'annuncio.\n\nPubblicata 2026-10-22 · 3 min\n\nPHP2Shell PHP Sicurezza PHP CVE-2026-109618 CVE-2026-109619\n\n01 / La vulnerabilità\n\n## Due falle nell'interprete PHP\n\nIl 21 ottobre 2026 il [PHP Security Team](<https://www.php.net/archive/2026.php#2026-10-21-5>) ha rilasciato gli aggiornamenti per CVE-2026-109618 e CVE-2026-109619, conosciute insieme come PHP2Shell. Entrambe possono consentire l'esecuzione di codice da remoto senza autenticazione.\n\nIl problema interessa il runtime PHP che elabora le richieste HTTP: non richiede necessariamente un difetto nel codice dell'applicazione. Il team PHP considera particolarmente esposte le installazioni Apache con mod\\_php, ma include anche PHP-FPM, php-cgi, FrankenPHP e LiteSpeed.\n\nLe vulnerabilità riguardano la gestione della memoria durante le richieste: la prima coinvolge la pulizia dopo errori di memoria esaurita; la seconda uno stato globale collegato a richieste precedenti che può rimanere accessibile dopo la liberazione della memoria.\n\n02 / Correzioni\n\n## Quali versioni PHP installare\n\nLe versioni correttive pubblicate sono \\*\\*PHP 8.5.12, 8.4.27, 8.3.36 e 8.2.35\\*\\*. Bisogna identificare il runtime effettivamente utilizzato dai servizi esposti e applicare la versione corretta per il proprio ramo.\n\nPer i rami precedenti occorre verificare le patch del distributore oppure migrare a una versione supportata. Nei sistemi che usano aggiornamenti di sicurezza retroportati, il solo numero della versione non è una prova sufficiente dell'assenza della correzione.\n\nPrima dell'intervento conviene effettuare e verificare un backup di file e database; dopo, testare l'applicazione, controllare la versione PHP attiva e accertare che i processi interessati siano stati riavviati.\n\n03 / Verifiche operative\n\n## L'aggiornamento non sostituisce l'analisi dei log\n\nÈ opportuno esaminare log HTTP, errori PHP, file modificati in modo anomalo e processi sospetti anche per il periodo precedente al rilascio della patch. Un aggiornamento corregge la vulnerabilità, ma non annulla un'eventuale compromissione avvenuta in precedenza.\n\nSe non è possibile intervenire subito, il [PHP Security Team](<https://www.php.net/archive/2026.php#2026-10-21-5>) documenta mitigazioni temporanee. Devono essere valutate rispetto alla configurazione e al funzionamento del servizio, e non coprono tutti i percorsi di attacco. La correzione completa rimane l'aggiornamento.\n\n04 / Attacchi osservati\n\n## Segnalazioni precedenti alla divulgazione\n\n[Amazon Threat Intelligence](<https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/>) riferisce di avere osservato tentativi di sfruttamento attraverso MadPot già il 17 ottobre 2026, quattro giorni prima della divulgazione pubblica.\n\nL'attività osservata non permette di determinare quanti server di produzione siano stati compromessi. L'[NCSC-NL](<https://github.com/NCSC-NL/php2shell>) raccoglie informazioni operative per i responsabili della risposta e della protezione dei sistemi.\n\nPer chi gestisce infrastrutture aziendali, la priorità resta individuare le istanze PHP esposte, verificare le patch e conservare le evidenze utili a riconoscere possibili incidenti.\n\nEMPV / TAKEAWAY\n\nVerificare la versione PHP effettivamente in uso, aggiornare il runtime e analizzare anche i log anteriori alla patch.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://www.php.net/archive/2026.php#2026-10-21-5",
+      "label": "PHP Security Team"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/",
+      "label": "Amazon Threat Intelligence"
+    },
+    {
+      "url": "https://github.com/NCSC-NL/php2shell",
+      "label": "NCSC-NL"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

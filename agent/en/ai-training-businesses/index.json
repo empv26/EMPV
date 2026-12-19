@@ -1,0 +1,33 @@
+{
+  "url": "https://empv.it/en/ai-training-businesses/",
+  "language": "en",
+  "type": "commercial",
+  "title": "AI Training for Businesses in Bergamo | EMPV",
+  "description": "Practical AI training for employees and managers: AI tools, output verification, business workflows and responsible use.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/ai-training-businesses/index.md",
+  "jsonUrl": "https://empv.it/agent/en/ai-training-businesses/index.json",
+  "markdown": "EMPV / AI TRAINING\n\n# Artificial intelligence training for businesses\n\nPractical training for leadership, managers and employees. Learn to use AI in everyday work while considering data handling, errors and each department's needs.\n\n01\n\n## From fundamentals to practical tasks\n\nWe explain how models work, how to write useful prompts and how to review outputs. Exercises focus on emails, documents, analysis and role-specific tasks. Beginners learn core concepts and limitations; existing users explore verification methods and repeatable workflows.\n\n02\n\n## Training tailored to your business\n\nWe agree content and duration based on skills, approved tools and workflows. Exercises do not require confidential data to be entered into unapproved services. Before training, we gather department needs and use cases to choose relevant exercises, such as drafting a reply, summarising a document or checking a result.\n\n03\n\n## Responsible AI use\n\nWe address output quality, confidentiality, oversight and internal rules. Our dedicated AI Act consulting service covers assessment of regulatory obligations.\n\n[Explore process automation](<https://empv.it/en/business-process-automation/>)[AI consulting for businesses](<https://empv.it/en/ai-consulting/>)[AI Act consulting](<https://empv.it/en/ai-act-consulting/>)\n\n## Discuss training for your team\n\n[Email us](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request>)[WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "Explore process automation"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "AI consulting for businesses"
+    },
+    {
+      "url": "https://empv.it/en/ai-act-consulting/",
+      "label": "AI Act consulting"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request",
+      "label": "Email us"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

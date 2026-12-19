@@ -1,0 +1,33 @@
+{
+  "url": "https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/",
+  "language": "en",
+  "type": "note",
+  "title": "MedGemma 2: local and offline healthcare AI | EMPV",
+  "description": "MedGemma 2 E4B and 26B MoE: local inference, health record tools, reported benchmarks and clinical validation limits.",
+  "updated": "2026-12-09",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/medgemma-2-local-healthcare-ai/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/medgemma-2-local-healthcare-ai/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 036\n\nTECH NOTE / LOCAL AI\n\n# MedGemma 2: Google's medical AI can run offline\n\nTwo specialized models for healthcare applications with tool use and local inference.\n\nPublished 2026-12-09 · 4 min\n\nMedGemma 2 Healthcare AI Local AI Google\n\n01 / Models\n\n## From answers to tools\n\nOn December 3, 2026, [Google announced MedGemma 2](<https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/>), based on Gemma 4. Native tool calling enables developers to build applications that consult authorized health records and documents.\n\nThe model can generate FHIR or SQL queries and ground answers in supplied references. Actual access depends on application connectors and permissions.\n\n02 / Hardware\n\n## Two variants for local inference\n\nThe [E4B variant](<https://huggingface.co/google/medgemma-2-E4B-it>) has roughly four billion effective parameters and targets mobile and local deployments. Its stated context window reaches 128K tokens. Google also provides LiteRT-LM checkpoints designed for on-device inference.\n\nThe [26B MoE variant](<https://huggingface.co/google/medgemma-2-26B-A4B-it>) activates about four billion parameters per token and supports up to 256K tokens. It targets hospital servers and private clouds. Active parameters are not equivalent to memory requirements: weight precision, cache and runtime determine actual consumption. The maximum stated context does not guarantee that every local configuration can use it.\n\n03 / Evaluation\n\n## Results and limitations\n\nThe [model card](<https://huggingface.co/google/medgemma-2-26B-A4B-it>) reports MedAgentBench success rates of 53.3% for E4B and 86.3% for 26B, compared with 48.7% and 81.3% for their Gemma 4 counterparts. These are Google-reported results on simulated tasks, not independent clinical validation.\n\nWeights are distributed under Health AI Developer Foundations terms, with access subject to acceptance of those terms. Google states that model outputs are not intended to directly determine diagnosis, treatment, clinical calculations or patient management decisions. Downstream applications require adaptation, use-case-specific validation and independent verification.\n\n04 / Integration\n\n## The EMPV perspective\n\nHealthcare organizations need to map information flows, permissions and systems before introducing an assistant. Local inference can reduce transfers to external services but does not automatically ensure security or GDPR compliance.\n\nA starting use case to assess in a test environment is information retrieval from synthetic documents, with read-only access and human verification of results. The security, data quality and workload checks described in our [on-premise vs cloud AI note](<https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/>) still apply. EMPV has not yet conducted clinical tests or independent benchmarks on MedGemma 2.\n\nEMPV / TAKEAWAY\n\nMedGemma 2 expands local healthcare AI options, but clinical suitability depends on validation of the entire system.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "label": "Google announced MedGemma 2"
+    },
+    {
+      "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "label": "E4B variant"
+    },
+    {
+      "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "label": "26B MoE variant"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/",
+      "label": "on-premise vs cloud AI note"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

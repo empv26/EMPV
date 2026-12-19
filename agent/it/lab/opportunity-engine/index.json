@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/it/lab/opportunity-engine/",
+  "language": "it",
+  "type": "lab",
+  "title": "Opportunity Engine — AI Lab | EMPV",
+  "description": "Un prototipo di ricerca commerciale che parte da problemi operativi osservabili per trovare e qualificare opportunità con fonti tracciabili.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/lab/opportunity-engine/index.md",
+  "jsonUrl": "https://empv.it/agent/it/lab/opportunity-engine/index.json",
+  "markdown": "EMPV / AI Lab C\n\nPrototype / commercial intelligence\n\n# Opportunity Engine\n\nUn prototipo di ricerca commerciale che prova a trovare aziende partendo dai loro problemi operativi osservabili, invece di partire da liste e arricchirle dopo.\n\nMilestone corrente Problem Research → Prospect Research → Qualification.\n\nProblem discovery Research Qualification\n\nApproccio comune\n\n## Lista → arricchimento → outreach\n\nSi parte da un insieme di aziende e si cercano segnali sufficienti per personalizzare il contatto.\n\nEsperimento\n\n## Problema → segnali → aziende\n\nIl sistema ricerca prima pattern operativi, poi individua aziende che mostrano quei segnali e infine prova a qualificarle con fonti tracciabili.\n\n01 / Il workflow\n\n## Ricerca, qualificazione e controllo umano.\n\nIl disegno completo va da Problem Research a Prospect Research, Qualification, Contact Discovery, Outreach Draft, Human Gate e Feedback/Learning. L'orchestratore mantiene stato, limiti e routing.\n\n02 / Cosa stiamo verificando\n\n## Se problem-first produce prospect meglio qualificati.\n\nIl milestone corrente non è automatizzare le vendite. È dimostrare che Problem Research → Prospect Research → Qualification può produrre pochi prospect migliori di una lista generica.\n\n03 / Perché è interessante\n\n## Un motore commerciale che conserva fonti, ipotesi e decisioni insieme ai contatti.\n\nEvidenze, interpretazioni e ipotesi restano separate; i modelli sono risorse sostituibili dell'orchestratore e le azioni esterne restano dietro un gate umano.\n\nEMPV / NOTE\n\nLa logica di ricerca, i provider e l'architettura evolvono ancora rapidamente. Non pubblichiamo i dettagli che costituirebbero il vantaggio operativo del sistema.\n\n[AI Lab](<https://empv.it/it/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

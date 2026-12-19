@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/en/research-notes/automating-quote-requests-without-automating-the-decision/",
+  "language": "en",
+  "type": "note",
+  "title": "Automating quote requests without automating the decision | EMPV",
+  "description": "How to structure and qualify quote requests while reducing manual work and keeping the commercial decision explicit.",
+  "updated": "2026-09-29",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/automating-quote-requests-without-automating-the-decision/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/automating-quote-requests-without-automating-the-decision/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 004\n\nFIELD NOTE / COMMERCIAL OPS\n\n# Automating a quote request without automating the decision\n\nThe bottleneck is not always calculating a price. Often it is collecting the information a person needs to make a fast and well-informed decision.\n\nPublished 2026-09-29 · 5 min\n\nQuoting Lead qualification Human review Workflow\n\n01 / The false objective\n\n## An automatic quote is not always the right outcome.\n\nIn project-based work, technical services or highly variable jobs, price depends on information that emerges during the conversation. Fully automating the quotation can therefore move the problem rather than solve it.\n\nThe first objective can be simpler: make sure the team receives a request that is already understandable.\n\n02 / Collection\n\n## Ask only for information that changes the evaluation.\n\nA good flow is not an endless form. It starts from the few variables that determine the next path and adapts questions to the type of request.\n\nThe output is consistent context, not an automatic decision.\n\n- separate required and optional information\n\n- adapt questions to the request type\n\n- make missing data visible\n\n- keep room for free-form context\n\n03 / Qualification\n\n## Structuring is not the same as judging.\n\nThe system can check completeness, classify the request and prepare a summary. But if margin, risk or feasibility require experience, the decision can remain human.\n\nThat boundary is useful: automation removes mechanical work without hiding a commercial choice inside an opaque score.\n\n04 / The outcome\n\n## The team starts from context, not reconstruction.\n\nThe commercial or technical team should be able to open a request and already have the elements needed for an initial evaluation. That means fewer clarification messages, less re-entry and fewer forgotten details.\n\nAutomation prepares the decision. It does not necessarily need to make it.\n\nEMPV / TAKEAWAY\n\nThe best automation point may be before the quote, not inside the price.\n\nEMPV / A broader view\n\nWhen this step involves multiple tools and people, a single automation is not always enough. [How we approach business process automation](<https://empv.it/en/business-process-automation/>)\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "How we approach business process automation"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

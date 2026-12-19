@@ -1,0 +1,108 @@
+# EMPV
+
+> EMPV is the bilingual software, automation and applied AI studio of Enrico Peruffo and Michele Valleri in Bergamo, Italy (P.IVA IT04942220163). EMPV maps real business workflows and builds custom software, ERP/CRM integrations, applied AI, private on-premise AI and EU AI Act readiness support.
+
+EMPV operates from Bergamo across Lombardy and Italy (remote and on-site). The public site separates commercial services, delivered projects, AI Lab prototypes and evidence-led Research Notes.
+
+## Primary
+
+- [EMPV — Italiano](https://empv.it/it/): Progetti, team, servizi EMPV e FAQ in italiano.
+- [EMPV — English](https://empv.it/en/): Projects, team, EMPV services and FAQ in English.
+- [Progetti — Italiano](https://empv.it/it/progetti/): Indice dei progetti EMPV.
+- [Projects — English](https://empv.it/en/projects/): EMPV project index.
+- [AI Lab — Italiano](https://empv.it/it/lab/): Indice delle linee di ricerca e dei prototipi AI.
+- [AI Lab — English](https://empv.it/en/lab/): AI research and prototype index.
+- [Research Notes — Italiano](https://empv.it/it/research-notes/): Archivio completo delle note tecniche in italiano.
+- [Research Notes — English](https://empv.it/en/research-notes/): Full archive of technical notes in English.
+
+## Services and processes
+
+- [Software su misura, integrazione ERP e AI a Bergamo | EMPV](https://empv.it/it/cosa-facciamo/): EMPV a Bergamo: analisi dei processi, software su misura, integrazione ERP, automazione, AI applicata e privata, supporto AI Act.
+- [Consulenza AI e analisi dei processi — IT](https://empv.it/it/consulenza-intelligenza-artificiale/): Analizziamo come lavora un'azienda, quali strumenti utilizza e dove le informazioni si perdono, si ripetono o rallentano le attività.
+- [Software su misura — IT](https://empv.it/it/sviluppo-software-su-misura/): Progettiamo applicazioni, gestionali e piattaforme costruiti intorno ai processi, ai ruoli e alle esigenze operative dell'azienda.
+- [Automazioni e integrazioni — IT](https://empv.it/it/automazione-processi-aziendali/): Colleghiamo software e informazioni per ridurre attività ripetitive, reinserimenti manuali e passaggi tra strumenti che non comunicano.
+- [AI per le aziende — IT](https://empv.it/it/cosa-facciamo/#ai-per-le-aziende): Sviluppiamo funzioni AI per elaborare documenti, consultare informazioni e supportare attività operative, mantenendo verifiche umane dove necessarie.
+- [AI locale e privata — IT](https://empv.it/it/intelligenza-artificiale-locale-aziende/): Progettiamo e valutiamo soluzioni AI su infrastrutture controllate, quando la gestione dei dati e l'autonomia dal cloud sono requisiti importanti.
+- [Consulenza e adeguamento AI Act — IT](https://empv.it/it/consulenza-ai-act/): Affianchiamo le aziende nell'intero percorso di adeguamento all'AI Act, dall'analisi degli strumenti di intelligenza artificiale utilizzati all'applicazione delle misure necessarie per rispettare la normativa.
+- [Automazione processi aziendali a Bergamo | EMPV](https://empv.it/it/automazione-processi-aziendali/): EMPV analizza i flussi tra email, ERP e team, verifica le integrazioni e sviluppa automazioni su misura per richieste, preventivi e commesse.
+- [Formazione AI per aziende a Bergamo | EMPV](https://empv.it/it/formazione-ai-aziendale/): Corsi di intelligenza artificiale per aziende: formazione pratica per dipendenti e responsabili, strumenti AI, verifica delle risposte e uso responsabile.
+- [Custom Software, ERP Integration and AI in Bergamo | EMPV](https://empv.it/en/what-we-do/): EMPV in Bergamo: process assessment, custom software, ERP integration, automation, applied and private AI, and AI Act support.
+- [AI consulting & process assessment — EN](https://empv.it/en/ai-consulting/): We examine how a business operates, which tools it uses and where information gets lost, duplicated or slows down everyday work.
+- [Custom software — EN](https://empv.it/en/custom-software-development/): We design applications, business platforms and management systems around an organization's workflows, responsibilities and operational needs.
+- [Automation & integrations — EN](https://empv.it/en/business-process-automation/): We connect software and information to reduce repetitive tasks, manual data entry and handoffs between disconnected tools.
+- [AI for business — EN](https://empv.it/en/what-we-do/#ai-per-le-aziende): We build AI capabilities to process documents, retrieve information and support operational tasks, with human review where needed.
+- [Private & on-premise AI — EN](https://empv.it/en/on-premise-ai-business/): We design and evaluate AI solutions on controlled infrastructure when data handling and reduced cloud dependence are important requirements.
+- [AI Act consulting and compliance — EN](https://empv.it/en/ai-act-consulting/): We support businesses throughout the process of adapting to the AI Act, from assessing the artificial intelligence tools they use to implementing the measures needed to comply with the regulation.
+- [Business process automation in Bergamo | EMPV](https://empv.it/en/business-process-automation/): EMPV maps workflows across email, ERP and teams, checks integration feasibility and builds tailored automation for requests, quotes and jobs.
+- [AI Training for Businesses in Bergamo | EMPV](https://empv.it/en/ai-training-businesses/): Practical AI training for employees and managers: AI tools, output verification, business workflows and responsible use.
+
+## Projects
+
+- [Sistema operativo per commesse e posa](https://empv.it/it/progetti/commesse-posa/): Da informazioni distribuite tra cartelle, ufficio, officina e sopralluoghi a un unico sistema che accompagna la commessa dal rilievo alla posa.
+- [Gestione operativa per uno studio psicologico](https://empv.it/it/progetti/psicologia-operations/): Un unico sistema per coordinare pazienti, professionisti, appuntamenti, sedute e amministrazione, rispettando ruoli e responsabilità differenti.
+- [Piattaforma operativa per una struttura pet](https://empv.it/it/progetti/pet-resort-operations/): Prenotazione cliente e lavoro quotidiano dello staff nello stesso sistema: soggiorni, disponibilità, attività, grooming, documenti e pagamenti.
+- [Sistema di qualificazione richieste e preventivi](https://empv.it/it/progetti/richieste-preventivi/): Da richieste libere e difficili da valutare a un percorso guidato che raccoglie le informazioni necessarie prima della preparazione del preventivo.
+- [Job and installation operating system](https://empv.it/en/projects/commesse-posa/): From information split across folders, office, workshop and site surveys to one system that follows each job from measurement to installation.
+- [Operations platform for a psychology practice](https://empv.it/en/projects/psicologia-operations/): One operating system for patients, professionals, appointments, sessions and administration, while preserving distinct roles and responsibilities.
+- [Operations platform for a pet facility](https://empv.it/en/projects/pet-resort-operations/): Customer booking and staff operations in the same system: stays, availability, tasks, grooming, documents and payments.
+- [Request qualification and quoting system](https://empv.it/en/projects/richieste-preventivi/): From unstructured requests that were hard to evaluate to a guided flow that collects the information needed before preparing a quote.
+
+## AI Lab
+
+- [System Twin — IT](https://empv.it/it/lab/system-twin/): Ricostruire sistemi digitali in esercizio in un modello semantico evidence-backed che colleghi codice, configurazioni, API, runtime, telemetria e documentazione.
+- [Local AI — IT](https://empv.it/it/lab/local-ai/): Un public core per descrivere, validare, eseguire e valutare lavoro AI locale entro confini espliciti.
+- [Opportunity Engine — IT](https://empv.it/it/lab/opportunity-engine/): Un orchestratore evidence-first che parte da problemi operativi osservabili e li trasforma in ricerca, qualificazione e opportunità commerciali controllate.
+- [Vertical Operations — IT](https://empv.it/it/lab/vertical-operations/): Sistemi verticali in cui ciò che il cliente compra o prenota genera direttamente disponibilità, attività, responsabilità e stato operativo per il team.
+- [Trustworthy Reasoning — IT](https://empv.it/it/lab/trustworthy-reasoning/): Ricerca di fattibilità su cognitive AI che mantiene evidenza, tempo, versioni e contraddizioni come parte esplicita del ragionamento.
+- [System Twin — EN](https://empv.it/en/lab/system-twin/): Reconstructing digital systems in operation into an evidence-backed semantic model spanning code, configuration, APIs, runtime, telemetry and documentation.
+- [Local AI — EN](https://empv.it/en/lab/local-ai/): A public core for describing, validating, executing and evaluating bounded local-AI work.
+- [Opportunity Engine — EN](https://empv.it/en/lab/opportunity-engine/): An evidence-first orchestrator that starts from observable operational problems and turns them into controlled research, qualification and commercial opportunities.
+- [Vertical Operations — EN](https://empv.it/en/lab/vertical-operations/): Vertical systems where what a customer buys or books directly generates capacity usage, tasks, responsibility and operational state for the team.
+- [Trustworthy Reasoning — EN](https://empv.it/en/lab/trustworthy-reasoning/): Feasibility research into cognitive AI that keeps evidence, time, versions and contradictions explicit inside the reasoning process.
+
+## Latest Research Notes
+
+- [Mistral 5 Nano e Flash: modelli aperti MoE con contesto da 1 milione di token — IT](https://empv.it/it/research-notes/mistral-5-nano-flash-modelli-aperti-efficienza/): Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con finestra di contesto da 1 milione di token, risultati mirati nella difesa cyber e una licenza open-weight con soglia a 1 miliardo di dollari di fatturato.
+- [Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context — EN](https://empv.it/en/research-notes/mistral-5-nano-flash-open-weight-efficiency/): Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue.
+- [NVIDIA Auto-Ontology: dare contesto aziendale certificato agli agenti AI di analytics — IT](https://empv.it/it/research-notes/nvidia-auto-ontology-contesto-aziendale-agenti-ai/): NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla certificazione degli esperti di dominio e le espone agli agenti di analytics tramite MCP, REST e CLI.
+- [NVIDIA Auto-Ontology: giving AI analytics agents certified business context — EN](https://empv.it/en/research-notes/nvidia-auto-ontology-business-context-ai-agents/): NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI.
+- [Gemini Decision 2: classificazione e micro-decisioni multimodali senza generare testo — IT](https://empv.it/it/research-notes/gemini-decision-2-decisioni-multimodali-senza-testo/): Il nuovo decision model di Google DeepMind valuta fino a 1.000 domande tipizzate su testo, immagini, audio, video e PDF in un singolo passaggio fino a 262.144 token, restituendo probabilità calibrate a 0,10 dollari per milione di token di input.
+- [Gemini Decision 2: multimodal classification and micro-decisions without text generation — EN](https://empv.it/en/research-notes/gemini-decision-2-multimodal-decisions-without-text/): Google DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to 262,144 tokens, returning calibrated probabilities at $0.10 per million input tokens.
+- [NVIDIA Nemotron 3.5 Decision: un modello open da 8B per le micro-decisioni degli agenti AI in 18 ms — IT](https://empv.it/it/research-notes/nvidia-nemotron-3-5-decision-8b-micro-decisioni-agenti-ai/): Invece di generare testo, il nuovo modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in un singolo passaggio restituendo probabilità esplicite. Come funziona e cosa cambia per gli agenti in produzione.
+- [NVIDIA Nemotron 3.5 Decision: an open 8B model for AI agent decisions in 18 ms — EN](https://empv.it/en/research-notes/nvidia-nemotron-3-5-decision-8b-ai-agent-decisions/): Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit probabilities. How it works and what it changes for production agent architectures.
+- [OpenAI Skydive: ChatGPT controlla il Mac in tempo reale tramite flusso video — IT](https://empv.it/it/research-notes/openai-skydive-chatgpt-controllo-mac-tempo-reale/): Basata su GPT-6.1 Terra, la nuova interfaccia dell'app desktop ChatGPT sostituisce il ciclo a screenshot con lo streaming continuo dello schermo. Cosa cambia per l'automazione aziendale e quali rischi restano aperti.
+- [OpenAI Skydive: ChatGPT controls macOS in real time over a live video feed — EN](https://empv.it/en/research-notes/openai-skydive-chatgpt-real-time-mac-control/): Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise automation and what risks remain open.
+- [Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua — IT](https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/): Un nuovo studio quantifica i consumi di ChatGPT e Codex, evidenziando quanto la complessità delle richieste incida sull'utilizzo delle risorse.
+- [How much energy and water does ChatGPT actually use? — EN](https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/): OpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity.
+- [Come automatizzare un gestionale aziendale senza API — IT](https://empv.it/it/research-notes/automatizzare-gestionale-senza-api/): Le novità di UiPath riportano l'attenzione sulle applicazioni già in uso nelle PMI. Quando manca un'API, importazione di file e automazione dell'interfaccia possono ridurre il lavoro manuale, con vincoli diversi di affidabilità e manutenzione.
+- [How to automate an ERP system without APIs — EN](https://empv.it/en/research-notes/automate-erp-without-api/): UiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs.
+- [Dots, Muse, Grok Bot e Claude Duet: la corsa agli agenti AI sempre attivi — IT](https://empv.it/it/research-notes/agenti-ai-sempre-attivi/): OpenAI, Meta, Anthropic, Google e xAI stanno portando sul mercato assistenti capaci di lavorare anche quando l’utente non è collegato. OpenClaw e Hermes Agent propongono un’alternativa open source.
+- [Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents — EN](https://empv.it/en/research-notes/always-on-ai-agents/): OpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative.
+- [OpenAI e Anthropic accelerano la transizione alla crittografia post-quantistica — IT](https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/): Le due aziende anticipano la migrazione dei propri sistemi alla prima metà del 2027. Le debolezze segnalate non riguardano gli standard post-quantistici del NIST: per le imprese il primo passo è inventariare le dipendenze crittografiche.
+- [OpenAI and Anthropic accelerate the transition to post-quantum cryptography — EN](https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/): Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST's post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies.
+- [MedGemma 2: l’AI sanitaria di Google può funzionare anche offline — IT](https://empv.it/it/research-notes/medgemma-2-ai-sanitaria-locale/): Due modelli specializzati per sviluppare applicazioni sanitarie con strumenti software e inferenza locale.
+- [MedGemma 2: Google's medical AI can run offline — EN](https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/): Two specialized models for healthcare applications with tool use and local inference.
+- [Full Research Notes index (llms-full.txt)](https://empv.it/llms-full.txt): Complete bilingual list of all 45 published Research Notes.
+
+## People
+
+- [Enrico Peruffo — AI Systems & Architecture](https://empv.it/enrico/): digital business card and contact details.
+- [Michele Valleri — AI Product & Process Design](https://empv.it/michele/): digital business card and contact details.
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/company/emp26/): EMPV company profile.
+- [X](https://x.com/EMPV26): EMPV profile on X.
+- [GitHub](https://github.com/empv26): Official EMPV GitHub organization.
+- Email: hello@empv.it
+- WhatsApp: +39 379 243 8705
+
+## Discovery
+
+- [Full LLM index (llms-full.txt)](https://empv.it/llms-full.txt): Complete bilingual index including all Research Notes.
+- [Agent content index](https://empv.it/agent/index.json): Public page catalog with Markdown and JSON representations.
+- [Public MCP server (read-only)](https://mcp.empv.it/mcp): Remote Streamable HTTP MCP endpoint serving only the public EMPV catalog and authorized documents via six read-only tools (`get_company`, `get_services`, `search_projects`, `search_research`, `search_public_content`, `get_document`). Requires manual client configuration; AI assistants do not automatically discover or use it.
+- [RSS Feed — Italiano](https://empv.it/it/feed.xml): Feed RSS delle Research Notes in italiano.
+- [RSS Feed — English](https://empv.it/en/feed.xml): RSS feed of Research Notes in English.
+- [Sitemap](https://empv.it/sitemap.xml): Indexable localized pages.
+- [Robots](https://empv.it/robots.txt): Crawler access rules.

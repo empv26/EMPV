@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/",
+  "language": "it",
+  "type": "note",
+  "title": "Automatizzare richieste di preventivo senza automatizzare la decisione | EMPV",
+  "description": "Come strutturare e qualificare richieste di preventivo riducendo lavoro manuale senza nascondere la decisione commerciale dentro un'automazione.",
+  "updated": "2026-09-29",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/automatizzare-richieste-preventivo-senza-automatizzare-decisione/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 004\n\nFIELD NOTE / COMMERCIAL OPS\n\n# Automatizzare una richiesta di preventivo senza automatizzare la decisione\n\nIl collo di bottiglia non è sempre calcolare un prezzo. Spesso è raccogliere in modo coerente le informazioni necessarie perché una persona possa decidere rapidamente e bene.\n\nPubblicata 2026-09-29 · 5 min\n\nPreventivi Lead qualification Human review Workflow\n\n01 / Il falso obiettivo\n\n## Un preventivo automatico non è sempre il risultato giusto.\n\nIn lavori su commessa, servizi tecnici o progetti con molte variabili, il prezzo dipende da informazioni che emergono durante la conversazione. Automatizzare completamente la quotazione può quindi spostare il problema invece di risolverlo.\n\nIl primo obiettivo può essere più semplice: far arrivare al team una richiesta già leggibile.\n\n02 / La raccolta\n\n## Chiedere soltanto le informazioni che cambiano la valutazione.\n\nUn buon flusso non è un form infinito. Parte dalle poche variabili che determinano il percorso successivo e adatta le domande in base al tipo di richiesta.\n\nIl risultato è un contesto coerente, non una decisione automatica.\n\n- distinguere dati obbligatori e opzionali\n\n- adattare le domande al tipo di richiesta\n\n- rendere visibili i dati mancanti\n\n- conservare la possibilità di aggiungere contesto libero\n\n03 / La qualificazione\n\n## Strutturare non significa giudicare.\n\nIl sistema può verificare completezza, classificare la richiesta e preparare un riepilogo. Ma se margine, rischio o fattibilità richiedono esperienza, la decisione può restare umana.\n\nQuesto confine è utile: l'automazione riduce il lavoro meccanico senza nascondere una scelta commerciale dentro un punteggio opaco.\n\n04 / Il risultato\n\n## Il team parte dal contesto, non dalla ricostruzione.\n\nIl guadagno operativo nasce quando il commerciale o il tecnico apre la richiesta e trova già gli elementi necessari per una prima valutazione. Meno messaggi di chiarimento, meno re-entry e meno informazioni dimenticate.\n\nL'automazione prepara la decisione. Non deve necessariamente prenderla.\n\nEMPV / TAKEAWAY\n\nIl miglior punto di automazione può essere prima del preventivo, non nel prezzo.\n\nEMPV / Un passo in più\n\nQuando questo passaggio coinvolge più strumenti e persone, il singolo automatismo non basta sempre. [Come affrontiamo l'automazione dei processi aziendali](<https://empv.it/it/automazione-processi-aziendali/>)\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "label": "Come affrontiamo l'automazione dei processi aziendali"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

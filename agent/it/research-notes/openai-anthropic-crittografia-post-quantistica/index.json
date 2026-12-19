@@ -1,0 +1,45 @@
+{
+  "url": "https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/",
+  "language": "it",
+  "type": "note",
+  "title": "OpenAI e Anthropic: crittografia post-quantistica | EMPV",
+  "description": "OpenAI e Anthropic anticipano la migrazione PQC al 2027: standard NIST, limiti delle scoperte e inventario crittografico aziendale.",
+  "updated": "2026-12-09",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/openai-anthropic-crittografia-post-quantistica/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/openai-anthropic-crittografia-post-quantistica/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 037\n\nSYSTEMS NOTE / SECURITY\n\n# OpenAI e Anthropic accelerano la transizione alla crittografia post-quantistica\n\nLe due aziende anticipano la migrazione dei propri sistemi alla prima metà del 2027. Le debolezze segnalate non riguardano gli standard post-quantistici del NIST: per le imprese il primo passo è inventariare le dipendenze crittografiche.\n\nPubblicata 2026-12-09 · 4 min\n\nOpenAI Anthropic Crittografia post-quantistica NIST Cybersecurity\n\n01 / Annuncio\n\n## La migrazione viene anticipata al 2027\n\nIl 5 dicembre 2026 [OpenAI](<https://openai.com/index/joint-statement-recent-advances-cryptography/>) e [Anthropic](<https://www.anthropic.com/news/joint-statement-cryptography>) hanno comunicato che, durante test di modelli non ancora pubblici, i rispettivi ricercatori hanno individuato separatamente debolezze matematiche in alcuni sistemi crittografici utilizzati su Internet. Le aziende hanno informato il governo statunitense e dichiarano di aver anticipato la migrazione dei propri sistemi alla prima metà del 2027, con priorità ai sistemi critici.\n\nLa dichiarazione segue quella del [2 dicembre](<https://openai.com/index/joint-statement-post-quantum-cryptography/>), sottoscritta anche da Amazon, Apple, Cloudflare, Google, Meta, Microsoft e Oracle, a sostegno dell'accelerazione della transizione. L'[avviso NSA](<https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>) dello stesso giorno riguarda in particolare i sistemi di sicurezza nazionale statunitensi.\n\n02 / Evidenza\n\n## Che cosa non sappiamo sulle debolezze\n\nSecondo la comunicazione congiunta, le nuove scoperte non interessano gli standard post-quantistici del NIST e non costituiscono un pericolo immediato per il pubblico. Sono distinte dai recenti lavori di Anthropic sulla crittografia basata su reticoli. Le aziende non hanno pubblicato i metodi né la cronologia precisa delle scoperte e stanno rafforzando i controlli sui modelli.\n\nNon è quindi possibile stabilire dalla dichiarazione quali algoritmi specifici siano interessati, né stimare il costo di un eventuale attacco pratico. L'annuncio non dimostra che RSA, ECC o tutte le connessioni HTTPS siano compromesse. Il dato operativo confermato è il cambiamento della tabella di marcia.\n\n03 / Standard\n\n## Che cosa cambia con la crittografia post-quantistica\n\nLa crittografia post-quantistica (PQC) comprende algoritmi progettati per resistere anche ad avversari dotati di computer quantistici. Può essere implementata su hardware convenzionale. Nel 2024 il [NIST ha approvato tre standard](<https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/>): FIPS 203 (ML-KEM) per stabilire chiavi condivise, FIPS 204 (ML-DSA) e FIPS 205 (SLH-DSA) per le firme digitali.\n\nLe funzioni non sono intercambiabili: stabilire una chiave per una connessione cifrata e verificare la firma di un aggiornamento software richiedono meccanismi differenti. L'adozione deve tenere conto del supporto nei protocolli, nelle librerie e nei dispositivi. Le firme e i messaggi crittografici possono avere dimensioni diverse da quelle dei sistemi precedenti, con effetti su compatibilità e prestazioni.\n\n04 / Migrazione\n\n## Da dove partire in azienda\n\nLe [linee guida NIST dell'ottobre 2026](<https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography>) descrivono una transizione che coinvolge anche la filiera dei fornitori. Prima di scegliere nuovi algoritmi conviene identificare dove si utilizzano certificati, VPN, TLS, firme di codice, backup cifrati e sistemi di autenticazione; distinguere i componenti gestiti internamente da quelli affidati a terzi.\n\nLa priorità dipende dalla durata della riservatezza dei dati, dall'esposizione del sistema e dai tempi di aggiornamento. Il rischio di raccolta di dati cifrati oggi per decifrarli in futuro rende importante valutare i flussi che devono restare riservati per anni. Per esempio, un gestionale raggiungibile attraverso una VPN dipende anche dalle versioni e dalle capacità crittografiche dei dispositivi che terminano la connessione.\n\nUn piano operativo dovrebbe prevedere verifiche di interoperabilità, aggiornamenti graduali e procedure di ripristino. La crypto-agility è la capacità di sostituire i meccanismi crittografici senza ricostruire l'intero sistema. Anche in un'infrastruttura [AI on-premise](<https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/>), accessi e connessioni restano parte del problema. La scadenza annunciata dalle due aziende non è un obbligo normativo generalizzato per le PMI italiane.\n\nEMPV / TAKEAWAY\n\nLe scoperte rese note il 5 dicembre anticipano la migrazione, ma non dimostrano una compromissione generalizzata della crittografia. Inventario, priorità e compatibilità sono i primi passi per preparare i sistemi aziendali.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "label": "OpenAI"
+    },
+    {
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "label": "Anthropic"
+    },
+    {
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+      "label": "2 dicembre"
+    },
+    {
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "label": "avviso NSA"
+    },
+    {
+      "url": "https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/",
+      "label": "NIST ha approvato tre standard"
+    },
+    {
+      "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+      "label": "linee guida NIST dell'ottobre 2026"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/",
+      "label": "AI on-premise"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

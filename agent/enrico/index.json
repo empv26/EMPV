@@ -1,0 +1,37 @@
+{
+  "url": "https://empv.it/enrico/",
+  "language": "it",
+  "type": "businessCard",
+  "title": "Enrico Peruffo — AI Systems & Architecture | EMPV",
+  "description": "Enrico Peruffo, AI Systems & Architecture at EMPV. Contatti, WhatsApp, email, LinkedIn e vCard in un'unica pagina.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/enrico/index.md",
+  "jsonUrl": "https://empv.it/agent/enrico/index.json",
+  "markdown": "Enrico Peruffo\n\nEMPV / CONTACT\n\n# Enrico Peruffo\n\nAI Systems & Architecture\n\nArchitetture AI, automazioni, modelli locali e integrazioni tra sistemi.\n\n[Salva contatto](<https://empv.it/contacts/enrico-peruffo.vcf>)[WhatsApp](<https://wa.me/393272724380>)[E.peruffo@empv.it](<mailto:E.peruffo@empv.it>)[LinkedIn](<https://www.linkedin.com/company/emp26/posts/?viewAsMember=true>)[X / @EMPV26](<https://x.com/EMPV26>)[Visita EMPV](<https://empv.it/>)\n\nEMPV Systems · Products · AI · Research\n\n[empv.it](<https://empv.it/>)\n\nQR code per Enrico Peruffo\n\nQR personale\n\nScansiona per aprire questa e-card su un altro dispositivo.\n\nempv.it/enrico/",
+  "links": [
+    {
+      "url": "https://empv.it/contacts/enrico-peruffo.vcf",
+      "label": "Salva contatto"
+    },
+    {
+      "url": "https://wa.me/393272724380",
+      "label": "WhatsApp"
+    },
+    {
+      "url": "mailto:E.peruffo@empv.it",
+      "label": "E.peruffo@empv.it"
+    },
+    {
+      "url": "https://www.linkedin.com/company/emp26/posts/?viewAsMember=true",
+      "label": "LinkedIn"
+    },
+    {
+      "url": "https://x.com/EMPV26",
+      "label": "X / @EMPV26"
+    },
+    {
+      "url": "https://empv.it/",
+      "label": "Visita EMPV"
+    }
+  ]
+}

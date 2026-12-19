@@ -1,0 +1,41 @@
+{
+  "url": "https://empv.it/en/research-notes/automate-erp-without-api/",
+  "language": "en",
+  "type": "note",
+  "title": "How to automate an ERP without APIs | EMPV",
+  "description": "ERP without APIs: compare direct integration, CSV/Excel imports and RPA. An SME example, operational controls, costs and limitations.",
+  "updated": "2026-12-12",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/automate-erp-without-api/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/automate-erp-without-api/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 039\n\nTECH NOTE / AUTOMATION\n\n# How to automate an ERP system without APIs\n\nUiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs.\n\nPublished 2026-12-12 · 5 min\n\nSMEs ERP RPA UiPath Import export Automation\n\n01 / Context\n\n## Can an ERP without APIs still be automated?\n\nOn December 2, 2026, [UiPath released Automation Suite 2.2610.0](<https://docs.uipath.com/automation-suite/automation-suite/2.2610/release-notes/automation-suite-2-2610-0>) for Linux. It extends agentic features previously available in other suite configurations to customer-managed environments and makes AI Computer Vision separately installable. The platform needs appropriate infrastructure; its vision service requires a GPU per replica.\n\nFor a small business, the problem is often narrower: the ERP works but does not expose a programmable interface for the operation to be automated. An employee must look up information in one application, transfer it to another or repeatedly fill in the same forms. The release provides a reason to compare available techniques, without assuming that SMEs need an enterprise automation suite.\n\n02 / Alternatives\n\n## APIs, structured files and screen automation\n\nStart by checking APIs, the interfaces that let applications exchange data and request operations. For example, [Frappe documents REST APIs](<https://docs.frappe.io/framework/user/en/api/rest>) for reading and creating documents under appropriate permissions. A vendor-supported API is generally preferable when frequent or bidirectional integration is needed.\n\nWhere suitable APIs are unavailable, many ERP systems accept CSV or Excel files. [ERPNext, for example, documents data imports](<https://docs.frappe.io/erpnext/data-import>). An external application can prepare and validate the required format before passing it to the ERP. Check which fields can be imported, how errors are reported and whether partial updates are supported.\n\nIf no supported exchange format exists, robotic process automation (RPA) can operate through the application's interface. Rather than querying the ERP directly, a robot locates windows, fields and buttons and repeats defined operations. Execution must be authorized by the business and respect the software's restrictions.\n\n03 / Interface\n\n## How a robot works with a desktop application\n\n[UiPath's UI Automation documentation](<https://docs.uipath.com/activities/other/latest/ui-automation/about-the-ui-automation-next-activities-pack>) describes methods for locating elements using interface properties, visual recognition and text. [Microsoft Power Automate for desktop](<https://learn.microsoft.com/en-us/power-automate/desktop-flows/ui-elements>) also allows developers to capture application elements and use them in automated flows.\n\nWhere available, selectors are preferable to fixed screen coordinates, which may fail when window positions or display resolutions change. Visual recognition may help when controls are not exposed to the automation software. Neither technique guarantees correct handling of application changes, error dialogs or expired sessions.\n\nAI can interpret variable documents or help recognize screens, while business rules remain explicit. An agent should not invent missing product codes, prices or customers.\n\n04 / SME example\n\n## From delivery note to inventory receipt\n\nConsider a hypothetical small company receiving PDF delivery notes and manually recording quantities in its ERP. First extract the supplier, document number, item codes and quantities, then compare them against the purchase order. Discrepancies must be flagged for the responsible employee.\n\nIf the ERP accepts structured files, generate the required import format after validation. If it only allows screen entry, a robot can fill a draft receipt. Check the document number, lines and quantities before confirmation; retrieve the resulting ERP reference after saving. Following a timeout, check whether the receipt already exists before retrying.\n\nThis is a practical extension of our note on [when to integrate an ERP instead of replacing it](<https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/>). It is not a tested EMPV deployment or a guarantee of compatibility with any particular ERP.\n\n05 / Decision\n\n## How much automation is worthwhile?\n\nCompare alternatives by measuring preparation time, the share of documents requiring human intervention, correctly recorded transactions and maintenance costs. As an illustration, 300 monthly entries at four minutes each represent 20 hours of initial work. If automated preparation and review leave one and a half minutes per document, the remaining time is 7.5 hours, before exceptions, licensing and maintenance. The theoretical 12.5-hour reduction is not a measured result.\n\nAn initial test should use synthetic or authorized data, a dedicated least-privilege account, operation logs and a way to stop the flow. Test duplicate documents, unknown item codes, network errors and software updates. For critical operations, begin with drafts requiring human approval.\n\nDirect database access is not equivalent to an API: reads require authorization and knowledge of the schema, and unsupported writes can bypass ERP controls. Select an approach after checking vendor-supported integration options and the cost of the full operational cycle.\n\nEMPV / TAKEAWAY\n\nWhen APIs are unavailable, check supported exchange formats before considering UI automation. For SMEs, correct records, exception handling and maintenance matter alongside time savings.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://docs.uipath.com/automation-suite/automation-suite/2.2610/release-notes/automation-suite-2-2610-0",
+      "label": "UiPath released Automation Suite 2.2610.0"
+    },
+    {
+      "url": "https://docs.frappe.io/framework/user/en/api/rest",
+      "label": "Frappe documents REST APIs"
+    },
+    {
+      "url": "https://docs.frappe.io/erpnext/data-import",
+      "label": "ERPNext, for example, documents data imports"
+    },
+    {
+      "url": "https://docs.uipath.com/activities/other/latest/ui-automation/about-the-ui-automation-next-activities-pack",
+      "label": "UiPath's UI Automation documentation"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/ui-elements",
+      "label": "Microsoft Power Automate for desktop"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/",
+      "label": "when to integrate an ERP instead of replacing it"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

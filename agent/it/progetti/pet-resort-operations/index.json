@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/it/progetti/pet-resort-operations/",
+  "language": "it",
+  "type": "project",
+  "title": "Piattaforma operativa per una struttura pet | EMPV",
+  "description": "Booking, area cliente e operatività quotidiana nello stesso sistema, dalla disponibilità fino ad arrivi, partenze e servizi.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/progetti/pet-resort-operations/index.md",
+  "jsonUrl": "https://empv.it/agent/it/progetti/pet-resort-operations/index.json",
+  "markdown": "EMPV / Progetto 03\n\nBooking e operatività sulla stessa piattaforma\n\nPiattaforma operativa per una struttura pet\n\n# Una prenotazione non è semplicemente una data su un calendario.\n\nOgni prenotazione occupa disponibilità e porta con sé cliente, animale, documenti, caparra, servizi aggiuntivi e attività durante il soggiorno. Se queste informazioni vengono trattate come moduli separati, lo staff deve continuamente riallinearle.\n\nCosa abbiamo cambiato Abbiamo progettato booking e operatività come un unico sistema.\n\nHospitality ops Booking Area cliente Daily operations\n\nProblema\n\n## Booking e operazioni non possono vivere separati\n\nUna pensione per animali deve coordinare disponibilità degli alloggi, dati del cliente e del cane, arrivi, partenze, servizi aggiuntivi, documenti e stato della caparra. Un semplice form di prenotazione non basta.\n\nSistema\n\n## Un dominio unico dalla richiesta al soggiorno\n\nBooking, area cliente e back office condividono gli stessi dati. Lo staff vede presenti, arrivi, partenze e attività; il cliente accede alla propria scheda e alle prenotazioni senza duplicare profili.\n\n01 / Perché era un problema\n\n## La prenotazione genera conseguenze operative che un semplice calendario non rappresenta.\n\nDisponibilità degli alloggi, ciclo di vita della prenotazione, dati del cane, grooming, accordi, pagamenti e giornata operativa vengono trattati come parti dello stesso prodotto.\n\n02 / Come abbiamo ragionato\n\n## Booking, cliente, animale e soggiorno devono appartenere allo stesso dominio.\n\nSe lo staff ha già creato cliente, cane e prenotazioni, l'attivazione online recupera quella stessa identità invece di creare un duplicato. Il profilo resta collegato allo storico già presente.\n\n03 / Cosa abbiamo cambiato\n\n## Quello che viene prenotato diventa direttamente informazione operativa per lo staff.\n\nIl sistema distingue disponibilità per struttura e box dalla vista operativa giornaliera, gestisce arrivi e partenze, grooming, documenti e stato di conferma legato alla caparra.\n\n04 / Come funziona adesso\n\n## Disponibilità, arrivi, partenze, servizi, documenti e caparra restano nello stesso flusso.\n\nLaravel, componenti di piattaforma dedicati, area amministrativa e integrazione myPOS costituiscono il nucleo tecnico. Le API esposte restano limitate ai flussi necessari al prodotto.\n\n[Torna ai progetti](<https://empv.it/it/progetti/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/progetti/",
+      "label": "Torna ai progetti"
+    }
+  ]
+}

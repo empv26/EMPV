@@ -1,0 +1,45 @@
+{
+  "url": "https://empv.it/en/business-process-automation/",
+  "language": "en",
+  "type": "processPage",
+  "title": "Business process automation in Bergamo | EMPV",
+  "description": "EMPV maps workflows across email, ERP and teams, checks integration feasibility and builds tailored automation for requests, quotes and jobs.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/business-process-automation/index.md",
+  "jsonUrl": "https://empv.it/agent/en/business-process-automation/index.json",
+  "markdown": "EMPV / Business workflows EMPV / BERGAMO\n\nBusiness process automation · Bergamo\n\n# Business process automation: less repetitive work, more time for what matters.\n\nA request arrives by email. Someone copies it into a spreadsheet, another person opens the ERP, and a colleague looks for the latest document. The problem is rarely one piece of software. It is the handoffs between tools and people.\n\nWhere we start Follow the information through the entire workflow before deciding which part should be automated.\n\nBusiness workflows Integrations Custom software AI when useful\n\n01 / Observe\n\n## Time is often lost between tools.\n\nIn companies that manage projects or a large volume of requests, the same information may travel through email inboxes, spreadsheets, ERPs and messages. Each handoff can mean another check, another manual entry or another call to reconstruct what happened.\n\nBefore choosing an automation, we follow one real case from start to finish: who receives it, where information is stored, who is allowed to change it and when the work is complete. That reveals both repeated tasks and decisions that must stay with people.\n\n02 / Design\n\n## Mapping the workflow prevents us from automating the wrong thing.\n\nWe compare the current workflow (AS-IS) with a possible future one (TO-BE). We identify which tools to keep, which data must be shared and where a person needs to approve what the system has prepared.\n\nThe answer may be an integration, a small internal web application, a deterministic rule or an AI capability. We do not introduce AI by default. It has to solve a specific, testable problem. Mapping the workflow also makes handoffs, ownership and constraints explicit before choosing what to build.\n\n- One authoritative source for important records\n\n- Automation where the rules are clear\n\n- Human review and authorization where necessary\n\n- States and responsibilities the team can understand\n\n03 / Keep what works\n\n## Your existing ERP may remain the source of truth.\n\nReplacing an ERP is not always the answer. If it already handles orders, invoicing or inventory well, it may be better to connect the missing layer: request intake, document checks, data preparation or work tracking.\n\nIntegration feasibility must be checked rather than assumed. Available APIs, exports, permissions and data quality determine what can actually be built. If no reliable interface exists, we make that limitation clear.\n\n04 / Practical situations\n\n## Quotes, orders and jobs present different starting points.\n\nAn incomplete quote request can become a guided intake flow, collecting the necessary information while keeping the commercial assessment with the responsible person.\n\nAn order received by email can be interpreted and prepared for the ERP, but quantities, product codes and ambiguous conditions may still need review. For project-based work, the larger problem may be making documents and updates follow the job from site survey to installation.\n\nThese are examples of approaches, not promised results for every business.\n\n05 / Measure\n\n## The change should be visible in day-to-day work.\n\nBefore implementation, we agree on a measure people can understand: repeated data entries per request, elapsed time until a case is taken up, manual checks or the information missing at first contact.\n\nWe compare the same workflow before and after, including exceptions. We do not claim savings percentages without a measured baseline. If a change makes the work more complicated, it needs revision. A representative case, the tools involved and common exceptions are enough to begin the discussion; technical feasibility must still be checked.\n\nEMPV / Further reading and projects\n\n## Four ways to explore the details.\n\nOur Research Notes cover technical decisions. Our project pages show how real operational problems can be understood and addressed. [See also EMPV software and automation services.](<https://empv.it/en/what-we-do/>)\n\n[Quote requests Collect information without automating commercial judgment.](<https://empv.it/en/research-notes/automating-quote-requests-without-automating-the-decision/>)[Request and quote qualification A project structuring data before review.](<https://empv.it/en/projects/richieste-preventivi/>)[From email to order Prepare data without replacing the ERP.](<https://empv.it/en/research-notes/from-email-to-order-without-replacing-the-erp/>)[Jobs and installation Connect site surveys, office and workshop.](<https://empv.it/en/projects/commesse-posa/>)\n\nEMPV / A place to begin\n\n## Which handoff takes the most manual work today?\n\nDescribe one specific situation: where a request starts, which tools it passes through and who needs to act. We can then discuss whether a change makes sense and where to start.\n\n[Email us](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Let's%20discuss%20a%20business%20workflow>)[WhatsApp](<https://wa.me/393792438705>)\n\n[Back to Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/what-we-do/",
+      "label": "See also EMPV software and automation services."
+    },
+    {
+      "url": "https://empv.it/en/research-notes/automating-quote-requests-without-automating-the-decision/",
+      "label": "Quote requests Collect information without automating commercial judgment."
+    },
+    {
+      "url": "https://empv.it/en/projects/richieste-preventivi/",
+      "label": "Request and quote qualification A project structuring data before review."
+    },
+    {
+      "url": "https://empv.it/en/research-notes/from-email-to-order-without-replacing-the-erp/",
+      "label": "From email to order Prepare data without replacing the ERP."
+    },
+    {
+      "url": "https://empv.it/en/projects/commesse-posa/",
+      "label": "Jobs and installation Connect site surveys, office and workshop."
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Let's%20discuss%20a%20business%20workflow",
+      "label": "Email us"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Back to Research Notes"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "url": "https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/",
+  "language": "it",
+  "type": "note",
+  "title": "Quanto consuma ChatGPT? Energia e acqua | EMPV",
+  "description": "I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio.",
+  "updated": "2026-12-12",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/consumi-chatgpt-codex-energia-acqua/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/consumi-chatgpt-codex-energia-acqua/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 040\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n# Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua\n\nUn nuovo studio quantifica i consumi di ChatGPT e Codex, evidenziando quanto la complessità delle richieste incida sull'utilizzo delle risorse.\n\nPubblicata 2026-12-12 · 3 min\n\nOpenAI ChatGPT Codex Energia Acqua Inferenza\n\n01 / Lo studio\n\n## I consumi di ChatGPT e Codex\n\nIl 9 dicembre 2026 [OpenAI](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) ha pubblicato uno studio sui consumi energetici e idrici di ChatGPT e Codex, analizzando un campione dello 0,1% delle richieste effettuate nel luglio 2026.\n\nLa ricerca combina misurazioni delle GPU e dati infrastrutturali forniti da Google Cloud, Microsoft Azure e CoreWeave.\n\n02 / I dati\n\n## Quanto consuma una richiesta?\n\nLa distanza tra media e mediana mostra quanto le attività più impegnative incidano sui consumi complessivi.\n\nUna richiesta di traduzione e un agente incaricato di analizzare un intero repository software vengono entrambi conteggiati come richieste, nonostante comportino quantità di elaborazione molto diverse.\n\n- Elettricità: mediana 0,33 Wh; media 2,9 Wh.\n\n- Acqua nel data center: mediana 0,002 ml; media 0,97 ml.\n\n- Acqua per produrre elettricità (siti statunitensi): mediana 0,91 ml; media 11 ml.\n\n- Emissioni di CO₂ equivalente (siti statunitensi): mediana 0,15 g; media 1,5 g.\n\n03 / Efficienza\n\n## Il ruolo del software\n\nTra marzo e luglio 2026, OpenAI riporta una riduzione del 27% del consumo elettrico medio per richiesta e del 49% del consumo idrico diretto, attribuendo gran parte del miglioramento alle ottimizzazioni software.\n\nPer chi sviluppa sistemi AI aziendali, questo suggerisce di valutare l'efficienza dell'intero processo: scelta del modello, quantità di informazioni elaborate, chiamate agli strumenti e numero di operazioni necessarie per completare un'attività.\n\n04 / Limiti\n\n## I limiti dello studio\n\nIl [rapporto tecnico](<https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf>) riguarda prevalentemente l'inferenza, ovvero l'esecuzione dei modelli, e copre poco più di un quarto della capacità infrastrutturale di inferenza di OpenAI.\n\nLe cifre principali non comprendono l'addestramento, la produzione dei chip, la costruzione dei data center e il traffico API.\n\nInoltre, una maggiore efficienza per singola richiesta non implica necessariamente una riduzione dei consumi complessivi, soprattutto quando aumenta il numero di attività affidate all'intelligenza artificiale.\n\nEMPV / TAKEAWAY\n\nPer valutare un sistema AI aziendale, una metrica utile potrebbe quindi essere il consumo per attività completata, anziché per singolo prompt.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "label": "OpenAI"
+    },
+    {
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "label": "rapporto tecnico"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

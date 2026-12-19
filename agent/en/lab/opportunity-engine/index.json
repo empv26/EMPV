@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/lab/opportunity-engine/",
+  "language": "en",
+  "type": "lab",
+  "title": "Opportunity Engine — AI Lab | EMPV",
+  "description": "A commercial research prototype that starts from observable operational problems to find and qualify opportunities with traceable sources.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/lab/opportunity-engine/index.md",
+  "jsonUrl": "https://empv.it/agent/en/lab/opportunity-engine/index.json",
+  "markdown": "EMPV / AI Lab C\n\nPrototype / commercial intelligence\n\n# Opportunity Engine\n\nA commercial research prototype that tries to find companies by starting from observable operational problems instead of starting from lists and enriching them later.\n\nCurrent milestone Problem Research → Prospect Research → Qualification.\n\nProblem discovery Research Qualification\n\nCommon approach\n\n## List → enrichment → outreach\n\nStart with a set of companies and look for enough signals to personalize contact.\n\nExperiment\n\n## Problem → signals → companies\n\nResearch operational patterns first, then identify companies showing those signals and finally try to qualify them with traceable sources.\n\n01 / The workflow\n\n## Research, qualification and human control.\n\nThe full design moves from Problem Research to Prospect Research, Qualification, Contact Discovery, Outreach Draft, Human Gate and Feedback/Learning. The orchestrator owns state, limits and routing.\n\n02 / What we are testing\n\n## Whether problem-first produces better-qualified opportunities.\n\nThe current milestone is not autonomous sales. It is proving that Problem Research → Prospect Research → Qualification can produce a small set of prospects that humans can qualify with stronger evidence than a generic list.\n\n03 / Why it is interesting\n\n## A commercial engine that keeps sources, hypotheses and decisions alongside contacts.\n\nEvidence, interpretation and hypotheses stay separate; models are replaceable execution resources and external actions remain behind a human gate.\n\nEMPV / NOTE\n\nResearch logic, providers and architecture are still evolving quickly. We do not publish details that would constitute the system's operational advantage.\n\n[AI Lab](<https://empv.it/en/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

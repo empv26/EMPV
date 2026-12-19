@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/it/progetti/commesse-posa/",
+  "language": "it",
+  "type": "project",
+  "title": "Sistema operativo per commesse e posa | EMPV",
+  "description": "Un sistema operativo condiviso per collegare sopralluogo, ufficio, officina e posa, riducendo reinserimenti e perdita di contesto.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/it/progetti/commesse-posa/index.md",
+  "jsonUrl": "https://empv.it/agent/it/progetti/commesse-posa/index.json",
+  "markdown": "EMPV / Progetto 01\n\nSistema operativo per commesse\n\nSistema operativo per commesse e posa\n\n# Le informazioni della commessa non seguivano la commessa.\n\nUna commessa passava dal sopralluogo all'ufficio, poi all'officina e infine alla posa. Ma clienti, documenti, misure e stato del lavoro non vivevano nello stesso posto: una parte era nelle cartelle Windows, una parte nel software specialistico e una parte nelle persone che stavano seguendo il lavoro.\n\nCosa abbiamo cambiato Abbiamo trasformato la commessa nella fonte comune del lavoro.\n\nCommesse Campo → officina Dati condivisi Automazioni\n\nPrima\n\n## Informazioni distribuite\n\nClienti e documenti vivevano soprattutto in cartelle Windows, mentre il lavoro operativo attraversava sopralluoghi, amministrazione, officina e un software specialistico separato.\n\nSistema\n\n## Una commessa come fonte comune\n\nUna piattaforma web centralizza cliente, rilievi, avanzamento, materiali, attività mancanti e automazioni assistite, lasciando il controllo umano sulle azioni esterne.\n\n01 / Perché era un problema\n\n## Ogni passaggio poteva richiedere di cercare o ricreare informazioni già raccolte.\n\nIl nodo non era sostituire ogni strumento, ma evitare reinserimenti, passaggi informali e perdita di contesto mentre la stessa commessa passava dal campo all'ufficio, poi all'officina e infine alla posa.\n\n- dati e documenti distribuiti\n\n- ruoli diversi che usano porzioni diverse della stessa commessa\n\n- software specialistico da preservare e studiare, non da sostituire per principio\n\n- integrazioni con macchine e strumenti da verificare prima di prometterle\n\n02 / Come abbiamo ragionato\n\n## Non sostituire tutto. Creare uno strato operativo condiviso intorno alla commessa.\n\nIl nuovo sistema diventa lo strato operativo condiviso. Gli strumenti specialistici restano dove hanno senso e vengono collegati solo quando fattibilità tecnica e beneficio sono stati verificati.\n\n03 / Cosa abbiamo cambiato\n\n## Campo, ufficio e officina lavorano sulla stessa commessa.\n\nIl nucleo comprende gestione clienti e commesse, rilievi guidati, viste dedicate ai diversi ruoli, avanzamento e priorità, stato di materiali e accessori, promemoria, checklist e predisposizione assistita di comunicazioni e ordini.\n\n04 / Come funziona adesso\n\n## Il dato viene raccolto una volta e riutilizzato nelle fasi successive.\n\nIl metodo è questo: prima si ricostruisce il flusso, poi si decide dove centralizzare, dove integrare e dove mantenere una decisione umana.\n\nEMPV / Un passo in più\n\nLa continuità tra sopralluogo, ufficio e produzione è un esempio di un problema più ampio. [Come affrontiamo l'automazione dei processi aziendali](<https://empv.it/it/automazione-processi-aziendali/>)\n\n[Torna ai progetti](<https://empv.it/it/progetti/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "label": "Come affrontiamo l'automazione dei processi aziendali"
+    },
+    {
+      "url": "https://empv.it/it/progetti/",
+      "label": "Torna ai progetti"
+    }
+  ]
+}

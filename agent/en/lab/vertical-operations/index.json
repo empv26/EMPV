@@ -1,0 +1,17 @@
+{
+  "url": "https://empv.it/en/lab/vertical-operations/",
+  "language": "en",
+  "type": "lab",
+  "title": "Vertical Operations — AI Lab | EMPV",
+  "description": "Research into vertical operating systems where bookings, capacity, services and team activities belong to the same domain.",
+  "updated": null,
+  "markdownUrl": "https://empv.it/agent/en/lab/vertical-operations/index.md",
+  "jsonUrl": "https://empv.it/agent/en/lab/vertical-operations/index.json",
+  "markdown": "EMPV / AI Lab D\n\nProduct direction / vertical SaaS\n\n# Vertical Operations\n\nA product direction for vertical operating systems where what customers buy or book directly generates the work staff needs to perform.\n\nFirst test The first complete vertical has been built around pet hospitality.\n\nVertical SaaS Operations Product\n\nTypical vertical software\n\n## Modules that coexist\n\nCRM, booking, payments and tasks often exist as separate features that still require operational reconciliation.\n\nDirection\n\n## One operational chain\n\nAvailability, purchase/booking, service configuration and staff activities share the same domain and generate coherent work.\n\n01 / The thesis\n\n## The product should model work, not merely record it.\n\nWhen a customer buys a service, that fact should automatically generate occupied capacity, tasks, ownership and operational state for the team.\n\n02 / First vertical\n\n## Pet resort as a proving ground.\n\nThe multi-tenant V1 includes booking engine, customer area, team/roles, facilities and accommodation, tasks, stays, grooming, documents, base payments and operational reporting.\n\n03 / What we are looking for\n\n## How much of the operating model is reusable.\n\nThe next test is which operational primitives can be reused across other service verticals without turning the product into generic management software.\n\nEMPV / NOTE\n\nThe first product is functionally complete at V1 level, while production readiness and expansion into other verticals remain separate phases.\n\n[AI Lab](<https://empv.it/en/lab/>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/lab/",
+      "label": "AI Lab"
+    }
+  ]
+}

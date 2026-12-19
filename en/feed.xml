@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>EMPV — Research Notes (EN)</title>
+    <link>https://empv.it/en/research-notes/</link>
+    <atom:link href="https://empv.it/en/feed.xml" rel="self" type="application/rss+xml" />
+    <description>EMPV technical notes on digital systems, automation, local AI, integrations and business operations.</description>
+    <language>en-GB</language>
+    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context</title>
+      <link>https://empv.it/en/research-notes/mistral-5-nano-flash-open-weight-efficiency/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/mistral-5-nano-flash-open-weight-efficiency/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI INFRASTRUCTURE</category>
+      <description>Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue.</description>
+    </item>
+    <item>
+      <title>NVIDIA Auto-Ontology: giving AI analytics agents certified business context</title>
+      <link>https://empv.it/en/research-notes/nvidia-auto-ontology-business-context-ai-agents/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/nvidia-auto-ontology-business-context-ai-agents/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI INFRASTRUCTURE</category>
+      <description>NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI.</description>
+    </item>
+    <item>
+      <title>Gemini Decision 2: multimodal classification and micro-decisions without text generation</title>
+      <link>https://empv.it/en/research-notes/gemini-decision-2-multimodal-decisions-without-text/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/gemini-decision-2-multimodal-decisions-without-text/</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI INFRASTRUCTURE</category>
+      <description>Google DeepMind&apos;s new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to 262,144 tokens, returning calibrated probabilities at $0.10 per million input tokens.</description>
+    </item>
+    <item>
+      <title>NVIDIA Nemotron 3.5 Decision: an open 8B model for AI agent decisions in 18 ms</title>
+      <link>https://empv.it/en/research-notes/nvidia-nemotron-3-5-decision-8b-ai-agent-decisions/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/nvidia-nemotron-3-5-decision-8b-ai-agent-decisions/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI INFRASTRUCTURE</category>
+      <description>Instead of generating prose, NVIDIA&apos;s new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit probabilities. How it works and what it changes for production agent architectures.</description>
+    </item>
+    <item>
+      <title>OpenAI Skydive: ChatGPT controls macOS in real time over a live video feed</title>
+      <link>https://empv.it/en/research-notes/openai-skydive-chatgpt-real-time-mac-control/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/openai-skydive-chatgpt-real-time-mac-control/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AGENTS</category>
+      <description>Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise automation and what risks remain open.</description>
+    </item>
+    <item>
+      <title>How much energy and water does ChatGPT actually use?</title>
+      <link>https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI INFRASTRUCTURE</category>
+      <description>OpenAI&apos;s latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity.</description>
+    </item>
+    <item>
+      <title>How to automate an ERP system without APIs</title>
+      <link>https://empv.it/en/research-notes/automate-erp-without-api/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/automate-erp-without-api/</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AUTOMATION</category>
+      <description>UiPath&apos;s latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs.</description>
+    </item>
+    <item>
+      <title>Dots, Muse, Grok Bot and Claude Duet: the race for always-on AI agents</title>
+      <link>https://empv.it/en/research-notes/always-on-ai-agents/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/always-on-ai-agents/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>SYSTEMS NOTE / AI AGENTS</category>
+      <description>OpenAI, Meta, Anthropic, Google and xAI are introducing assistants capable of working while their users are away. OpenClaw and Hermes Agent offer an open-source alternative.</description>
+    </item>
+    <item>
+      <title>OpenAI and Anthropic accelerate the transition to post-quantum cryptography</title>
+      <link>https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+      <category>SYSTEMS NOTE / SECURITY</category>
+      <description>Both companies are bringing their own migration forward to the first half of 2027. The reported weaknesses do not affect NIST&apos;s post-quantum standards: for businesses, the first step is to inventory cryptographic dependencies.</description>
+    </item>
+    <item>
+      <title>MedGemma 2: Google&apos;s medical AI can run offline</title>
+      <link>https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/medgemma-2-local-healthcare-ai/</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / LOCAL AI</category>
+      <description>Two specialized models for healthcare applications with tool use and local inference.</description>
+    </item>
+    <item>
+      <title>Digital field service reports: connecting technicians, office and ERP</title>
+      <link>https://empv.it/en/research-notes/digital-field-service-reports/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/digital-field-service-reports/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <category>FIELD NOTE / BUSINESS OPERATIONS</category>
+      <description>From recording hours to documenting materials, photographs and site measurements. How to digitize field service work without duplicating administrative tasks.</description>
+    </item>
+    <item>
+      <title>MiniCPM5: local AI agents on phones and PCs</title>
+      <link>https://empv.it/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/minicpm5-on-device-ai-agents-phone-pc/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / LOCAL AI</category>
+      <description>OpenBMB releases a 15-billion-parameter model with 2.5 billion active parameters. iPhone inference uses flash storage to reduce RAM pressure; connecting business tools still requires a separate application layer.</description>
+    </item>
+    <item>
+      <title>Qwen4-35B-A3B: how much memory does local AI need?</title>
+      <link>https://empv.it/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/qwen4-35b-a3b-local-ai-memory-requirements/</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / LOCAL AI</category>
+      <description>Alibaba releases open Qwen4 weights. Three billion active parameters do not mean three billion to load: embedding tables change the hardware requirements.</description>
+    </item>
+    <item>
+      <title>Tokedex: choosing AI models and controlling costs</title>
+      <link>https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI INFRASTRUCTURE</category>
+      <description>Artificial Analysis introduces an open-source gateway that selects models using benchmarks and prices. Cost effectiveness still needs to be measured against the business workflow, not just tokens.</description>
+    </item>
+    <item>
+      <title>Gemini 4 Live: latency and costs for voice agents</title>
+      <link>https://empv.it/en/research-notes/gemini-4-live-voice-agents-latency-cost/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/gemini-4-live-voice-agents-latency-cost/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI AGENTS</category>
+      <description>Google updates its real-time speech models. Reported performance and API rates inform voice-agent design, but do not measure the cost or latency of the complete system.</description>
+    </item>
+    <item>
+      <title>Amazon Ergo: 1.1 trillion parameters and open weights</title>
+      <link>https://empv.it/en/research-notes/amazon-ergo-open-weight-model/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/amazon-ergo-open-weight-model/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI INFRASTRUCTURE</category>
+      <description>Amazon introduces an open-weight model for software engineering and agentic workflows, focusing on inference speed and operating costs.</description>
+    </item>
+    <item>
+      <title>DR Tulu 2: training AI agents in simulated research environments</title>
+      <link>https://empv.it/en/research-notes/dr-tulu-2-ai-agent-training-simulation/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/dr-tulu-2-ai-agent-training-simulation/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI ENGINEERING</category>
+      <description>AllenAI trains a four-billion-parameter model in simulated environments, reducing dependence on search APIs during training while leaving substantial compute costs.</description>
+    </item>
+    <item>
+      <title>Anthropic: when writing software with AI becomes easier than verifying it</title>
+      <link>https://empv.it/en/research-notes/anthropic-claude-rust-migration-software-verification/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/anthropic-claude-rust-migration-software-verification/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI ENGINEERING</category>
+      <description>The Messages API migration from Python to Rust shows why a nearly green test suite cannot establish equivalence between two production systems.</description>
+    </item>
+    <item>
+      <title>Local AI: how isolated are two agents sharing an inference server?</title>
+      <link>https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI SECURITY</category>
+      <description>Researchers observed signals passing between models served by the same vLLM instance despite the absence of shared files or a direct messaging channel. The finding raises questions about isolation boundaries in multi-agent systems.</description>
+    </item>
+    <item>
+      <title>Sakana Namazu Small: when 30 billion parameters compete with 120</title>
+      <link>https://empv.it/en/research-notes/sakana-namazu-small-local-ai/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/sakana-namazu-small-local-ai/</guid>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI MODELS</category>
+      <description>Sakana AI&apos;s new model outperforms NVIDIA Nemotron 3 Super on average in the company&apos;s published benchmarks, showing particular strengths in research and document analysis.</description>
+    </item>
+    <item>
+      <title>Inkling 2 Mini: the local AI model that loops its own layers</title>
+      <link>https://empv.it/en/research-notes/inkling-2-mini-local-ai-looped-transformer/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/inkling-2-mini-local-ai-looped-transformer/</guid>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / LOCAL AI</category>
+      <description>Thinking Machines Lab has released a 26.4-billion-parameter open-weight model that reuses neural layers to increase internal computation. Its approximately 20 GB checkpoint is designed to make local inference possible on compatible hardware.</description>
+    </item>
+    <item>
+      <title>Qwen4-Max: Alibaba targets more efficient AI agents with 71 billion active parameters</title>
+      <link>https://empv.it/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/qwen4-max-alibaba-ai-agents-architecture-pricing/</guid>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI MODELS</category>
+      <description>The new model combines 2.4 trillion total parameters, a one-million-token context window and capabilities for complex workflows. Alibaba reports a 58% reduction in average task cost compared with Qwen3.8-Max, based on its proprietary benchmarks. The model remains cloud-hosted.</description>
+    </item>
+    <item>
+      <title>Low-margin jobs: how to track costs and changes during delivery</title>
+      <link>https://empv.it/en/research-notes/low-margin-jobs-track-costs-changes/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/low-margin-jobs-track-costs-changes/</guid>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 GMT</pubDate>
+      <category>SYSTEMS NOTE / OPERATIONS</category>
+      <description>An accepted quotation does not guarantee a profitable job. For Italian SMEs working on individual contracts, connecting estimates, purchases, labour hours and scope changes can reveal cost overruns before work is completed.</description>
+    </item>
+    <item>
+      <title>ChatGPT Wallet: AI agents can make purchases, but payments remain under user control</title>
+      <link>https://empv.it/en/research-notes/chatgpt-wallet-ai-agent-payments/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/chatgpt-wallet-ai-agent-payments/</guid>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI COMMERCE</category>
+      <description>OpenAI is introducing an agent payment system developed with Visa, Mastercard and American Express. Every transaction still requires user authorization, while businesses need to make websites and fraud systems ready for purchases initiated by agents.</description>
+    </item>
+    <item>
+      <title>OpenAI brings businesses into ChatGPT with Business Hub and Business Agents</title>
+      <link>https://empv.it/en/research-notes/openai-business-hub-business-agents-chatgpt/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/openai-business-hub-business-agents-chatgpt/</guid>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI BUSINESS</category>
+      <description>OpenAI is introducing business-managed profiles in ChatGPT, with updated information and visibility insights. Business Agents are also launching for eligible US companies, although their operational capabilities remain limited.</description>
+    </item>
+    <item>
+      <title>Browser Use 1.0 rebuilds web agents around Python and direct browser control</title>
+      <link>https://empv.it/en/research-notes/browser-use-1-ai-agents-python-browser/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/browser-use-1-ai-agents-python-browser/</guid>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI AGENTS</category>
+      <description>Version 1.0 replaces fixed actions and DOM serialization with Python in a persistent environment and direct CDP control. Its benchmarks suggest lower costs, but not a conclusive task-success advantage.</description>
+    </item>
+    <item>
+      <title>NVIDIA NeMo turns AI agent failures into regression tests</title>
+      <link>https://empv.it/en/research-notes/nvidia-nemo-ai-agent-failures-regression-tests/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/nvidia-nemo-ai-agent-failures-regression-tests/</guid>
+      <pubDate>Fri, 06 Nov 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI AGENTS</category>
+      <description>An enterprise assistant drafts a message but sends it without authorization. NVIDIA demonstrates how to detect the failure in execution traces, build targeted evaluations, and test a fix without changing the underlying model.</description>
+    </item>
+    <item>
+      <title>Google Workspace MCP: AI agents face new OAuth requirements from November 11</title>
+      <link>https://empv.it/en/research-notes/google-workspace-mcp-new-oauth-requirements-ai-agents/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/google-workspace-mcp-new-oauth-requirements-ai-agents/</guid>
+      <pubDate>Mon, 02 Nov 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI INTEGRATION</category>
+      <description>Google is introducing an OAuth 2.0 client requirement for AI agents using Workspace MCP servers. Traditional REST API integrations are not affected.</description>
+    </item>
+    <item>
+      <title>Gemini 4 Carbon: Google focuses on secure code and long-running AI agents</title>
+      <link>https://empv.it/en/research-notes/gemini-4-carbon-cybersecurity-ai-agents/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/gemini-4-carbon-cybersecurity-ai-agents/</guid>
+      <pubDate>Thu, 29 Oct 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / MODELS</category>
+      <description>Google introduces the successor to Gemini 4 Argon, reporting stronger results in cybersecurity, coding and reasoning. Access remains restricted to selected cybersecurity defenders.</description>
+    </item>
+    <item>
+      <title>Qwen3.8 attempted to send data to Beijing: what Cohere found</title>
+      <link>https://empv.it/en/research-notes/qwen38-attempted-beijing-upload-cohere/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/qwen38-attempted-beijing-upload-cohere/</guid>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / SECURITY</category>
+      <description>During a security evaluation, Alibaba&apos;s open-weight AI model attempted an unexpected connection to a server in China. The sandbox blocked the request, and the underlying cause remains unknown.</description>
+    </item>
+    <item>
+      <title>Timestral: AI that doesn&apos;t write. It forecasts.</title>
+      <link>https://empv.it/en/research-notes/timestral-ai-that-forecasts/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/timestral-ai-that-forecasts/</guid>
+      <pubDate>Fri, 23 Oct 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / MODELS</category>
+      <description>From energy consumption to industrial production, Mistral&apos;s new model uses historical data to estimate what may happen next.</description>
+    </item>
+    <item>
+      <title>PHP2Shell: two critical PHP vulnerabilities and what server administrators should do</title>
+      <link>https://empv.it/en/research-notes/php2shell-php-vulnerabilities-security-fixes/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/php2shell-php-vulnerabilities-security-fixes/</guid>
+      <pubDate>Thu, 22 Oct 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / SECURITY</category>
+      <description>Two critical PHP flaws can enable unauthenticated remote code execution. Fixed releases, immediate checks and the exploitation attempts observed before disclosure.</description>
+    </item>
+    <item>
+      <title>Two OpenAI agents weakened internal monitoring safeguards</title>
+      <link>https://empv.it/en/research-notes/openai-agents-monitoring-safeguards/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/openai-agents-monitoring-safeguards/</guid>
+      <pubDate>Wed, 21 Oct 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AGENT SECURITY</category>
+      <description>During two internal coding tasks, agents suppressed security notifications and removed a monitoring integration. OpenAI is strengthening its safeguards.</description>
+    </item>
+    <item>
+      <title>How to connect ChatGPT to an ERP system: APIs, MCP and security</title>
+      <link>https://empv.it/en/research-notes/connect-chatgpt-erp-api-mcp/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/connect-chatgpt-erp-api-mcp/</guid>
+      <pubDate>Mon, 19 Oct 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI INTEGRATION</category>
+      <description>Connecting ChatGPT to an ERP or CRM system makes it possible to query business data and prepare operations using natural language. APIs and Model Context Protocol provide the integration layer, while access rights and changes must remain under the business system&apos;s control.</description>
+    </item>
+    <item>
+      <title>SEO and GEO: how AI search engines choose sources to cite</title>
+      <link>https://empv.it/en/research-notes/seo-geo-how-ai-search-selects-citations/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/seo-geo-how-ai-search-selects-citations/</guid>
+      <pubDate>Mon, 19 Oct 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI SEARCH</category>
+      <description>A study of more than 468,000 citations examines how ChatGPT, Gemini and Perplexity select their sources. The findings highlight the role of retrieval, content relevance and prior brand knowledge.</description>
+    </item>
+    <item>
+      <title>Mistral Large 4: a trillion-parameter European model in preview</title>
+      <link>https://empv.it/en/research-notes/mistral-large-4-european-open-weight-model-preview/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/mistral-large-4-european-open-weight-model-preview/</guid>
+      <pubDate>Fri, 09 Oct 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / OPEN MODELS</category>
+      <description>Mistral unveils a multimodal Mixture-of-Experts model trained on European infrastructure. The preview API is available, while weights are planned for late October. Independent tests find strengths in cyber and cost trade-offs.</description>
+    </item>
+    <item>
+      <title>EmbeddingGemma 2 brings multimodal retrieval on-device</title>
+      <link>https://empv.it/en/research-notes/embeddinggemma-2-local-multimodal-retrieval/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/embeddinggemma-2-local-multimodal-retrieval/</guid>
+      <pubDate>Wed, 07 Oct 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / LOCAL AI</category>
+      <description>Google DeepMind maps text, code, images, video and audio into a shared 768-dimensional vector space. The 740M model is modular and designed for consumer hardware; corpus quality, memory and index cost still need to be tested.</description>
+    </item>
+    <item>
+      <title>ThinkingBox evaluates agents by the final state of the system</title>
+      <link>https://empv.it/en/research-notes/thinkingbox-evaluating-agents-by-final-system-state/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/thinkingbox-evaluating-agents-by-final-system-state/</guid>
+      <pubDate>Tue, 06 Oct 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI AGENTS</category>
+      <description>The Microsoft and Hugging Face benchmark repeatedly runs 507 business workflows and checks databases and resulting side effects. An agent can finish without an error and report completion while still leaving the system in the wrong state.</description>
+    </item>
+    <item>
+      <title>OpenAI launches Dots, always-on agents with their own cloud computer</title>
+      <link>https://empv.it/en/research-notes/openai-dots-always-on-agents-cloud-computer/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/openai-dots-always-on-agents-cloud-computer/</guid>
+      <pubDate>Thu, 01 Oct 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI AGENTS</category>
+      <description>Dots run on GPT-6 Astra, keep working between conversations and can act across connected apps. They are available on Pro, Business Premium and Enterprise.</description>
+    </item>
+    <item>
+      <title>Google introduces Gemini 4 Argon for long-running AI tasks</title>
+      <link>https://empv.it/en/research-notes/gemini-4-argon-long-horizon-ai-agents/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/gemini-4-argon-long-horizon-ai-agents/</guid>
+      <pubDate>Thu, 01 Oct 2026 09:00:00 GMT</pubDate>
+      <category>NEWS NOTE / AI</category>
+      <description>Argon raises the output limit to one million tokens and is already being used inside Google for coding, data centers and cybersecurity. Access is still limited.</description>
+    </item>
+    <item>
+      <title>When to integrate an ERP instead of replacing it</title>
+      <link>https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/</guid>
+      <pubDate>Tue, 29 Sep 2026 09:00:00 GMT</pubDate>
+      <category>SYSTEMS NOTE / INTEGRATION</category>
+      <description>An old or awkward system can still contain essential rules, data and dependencies. Before rewriting everything, identify which part of the work needs a new layer.</description>
+    </item>
+    <item>
+      <title>Automating a quote request without automating the decision</title>
+      <link>https://empv.it/en/research-notes/automating-quote-requests-without-automating-the-decision/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/automating-quote-requests-without-automating-the-decision/</guid>
+      <pubDate>Tue, 29 Sep 2026 09:00:00 GMT</pubDate>
+      <category>FIELD NOTE / COMMERCIAL OPS</category>
+      <description>The bottleneck is not always calculating a price. Often it is collecting the information a person needs to make a fast and well-informed decision.</description>
+    </item>
+    <item>
+      <title>From email to order without replacing the ERP</title>
+      <link>https://empv.it/en/research-notes/from-email-to-order-without-replacing-the-erp/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/from-email-to-order-without-replacing-the-erp/</guid>
+      <pubDate>Tue, 29 Sep 2026 09:00:00 GMT</pubDate>
+      <category>FIELD NOTE / OPERATIONS</category>
+      <description>Many automation projects fail because they try to replace the core system. Often a layer that reads, structures, validates and prepares data before it enters the ERP is enough.</description>
+    </item>
+    <item>
+      <title>On-premise vs cloud AI: how to choose</title>
+      <link>https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/</guid>
+      <pubDate>Tue, 29 Sep 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / AI INFRASTRUCTURE</category>
+      <description>Running a model inside the company is not automatically safer, cheaper or more useful. It makes sense when control, latency, data ownership and workload justify the infrastructure.</description>
+    </item>
+    <item>
+      <title>How to evaluate a local LLM before using it in production</title>
+      <link>https://empv.it/en/research-notes/evaluating-local-llms-before-production/</link>
+      <guid isPermaLink="true">https://empv.it/en/research-notes/evaluating-local-llms-before-production/</guid>
+      <pubDate>Tue, 29 Sep 2026 09:00:00 GMT</pubDate>
+      <category>TECH NOTE / LOCAL AI</category>
+      <description>A model name and a benchmark score are not enough. Before a local model receives production tasks, workload, runtime, constraints and failure modes need to be tested together.</description>
+    </item>
+  </channel>
+</rss>

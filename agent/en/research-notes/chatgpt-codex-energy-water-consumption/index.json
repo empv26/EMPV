@@ -1,0 +1,25 @@
+{
+  "url": "https://empv.it/en/research-notes/chatgpt-codex-energy-water-consumption/",
+  "language": "en",
+  "type": "note",
+  "title": "How much energy and water does ChatGPT use? | EMPV",
+  "description": "OpenAI's ChatGPT and Codex resource use study: electricity, water, emissions, median versus mean consumption and limitations.",
+  "updated": "2026-12-12",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/chatgpt-codex-energy-water-consumption/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/chatgpt-codex-energy-water-consumption/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 040\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n# How much energy and water does ChatGPT actually use?\n\nOpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity.\n\nPublished 2026-12-12 · 3 min\n\nOpenAI ChatGPT Codex Energy Water Inference\n\n01 / Study\n\n## ChatGPT and Codex resource use\n\nOn December 9, 2026, [OpenAI](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) published a study examining the energy and water consumption of ChatGPT and Codex, based on a 0.1% sample of requests processed in July 2026.\n\nThe research combines GPU measurements with infrastructure data from Google Cloud, Microsoft Azure and CoreWeave.\n\n02 / Data\n\n## Resource consumption per query\n\nThe gap between median and mean consumption illustrates the disproportionate impact of computationally demanding workloads.\n\nA translation request and an AI agent analysing an entire software repository both count as queries, despite requiring very different amounts of computation.\n\n- Electricity: median 0.33 Wh; mean 2.9 Wh.\n\n- Onsite water: median 0.002 ml; mean 0.97 ml.\n\n- Water for electricity generation (US sites): median 0.91 ml; mean 11 ml.\n\n- CO₂-equivalent emissions (US sites): median 0.15 g; mean 1.5 g.\n\n03 / Efficiency\n\n## The role of software efficiency\n\nBetween March and July 2026, OpenAI reports a 27% reduction in average electricity consumption per query and a 49% reduction in direct water consumption, largely attributed to software improvements.\n\nFor enterprise AI developers, this suggests evaluating the efficiency of the entire workflow, including model selection, context size, tool calls and the number of operations required to complete a task.\n\n04 / Limitations\n\n## What the study excludes\n\nThe [technical report](<https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf>) primarily examines inference and covers slightly more than a quarter of OpenAI's inference capacity.\n\nIts headline figures exclude model training, chip manufacturing, data centre construction and API traffic.\n\nLower consumption per query does not necessarily mean lower overall consumption, particularly as organisations delegate more work to AI systems.\n\nEMPV / TAKEAWAY\n\nFor enterprise AI, resource consumption per completed task may therefore be a more useful metric than consumption per prompt.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "label": "OpenAI"
+    },
+    {
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "label": "technical report"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}
