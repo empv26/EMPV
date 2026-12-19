@@ -23,12 +23,12 @@
   },
   "servicesPage": {
     "it": {
-      "title": "Software su misura, automazioni e AI a Bergamo | EMPV",
-      "description": "Scopri i servizi EMPV a Bergamo: analisi dei processi, sviluppo software, integrazioni, AI applicata e locale, supporto AI Act."
+      "title": "Software su misura, integrazione ERP e AI a Bergamo | EMPV",
+      "description": "EMPV a Bergamo: analisi dei processi, software su misura, integrazione ERP, automazione, AI applicata e privata, supporto AI Act."
     },
     "en": {
-      "title": "Custom software, automation and AI in Bergamo | EMPV",
-      "description": "Explore EMPV services in Bergamo: process assessment, software development, integrations, applied and local AI, and AI Act support."
+      "title": "Custom Software, ERP Integration and AI in Bergamo | EMPV",
+      "description": "EMPV in Bergamo: process assessment, custom software, ERP integration, automation, applied and private AI, and AI Act support."
     }
   },
   "commercial": {
@@ -44,12 +44,12 @@
     },
     "local-ai": {
       "it": {
-        "title": "Intelligenza artificiale locale per aziende | EMPV",
-        "description": "Valuta AI on-premise, hardware, privacy e integrazione con i sistemi aziendali. EMPV parte da uno studio di fattibilità."
+        "title": "AI locale e on-premise per documenti aziendali | EMPV",
+        "description": "Valutiamo e progettiamo sistemi AI on-premise con modelli open-weight: hardware, controllo dei dati aziendali e integrazione nei flussi."
       },
       "en": {
-        "title": "On-premise AI for businesses | EMPV",
-        "description": "Assess local AI, infrastructure, data controls and business integrations with a feasibility-first approach."
+        "title": "On-Premise AI & Local LLMs for Business Data | EMPV",
+        "description": "Assess and design on-premise AI with open-weight models: hardware sizing, memory needs, data controls and business workflow integration."
       }
     },
     "training": {
