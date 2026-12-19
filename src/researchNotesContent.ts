@@ -26,6 +26,292 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "mistral-5-nano-flash-nemochonks-open-weight",
+    "index": "045",
+    "slugs": {
+      "it": "mistral-5-nano-flash-modelli-aperti-efficienza",
+      "en": "mistral-5-nano-flash-open-weight-efficiency"
+    },
+    "title": {
+      "it": "Mistral 5 Nano e Flash: modelli aperti MoE con contesto da 1 milione di token",
+      "en": "Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context"
+    },
+    "dek": {
+      "it": "Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con finestra di contesto da 1 milione di token, risultati mirati nella difesa cyber e una licenza open-weight con soglia a 1 miliardo di dollari di fatturato.",
+      "en": "Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "Mistral AI",
+        "Mistral 5",
+        "NVIDIA",
+        "Mixture-of-Experts",
+        "Open-weight",
+        "Cybersecurity"
+      ],
+      "en": [
+        "Mistral AI",
+        "Mistral 5",
+        "NVIDIA",
+        "Mixture-of-Experts",
+        "Open-weight",
+        "Cybersecurity"
+      ]
+    },
+    "published": "2026-12-18",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261218a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Due anteprime MoE sviluppate con NVIDIA e Nemotron Coalition",
+          "paragraphs": [
+            "Il 17 dicembre 2026 [Mistral AI](https://mistral.ai/it/news/mistral-5/) ha pubblicato l'anteprima della famiglia **Mistral 5**, battezzata **NemoChonks**. I modelli sono stati pre-addestrati in collaborazione con NVIDIA e la Nemotron Coalition sulla piattaforma NVIDIA DSX AI Factory tramite infrastruttura Megatron.",
+            "Il rilascio comprende due modelli multimodali (testo e immagini) con architettura Mixture-of-Experts (MoE) sparsa, finestra di contesto fino a **1 milione di token** e livelli configurabili di sforzo di ragionamento (low, high e max). **Mistral 5 Nano** ([NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)) conta circa 95,2 miliardi di parametri totali con 6,7-7 miliardi attivi per token. **Mistral 5 Flash** ([NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)) arriva a 422 miliardi di parametri totali con 24 miliardi attivi.",
+            "Invece di puntare su un unico modello denso di grandi dimensioni, Mistral posiziona Nano e Flash sul rapporto tra capacità, velocità e costo per token. Entrambi i checkpoint sono disponibili su Hugging Face e tramite le API Mistral."
+          ]
+        },
+        {
+          "label": "02 / Architettura e deployment",
+          "title": "Una singola GPU Hopper per Nano e quantizzazione sotto gli 8 bit",
+          "paragraphs": [
+            "I due modelli combinano routing MoE sparso, componenti di attenzione lineare e supporto Multi-Token Prediction (MTP) per la decodifica speculativa. Attivando solo una frazione ridotta dei parametri a ogni token, latenza e costo computazionale restano molto inferiori rispetto a modelli densi con lo stesso numero complessivo di pesi.",
+            "**Mistral 5 Nano** è progettato per girare su una singola GPU NVIDIA Hopper (come H100 o H200), mentre **Mistral 5 Flash** richiede nodi datacenter multi-GPU. Per contenere 95B o 422B parametri totali in memoria, il deployment si appoggia a quantizzazione sub-8-bit: formati FP4 (NVFP4/MXFP4) sui layer degli esperti combinati con FP8 per esperti condivisi, attenzione e KV cache, tramite motori come **vLLM**, **SGLang** o **TensorRT-LLM**.",
+            "Per chi preferisce l'uso via API, il [listino Mistral](https://mistral.ai/pricing) indica per l'anteprima di Nano **$0,105** per milione di token in ingresso (**$0,0125** in cache) e **$0,30** in uscita. Flash costa **$0,21** in ingresso (**$0,025** in cache) e **$0,60** in uscita, con una maggiorazione del 10% sugli endpoint di inferenza regionali."
+          ]
+        },
+        {
+          "label": "03 / Benchmark e difesa cyber",
+          "title": "Prestazioni di frontiera e rifiuto delle richieste malevole",
+          "paragraphs": [
+            "Secondo i dati diffusi da Mistral e le valutazioni di Artificial Analysis, **Mistral 5 Flash** raggiunge **40,4** sull'Artificial Analysis Intelligence Index, collocandosi nella fascia dei principali modelli aperti di grandi dimensioni e superando i precedenti flagship di Mistral. **Mistral 5 Nano** si attesta intorno a **36**, superando Mistral Large 4 con un ingombro hardware nettamente inferiore. Nei test interni di sviluppo software, Mistral dichiara inoltre un tasso del **77%** per Flash nella validazione di pull request su monorepo.",
+            "Un elemento centrale del rilascio riguarda la sicurezza informatica difensiva. Sull'Artificial Analysis Cyber Index, che misura individuazione, riproduzione e correzione di vulnerabilità reali, Mistral 5 Flash (Max) ottiene **65** e Nano (Max) **64**. Su CWE-Bench-AA, dedicato alla correzione di vulnerabilità di sicurezza della memoria in progetti C/C++ senza rompere i test esistenti, Flash raggiunge il **67,5%**.",
+            "Mistral affianca queste capacità a un allineamento più rigido sul rifiuto dei compiti offensivi. Nei test condotti su suite come CyberSecEval 4, StrongREJECT e JailbreakBench, l'azienda riporta tassi di rifiuto dell'**82,3%** per Flash e dell'**81,8%** per Nano, superiori a diversi modelli aperti concorrenti. Per i team di sicurezza questo rende più praticabile l'uso on-premise in ambienti isolati per attività di patching automatizzato."
+          ]
+        },
+        {
+          "label": "04 / Licenza e implicazioni aziendali",
+          "title": "Pesi aperti gratuiti fino a 1 miliardo di dollari di fatturato",
+          "paragraphs": [
+            "Mistral 5 Nano e Flash sono distribuiti con la **Mistral Ecosystem Open-Weight 5 License**, una licenza derivata dalla MIT. I pesi possono essere scaricati, modificati, adattati tramite fine-tuning e ospitati in proprio gratuitamente per ricerca, progetti individuali e uso commerciale.",
+            "La licenza introduce però due limiti espliciti. Le organizzazioni con un **fatturato annuo superiore a 1 miliardo di dollari** devono stipulare un accordo commerciale separato con Mistral, così come qualunque fornitore che offra i modelli in modalità **Model-as-a-Service (MaaS)**, indipendentemente dal proprio giro d'affari.",
+            "Per PMI, software house e team ingegneristici sotto la soglia del miliardo di dollari, il vantaggio pratico è concreto: accesso a modelli multimodali con contesto da 1 milione di token che possono essere validati a costi contenuti via API e, se necessario per requisiti di riservatezza, portati su infrastruttura propria partendo da una singola GPU H100 o H200 nel caso di Nano."
+          ]
+        },
+        {
+          "label": "05 / Limiti e punti aperti",
+          "title": "Stato di anteprima, requisiti reali e aspetti da verificare",
+          "paragraphs": [
+            "Entrambi i rilasci sono marcati esplicitamente come **Preview**. Pesi, stabilità nel tool calling e tariffe API possono cambiare prima della versione stabile: prima di adottarli in produzione conviene fissare le versioni dei checkpoint ed eseguire test di regressione sui propri flussi.",
+            "Il requisito di una singola GPU Hopper per Nano resta comunque legato a hardware datacenter (H100 o H200), non a schede consumer. Inoltre l'architettura Hopper non dispone di tensor core FP4 nativi, quindi le prestazioni effettive dipendono da kernel dedicati o percorsi W4A8 in vLLM, SGLang e TensorRT-LLM. Sfruttare davvero la finestra da 1 milione di token aumenta inoltre in modo significativo il consumo di memoria della KV cache, oltre lo spazio richiesto dai soli pesi quantizzati.",
+            "Restano infine da verificare sul campo due aspetti ancora poco coperti da test indipendenti: la precisione reale del recupero di informazioni vicino al limite di 1 milione di token e il rischio di falsi positivi nel rifiuto di richieste legittime durante attività di audit o penetration testing autorizzato. Per le aziende con policy rigide sull'open source OSI, va inoltre tenuto presente che i vincoli su fatturato e MaaS distinguono questa licenza open-weight da una Apache 2.0."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Two sparse MoE previews co-developed with NVIDIA",
+          "paragraphs": [
+            "On December 17, 2026, [Mistral AI](https://mistral.ai/news/mistral-5/) published the preview release of the **Mistral 5** family, codenamed **NemoChonks**. The models were pretrained jointly with NVIDIA and the Nemotron Coalition on NVIDIA's DSX AI Factory Platform using Megatron infrastructure.",
+            "The release includes two sparse Mixture-of-Experts (MoE) multimodal models accepting text and image inputs, both supporting a **1-million-token context window** and configurable reasoning effort levels (low, high, and max). **Mistral 5 Nano** ([NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)) has roughly 95.2 billion total parameters with 6.7 to 7 billion active per token. **Mistral 5 Flash** ([NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)) scales to 422 billion total parameters with 24 billion active per token.",
+            "Instead of launching a single dense flagship, Mistral positions Nano and Flash around throughput and cost per token. Both checkpoints are available immediately on Hugging Face and through Mistral's API."
+          ]
+        },
+        {
+          "label": "02 / Architecture and serving",
+          "title": "Single-GPU footprint for Nano and low-bit quantization",
+          "paragraphs": [
+            "Both models combine sparse MoE routing with linear attention components and Multi-Token Prediction (MTP) support for speculative decoding. Because only a small fraction of weights activates per token, inference latency and compute cost remain far below dense models of comparable total parameter counts.",
+            "Mistral designed **Mistral 5 Nano** to run on a single NVIDIA Hopper GPU (such as an H100 or H200), while **Mistral 5 Flash** targets multi-GPU datacenter nodes. Fitting 95B or 422B total parameters into practical VRAM budgets relies on sub-8-bit quantization: FP4 formats (NVFP4/MXFP4) for expert layers paired with FP8 for shared experts, attention blocks, and KV caches, served through **vLLM**, **SGLang**, or **TensorRT-LLM**.",
+            "For teams consuming the hosted service, [Mistral's API pricing](https://mistral.ai/pricing) lists preview rates of **$0.105** per million input tokens (**$0.0125** cached) and **$0.30** per million output tokens for Nano. Flash is priced at **$0.21** per million input tokens (**$0.025** cached) and **$0.60** per million output tokens, with a 10% surcharge for regional inference endpoints."
+          ]
+        },
+        {
+          "label": "03 / Benchmarks and cyber defense",
+          "title": "General intelligence gains paired with security guardrails",
+          "paragraphs": [
+            "According to Mistral's launch data and Artificial Analysis evaluations, **Mistral 5 Flash** reaches **40.4** on the Artificial Analysis Intelligence Index, placing it in the same tier as larger open-weight competitors while outperforming Mistral's prior flagships. **Mistral 5 Nano** scores around **36** on the same index, surpassing Mistral Large 4 at a fraction of the hardware footprint. In internal coding evaluations, Mistral also reports a **77%** pass rate for Flash on monorepo pull-request validation.",
+            "A central focus of the announcement is agentic cyber defense. On the Artificial Analysis Cyber Index, which measures vulnerability discovery, reproduction, and patching, Mistral 5 Flash (Max) scores **65** and Nano (Max) scores **64**. On CWE-Bench-AA, which evaluates memory-safety vulnerability repair in C/C++ repositories without breaking existing tests, Flash reaches **67.5%**.",
+            "Mistral pairs these defensive capabilities with stricter refusal alignment. Across suites including CyberSecEval 4, StrongREJECT, and JailbreakBench, Mistral reports malicious cyber task refusal rates of **82.3%** for Flash and **81.8%** for Nano, higher than several competing open-weight releases. This makes on-premise deployment more viable for security teams that need automated patching inside air-gapped environments."
+          ]
+        },
+        {
+          "label": "04 / License and enterprise fit",
+          "title": "Open weights with a $1B revenue boundary",
+          "paragraphs": [
+            "Mistral 5 Nano and Flash ship under the **Mistral Ecosystem Open-Weight 5 License**, a modified MIT-style license. Weights can be downloaded, modified, fine-tuned, and self-hosted free of charge for research, individual projects, and commercial production.",
+            "Two commercial restrictions apply. Organizations with **annual revenue exceeding $1 billion** must negotiate a separate commercial agreement with Mistral, and any company operating a **Model-as-a-Service (MaaS)** hosting business requires a commercial license regardless of revenue.",
+            "For small and mid-sized enterprises, software houses, and internal engineering teams below the $1 billion threshold, the practical result is direct access to a 1M-context multimodal model that can be self-hosted on a single H100/H200 (for Nano) or tested cheaply via API before committing to dedicated hardware."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "Preview status, hardware realities, and unverified edge cases",
+          "paragraphs": [
+            "Both checkpoints are explicitly labeled **Preview**. Model weights, tool-calling stability, and API pricing may shift before general availability, so production teams should pin versions and run regression suites before migrating critical workflows.",
+            "Running Nano on a single Hopper GPU still requires enterprise-grade datacenter hardware (H100 or H200) rather than consumer cards. Furthermore, Hopper lacks native FP4 tensor cores, which means achieving advertised throughput depends on specialized kernels or W4A8 execution paths in vLLM, SGLang, or TensorRT-LLM. Filling the 1-million-token context window also scales KV-cache memory aggressively, well beyond the static footprint of the quantized weights.",
+            "Finally, two areas still need independent production verification: long-context retrieval accuracy near the 1M-token limit and potential over-refusal in legitimate penetration testing or security auditing workflows, where high refusal rates can occasionally block benign defensive queries. Because of the $1B revenue cap and MaaS clause, teams with strict OSI open-source compliance policies should also distinguish this open-weight license from Apache 2.0."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Mistral 5 Nano e Flash alzano il rapporto tra prestazioni e costo nei modelli open-weight MoE, combinando contesto multimodale da 1 milione di token, tariffe API contenute e risultati solidi nella difesa cyber. Per aziende sotto il miliardo di dollari di fatturato, Nano è un candidato concreto da valutare sia via API sia su singola GPU Hopper in self-hosting, tenendo conto dello stato di anteprima e dell'impatto reale della KV cache su contesti molto lunghi.",
+      "en": "Mistral 5 Nano and Flash push open-weight MoE efficiency further by pairing a 1M-token multimodal context with low API pricing and strong cyber-defense benchmarks. For organizations under $1B in annual revenue, Nano is worth testing both via API and on single-Hopper self-hosted setups, keeping in mind its preview status and real KV-cache requirements at long context lengths."
+    }
+  },
+  {
+    "id": "nvidia-auto-ontology-business-context-agents",
+    "index": "044",
+    "slugs": {
+      "it": "nvidia-auto-ontology-contesto-aziendale-agenti-ai",
+      "en": "nvidia-auto-ontology-business-context-ai-agents"
+    },
+    "title": {
+      "it": "NVIDIA Auto-Ontology: dare contesto aziendale certificato agli agenti AI di analytics",
+      "en": "NVIDIA Auto-Ontology: giving AI analytics agents certified business context"
+    },
+    "dek": {
+      "it": "NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla certificazione degli esperti di dominio e le espone agli agenti di analytics tramite MCP, REST e CLI.",
+      "en": "NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "NVIDIA",
+        "Auto-Ontology",
+        "Agenti AI",
+        "Text-to-SQL",
+        "MCP",
+        "Strato semantico"
+      ],
+      "en": [
+        "NVIDIA",
+        "Auto-Ontology",
+        "AI Agents",
+        "Text-to-SQL",
+        "MCP",
+        "Semantic Layer"
+      ]
+    },
+    "published": "2026-12-18",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261218a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Perché dare lo schema SQL a un agente di analytics non basta",
+          "paragraphs": [
+            "Il 17 dicembre 2026 [NVIDIA](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology) ha pubblicato **NVIDIA Auto-Ontology**, un framework open source in Python rilasciato con licenza Apache 2.0 nel repository [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology). Il progetto fa parte della **NVIDIA Agent Knowledge Foundation**, l'insieme di modelli aperti e toolkit con cui NVIDIA punta a collegare i foundation model ai dati aziendali.",
+            "Il rilascio affronta uno dei fallimenti più ricorrenti negli agenti AI di analytics e text-to-SQL. Anche quando un agente accede allo schema completo del database, scrive spesso query sintatticamente corrette ma semanticamente sbagliate rispetto alle regole aziendali. In molte imprese vendite, finanza e operations usano criteri diversi per contare i clienti attivi, escludere ordini annullati, trattare i resi o distinguere i ricavi fatturati da quelli riconosciuti: regole che lo schema SQL da solo non contiene.",
+            "Invece di inserire la logica di business dentro prompt di sistema fragili e difficili da governare, Auto-Ontology introduce uno strato semantico intermedio tra database e agenti. Il flusso separa in modo netto la generazione automatica di una bozza dai metadati, la certificazione umana da parte degli esperti di dominio e l'esposizione programmatica delle definizioni agli agenti."
+          ]
+        },
+        {
+          "label": "02 / Come funziona",
+          "title": "Bozza automatica, certificazione umana ed esposizione via MCP",
+          "paragraphs": [
+            "Auto-Ontology organizza il contesto aziendale in tre elementi fondamentali: **Terms** (concetti di business con descrizioni e sinonimi mappati direttamente sulle colonne del database), **SQL Attributes** (espressioni SQL verificate per metriche ricorrenti, come margini netti o calcolo dei ricavi) e **Relationships** (percorsi espliciti di join tra tabelle, incluse le tabelle ponte, dedotti da chiavi e profilazione dei dati).",
+            "Il ciclo operativo si articola in quattro passaggi. Nel primo, il toolkit analizza schemi, metadati del catalogo e query storiche — ad esempio i log `QUERY_HISTORY` nei data warehouse cloud — per ricostruire come gli analisti uniscono e aggregano i dati, generando una bozza di ontologia. Nel secondo passaggio, gli esperti di dominio (data engineer, finanza, controllo di gestione) rivedono, correggono e certificano le definizioni prima che vengano rese disponibili agli agenti.",
+            "Nel terzo passaggio, l'ontologia certificata viene servita agli agenti tramite **Model Context Protocol (MCP)**, **API REST** o **CLI**: quando riceve una domanda analitica, l'agente interroga prima l'ontologia per recuperare metriche e join approvati, poi genera e valida la query SQL sul database. Il quarto passaggio integra un toolkit di valutazione per confrontare le risposte con una baseline basata sul solo schema e supporta lo scambio delle definizioni tra piattaforme tramite [Apache Ossie](https://ossie.apache.org/) (in incubazione, codice su [apache/ossie](https://github.com/apache/ossie)), la specifica aperta precedentemente nota come Open Semantic Interchange (OSI)."
+          ]
+        },
+        {
+          "label": "03 / Benchmark e stack",
+          "title": "I numeri dei benchmark e i requisiti infrastrutturali",
+          "paragraphs": [
+            "Nell'esempio documentato sul database di prova *Wide World Importers*, NVIDIA mostra l'ontologia restituire **588,80 dollari** di ricavi per uno specifico prodotto insieme alla query SQL di supporto e ai passaggi di esecuzione. Sui benchmark pubblici citati nel [post tecnico del 17 dicembre](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology), Auto-Ontology abbinato a **Claude Opus 5.5** si è classificato **secondo su BIRD-Interact** con un **tasso di successo del 24,9%** e **primo su BEAVER** — un benchmark enterprise di text-to-SQL costruito su data warehouse reali — con **14,1% di execution accuracy**.",
+            "Sul piano infrastrutturale, lo stack open source si distribuisce tramite Docker Compose o Helm chart su Kubernetes. Internamente Auto-Ontology utilizza **PostgreSQL con estensione `pgvector`** come archivio di stato e vettoriale per grafi di entità, definizioni ontologiche ed embedding dei metadati. La pipeline richiede endpoint separati per il modello di ragionamento (di default su NVIDIA NIM come `nvidia/nemotron-3-nano-30b-a3b`, oppure endpoint compatibili OpenAI), per gli embedding e per il reranker.",
+            "Lato sorgenti dati, il framework supporta motori locali come SQLite e PostgreSQL per sviluppo e test, insieme a data warehouse enterprise tra cui Snowflake, Databricks, BigQuery e ClickHouse. L'estrazione dallo storico delle query risulta utile soprattutto su ambienti come Snowflake e BigQuery, dove i log degli analisti racchiudono già gran parte dei pattern di join reali."
+          ]
+        },
+        {
+          "label": "04 / Implicazioni per le aziende",
+          "title": "Spostare la logica di business fuori dai prompt verso uno strato governato",
+          "paragraphs": [
+            "Per i team tecnici e di data engineering che costruiscono assistenti analitici interni, il valore principale del rilascio è architetturale. Scrivere le definizioni dei KPI nei prompt di sistema genera deriva silenziosa: basta affiancare due agenti diversi o cambiare modello per ottenere numeri incompatibili sulla stessa metrica. Esporre un'unica ontologia certificata via MCP disaccoppia la semantica aziendale sia dal prompt sia dal fornitore del modello.",
+            "Altrettanto rilevante è la distinzione tra bozza automatica e approvazione umana. Generare una prima mappatura da schemi e log riduce il costo iniziale di documentazione su ERP e database stratificati negli anni, mentre la fase di certificazione mantiene in capo alle funzioni aziendali la responsabilità su definizioni sensibili come fatturato, marginalità o clienti attivi. Per chi usa già strumenti di BI e semantic layer, il supporto a [Apache Ossie](https://ossie.apache.org/) indica il tentativo di rendere portabili le definizioni senza creare un altro catalogo proprietario isolato."
+          ]
+        },
+        {
+          "label": "05 / Limiti e nodi aperti",
+          "title": "Accuratezza assoluta ancora bassa, costi di governance e sovrapposizioni di stack",
+          "paragraphs": [
+            "I risultati pubblicati dalla stessa NVIDIA impongono realismo. Arrivare primi su BEAVER con il **14,1% di execution accuracy** e secondi su BIRD-Interact con il **24,9%** indica che uno strato semantico migliora rispetto al solo schema SQL, ma conferma che anche le configurazioni migliori falliscono ancora sulla grande maggioranza delle query enterprise complesse. Mancano inoltre benchmark indipendenti di terze parti che verifichino questi miglioramenti su basi dati di produzione.",
+            "Il secondo nodo è il costo operativo di manutenzione. Generare la bozza iniziale è automatico, ma aggiornare l'ontologia quando cambiano le tabelle del gestionale, le politiche di sconto o i criteri contabili richiede un processo di governance continuo tra IT, finanza e vendite. Senza una proprietà organizzativa chiara, anche un'ontologia certificata invecchia rapidamente.",
+            "Resta infine da valutare il peso infrastrutturale e la sovrapposizione con lo stack esistente. Gestire un servizio dedicato con PostgreSQL, `pgvector`, modelli di reasoning/embedding/reranking e server MCP introduce componenti aggiuntivi da presidiare. Le aziende che mantengono già un semantic layer consolidato su dbt, Snowflake o strumenti di BI dovranno verificare nella pratica la maturità dell'interoperabilità via Apache Ossie prima di aggiungere un ulteriore livello."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Why raw SQL schema access breaks enterprise analytics agents",
+          "paragraphs": [
+            "On December 17, 2026, [NVIDIA](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology) introduced **NVIDIA Auto-Ontology**, an open-source Python framework released under the Apache 2.0 license in the [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) repository. The project sits inside the **NVIDIA Agent Knowledge Foundation**, NVIDIA's suite of open models and toolkits connecting foundation models to enterprise data.",
+            "The release targets a recurring failure mode in enterprise analytics and text-to-SQL agents. Even when an agent can inspect tables and columns, it frequently writes syntactically valid SQL that answers the wrong business question. In most companies, sales, finance, and operations apply different rules to count active customers, exclude canceled orders, handle refunds, or distinguish billed revenue from recognized revenue. Raw database schemas do not encode those rules.",
+            "Instead of stuffing business rules into fragile system prompts, Auto-Ontology introduces a governed semantic layer between databases and AI agents. The framework splits the work into automated drafting from existing metadata, explicit human certification by domain experts, and programmatic delivery to any agent harness."
+          ]
+        },
+        {
+          "label": "02 / How it works",
+          "title": "Automated drafting, human certification, and MCP serving",
+          "paragraphs": [
+            "Auto-Ontology models business context around three core primitives: **Terms** (business concepts with descriptions and synonyms mapped directly to database columns), **SQL Attributes** (pre-reviewed SQL expressions for recurring metrics such as net margin or revenue calculations), and **Relationships** (explicit join paths across tables, including bridge tables, inferred from keys and data profiles).",
+            "The operational workflow follows four stages. First, the toolkit inspects database schemas, catalog metadata, and historical execution logs—such as `QUERY_HISTORY` on cloud data warehouses—to infer how analysts actually join and aggregate tables, producing a draft ontology. Second, domain experts in finance, data engineering, or operations review, edit, and certify those definitions so edge cases and accounting rules are approved before reaching agents.",
+            "Third, the certified ontology is served to agents via **Model Context Protocol (MCP)**, **REST API**, or **CLI**. When an analytics agent receives a question, it retrieves the approved definitions and join paths before generating and validating SQL against the database. Fourth, NVIDIA includes an evaluation toolkit to compare ontology-grounded responses against a schema-only baseline, alongside support for exchanging semantic definitions across platforms via [Apache Ossie](https://ossie.apache.org/) (incubating, available at [apache/ossie](https://github.com/apache/ossie)), the vendor-neutral specification formerly known as Open Semantic Interchange (OSI)."
+          ]
+        },
+        {
+          "label": "03 / Benchmarks and stack",
+          "title": "Reported benchmark scores and infrastructure requirements",
+          "paragraphs": [
+            "In the documented quickstart example running on the *Wide World Importers* sample database, NVIDIA shows the ontology returning **$588.80** in product revenue together with the exact supporting SQL and execution trace. On external benchmarks reported in the [December 17 technical post](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology), Auto-Ontology paired with **Claude Opus 5.5** ranked **second on BIRD-Interact** with a **24.9% success rate**, and ranked **first on BEAVER**—an enterprise text-to-SQL benchmark built on real-world data warehouses—with **14.1% execution accuracy**.",
+            "From an infrastructure standpoint, the open-source stack is deployed via Docker Compose or Kubernetes Helm charts. Internally, Auto-Ontology relies on **PostgreSQL with `pgvector`** to store entity graphs, ontology definitions, and catalog metadata embeddings. The pipeline uses separate model endpoints for reasoning (defaulting to NVIDIA NIM such as `nvidia/nemotron-3-nano-30b-a3b`, or OpenAI-compatible endpoints), embeddings, and reranking.",
+            "On the data-source side, the framework supports local engines such as SQLite and PostgreSQL for testing and evaluation, alongside enterprise warehouses including Snowflake, Databricks, BigQuery, and ClickHouse. Mining historical query logs is particularly relevant on platforms like Snowflake and BigQuery, where analyst queries already capture implicit join patterns."
+          ]
+        },
+        {
+          "label": "04 / Implications for companies",
+          "title": "Moving business logic out of prompts into a governed layer",
+          "paragraphs": [
+            "For engineering and data teams building internal AI assistants, the practical takeaway is architectural rather than model-centric. Encoding KPI definitions inside prompt templates creates silent drift: as soon as two teams deploy separate agents or switch underlying LLMs, the same revenue question produces conflicting numbers. Exposing a single certified ontology over MCP decouples business semantics from both the prompt and the model vendor.",
+            "Equally important is the explicit separation between automated drafting and human sign-off. Generating a draft from schemas and query history lowers the cold-start cost of documenting legacy ERP and warehouse tables, while keeping certification in human hands preserves accountability for financial and operational metrics. Where organizations already invest in semantic models across BI and data warehouse tools, compatibility with [Apache Ossie](https://ossie.apache.org/) signals an attempt to avoid locking definitions into yet another proprietary catalog."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "Low absolute accuracy, governance overhead, and stack overlap",
+          "paragraphs": [
+            "The benchmark numbers published by NVIDIA themselves warrant caution. Ranking first on BEAVER at **14.1% execution accuracy** and second on BIRD-Interact at **24.9%** confirms that an ontology improves over schema-only baselines, yet even top-performing systems still fail on the vast majority of complex, multi-table enterprise queries. Independent third-party evaluations reproducing these gains on production warehouses are not yet available.",
+            "Operational maintenance remains the main hidden cost. Drafting an initial ontology can be automated, but keeping definitions aligned when ERP schemas change, new discount rules are introduced, or finance revises revenue recognition requires continuous governance across departments. Without clear ownership, a certified ontology decays into stale documentation.",
+            "Finally, teams must weigh stack overhead. Operating a dedicated service with PostgreSQL and `pgvector`, reasoning/embedding/reranker endpoints, and an MCP server adds infrastructure to monitor. Organizations that already maintain a mature semantic layer in dbt, Snowflake, or their BI suite will need to verify how cleanly Apache Ossie interchange works in practice before introducing another component into their data stack."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Dare a un agente di analytics l'accesso diretto allo schema SQL non basta in produzione: NVIDIA Auto-Ontology separa bozza automatica dai metadati, certificazione umana delle metriche ed esposizione via MCP, ma i risultati sui benchmark enterprise (24,9% su BIRD-Interact, 14,1% su BEAVER) confermano che il text-to-SQL complesso richiede ancora supervisione stretta.",
+      "en": "Giving an analytics agent raw SQL schema access is rarely enough in production: NVIDIA Auto-Ontology separates automated metadata drafting, human metric certification, and MCP serving, though enterprise benchmark accuracy (24.9% on BIRD-Interact, 14.1% on BEAVER) shows complex text-to-SQL still requires tight supervision."
+    }
+  },
+  {
     "id": "gemini-decision-2-multimodal-decision-model",
     "index": "043",
     "slugs": {
@@ -1294,7 +1580,7 @@ export const researchNotes: ResearchNote[] = [
             "Consideriamo un esempio ipotetico: un'azienda con cinque tecnici, tre rapportini giornalieri per ciascuno e dieci minuti di lavoro amministrativo per ogni rapportino.",
             "Su venti giornate lavorative, l'attività di trascrizione richiede complessivamente 50 ore al mese.",
             "Il tempo effettivamente recuperabile dipende dalla qualità dell'integrazione, dalle verifiche necessarie e dalle abitudini operative del personale.",
-            "Prima di introdurre un nuovo software, conviene quindi misurare quanto tempo viene impiegato oggi per raccogliere, correggere e trasferire queste informazioni."
+            "Prima di introdurre un nuovo software, conviene quindi misurare quanto tempo viene impiegato oggi per raccogliere, correggere e trasferire queste informazioni. Per un primo collaudo si può scegliere un intervento rappresentativo e verificare anche la compilazione senza connessione, l'invio ripetuto e la correzione di un rapportino dopo la firma. Sono casi da considerare nello [sviluppo di un software su misura](https://empv.it/it/sviluppo-software-su-misura/)."
           ]
         }
       ],
@@ -1363,7 +1649,7 @@ export const researchNotes: ResearchNote[] = [
             "Consider a hypothetical business with five technicians, three reports per technician per day and ten minutes of administrative work per report.",
             "Over twenty working days, transcription takes a total of 50 hours per month.",
             "The time that can actually be recovered depends on integration quality, the checks required and staff working practices.",
-            "Before introducing new software, it is worth measuring how much time is currently spent collecting, correcting and transferring this information."
+            "Before introducing new software, it is worth measuring how much time is currently spent collecting, correcting and transferring this information. An initial pilot can use a representative job to test offline completion, repeated submission and correction after sign-off. These are cases to consider in [custom software development](https://empv.it/en/custom-software-development/)."
           ]
         }
       ]
@@ -1567,7 +1853,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "Prima il carico di lavoro, poi il server",
           "paragraphs": [
             "Un possibile impiego aziendale è l’estrazione di dati da immagini di documenti, con controllo dei campi prima di trasferirli al gestionale. Occorre misurare accuratezza, latenza e memoria su documenti rappresentativi, anche al crescere delle richieste simultanee. Il contesto massimo dichiarato non garantisce prestazioni adeguate a quella lunghezza su qualsiasi hardware.",
-            "EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su [come valutare un LLM locale prima della produzione](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente."
+            "EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su [come valutare un LLM locale prima della produzione](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente. La scelta dell’hardware rientra in una più ampia [valutazione di fattibilità AI locale](https://empv.it/it/intelligenza-artificiale-locale-aziende/), che comprende anche integrazione, manutenzione e costi di esercizio."
           ]
         }
       ],
@@ -1601,7 +1887,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "Start with the workload, then size the server",
           "paragraphs": [
             "One possible business application is extracting fields from document images and validating them before sending the results to an ERP. Accuracy, latency and memory use need to be measured with representative documents and increasing concurrency. The advertised maximum context does not guarantee suitable performance at that length on arbitrary hardware.",
-            "EMPV has not yet independently benchmarked Qwen4-35B-A3B. Adoption should follow the criteria in our note on [evaluating local LLMs before production](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). Local inference gives teams control over the data path, but access, logs and external tools require separate configuration."
+            "EMPV has not yet independently benchmarked Qwen4-35B-A3B. Adoption should follow the criteria in our note on [evaluating local LLMs before production](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). Local inference gives teams control over the data path, but access, logs and external tools require separate configuration. Hardware selection belongs within a broader [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/) that also covers integration, maintenance and operating costs."
           ]
         }
       ]
@@ -2594,7 +2880,7 @@ export const researchNotes: ResearchNote[] = [
             "Per le aziende interessate all'AI locale, Inkling 2 Mini offre una nuova opzione da provare in attività come assistenza alla programmazione, consultazione documentale e agenti che utilizzano strumenti software.",
             "La [model card](https://thinkingmachines.ai/model-card/inkling-2-mini/) segnala però rischi operativi precisi: il modello può produrre informazioni errate, perdere affidabilità in conversazioni lunghe ed eseguire operazioni distruttive sui file senza richiedere conferma.",
             "Prima di impiegarlo su sistemi aziendali, una valutazione dovrebbe quindi misurare accuratezza sui dati del proprio settore, latenza sull'hardware disponibile e comportamento nelle attività composte da più passaggi. Per agenti che modificano dati o utilizzano strumenti sono necessari ambienti isolati, autorizzazioni limitate e conferme umane per le operazioni irreversibili.",
-            "Inkling 2 Mini rende accessibile una particolare architettura di calcolo a chi sviluppa sistemi AI locali. La sua utilità concreta dipenderà soprattutto dai risultati ottenuti nei processi in cui verrà effettivamente impiegato."
+            "Inkling 2 Mini rende accessibile una particolare architettura di calcolo a chi sviluppa sistemi AI locali. La sua utilità concreta dipenderà soprattutto dai risultati ottenuti nei processi in cui verrà effettivamente impiegato. Questi sono anche i criteri di partenza di uno [studio di fattibilità AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/)."
           ]
         }
       ],
@@ -2658,7 +2944,7 @@ export const researchNotes: ResearchNote[] = [
             "For organizations considering local AI, Inkling 2 Mini offers another option for tasks such as coding assistance, document retrieval and agents interacting with software tools.",
             "The [official model card](https://thinkingmachines.ai/model-card/inkling-2-mini/) identifies several operational risks. The model may generate incorrect information, become less reliable during long conversations and perform destructive file operations without asking for confirmation.",
             "Before using it with enterprise systems, developers should evaluate accuracy on domain-specific data, latency on their actual hardware and performance across multi-step workflows. Agents capable of modifying data or operating software should run in isolated environments, with restricted permissions and human confirmation for irreversible actions.",
-            "Inkling 2 Mini makes a different approach to model computation available to developers building local AI systems. Its practical value will depend on how well it performs in the specific processes where it is deployed."
+            "Inkling 2 Mini makes a different approach to model computation available to developers building local AI systems. Its practical value will depend on how well it performs in the specific processes where it is deployed. These are also starting criteria for an [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/)."
           ]
         }
       ]
@@ -4184,7 +4470,7 @@ export const researchNotes: ResearchNote[] = [
             "Prima di sviluppare il collegamento bisogna accertare quali API siano disponibili, quali dati possano essere esposti, chi sia autorizzato a utilizzarli e come vengano gestiti errori e duplicati.",
             "Se il gestionale non dispone di interfacce adeguate, MCP non risolve automaticamente il problema.",
             "Abbiamo già affrontato questa distinzione nella Research Note su [quando conviene integrare un gestionale invece di sostituirlo](https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/).",
-            "L'obiettivo di un'integrazione ben progettata è consentire all'AI di utilizzare funzioni aziendali specifiche, lasciando al gestionale la responsabilità dei dati e delle regole operative."
+            "L'obiettivo di un'integrazione ben progettata è consentire all'AI di utilizzare funzioni aziendali specifiche, lasciando al gestionale la responsabilità dei dati e delle regole operative. La verifica delle interfacce è quindi una parte essenziale dello [sviluppo software e delle integrazioni su misura](https://empv.it/it/sviluppo-software-su-misura/)."
           ]
         }
       ],
@@ -4232,7 +4518,7 @@ export const researchNotes: ResearchNote[] = [
             "Before implementation, the team should verify available APIs, data exposure, access controls and the handling of errors and duplicate requests.",
             "If the existing ERP lacks suitable interfaces, MCP alone will not solve that limitation.",
             "We explored this boundary in our Research Note on [when to integrate an ERP instead of replacing it](https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/).",
-            "A carefully designed integration gives AI access to specific business functions while keeping the ERP responsible for authoritative data and operational rules."
+            "A carefully designed integration gives AI access to specific business functions while keeping the ERP responsible for authoritative data and operational rules. Reviewing available interfaces is therefore a key step in [custom software development and integration](https://empv.it/en/custom-software-development/)."
           ]
         }
       ]
@@ -5686,7 +5972,7 @@ export const researchNotes: ResearchNote[] = [
           title: "Sostituire solo quando integrare costa più di ciò che si conserva.",
           paragraphs: [
             "Ci sono casi in cui una riscrittura è corretta: tecnologia non più supportata, impossibilità di integrare, vincoli di sicurezza o costi operativi diventati insostenibili.",
-            "La decisione dovrebbe arrivare dopo aver mappato il sistema esistente. Il principio resta semplice: conservare ciò che funziona, costruire ciò che manca."
+            "La decisione dovrebbe arrivare dopo aver mappato il sistema esistente. Il principio resta semplice: conservare ciò che funziona, costruire ciò che manca. Per confrontare le alternative, occorre considerare anche i costi ricorrenti di manutenzione, le prove di riconciliazione dei dati e la gestione delle modifiche del fornitore: elementi da definire prima di uno [sviluppo software su misura](https://empv.it/it/sviluppo-software-su-misura/)."
           ],
         },
       ],
@@ -5727,7 +6013,7 @@ export const researchNotes: ResearchNote[] = [
           title: "Replace only when integration costs more than preserving the useful parts.",
           paragraphs: [
             "There are cases where a rewrite is correct: unsupported technology, no viable integration path, security constraints or unsustainable operating costs.",
-            "That decision should come after mapping the existing system. The principle stays simple: preserve what works, build what is missing."
+            "That decision should come after mapping the existing system. The principle stays simple: preserve what works, build what is missing. Compare ongoing maintenance costs, data reconciliation tests and how vendor changes will be handled before committing to [custom software development](https://empv.it/en/custom-software-development/)."
           ],
         },
       ],
@@ -5969,7 +6255,7 @@ export const researchNotes: ResearchNote[] = [
             "Il costo della manodopera deve seguire criteri condivisi; le spese devono essere attribuite alla commessa corretta; i materiali acquistati ma non ancora utilizzati devono essere distinti dai consumi effettivi. Anche le variazioni richieste dal cliente devono avere uno stato chiaro, soprattutto quando comportano un nuovo prezzo.",
             "Una prima verifica può essere condotta su un numero limitato di commesse, confrontando i risultati del sistema con quelli ricostruiti dall'amministrazione.",
             "Le misure utili sono la completezza dei costi registrati, il tempo necessario per aggiornare un consuntivo, il numero di scostamenti individuati durante il lavoro e la differenza fra margine previsto e risultato finale.",
-            "Il controllo dei margini non elimina aumenti dei prezzi, imprevisti o ritardi. Permette di identificarne prima l'effetto economico, a condizione che i dati vengano registrati e che qualcuno abbia la responsabilità di intervenire."
+            "Il controllo dei margini non elimina aumenti dei prezzi, imprevisti o ritardi. Permette di identificarne prima l'effetto economico, a condizione che i dati vengano registrati e che qualcuno abbia la responsabilità di intervenire. Per un esempio puramente illustrativo, un preventivo di 10.000 euro con costo stimato di 8.000 euro ha un margine previsto del 20% sui ricavi; se il costo a completamento sale a 9.000 euro, a ricavi invariati il margine scende al 10%. La tempestività dei dati è uno degli obiettivi dell'[automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -6030,7 +6316,7 @@ export const researchNotes: ResearchNote[] = [
             "Labour cost rates must be defined consistently. Expenses must be assigned to the right contracts. Purchased materials should not automatically be treated as consumed materials. Customer-requested changes need clear ownership and approval status.",
             "An initial pilot can compare a small sample of jobs against financial results reconstructed by the company's administrative team.",
             "Useful measures include cost-record completeness, time spent preparing job reports, variances detected before completion and differences between projected and final margins.",
-            "Software cannot eliminate price increases or unexpected work. Its value depends on making the financial impact visible early enough for the business to respond."
+            "Software cannot eliminate price increases or unexpected work. Its value depends on making the financial impact visible early enough for the business to respond. As a purely illustrative example, a EUR 10,000 quote with EUR 8,000 estimated costs has a projected margin of 20% of revenue; if projected cost at completion rises to EUR 9,000 and revenue stays unchanged, the margin falls to 10%. Timely records are one objective of [business process automation](https://empv.it/en/business-process-automation/)."
           ]
         }
       ]

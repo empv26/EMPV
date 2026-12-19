@@ -23,12 +23,12 @@
   },
   "servicesPage": {
     "it": {
-      "title": "Software su misura, integrazione ERP e AI privata | EMPV",
-      "description": "Sviluppiamo software su misura, integrazioni con gestionali esistenti, automazione processi e sistemi AI locali per aziende a Bergamo e in Lombardia."
+      "title": "Software su misura, integrazione ERP e AI a Bergamo | EMPV",
+      "description": "EMPV a Bergamo: analisi dei processi, software su misura, integrazione ERP, automazione, AI applicata e privata, supporto AI Act."
     },
     "en": {
-      "title": "Custom Software, ERP Integration & Private AI | EMPV",
-      "description": "EMPV builds custom software, ERP integrations via API or MCP, workflow automation, and on-premise AI systems for manufacturing and B2B teams in Italy."
+      "title": "Custom Software, ERP Integration and AI in Bergamo | EMPV",
+      "description": "EMPV in Bergamo: process assessment, custom software, ERP integration, automation, applied and private AI, and AI Act support."
     }
   },
   "commercial": {
@@ -45,11 +45,11 @@
     "local-ai": {
       "it": {
         "title": "AI locale e on-premise per documenti aziendali | EMPV",
-        "description": "Progettiamo sistemi AI on-premise con modelli open-weight sui tuoi server: dimensionamento hardware, controllo dati aziendali e integrazione nei flussi."
+        "description": "Valutiamo e progettiamo sistemi AI on-premise con modelli open-weight: hardware, controllo dei dati aziendali e integrazione nei flussi."
       },
       "en": {
         "title": "On-Premise AI & Local LLMs for Business Data | EMPV",
-        "description": "We design and deploy on-premise AI with open-weight models on your servers: hardware sizing, memory budgets, document privacy, and ERP workflow routing."
+        "description": "Assess and design on-premise AI with open-weight models: hardware sizing, memory needs, data controls and business workflow integration."
       }
     },
     "training": {
@@ -66,11 +66,11 @@
   "aiConsultingPage": {
     "it": {
       "title": "Consulenza AI per aziende a Bergamo | EMPV",
-      "description": "Consulenza AI per aziende e PMI: analisi dei reparti, opportunità di automazione, formazione, integrazioni e valutazione AI locale o cloud."
+      "description": "Consulenza AI per aziende e PMI a Bergamo: analisi dei reparti, valutazione dei casi d'uso e fattibilità di integrazioni AI locali o cloud."
     },
     "en": {
       "title": "AI Consulting for Businesses in Bergamo | EMPV",
-      "description": "AI consulting for SMEs and businesses: workflow assessment, automation opportunities, training, integrations and local or cloud AI evaluation."
+      "description": "AI consulting for businesses and SMEs in Bergamo: workflow assessment, AI use cases and feasibility of local or cloud AI integration."
     }
   },
   "aiActPage": {
@@ -250,6 +250,26 @@
       }
     },
     "notes": {
+      "mistral-5-nano-flash-nemochonks-open-weight": {
+        "it": {
+          "title": "Mistral 5 Nano e Flash: modelli aperti MoE con | EMPV",
+          "description": "Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con."
+        },
+        "en": {
+          "title": "Mistral 5 Nano and Flash: open-weight MoE models | EMPV",
+          "description": "Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE."
+        }
+      },
+      "nvidia-auto-ontology-business-context-agents": {
+        "it": {
+          "title": "NVIDIA Auto-Ontology: dare contesto aziendale | EMPV",
+          "description": "NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla."
+        },
+        "en": {
+          "title": "NVIDIA Auto-Ontology: giving AI analytics agents | EMPV",
+          "description": "NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify."
+        }
+      },
       "gemini-decision-2-multimodal-decision-model": {
         "it": {
           "title": "Gemini Decision 2: classificazione e micro-decisioni | EMPV",
