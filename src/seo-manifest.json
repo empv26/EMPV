@@ -3,12 +3,12 @@
   "basePath": "/EMPV",
   "home": {
     "it": {
-      "title": "EMPV — Sistemi digitali, automazioni e AI su misura",
-      "description": "EMPV progetta software, automazioni, sistemi AI e strumenti interni partendo da processi, strumenti e flussi di lavoro di aziende e team."
+      "title": "EMPV Bergamo | Software su Misura, Automazione e AI Locale",
+      "description": "Studio di ingegneria software a Bergamo: integriamo gestionali ERP, automatizziamo processi aziendali e progettiamo sistemi AI on-premise."
     },
     "en": {
-      "title": "EMPV — Custom digital systems, automation and AI",
-      "description": "EMPV designs software, automation, AI systems and internal tools around business workflows, tools and operating constraints."
+      "title": "EMPV Bergamo | Custom Software, Automation & Local AI",
+      "description": "Software engineering studio in Bergamo, Italy: we integrate existing ERPs, automate business workflows, and deploy on-premise local AI systems."
     }
   },
   "processPage": {
@@ -34,12 +34,12 @@
   "commercial": {
     "software": {
       "it": {
-        "title": "Sviluppo software su misura a Bergamo | EMPV",
-        "description": "Software aziendali su misura, dashboard e integrazioni. EMPV parte dai processi e dalle esigenze reali della tua impresa."
+        "title": "Software su Misura e Integrazione ERP a Bergamo | EMPV",
+        "description": "Sviluppiamo software su misura collegati a gestionali esistenti, anche senza API o plugin nativi, per commesse, preventivi e produzione a Bergamo."
       },
       "en": {
-        "title": "Custom software development in Bergamo | EMPV",
-        "description": "Tailored business software, dashboards and integrations designed around real operational workflows."
+        "title": "Custom Software & ERP Integration in Bergamo | EMPV",
+        "description": "We build custom software connected to existing ERPs, even without native APIs or plugins, to unify quotes, job orders, and production workflows."
       }
     },
     "local-ai": {
@@ -250,6 +250,76 @@
       }
     },
     "notes": {
+      "mistral-5-nano-flash-nemochonks-open-weight": {
+        "it": {
+          "title": "Mistral 5 Nano e Flash: modelli aperti MoE con | EMPV",
+          "description": "Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con."
+        },
+        "en": {
+          "title": "Mistral 5 Nano and Flash: open-weight MoE models | EMPV",
+          "description": "Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE."
+        }
+      },
+      "nvidia-auto-ontology-business-context-agents": {
+        "it": {
+          "title": "NVIDIA Auto-Ontology: dare contesto aziendale | EMPV",
+          "description": "NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla."
+        },
+        "en": {
+          "title": "NVIDIA Auto-Ontology: giving AI analytics agents | EMPV",
+          "description": "NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify."
+        }
+      },
+      "gemini-decision-2-multimodal-decision-model": {
+        "it": {
+          "title": "Gemini Decision 2: classificazione e micro-decisioni | EMPV",
+          "description": "Il nuovo decision model di Google DeepMind valuta fino a 1.000 domande tipizzate su testo, immagini, audio, video e PDF in un singolo passaggio fino a."
+        },
+        "en": {
+          "title": "Gemini Decision 2: multimodal classification and | EMPV",
+          "description": "Google DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to."
+        }
+      },
+      "nvidia-nemotron-3-5-decision-8b-ai-agents": {
+        "it": {
+          "title": "NVIDIA Nemotron 3.5 Decision: un modello open da 8B | EMPV",
+          "description": "Invece di generare testo, il nuovo modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in un singolo passaggio restituendo."
+        },
+        "en": {
+          "title": "NVIDIA Nemotron 3.5 Decision: an open 8B model for | EMPV",
+          "description": "Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit."
+        }
+      },
+      "openai-skydive-chatgpt-macos-computer-use": {
+        "it": {
+          "title": "OpenAI Skydive: ChatGPT controlla il Mac in tempo | EMPV",
+          "description": "Basata su GPT-6.1 Terra, la nuova interfaccia dell'app desktop ChatGPT sostituisce il ciclo a screenshot con lo streaming continuo dello schermo. Cosa."
+        },
+        "en": {
+          "title": "OpenAI Skydive: ChatGPT controls macOS in real time | EMPV",
+          "description": "Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise."
+        }
+      },
+      "openai-chatgpt-codex-energy-water": {
+        "it": {
+          "title": "Quanto consuma ChatGPT? Energia e acqua | EMPV",
+          "description": "I dati OpenAI sui consumi di ChatGPT e Codex: elettricità, acqua, emissioni, differenze tra media e mediana e limiti dello studio."
+        },
+        "en": {
+          "title": "How much energy and water does ChatGPT use? | EMPV",
+          "description": "OpenAI's ChatGPT and Codex resource use study: electricity, water, emissions, median versus mean consumption and limitations."
+        }
+      },
+      "erp-automation-without-api": {
+        "it": {
+          "title": "Come automatizzare un gestionale senza API | EMPV",
+          "description": "Gestionale senza API: confronto fra integrazioni, import CSV/Excel e RPA. Esempio per PMI, controlli, costi e limiti delle automazioni."
+        },
+        "en": {
+          "title": "How to automate an ERP without APIs | EMPV",
+          "description": "ERP without APIs: compare direct integration, CSV/Excel imports and RPA. An SME example, operational controls, costs and limitations."
+        }
+      },
       "medgemma-2": {
         "it": {
           "title": "MedGemma 2: AI sanitaria locale e offline | EMPV",

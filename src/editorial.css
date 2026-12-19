@@ -642,3 +642,15 @@
 @media (max-width:900px) {
   .site-shell {--empv-home-gutter:18px}
 }
+
+/* Temporary editorial visibility — remove this block to restore the full Team grid. */
+#people .people-grid > .team-person.person--a {
+  display: none;
+}
+@media (width > 900px) {
+  #people .people-grid > .team-person.person--b {
+    grid-column: 1 / -1;
+    width: calc((100% - clamp(16px, 2.5vw, 32px)) / 2);
+    justify-self: center;
+  }
+}

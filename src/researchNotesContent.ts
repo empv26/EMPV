@@ -26,6 +26,990 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "mistral-5-nano-flash-nemochonks-open-weight",
+    "index": "045",
+    "slugs": {
+      "it": "mistral-5-nano-flash-modelli-aperti-efficienza",
+      "en": "mistral-5-nano-flash-open-weight-efficiency"
+    },
+    "title": {
+      "it": "Mistral 5 Nano e Flash: modelli aperti MoE con contesto da 1 milione di token",
+      "en": "Mistral 5 Nano and Flash: open-weight MoE models with a 1M-token context"
+    },
+    "dek": {
+      "it": "Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con finestra di contesto da 1 milione di token, risultati mirati nella difesa cyber e una licenza open-weight con soglia a 1 miliardo di dollari di fatturato.",
+      "en": "Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE models with a 1-million-token context window, strong cyber-defense scores, low API rates, and a modified open-weight license capped at $1B in annual revenue."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "Mistral AI",
+        "Mistral 5",
+        "NVIDIA",
+        "Mixture-of-Experts",
+        "Open-weight",
+        "Cybersecurity"
+      ],
+      "en": [
+        "Mistral AI",
+        "Mistral 5",
+        "NVIDIA",
+        "Mixture-of-Experts",
+        "Open-weight",
+        "Cybersecurity"
+      ]
+    },
+    "published": "2026-12-18",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261218a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Due anteprime MoE sviluppate con NVIDIA e Nemotron Coalition",
+          "paragraphs": [
+            "Il 17 dicembre 2026 [Mistral AI](https://mistral.ai/it/news/mistral-5/) ha pubblicato l'anteprima della famiglia **Mistral 5**, battezzata **NemoChonks**. I modelli sono stati pre-addestrati in collaborazione con NVIDIA e la Nemotron Coalition sulla piattaforma NVIDIA DSX AI Factory tramite infrastruttura Megatron.",
+            "Il rilascio comprende due modelli multimodali (testo e immagini) con architettura Mixture-of-Experts (MoE) sparsa, finestra di contesto fino a **1 milione di token** e livelli configurabili di sforzo di ragionamento (low, high e max). **Mistral 5 Nano** ([NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)) conta circa 95,2 miliardi di parametri totali con 6,7-7 miliardi attivi per token. **Mistral 5 Flash** ([NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)) arriva a 422 miliardi di parametri totali con 24 miliardi attivi.",
+            "Invece di puntare su un unico modello denso di grandi dimensioni, Mistral posiziona Nano e Flash sul rapporto tra capacità, velocità e costo per token. Entrambi i checkpoint sono disponibili su Hugging Face e tramite le API Mistral."
+          ]
+        },
+        {
+          "label": "02 / Architettura e deployment",
+          "title": "Una singola GPU Hopper per Nano e quantizzazione sotto gli 8 bit",
+          "paragraphs": [
+            "I due modelli combinano routing MoE sparso, componenti di attenzione lineare e supporto Multi-Token Prediction (MTP) per la decodifica speculativa. Attivando solo una frazione ridotta dei parametri a ogni token, latenza e costo computazionale restano molto inferiori rispetto a modelli densi con lo stesso numero complessivo di pesi.",
+            "**Mistral 5 Nano** è progettato per girare su una singola GPU NVIDIA Hopper (come H100 o H200), mentre **Mistral 5 Flash** richiede nodi datacenter multi-GPU. Per contenere 95B o 422B parametri totali in memoria, il deployment si appoggia a quantizzazione sub-8-bit: formati FP4 (NVFP4/MXFP4) sui layer degli esperti combinati con FP8 per esperti condivisi, attenzione e KV cache, tramite motori come **vLLM**, **SGLang** o **TensorRT-LLM**.",
+            "Per chi preferisce l'uso via API, il [listino Mistral](https://mistral.ai/pricing) indica per l'anteprima di Nano **$0,105** per milione di token in ingresso (**$0,0125** in cache) e **$0,30** in uscita. Flash costa **$0,21** in ingresso (**$0,025** in cache) e **$0,60** in uscita, con una maggiorazione del 10% sugli endpoint di inferenza regionali."
+          ]
+        },
+        {
+          "label": "03 / Benchmark e difesa cyber",
+          "title": "Prestazioni di frontiera e rifiuto delle richieste malevole",
+          "paragraphs": [
+            "Secondo i dati diffusi da Mistral e le valutazioni di Artificial Analysis, **Mistral 5 Flash** raggiunge **40,4** sull'Artificial Analysis Intelligence Index, collocandosi nella fascia dei principali modelli aperti di grandi dimensioni e superando i precedenti flagship di Mistral. **Mistral 5 Nano** si attesta intorno a **36**, superando Mistral Large 4 con un ingombro hardware nettamente inferiore. Nei test interni di sviluppo software, Mistral dichiara inoltre un tasso del **77%** per Flash nella validazione di pull request su monorepo.",
+            "Un elemento centrale del rilascio riguarda la sicurezza informatica difensiva. Sull'Artificial Analysis Cyber Index, che misura individuazione, riproduzione e correzione di vulnerabilità reali, Mistral 5 Flash (Max) ottiene **65** e Nano (Max) **64**. Su CWE-Bench-AA, dedicato alla correzione di vulnerabilità di sicurezza della memoria in progetti C/C++ senza rompere i test esistenti, Flash raggiunge il **67,5%**.",
+            "Mistral affianca queste capacità a un allineamento più rigido sul rifiuto dei compiti offensivi. Nei test condotti su suite come CyberSecEval 4, StrongREJECT e JailbreakBench, l'azienda riporta tassi di rifiuto dell'**82,3%** per Flash e dell'**81,8%** per Nano, superiori a diversi modelli aperti concorrenti. Per i team di sicurezza questo rende più praticabile l'uso on-premise in ambienti isolati per attività di patching automatizzato."
+          ]
+        },
+        {
+          "label": "04 / Licenza e implicazioni aziendali",
+          "title": "Pesi aperti gratuiti fino a 1 miliardo di dollari di fatturato",
+          "paragraphs": [
+            "Mistral 5 Nano e Flash sono distribuiti con la **Mistral Ecosystem Open-Weight 5 License**, una licenza derivata dalla MIT. I pesi possono essere scaricati, modificati, adattati tramite fine-tuning e ospitati in proprio gratuitamente per ricerca, progetti individuali e uso commerciale.",
+            "La licenza introduce però due limiti espliciti. Le organizzazioni con un **fatturato annuo superiore a 1 miliardo di dollari** devono stipulare un accordo commerciale separato con Mistral, così come qualunque fornitore che offra i modelli in modalità **Model-as-a-Service (MaaS)**, indipendentemente dal proprio giro d'affari.",
+            "Per PMI, software house e team ingegneristici sotto la soglia del miliardo di dollari, il vantaggio pratico è concreto: accesso a modelli multimodali con contesto da 1 milione di token che possono essere validati a costi contenuti via API e, se necessario per requisiti di riservatezza, portati su infrastruttura propria partendo da una singola GPU H100 o H200 nel caso di Nano."
+          ]
+        },
+        {
+          "label": "05 / Limiti e punti aperti",
+          "title": "Stato di anteprima, requisiti reali e aspetti da verificare",
+          "paragraphs": [
+            "Entrambi i rilasci sono marcati esplicitamente come **Preview**. Pesi, stabilità nel tool calling e tariffe API possono cambiare prima della versione stabile: prima di adottarli in produzione conviene fissare le versioni dei checkpoint ed eseguire test di regressione sui propri flussi.",
+            "Il requisito di una singola GPU Hopper per Nano resta comunque legato a hardware datacenter (H100 o H200), non a schede consumer. Inoltre l'architettura Hopper non dispone di tensor core FP4 nativi, quindi le prestazioni effettive dipendono da kernel dedicati o percorsi W4A8 in vLLM, SGLang e TensorRT-LLM. Sfruttare davvero la finestra da 1 milione di token aumenta inoltre in modo significativo il consumo di memoria della KV cache, oltre lo spazio richiesto dai soli pesi quantizzati.",
+            "Restano infine da verificare sul campo due aspetti ancora poco coperti da test indipendenti: la precisione reale del recupero di informazioni vicino al limite di 1 milione di token e il rischio di falsi positivi nel rifiuto di richieste legittime durante attività di audit o penetration testing autorizzato. Per le aziende con policy rigide sull'open source OSI, va inoltre tenuto presente che i vincoli su fatturato e MaaS distinguono questa licenza open-weight da una Apache 2.0."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Two sparse MoE previews co-developed with NVIDIA",
+          "paragraphs": [
+            "On December 17, 2026, [Mistral AI](https://mistral.ai/news/mistral-5/) published the preview release of the **Mistral 5** family, codenamed **NemoChonks**. The models were pretrained jointly with NVIDIA and the Nemotron Coalition on NVIDIA's DSX AI Factory Platform using Megatron infrastructure.",
+            "The release includes two sparse Mixture-of-Experts (MoE) multimodal models accepting text and image inputs, both supporting a **1-million-token context window** and configurable reasoning effort levels (low, high, and max). **Mistral 5 Nano** ([NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)) has roughly 95.2 billion total parameters with 6.7 to 7 billion active per token. **Mistral 5 Flash** ([NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)) scales to 422 billion total parameters with 24 billion active per token.",
+            "Instead of launching a single dense flagship, Mistral positions Nano and Flash around throughput and cost per token. Both checkpoints are available immediately on Hugging Face and through Mistral's API."
+          ]
+        },
+        {
+          "label": "02 / Architecture and serving",
+          "title": "Single-GPU footprint for Nano and low-bit quantization",
+          "paragraphs": [
+            "Both models combine sparse MoE routing with linear attention components and Multi-Token Prediction (MTP) support for speculative decoding. Because only a small fraction of weights activates per token, inference latency and compute cost remain far below dense models of comparable total parameter counts.",
+            "Mistral designed **Mistral 5 Nano** to run on a single NVIDIA Hopper GPU (such as an H100 or H200), while **Mistral 5 Flash** targets multi-GPU datacenter nodes. Fitting 95B or 422B total parameters into practical VRAM budgets relies on sub-8-bit quantization: FP4 formats (NVFP4/MXFP4) for expert layers paired with FP8 for shared experts, attention blocks, and KV caches, served through **vLLM**, **SGLang**, or **TensorRT-LLM**.",
+            "For teams consuming the hosted service, [Mistral's API pricing](https://mistral.ai/pricing) lists preview rates of **$0.105** per million input tokens (**$0.0125** cached) and **$0.30** per million output tokens for Nano. Flash is priced at **$0.21** per million input tokens (**$0.025** cached) and **$0.60** per million output tokens, with a 10% surcharge for regional inference endpoints."
+          ]
+        },
+        {
+          "label": "03 / Benchmarks and cyber defense",
+          "title": "General intelligence gains paired with security guardrails",
+          "paragraphs": [
+            "According to Mistral's launch data and Artificial Analysis evaluations, **Mistral 5 Flash** reaches **40.4** on the Artificial Analysis Intelligence Index, placing it in the same tier as larger open-weight competitors while outperforming Mistral's prior flagships. **Mistral 5 Nano** scores around **36** on the same index, surpassing Mistral Large 4 at a fraction of the hardware footprint. In internal coding evaluations, Mistral also reports a **77%** pass rate for Flash on monorepo pull-request validation.",
+            "A central focus of the announcement is agentic cyber defense. On the Artificial Analysis Cyber Index, which measures vulnerability discovery, reproduction, and patching, Mistral 5 Flash (Max) scores **65** and Nano (Max) scores **64**. On CWE-Bench-AA, which evaluates memory-safety vulnerability repair in C/C++ repositories without breaking existing tests, Flash reaches **67.5%**.",
+            "Mistral pairs these defensive capabilities with stricter refusal alignment. Across suites including CyberSecEval 4, StrongREJECT, and JailbreakBench, Mistral reports malicious cyber task refusal rates of **82.3%** for Flash and **81.8%** for Nano, higher than several competing open-weight releases. This makes on-premise deployment more viable for security teams that need automated patching inside air-gapped environments."
+          ]
+        },
+        {
+          "label": "04 / License and enterprise fit",
+          "title": "Open weights with a $1B revenue boundary",
+          "paragraphs": [
+            "Mistral 5 Nano and Flash ship under the **Mistral Ecosystem Open-Weight 5 License**, a modified MIT-style license. Weights can be downloaded, modified, fine-tuned, and self-hosted free of charge for research, individual projects, and commercial production.",
+            "Two commercial restrictions apply. Organizations with **annual revenue exceeding $1 billion** must negotiate a separate commercial agreement with Mistral, and any company operating a **Model-as-a-Service (MaaS)** hosting business requires a commercial license regardless of revenue.",
+            "For small and mid-sized enterprises, software houses, and internal engineering teams below the $1 billion threshold, the practical result is direct access to a 1M-context multimodal model that can be self-hosted on a single H100/H200 (for Nano) or tested cheaply via API before committing to dedicated hardware."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "Preview status, hardware realities, and unverified edge cases",
+          "paragraphs": [
+            "Both checkpoints are explicitly labeled **Preview**. Model weights, tool-calling stability, and API pricing may shift before general availability, so production teams should pin versions and run regression suites before migrating critical workflows.",
+            "Running Nano on a single Hopper GPU still requires enterprise-grade datacenter hardware (H100 or H200) rather than consumer cards. Furthermore, Hopper lacks native FP4 tensor cores, which means achieving advertised throughput depends on specialized kernels or W4A8 execution paths in vLLM, SGLang, or TensorRT-LLM. Filling the 1-million-token context window also scales KV-cache memory aggressively, well beyond the static footprint of the quantized weights.",
+            "Finally, two areas still need independent production verification: long-context retrieval accuracy near the 1M-token limit and potential over-refusal in legitimate penetration testing or security auditing workflows, where high refusal rates can occasionally block benign defensive queries. Because of the $1B revenue cap and MaaS clause, teams with strict OSI open-source compliance policies should also distinguish this open-weight license from Apache 2.0."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Mistral 5 Nano e Flash alzano il rapporto tra prestazioni e costo nei modelli open-weight MoE, combinando contesto multimodale da 1 milione di token, tariffe API contenute e risultati solidi nella difesa cyber. Per aziende sotto il miliardo di dollari di fatturato, Nano è un candidato concreto da valutare sia via API sia su singola GPU Hopper in self-hosting, tenendo conto dello stato di anteprima e dell'impatto reale della KV cache su contesti molto lunghi.",
+      "en": "Mistral 5 Nano and Flash push open-weight MoE efficiency further by pairing a 1M-token multimodal context with low API pricing and strong cyber-defense benchmarks. For organizations under $1B in annual revenue, Nano is worth testing both via API and on single-Hopper self-hosted setups, keeping in mind its preview status and real KV-cache requirements at long context lengths."
+    }
+  },
+  {
+    "id": "nvidia-auto-ontology-business-context-agents",
+    "index": "044",
+    "slugs": {
+      "it": "nvidia-auto-ontology-contesto-aziendale-agenti-ai",
+      "en": "nvidia-auto-ontology-business-context-ai-agents"
+    },
+    "title": {
+      "it": "NVIDIA Auto-Ontology: dare contesto aziendale certificato agli agenti AI di analytics",
+      "en": "NVIDIA Auto-Ontology: giving AI analytics agents certified business context"
+    },
+    "dek": {
+      "it": "NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla certificazione degli esperti di dominio e le espone agli agenti di analytics tramite MCP, REST e CLI.",
+      "en": "NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify business metrics, and serves them to analytics agents via MCP, REST, and CLI."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "NVIDIA",
+        "Auto-Ontology",
+        "Agenti AI",
+        "Text-to-SQL",
+        "MCP",
+        "Strato semantico"
+      ],
+      "en": [
+        "NVIDIA",
+        "Auto-Ontology",
+        "AI Agents",
+        "Text-to-SQL",
+        "MCP",
+        "Semantic Layer"
+      ]
+    },
+    "published": "2026-12-18",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261218a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Perché dare lo schema SQL a un agente di analytics non basta",
+          "paragraphs": [
+            "Il 17 dicembre 2026 [NVIDIA](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology) ha pubblicato **NVIDIA Auto-Ontology**, un framework open source in Python rilasciato con licenza Apache 2.0 nel repository [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology). Il progetto fa parte della **NVIDIA Agent Knowledge Foundation**, l'insieme di modelli aperti e toolkit con cui NVIDIA punta a collegare i foundation model ai dati aziendali.",
+            "Il rilascio affronta uno dei fallimenti più ricorrenti negli agenti AI di analytics e text-to-SQL. Anche quando un agente accede allo schema completo del database, scrive spesso query sintatticamente corrette ma semanticamente sbagliate rispetto alle regole aziendali. In molte imprese vendite, finanza e operations usano criteri diversi per contare i clienti attivi, escludere ordini annullati, trattare i resi o distinguere i ricavi fatturati da quelli riconosciuti: regole che lo schema SQL da solo non contiene.",
+            "Invece di inserire la logica di business dentro prompt di sistema fragili e difficili da governare, Auto-Ontology introduce uno strato semantico intermedio tra database e agenti. Il flusso separa in modo netto la generazione automatica di una bozza dai metadati, la certificazione umana da parte degli esperti di dominio e l'esposizione programmatica delle definizioni agli agenti."
+          ]
+        },
+        {
+          "label": "02 / Come funziona",
+          "title": "Bozza automatica, certificazione umana ed esposizione via MCP",
+          "paragraphs": [
+            "Auto-Ontology organizza il contesto aziendale in tre elementi fondamentali: **Terms** (concetti di business con descrizioni e sinonimi mappati direttamente sulle colonne del database), **SQL Attributes** (espressioni SQL verificate per metriche ricorrenti, come margini netti o calcolo dei ricavi) e **Relationships** (percorsi espliciti di join tra tabelle, incluse le tabelle ponte, dedotti da chiavi e profilazione dei dati).",
+            "Il ciclo operativo si articola in quattro passaggi. Nel primo, il toolkit analizza schemi, metadati del catalogo e query storiche — ad esempio i log `QUERY_HISTORY` nei data warehouse cloud — per ricostruire come gli analisti uniscono e aggregano i dati, generando una bozza di ontologia. Nel secondo passaggio, gli esperti di dominio (data engineer, finanza, controllo di gestione) rivedono, correggono e certificano le definizioni prima che vengano rese disponibili agli agenti.",
+            "Nel terzo passaggio, l'ontologia certificata viene servita agli agenti tramite **Model Context Protocol (MCP)**, **API REST** o **CLI**: quando riceve una domanda analitica, l'agente interroga prima l'ontologia per recuperare metriche e join approvati, poi genera e valida la query SQL sul database. Il quarto passaggio integra un toolkit di valutazione per confrontare le risposte con una baseline basata sul solo schema e supporta lo scambio delle definizioni tra piattaforme tramite [Apache Ossie](https://ossie.apache.org/) (in incubazione, codice su [apache/ossie](https://github.com/apache/ossie)), la specifica aperta precedentemente nota come Open Semantic Interchange (OSI)."
+          ]
+        },
+        {
+          "label": "03 / Benchmark e stack",
+          "title": "I numeri dei benchmark e i requisiti infrastrutturali",
+          "paragraphs": [
+            "Nell'esempio documentato sul database di prova *Wide World Importers*, NVIDIA mostra l'ontologia restituire **588,80 dollari** di ricavi per uno specifico prodotto insieme alla query SQL di supporto e ai passaggi di esecuzione. Sui benchmark pubblici citati nel [post tecnico del 17 dicembre](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology), Auto-Ontology abbinato a **Claude Opus 5.5** si è classificato **secondo su BIRD-Interact** con un **tasso di successo del 24,9%** e **primo su BEAVER** — un benchmark enterprise di text-to-SQL costruito su data warehouse reali — con **14,1% di execution accuracy**.",
+            "Sul piano infrastrutturale, lo stack open source si distribuisce tramite Docker Compose o Helm chart su Kubernetes. Internamente Auto-Ontology utilizza **PostgreSQL con estensione `pgvector`** come archivio di stato e vettoriale per grafi di entità, definizioni ontologiche ed embedding dei metadati. La pipeline richiede endpoint separati per il modello di ragionamento (di default su NVIDIA NIM come `nvidia/nemotron-3-nano-30b-a3b`, oppure endpoint compatibili OpenAI), per gli embedding e per il reranker.",
+            "Lato sorgenti dati, il framework supporta motori locali come SQLite e PostgreSQL per sviluppo e test, insieme a data warehouse enterprise tra cui Snowflake, Databricks, BigQuery e ClickHouse. L'estrazione dallo storico delle query risulta utile soprattutto su ambienti come Snowflake e BigQuery, dove i log degli analisti racchiudono già gran parte dei pattern di join reali."
+          ]
+        },
+        {
+          "label": "04 / Implicazioni per le aziende",
+          "title": "Spostare la logica di business fuori dai prompt verso uno strato governato",
+          "paragraphs": [
+            "Per i team tecnici e di data engineering che costruiscono assistenti analitici interni, il valore principale del rilascio è architetturale. Scrivere le definizioni dei KPI nei prompt di sistema genera deriva silenziosa: basta affiancare due agenti diversi o cambiare modello per ottenere numeri incompatibili sulla stessa metrica. Esporre un'unica ontologia certificata via MCP disaccoppia la semantica aziendale sia dal prompt sia dal fornitore del modello.",
+            "Altrettanto rilevante è la distinzione tra bozza automatica e approvazione umana. Generare una prima mappatura da schemi e log riduce il costo iniziale di documentazione su ERP e database stratificati negli anni, mentre la fase di certificazione mantiene in capo alle funzioni aziendali la responsabilità su definizioni sensibili come fatturato, marginalità o clienti attivi. Per chi usa già strumenti di BI e semantic layer, il supporto a [Apache Ossie](https://ossie.apache.org/) indica il tentativo di rendere portabili le definizioni senza creare un altro catalogo proprietario isolato."
+          ]
+        },
+        {
+          "label": "05 / Limiti e nodi aperti",
+          "title": "Accuratezza assoluta ancora bassa, costi di governance e sovrapposizioni di stack",
+          "paragraphs": [
+            "I risultati pubblicati dalla stessa NVIDIA impongono realismo. Arrivare primi su BEAVER con il **14,1% di execution accuracy** e secondi su BIRD-Interact con il **24,9%** indica che uno strato semantico migliora rispetto al solo schema SQL, ma conferma che anche le configurazioni migliori falliscono ancora sulla grande maggioranza delle query enterprise complesse. Mancano inoltre benchmark indipendenti di terze parti che verifichino questi miglioramenti su basi dati di produzione.",
+            "Il secondo nodo è il costo operativo di manutenzione. Generare la bozza iniziale è automatico, ma aggiornare l'ontologia quando cambiano le tabelle del gestionale, le politiche di sconto o i criteri contabili richiede un processo di governance continuo tra IT, finanza e vendite. Senza una proprietà organizzativa chiara, anche un'ontologia certificata invecchia rapidamente.",
+            "Resta infine da valutare il peso infrastrutturale e la sovrapposizione con lo stack esistente. Gestire un servizio dedicato con PostgreSQL, `pgvector`, modelli di reasoning/embedding/reranking e server MCP introduce componenti aggiuntivi da presidiare. Le aziende che mantengono già un semantic layer consolidato su dbt, Snowflake o strumenti di BI dovranno verificare nella pratica la maturità dell'interoperabilità via Apache Ossie prima di aggiungere un ulteriore livello."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Why raw SQL schema access breaks enterprise analytics agents",
+          "paragraphs": [
+            "On December 17, 2026, [NVIDIA](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology) introduced **NVIDIA Auto-Ontology**, an open-source Python framework released under the Apache 2.0 license in the [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) repository. The project sits inside the **NVIDIA Agent Knowledge Foundation**, NVIDIA's suite of open models and toolkits connecting foundation models to enterprise data.",
+            "The release targets a recurring failure mode in enterprise analytics and text-to-SQL agents. Even when an agent can inspect tables and columns, it frequently writes syntactically valid SQL that answers the wrong business question. In most companies, sales, finance, and operations apply different rules to count active customers, exclude canceled orders, handle refunds, or distinguish billed revenue from recognized revenue. Raw database schemas do not encode those rules.",
+            "Instead of stuffing business rules into fragile system prompts, Auto-Ontology introduces a governed semantic layer between databases and AI agents. The framework splits the work into automated drafting from existing metadata, explicit human certification by domain experts, and programmatic delivery to any agent harness."
+          ]
+        },
+        {
+          "label": "02 / How it works",
+          "title": "Automated drafting, human certification, and MCP serving",
+          "paragraphs": [
+            "Auto-Ontology models business context around three core primitives: **Terms** (business concepts with descriptions and synonyms mapped directly to database columns), **SQL Attributes** (pre-reviewed SQL expressions for recurring metrics such as net margin or revenue calculations), and **Relationships** (explicit join paths across tables, including bridge tables, inferred from keys and data profiles).",
+            "The operational workflow follows four stages. First, the toolkit inspects database schemas, catalog metadata, and historical execution logs—such as `QUERY_HISTORY` on cloud data warehouses—to infer how analysts actually join and aggregate tables, producing a draft ontology. Second, domain experts in finance, data engineering, or operations review, edit, and certify those definitions so edge cases and accounting rules are approved before reaching agents.",
+            "Third, the certified ontology is served to agents via **Model Context Protocol (MCP)**, **REST API**, or **CLI**. When an analytics agent receives a question, it retrieves the approved definitions and join paths before generating and validating SQL against the database. Fourth, NVIDIA includes an evaluation toolkit to compare ontology-grounded responses against a schema-only baseline, alongside support for exchanging semantic definitions across platforms via [Apache Ossie](https://ossie.apache.org/) (incubating, available at [apache/ossie](https://github.com/apache/ossie)), the vendor-neutral specification formerly known as Open Semantic Interchange (OSI)."
+          ]
+        },
+        {
+          "label": "03 / Benchmarks and stack",
+          "title": "Reported benchmark scores and infrastructure requirements",
+          "paragraphs": [
+            "In the documented quickstart example running on the *Wide World Importers* sample database, NVIDIA shows the ontology returning **$588.80** in product revenue together with the exact supporting SQL and execution trace. On external benchmarks reported in the [December 17 technical post](https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology), Auto-Ontology paired with **Claude Opus 5.5** ranked **second on BIRD-Interact** with a **24.9% success rate**, and ranked **first on BEAVER**—an enterprise text-to-SQL benchmark built on real-world data warehouses—with **14.1% execution accuracy**.",
+            "From an infrastructure standpoint, the open-source stack is deployed via Docker Compose or Kubernetes Helm charts. Internally, Auto-Ontology relies on **PostgreSQL with `pgvector`** to store entity graphs, ontology definitions, and catalog metadata embeddings. The pipeline uses separate model endpoints for reasoning (defaulting to NVIDIA NIM such as `nvidia/nemotron-3-nano-30b-a3b`, or OpenAI-compatible endpoints), embeddings, and reranking.",
+            "On the data-source side, the framework supports local engines such as SQLite and PostgreSQL for testing and evaluation, alongside enterprise warehouses including Snowflake, Databricks, BigQuery, and ClickHouse. Mining historical query logs is particularly relevant on platforms like Snowflake and BigQuery, where analyst queries already capture implicit join patterns."
+          ]
+        },
+        {
+          "label": "04 / Implications for companies",
+          "title": "Moving business logic out of prompts into a governed layer",
+          "paragraphs": [
+            "For engineering and data teams building internal AI assistants, the practical takeaway is architectural rather than model-centric. Encoding KPI definitions inside prompt templates creates silent drift: as soon as two teams deploy separate agents or switch underlying LLMs, the same revenue question produces conflicting numbers. Exposing a single certified ontology over MCP decouples business semantics from both the prompt and the model vendor.",
+            "Equally important is the explicit separation between automated drafting and human sign-off. Generating a draft from schemas and query history lowers the cold-start cost of documenting legacy ERP and warehouse tables, while keeping certification in human hands preserves accountability for financial and operational metrics. Where organizations already invest in semantic models across BI and data warehouse tools, compatibility with [Apache Ossie](https://ossie.apache.org/) signals an attempt to avoid locking definitions into yet another proprietary catalog."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "Low absolute accuracy, governance overhead, and stack overlap",
+          "paragraphs": [
+            "The benchmark numbers published by NVIDIA themselves warrant caution. Ranking first on BEAVER at **14.1% execution accuracy** and second on BIRD-Interact at **24.9%** confirms that an ontology improves over schema-only baselines, yet even top-performing systems still fail on the vast majority of complex, multi-table enterprise queries. Independent third-party evaluations reproducing these gains on production warehouses are not yet available.",
+            "Operational maintenance remains the main hidden cost. Drafting an initial ontology can be automated, but keeping definitions aligned when ERP schemas change, new discount rules are introduced, or finance revises revenue recognition requires continuous governance across departments. Without clear ownership, a certified ontology decays into stale documentation.",
+            "Finally, teams must weigh stack overhead. Operating a dedicated service with PostgreSQL and `pgvector`, reasoning/embedding/reranker endpoints, and an MCP server adds infrastructure to monitor. Organizations that already maintain a mature semantic layer in dbt, Snowflake, or their BI suite will need to verify how cleanly Apache Ossie interchange works in practice before introducing another component into their data stack."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Dare a un agente di analytics l'accesso diretto allo schema SQL non basta in produzione: NVIDIA Auto-Ontology separa bozza automatica dai metadati, certificazione umana delle metriche ed esposizione via MCP, ma i risultati sui benchmark enterprise (24,9% su BIRD-Interact, 14,1% su BEAVER) confermano che il text-to-SQL complesso richiede ancora supervisione stretta.",
+      "en": "Giving an analytics agent raw SQL schema access is rarely enough in production: NVIDIA Auto-Ontology separates automated metadata drafting, human metric certification, and MCP serving, though enterprise benchmark accuracy (24.9% on BIRD-Interact, 14.1% on BEAVER) shows complex text-to-SQL still requires tight supervision."
+    }
+  },
+  {
+    "id": "gemini-decision-2-multimodal-decision-model",
+    "index": "043",
+    "slugs": {
+      "it": "gemini-decision-2-decisioni-multimodali-senza-testo",
+      "en": "gemini-decision-2-multimodal-decisions-without-text"
+    },
+    "title": {
+      "it": "Gemini Decision 2: classificazione e micro-decisioni multimodali senza generare testo",
+      "en": "Gemini Decision 2: multimodal classification and micro-decisions without text generation"
+    },
+    "dek": {
+      "it": "Il nuovo decision model di Google DeepMind valuta fino a 1.000 domande tipizzate su testo, immagini, audio, video e PDF in un singolo passaggio fino a 262.144 token, restituendo probabilità calibrate a 0,10 dollari per milione di token di input.",
+      "en": "Google DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to 262,144 tokens, returning calibrated probabilities at $0.10 per million input tokens."
+    },
+    "category": {
+      "it": "TECH NOTE / AI INFRASTRUCTURE",
+      "en": "TECH NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "Google DeepMind",
+        "Gemini Decision 2",
+        "Decision Models",
+        "Agenti AI",
+        "Multimodale",
+        "Routing"
+      ],
+      "en": [
+        "Google DeepMind",
+        "Gemini Decision 2",
+        "Decision Models",
+        "AI Agents",
+        "Multimodal",
+        "Routing"
+      ]
+    },
+    "published": "2026-12-16",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261216a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Il decision model multimodale di seconda generazione di Google DeepMind",
+          "paragraphs": [
+            "Il 15 dicembre 2026 [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) ha rilasciato **Gemini Decision 2** (`gemini-decision-2`), un *decision model* multimodale progettato per classificazione strutturata, routing e valutazione su rubrica senza generazione di testo libero. Il modello è accessibile tramite la **Gemini Decisions API** (`v1beta` nel Google Gen AI SDK) in Google AI Studio e in public preview su Gemini for business, mantenendo il prezzo di Gemini Decision 1: **0,10 dollari per milione di token di input** e **0 dollari per i token di output**.",
+            "Secondo i dati pubblicati da Google DeepMind, Gemini Decision 2 raggiunge il primo posto a pari merito nell'Artificial Analysis Decision Index con un punteggio di **79** (+13 punti rispetto a Gemini Decision 1) e riduce la latenza API end-to-end a **120–170 ms**. I miglioramenti più marcati dichiarati riguardano il ragionamento multi-step, la valutazione su contesto lungo a 256K token, lo scoring su rubrica, la comprensione multilingue e i compiti multimodali nativi. Google segnala inoltre che, dal lancio della Decisions API avvenuto il mese precedente, team interni e sviluppatori esterni hanno elaborato **oltre 30 miliardi di decisioni**.",
+            "Il rilascio è arrivato nello stesso giorno di [NVIDIA Nemotron 3.5 Decision](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents), confermando la rapida affermazione dei modelli dedicati alle micro-decisioni come categoria distinta dagli LLM conversazionali. Nel proprio annuncio tecnico, NVIDIA cita i dati di traffico di OpenRouter: tra metà settembre e fine ottobre 2026 i decision model sono passati dall'essere una categoria appena nata a superare il **20% di tutte le richieste**, secondi per volume solo ai modelli di generazione testuale."
+          ]
+        },
+        {
+          "label": "02 / Come funziona",
+          "title": "Un singolo passaggio di prefill, 262K token multimodali e fino a 1.000 domande tipizzate",
+          "paragraphs": [
+            "Quando un modello conversazionale tradizionale viene usato per smistare un ticket, verificare una regola di compliance o assegnare un punteggio a un documento, continua comunque a generare testo token per token. L'applicazione paga i token di output, attende la decodifica autoregressiva, deve estrarre un'etichetta da un paragrafo o da un JSON e raramente dispone di una misura affidabile dell'incertezza. Gemini Decision 2 elimina la fase di generazione: elabora un input condiviso e un insieme di domande tipizzate in un **singolo passaggio di prefill**, restituendo direttamente distribuzioni di probabilità calibrate e indici di confidenza.",
+            "L'API accetta input multimodali nativi — **testo, immagini, audio, video e PDF** — all'interno di una finestra di contesto condivisa fino a **262.144 token**. Su quello stesso contesto condiviso, una singola richiesta può valutare fino a **1.000 domande indipendenti** in parallelo. Poiché il contesto condiviso viene fatturato una sola volta per richiesta mentre ogni domanda aggiunge soltanto i propri brevi token di istruzione, concentrare decine o centinaia di verifiche su un documento lungo o un file multimediale cambia in modo netto la struttura dei costi rispetto a chiamate generative separate.",
+            "La Decisions API espone tre tipi di domande espliciti. **Sì/No (`noul`)** restituisce una probabilità calibrata sull'intero intervallo da `0` a `1` insieme a un punteggio di confidenza. **Scelta singola (`choice`)** valuta da 2 a 255 opzioni, restituendo l'opzione prevalente e la probabilità di ciascuna alternativa. **Valutazione su rubrica (`score`)** gestisce da 2 a 255 livelli ordinati, restituendo un punteggio atteso pesato per probabilità, le probabilità per singolo livello e una metrica di confidenza sensibile alla dispersione (*spread-aware*), utile per capire se la distribuzione è concentrata o incerta tra più livelli."
+          ]
+        },
+        {
+          "label": "03 / Cloud multimodale vs open-weight locale",
+          "title": "Il confronto con i decision model open-weight locali da 8B",
+          "paragraphs": [
+            "Mettere a confronto Gemini Decision 2 con **NVIDIA Nemotron 3.5 Decision 8B** — analizzato nella Research Note EMPV #042 — chiarisce due approcci complementari ai decision model in produzione. Nemotron 3.5 Decision è un modello open-weight da 8 miliardi di parametri pensato per l'esecuzione locale o su GPU dedicate: scende sotto i 20 ms di latenza (18 ms nei benchmark dichiarati da NVIDIA) su stati testuali o JSON, garantisce il pieno controllo sui dati e mette a disposizione i pesi BF16 per il post-training su domini specifici.",
+            "Gemini Decision 2 si colloca sul versante opposto del compromesso architetturale. Richiede una chiamata API cloud con latenza end-to-end dichiarata tra 120 e 170 ms e non consente self-hosting né fine-tuning sui pesi. In cambio offre **multimodalità nativa** (immagini, audio, video e PDF multipagina), un contesto condiviso fino a **262.144 token** e la valutazione parallela di **fino a 1.000 domande per passaggio** a 0,10 dollari per milione di token di input, senza dover gestire infrastruttura di inferenza.",
+            "Per i team che costruiscono sistemi ad agenti, la scelta raramente è esclusiva. I controlli ad altissima frequenza su testi brevi o payload JSON nei cicli interni dell'agente — selezione dei tool, filtri anti prompt injection, pertinenza di documenti recuperati — beneficiano della latenza di 18 ms di un modello locale da 8B. Al contrario, la verifica di decine di regole su PDF da cento pagine, il triage di segnalazioni con foto e note vocali o la moderazione video risultano molto più lineari su un'API cloud multimodale che elabora tutto in un singolo passaggio."
+          ]
+        },
+        {
+          "label": "04 / Dove ha senso in produzione",
+          "title": "Compliance documentale, triage multimodale ed escalation basata su confidenza",
+          "paragraphs": [
+            "La combinazione tra contesto multimodale lungo, assenza di costi di output e probabilità calibrate si adatta bene a tre colli di bottiglia ricorrenti nei flussi aziendali. Il primo è la **compliance documentale multi-regola**: invece di concatenare decine di chiamate LLM su un contratto, un fascicolo fatture o un capitolato di gara in PDF, il sistema può passare il documento una sola volta ed eseguire in parallelo da 50 a 500 controlli binari (`noul`) e valutazioni su rubrica (`score`).",
+            "Il secondo scenario è il **routing e triage multimodale**. Assistenza clienti, gestione sinistri e interventi tecnici sul campo arrivano spesso come combinazione di testo, fotografie, allegati PDF e messaggi audio. Valutare urgenza, coda di destinazione, completezza della pratica e conformità alle policy in un unico passaggio evita pipeline separate di OCR o trascrizione quando l'obiettivo è classificare e non estrarre testo integrale.",
+            "Il terzo caso riguarda i **guardrail e l'escalation basata su confidenza negli agenti AI**. Poiché ogni risposta include probabilità esplicite e punteggi di confidenza, l'applicazione può applicare soglie deterministiche lato codice: le decisioni ad alta confidenza procedono in autonomia, mentre i casi incerti o con elevata dispersione sulla rubrica vengono inoltrati a un modello di ragionamento più grande o a un operatore umano. Questo rende il comportamento dell'agente più semplice da controllare e preventivare rispetto a chiedere a un modello conversazionale di autovalutare la propria sicurezza in testo libero."
+          ]
+        },
+        {
+          "label": "05 / Limiti",
+          "title": "Latenza su carichi pesanti, calibrazione di dominio e limiti dei pesi chiusi",
+          "paragraphs": [
+            "Diversi aspetti operativi restano da verificare sul campo oltre quanto dichiarato da Google DeepMind. Il primo riguarda la **latenza reale in produzione**: la fascia 120–170 ms è un dato del fornitore riferito a carichi tipici. Prima di inserire il modello in percorsi sincroni critici occorre misurare le code di latenza (p95 e p99) su payload multimodali pesanti — PDF vicini ai 262K token, tracce audio/video o richieste con centinaia di domande simultanee — e da regioni di rete europee.",
+            "Il secondo limite riguarda la **calibrazione delle probabilità su domini aziendali specifici**. Ottenere 79 sull'Artificial Analysis Decision Index non garantisce automaticamente che le probabilità siano ben calibrate su policy interne proprietarie, casistiche legali di confine o classi fortemente sbilanciate come le frodi. Definire soglie affidabili di automazione ed escalation richiede comunque un set di validazione interno etichettato.",
+            "Il terzo punto riguarda i **vincoli di adozione e la maturità dell'API**. `gemini-decision-2` è un modello a pesi chiusi, esposto tramite endpoint `v1beta` e attualmente in public preview su Gemini for business. Le organizzazioni con requisiti stringenti di residenza locale dei dati, vincoli di non uscita dal perimetro aziendale o necessità di addestrare i pesi sul proprio dominio continueranno a preferire decision model open-weight locali, riservando le API cloud multimodali ai carichi in cui l'ampiezza dei formati e l'assenza di gestione infrastrutturale prevalgono sul self-hosting."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Google DeepMind's second-generation decision model",
+          "paragraphs": [
+            "On December 15, 2026, [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) released **Gemini Decision 2** (`gemini-decision-2`), a multimodal *decision model* built for structured classification, routing, and scoring without free-form text generation. The model is accessible through the **Gemini Decisions API** (`v1beta` in the Google Gen AI SDK) in Google AI Studio and in public preview in Gemini for business, keeping the same pricing as Gemini Decision 1: **$0.10 per 1 million input tokens** and **$0 for output tokens**.",
+            "According to Google DeepMind, Gemini Decision 2 ties for first place on the Artificial Analysis Decision Index with a score of **79**, a 13-point jump over Gemini Decision 1, while cutting end-to-end API latency to **120–170 ms**. The largest reported gains appear in multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding, and native multimodal tasks. Google also states that since launching the Decisions API the previous month, internal teams and external developers have scored **over 30 billion decisions**.",
+            "The release landed on the same day as [NVIDIA Nemotron 3.5 Decision](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents), confirming how quickly dedicated decision models have become a distinct workload class. In its announcement, NVIDIA cites OpenRouter traffic data showing that between mid-September and late October 2026, decision models grew from a brand-new category to **over 20% of all requests**, second only to text-generation models."
+          ]
+        },
+        {
+          "label": "02 / How it works",
+          "title": "One prefill pass, 262K multimodal context, and up to 1,000 typed questions",
+          "paragraphs": [
+            "When a standard conversational LLM is used to route a support ticket, check a compliance rule, or grade a document, the model still generates text token by token. The application pays for output tokens, waits for autoregressive decoding, parses a structured label out of prose or JSON, and usually receives no reliable measure of uncertainty. Gemini Decision 2 removes the decoding stage altogether: it processes a shared input and a batch of typed questions in a **single prefill pass**, returning calibrated probability distributions and confidence scores directly.",
+            "The API accepts native multimodal inputs—**text, images, audio, video, and PDFs**—inside a shared context window of up to **262,144 tokens**. Against that single shared context, a request can evaluate up to **1,000 independent questions** concurrently. Because the shared input is billed once per request while each question adds only its short instruction tokens, amortizing dozens or hundreds of checks over one long document or media file changes the cost structure compared to issuing separate generative prompts.",
+            "The Decisions API exposes three explicit question schemas. **Yes/No (`noul`)** returns a calibrated probability across the full `0` to `1` range plus a confidence score. **Single-select (`choice`)** scores between 2 and 255 options and returns the top selection alongside per-option probabilities. **Rubric rating (`score`)** evaluates between 2 and 255 ordered rubric levels, returning a probability-weighted expected score, per-level probabilities, and a spread-aware confidence metric that reflects how tightly the distribution clusters around a rating."
+          ]
+        },
+        {
+          "label": "03 / Multimodal cloud vs local open-weight",
+          "title": "How Gemini Decision 2 compares to local 8B decision models",
+          "paragraphs": [
+            "Looking at Gemini Decision 2 alongside **NVIDIA Nemotron 3.5 Decision 8B**—covered in EMPV Research Note #042—highlights two complementary ways to deploy decision models in production. Nemotron 3.5 Decision is an open-weight 8B model designed for local or dedicated-GPU execution, reaching sub-20 ms latency (18 ms in NVIDIA's benchmarks) on structured text and JSON inputs, with full data residency and BF16 weights for domain post-training.",
+            "Gemini Decision 2 occupies the opposite side of the trade-off. It requires a cloud API call and adds network and API overhead (120–170 ms declared end-to-end latency), and its weights cannot be self-hosted or fine-tuned. In exchange, it handles **native multimodality** (images, audio, video, and multi-page PDFs), scales to **262,144 tokens** of shared context, and evaluates **up to 1,000 typed questions per call** at $0.10 per million input tokens without provisioning or maintaining inference servers.",
+            "For engineering teams building agentic systems, the choice is rarely binary. High-frequency inner-loop checks on short text or JSON state—such as tool selection, prompt-injection screening, or retrieval filtering inside tight agent loops—benefit from a local 8B model with predictable 18 ms latency. Conversely, batch policy verification on 100-page PDFs, audio/video moderation, or multi-criteria triage over mixed attachments is far simpler to run on a cloud multimodal decision API where a single prefill pass covers the entire payload."
+          ]
+        },
+        {
+          "label": "04 / Where it fits in production",
+          "title": "Compliance batches, multimodal triage, and confidence-gated escalation",
+          "paragraphs": [
+            "The combination of long multimodal context, zero output-token fees, and calibrated probabilities maps directly onto three recurring enterprise bottlenecks. The first is **multi-rule document compliance**: instead of chaining dozens of LLM calls over a contract, invoice pack, or technical tender PDF, a system can pass the document once and evaluate 50 to 500 binary (`noul`) and rubric (`score`) checks in parallel.",
+            "The second is **multimodal routing and moderation**. Customer support, insurance claims, and field-service workflows frequently arrive as a mix of email text, photos, voice notes, and PDF attachments. Scoring urgency, queue assignment, completeness, and policy violations in a single pass eliminates separate OCR or transcription pipelines when the goal is classification rather than verbatim extraction.",
+            "The third is **confidence-gated escalation in AI agents**. Because every answer returns explicit probabilities and confidence scores, teams can implement deterministic thresholds in application code: high-confidence decisions execute automatically, while borderline or high-spread rubric scores route to a larger reasoning model or a human reviewer. This makes agent behavior easier to audit and budget than prompting a chat model to self-report confidence in free text."
+          ]
+        },
+        {
+          "label": "05 / Limitations",
+          "title": "Latency under heavy payloads, domain calibration, and closed-weight limits",
+          "paragraphs": [
+            "Several operational aspects remain to be verified outside Google DeepMind's announcement. First, the **120–170 ms** end-to-end latency figure is a vendor-reported range for typical workloads. Production teams need to measure tail latency (p95 and p99) under heavy multimodal payloads—such as 256K-token PDFs, video clips, or requests carrying hundreds of concurrent questions—and from European network regions.",
+            "Second, **probability calibration on domain-specific data** cannot be assumed from general benchmarks. A model that scores 79 on the Artificial Analysis Decision Index can still produce overconfident or skewed probabilities on proprietary corporate policies, legal edge cases, or imbalanced fraud classes. Setting safe escalation thresholds still requires an internal labeled evaluation set.",
+            "Third, **deployment constraints and API maturity** matter for regulated organizations. `gemini-decision-2` is closed-weight, accessed via a `v1beta` interface, and currently in public preview for Gemini for business. Teams with strict on-premise requirements, zero-external-egress policies, or a need to fine-tune weights on private data will still lean toward open-weight local decision models, keeping cloud decision APIs for workloads where multimodal breadth and zero infrastructure overhead outweigh self-hosting."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Gemini Decision 2 conferma l'affermazione dei decision model come livello architetturale distinto dagli LLM conversazionali. A 0,10 dollari per milione di token di input senza costi di output, con multimodalità nativa e fino a 1.000 domande parallele su 262K token, si presta a compliance documentale e routing multimodale ad alto volume, affiancando—senza sostituirli—modelli open-weight locali come NVIDIA Nemotron 3.5 Decision 8B.",
+      "en": "Gemini Decision 2 confirms that decision models are becoming a distinct architectural layer alongside conversational LLMs. At $0.10 per million input tokens with zero output fees, native multimodality, and up to 1,000 parallel questions per 262K-token request, it fits high-volume document compliance and multimodal routing—complementing, rather than replacing, local open-weight models like NVIDIA Nemotron 3.5 Decision 8B."
+    }
+  },
+  {
+    "id": "nvidia-nemotron-3-5-decision-8b-ai-agents",
+    "index": "042",
+    "slugs": {
+      "it": "nvidia-nemotron-3-5-decision-8b-micro-decisioni-agenti-ai",
+      "en": "nvidia-nemotron-3-5-decision-8b-ai-agent-decisions"
+    },
+    "title": {
+      "it": "NVIDIA Nemotron 3.5 Decision: un modello open da 8B per le micro-decisioni degli agenti AI in 18 ms",
+      "en": "NVIDIA Nemotron 3.5 Decision: an open 8B model for AI agent decisions in 18 ms"
+    },
+    "dek": {
+      "it": "Invece di generare testo, il nuovo modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in un singolo passaggio restituendo probabilità esplicite. Come funziona e cosa cambia per gli agenti in produzione.",
+      "en": "Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit probabilities. How it works and what it changes for production agent architectures."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "NVIDIA",
+        "Nemotron 3.5 Decision",
+        "Agenti AI",
+        "Decision Models",
+        "Open Weight",
+        "Inferenza"
+      ],
+      "en": [
+        "NVIDIA",
+        "Nemotron 3.5 Decision",
+        "AI Agents",
+        "Decision Models",
+        "Open Weight",
+        "Inference"
+      ]
+    },
+    "published": "2026-12-15",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261215a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Perché NVIDIA ha sviluppato un modello dedicato alle decisioni",
+          "paragraphs": [
+            "Il 15 dicembre 2026 [NVIDIA](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents) ha rilasciato Nemotron 3.5 Decision, il suo primo *decision model* open-weight da 8 miliardi di parametri. I pesi sono distribuiti su Hugging Face con licenza OpenMDW 1.1 in due versioni: [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) per personalizzazione e post-training, e [NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) per l'inferenza a bassa latenza.",
+            "Il rilascio affronta un collo di bottiglia preciso degli agenti AI multi-step: le micro-decisioni a opzioni chiuse. Scegliere quale tool invocare, verificare che un'azione non sia esposta a prompt injection, valutare la pertinenza di un documento recuperato o decidere se inoltrare una richiesta a un modello più grande o a un operatore umano sono scelte che si moltiplicano a ogni passaggio. Secondo i dati citati da NVIDIA, tra metà settembre e fine ottobre 2026 i decision model sono passati dall'essere una categoria emergente a superare il 20% di tutte le richieste su OpenRouter, secondi per volume solo ai modelli di generazione testuale."
+          ]
+        },
+        {
+          "label": "02 / Architettura",
+          "title": "Valutazione bidirezionale in un singolo passaggio invece della generazione di testo",
+          "paragraphs": [
+            "I modelli conversazionali tradizionali rispondono a compiti di classificazione o routing generando testo token per token: l'applicazione deve poi estrarre un sì, un no o un'etichetta dal paragrafo generato, senza sapere quanto il modello fosse certo della scelta. Nemotron 3.5 Decision elimina del tutto la generazione di testo. Riceve tre input strutturati in testo semplice o JSON — uno stato (documento, ticket o traccia di esecuzione), una domanda e un insieme chiuso di opzioni — e li valuta in un singolo passaggio bidirezionale (*single forward pass*).",
+            "Il risultato è una distribuzione di probabilità esplicita sulle opzioni definite. Non dovendo generare testo né token di formattazione, il tempo di risposta resta contenuto e prevedibile anche quando un agente esegue più controlli di sicurezza e pertinenza prima di ogni azione esterna."
+          ],
+          "bullets": [
+            "Architettura e contesto: modello denso da 8B basato su backbone Ministral 3 con attenzione bidirezionale e finestra di contesto fino a 128K token supportata da scaling YaRN RoPE.",
+            "Modalità operative: in Fast Mode legge lo stato una sola volta per rispondere in parallelo a più domande o verifiche di policy sullo stesso payload; in Accurate Mode rilegge lo stato insieme a ciascuna domanda per preservare l'accuratezza su documenti lunghi.",
+            "Prestazioni e benchmark dichiarati: NVIDIA riporta una latenza mediana di circa 18 ms per decisione su una singola RTX PRO 6000, il tempo più basso nella fascia 5B–10B sul Decision Index di Hugging Face, e colloca il modello sulla frontiera velocità-accuratezza del benchmark local.ai di EXO Labs su NVIDIA DGX Spark.",
+            "Stack di distribuzione: eseguibile tramite NVIDIA NIM, vLLM, SGLang e llama.cpp, con integrazione nativa in architetture di routing come NVIDIA NeMo Switchyard."
+          ]
+        },
+        {
+          "label": "03 / Agenti aziendali",
+          "title": "Separare il piano di controllo dal ragionamento generativo",
+          "paragraphs": [
+            "Nei flussi agentici aziendali in produzione una quota rilevante di costi e latenza deriva dal piano di controllo più che dalla risposta finale. Spostare routing, validazione dei tool, filtro del retrieval e guardrail su un modello da 8B specializzato consente di riservare i modelli frontier alle fasi in cui serve ragionamento aperto o sintesi.",
+            "La disponibilità di probabilità esplicite cambia anche il modo in cui si progetta l'escalation. Invece di affidarsi a istruzioni nel prompt per intercettare l'incertezza, l'applicazione può applicare soglie deterministiche: esecuzione automatica sopra una confidenza elevata, passaggio a un modello frontier nella fascia intermedia e invio a un operatore umano nei casi incerti o sensibili. Inoltre, i pesi aperti in formato NVFP4 permettono di ospitare il livello decisionale on-premise accanto a database interni o gestionali, mantenendo in sede i dati usati per triage e controlli di sicurezza."
+          ]
+        },
+        {
+          "label": "04 / Limiti",
+          "title": "Cosa resta da verificare in produzione",
+          "paragraphs": [
+            "I numeri pubblicati da NVIDIA mostrano un riferimento chiaro su hardware workstation di fascia alta, ma diversi aspetti operativi restano da verificare sul campo prima di assumere i 18 ms come valore standard per ambienti aziendali ordinari.",
+            "Per flussi a basso volume o prototipi in cui la latenza non è il vincolo principale, introdurre un secondo modello e curarne la calibrazione può richiedere più lavoro ingegneristico rispetto a regole deterministiche o a una singola chiamata LLM. Il ritorno architetturale diventa evidente quando un agente esegue decine di controlli di sicurezza, pertinenza e selezione dei tool per ciascuna operazione."
+          ],
+          "bullets": [
+            "Hardware di riferimento del benchmark: la latenza mediana di circa 18 ms è misurata da NVIDIA su una RTX PRO 6000 (96 GB di VRAM GDDR7) in formato NVFP4. Mancano ancora dati indipendenti su GPU aziendali più diffuse (come L4, L40S o A100) e su deploy locali via llama.cpp.",
+            "Calibrazione delle probabilità fuori dominio: l'escalation basata su soglie funziona solo se le probabilità restano ben calibrate su input reali di produzione, inclusi documenti aziendali in italiano e lessico di settore non coperto in modo uniforme dal pre-training.",
+            "Impegno operativo del post-training: NVIDIA prevede l'adattamento tramite stack NeMo sul checkpoint BF16, ma addestrare, versionare e monitorare un secondo modello dedicato accanto all'LLM principale introduce complessità che si ripaga soprattutto con volumi sostenuti di chiamate decisionali."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Why NVIDIA built a dedicated decision model",
+          "paragraphs": [
+            "On December 15, 2026, [NVIDIA](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents) released Nemotron 3.5 Decision, its first open-weight decision model with 8 billion parameters. The weights are published under the OpenMDW 1.1 license on Hugging Face in two checkpoints: [BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) for customization and post-training, and [NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) for low-latency inference.",
+            "The release targets a specific bottleneck in multi-step AI agents: small bounded judgment calls. Selecting a tool, screening an action for prompt injection, judging whether a retrieved passage is relevant, or routing a request to a larger model or a human operator all require choosing from a short list of options. According to NVIDIA, decision models grew from a new category in mid-September 2026 to over 20% of all requests on OpenRouter by late October 2026, trailing only text-generation models in volume."
+          ]
+        },
+        {
+          "label": "02 / Architecture",
+          "title": "Single-pass bidirectional scoring instead of text generation",
+          "paragraphs": [
+            "Standard chat models answer classification or routing prompts by generating tokens autoregressively, forcing the application to parse a yes, no, or label out of prose without a reliable measure of certainty. Nemotron 3.5 Decision skips text generation altogether. It takes three structured inputs in plain text or JSON—a state (such as a document, ticket, or execution trace), a question, and a closed set of options—and evaluates them in a single bidirectional forward pass.",
+            "The output is an explicit probability distribution over the provided options. Because the model does not spend compute generating reasoning text or formatting tokens, latency stays bounded and predictable even when an agent runs several checks before executing a single external action."
+          ],
+          "bullets": [
+            "Architecture and context: 8B dense model built on a Ministral 3 backbone with bidirectional attention and a 128K-token context window supported by YaRN RoPE scaling.",
+            "Execution modes: Fast Mode reads the state once to score multiple questions or policy checks in parallel; Accurate Mode re-reads the state alongside each question to preserve precision on long documents.",
+            "Reported speed and benchmarks: NVIDIA reports a median latency of roughly 18 ms per decision on a single RTX PRO 6000, placing it as the fastest 5B–10B model on Hugging Face's Decision Index and on the speed-accuracy frontier of EXO Labs' local.ai benchmark on NVIDIA DGX Spark.",
+            "Deployment stack: deployable through NVIDIA NIM, vLLM, SGLang, and llama.cpp, with native integration into routing setups such as NVIDIA NeMo Switchyard."
+          ]
+        },
+        {
+          "label": "03 / Enterprise agents",
+          "title": "Separating control-plane choices from generative reasoning",
+          "paragraphs": [
+            "In production agentic workflows, a large share of token spend and wall-clock delay goes into control-plane decisions rather than final generation. Offloading routing, tool validation, retrieval filtering, and safety guardrails to a compact 8B decision model lets teams reserve frontier LLMs for synthesis and open-ended reasoning.",
+            "Explicit probability scores also change how escalation is engineered. Rather than relying on brittle prompt instructions to detect uncertainty, an application can enforce deterministic thresholds: execute automatically when confidence exceeds a high bar, escalate to a frontier model in the middle band, and route low-confidence or sensitive actions to a human operator. Because the weights are open and available in NVFP4, the decision layer can run on-premise alongside internal databases or ERP systems, keeping triage and security payloads inside company infrastructure."
+          ]
+        },
+        {
+          "label": "04 / Limitations",
+          "title": "What remains to be verified in production",
+          "paragraphs": [
+            "The reported figures establish a clear ceiling on high-end workstation hardware, but several practical aspects remain to be tested outside NVIDIA's benchmark setup before treating 18 ms as a baseline for general enterprise deployments.",
+            "For low-volume workflows or prototypes where latency is secondary, adding a second model and maintaining its calibration may cost more engineering effort than keeping routing inside a single LLM or deterministic rules. The architectural payoff becomes clear once an agent executes dozens of guardrails, retrieval checks, and tool-selection steps per task."
+          ],
+          "bullets": [
+            "Benchmark hardware gap: the ~18 ms median latency is measured by NVIDIA on an RTX PRO 6000 (96 GB GDDR7 VRAM) using NVFP4. Independent latency and throughput numbers on more common enterprise GPUs (such as L4, L40S, or A100) or on edge setups via llama.cpp still need verification.",
+            "Probability calibration out of domain: threshold-based escalation only works if confidence scores remain well calibrated on real production inputs, including non-English documents and vertical enterprise terminology outside the base training distribution.",
+            "Post-training and operational overhead: NVIDIA supports domain adaptation via the NeMo stack on the BF16 checkpoint, but maintaining, versioning, and monitoring a dedicated decision model alongside a primary LLM adds infrastructure complexity that pays off mainly at sustained decision volumes."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Nemotron 3.5 Decision trasforma le micro-decisioni degli agenti — routing, scelta dei tool, filtro del retrieval e guardrail — in un singolo passaggio da 8B con probabilità esplicite. Per le aziende che gestiscono agenti ad alto volume il vantaggio concreto sta nelle soglie deterministiche di escalation e nell'esecuzione on-premise, a patto di verificare latenza reale e calibrazione delle probabilità sul proprio hardware e sui propri documenti.",
+      "en": "Nemotron 3.5 Decision turns routine agentic choices—routing, tool selection, retrieval checks, and guardrails—into a single-pass 8B scoring step with explicit probabilities. For enterprise teams running high-volume agents, the practical gain lies in deterministic escalation thresholds and on-premise deployment, provided latency and probability calibration hold on their target GPUs and domain data."
+    }
+  },
+  {
+    "id": "openai-skydive-chatgpt-macos-computer-use",
+    "index": "041",
+    "slugs": {
+      "it": "openai-skydive-chatgpt-controllo-mac-tempo-reale",
+      "en": "openai-skydive-chatgpt-real-time-mac-control"
+    },
+    "title": {
+      "it": "OpenAI Skydive: ChatGPT controlla il Mac in tempo reale tramite flusso video",
+      "en": "OpenAI Skydive: ChatGPT controls macOS in real time over a live video feed"
+    },
+    "dek": {
+      "it": "Basata su GPT-6.1 Terra, la nuova interfaccia dell'app desktop ChatGPT sostituisce il ciclo a screenshot con lo streaming continuo dello schermo. Cosa cambia per l'automazione aziendale e quali rischi restano aperti.",
+      "en": "Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise automation and what risks remain open."
+    },
+    "category": {
+      "it": "NEWS NOTE / AGENTS",
+      "en": "NEWS NOTE / AGENTS"
+    },
+    "tags": {
+      "it": [
+        "OpenAI",
+        "Skydive",
+        "GPT-6.1 Terra",
+        "Computer Use",
+        "macOS",
+        "Agenti AI"
+      ],
+      "en": [
+        "OpenAI",
+        "Skydive",
+        "GPT-6.1 Terra",
+        "Computer Use",
+        "macOS",
+        "AI Agents"
+      ]
+    },
+    "published": "2026-12-15",
+    "readingTime": {
+      "it": "4 min",
+      "en": "4 min"
+    },
+    "socialVersion": "20261215b",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / L'annuncio",
+          "title": "Cos'è Skydive e dove è disponibile",
+          "paragraphs": [
+            "Il 14 dicembre 2026 [OpenAI](https://openai.com/index/meet-skydive/) ha presentato Skydive, una nuova interfaccia integrata nell'app desktop ChatGPT per macOS che consente al modello di vedere e controllare il computer dell'utente in tempo reale. Con istruzioni vocali o testuali, ChatGPT può cliccare, scrivere, navigare tra le applicazioni locali, modificare file e operare nel browser.",
+            "Oltre al controllo diretto di mouse e tastiera, Skydive può disegnare sovrapposizioni grafiche e annotazioni sullo schermo per mostrare cosa sta facendo durante la sessione. Il rilascio parte su macOS per tutti gli utenti Business Premium a livello globale e per gli utenti ChatGPT Pro al di fuori dello Spazio Economico Europeo (SEE), del Regno Unito e della Svizzera. Il supporto per Windows e per i piani Pro in queste aree europee è annunciato per una fase successiva."
+          ]
+        },
+        {
+          "label": "02 / Architettura",
+          "title": "Dal ciclo a screenshot al flusso video continuo",
+          "paragraphs": [
+            "Come riportato da OpenAI e approfondito da [The Verge](https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use), Skydive si appoggia a GPT-6.1 Terra, un modello della famiglia GPT-6 ottimizzato per ragionamento visivo e interazione desktop. Il cambio architetturale principale riguarda il modo in cui il modello osserva la macchina: invece di scattare una sequenza di screenshot, attendere l'analisi ed eseguire un clic alla volta, GPT-6.1 Terra riceve un flusso video continuo dello schermo mentre elabora direttamente l'input vocale.",
+            "Questo ciclo in streaming riduce i tempi morti che finora rendevano lento supervisionare gli agenti di computer use. Invece di attendere minuti per verificare se un agente in sandbox remota abbia premuto il pulsante corretto, l'operatore osserva le azioni in diretta sul proprio schermo locale e interviene quando serve."
+          ],
+          "bullets": [
+            "Velocità dichiarata: OpenAI riporta una velocità oltre 10 volte superiore rispetto alle precedenti funzioni di computer use di ChatGPT, con tempi di risposta per singola azione 17 volte più rapidi in modalità standard (fino a 26 volte nella modalità più veloce) rispetto all'esecuzione basata su screenshot con GPT-6.1 Terra.",
+            "Benchmark OSWorld 2.1: su questo benchmark dedicato ad attività multi-step su software desktop, OpenAI dichiara un'accuratezza paragonabile alla configurazione precedente ma con un tempo medio di completamento ridotto da circa 11 minuti a circa 2 minuti.",
+            "Supervisione in diretta: l'utente può correggere o cambiare direzione a voce o via testo mentre l'agente lavora, e interrompere subito l'esecuzione muovendo il mouse, premendo due volte Esc o cliccando Stop."
+          ]
+        },
+        {
+          "label": "03 / Impatto operativo",
+          "title": "Quando ha senso rispetto ad API, MCP e RPA",
+          "paragraphs": [
+            "Per aziende e team tecnici la domanda pratica è dove collocare il computer use locale in tempo reale rispetto agli strumenti già esistenti. Dove sono disponibili API affidabili o connettori basati su Model Context Protocol (MCP), le integrazioni strutturate restano più rapide, deterministiche, tracciabili e governabili con permessi granulari.",
+            "Skydive copre uno spazio diverso: software desktop datati, gestionali privi di API o flussi estemporanei tra più applicazioni in cui scrivere e mantenere script di Robotic Process Automation (RPA) costa più che guidare un agente dal vivo. Il passaggio dagli agenti confinati nel browser o in sandbox cloud alla postazione reale dell'utente sposta l'uso verso l'esecuzione assistita sotto supervisione continua, più che verso l'automazione non presidiata in background."
+          ]
+        },
+        {
+          "label": "04 / Limiti",
+          "title": "Permessi sul desktop, errori e aspetti da verificare",
+          "paragraphs": [
+            "Operare direttamente sulla postazione di lavoro riduce l'attrito per l'utente, ma concentra i rischi operativi e di sicurezza. Poiché l'agente agisce nella sessione autenticata attiva, un'istruzione fraintesa o una finestra imprevista possono incidere su file locali, email o interfacce di produzione prima che l'operatore riesca a fermarlo.",
+            "Prima di avviare test pilota in ambito aziendale restano da verificare quattro aspetti tecnici e di governance."
+          ],
+          "bullets": [
+            "Tassi di errore sul campo: i dati su velocità e OSWorld 2.1 provengono da valutazioni interne di OpenAI; servono verifiche indipendenti su interfacce aziendali dense, sessioni remote lente e flussi multi-finestra.",
+            "Superficie dei permessi: Skydive richiede permessi di sistema su macOS per leggere lo schermo e controllare gli input dentro la sessione autenticata dell'utente, senza l'isolamento di una sandbox cloud. La stessa OpenAI invita a monitorare con attenzione le azioni prima dell'invio di messaggi o dell'accesso a dati sensibili.",
+            "Governance dei dati e conformità: trasmettere un flusso video continuo del desktop aziendale verso server di inferenza esterni apre nodi concreti su minimizzazione dei dati e privacy, come segnala anche l'esclusione iniziale degli utenti Pro in SEE, Regno Unito e Svizzera.",
+            "Costi e piattaforme mancanti: il consumo effettivo di token, i limiti operativi nell'uso quotidiano continuativo e i log di audit su Business Premium non sono ancora documentati in dettaglio, mentre l'assenza di Windows esclude una quota ampia delle postazioni aziendali."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "What Skydive is and where it is available",
+          "paragraphs": [
+            "On December 14, 2026, [OpenAI](https://openai.com/index/meet-skydive/) introduced Skydive, a new interface inside the ChatGPT desktop app for macOS that lets the model see and operate a user's computer in real time. Users can issue typed or voice instructions while ChatGPT clicks, types, navigates native applications, edits files, and works inside the browser.",
+            "Alongside direct input control, Skydive can draw overlays and annotations on top of the screen to indicate what it is doing during a session. Rollout starts on macOS for Business Premium accounts globally and for ChatGPT Pro users outside the European Economic Area (EEA), the United Kingdom, and Switzerland. Support for Windows and for Pro users in those European regions is announced for a later date."
+          ]
+        },
+        {
+          "label": "02 / Architecture",
+          "title": "From screenshot loops to a continuous video feed",
+          "paragraphs": [
+            "According to OpenAI and reporting by [The Verge](https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use), Skydive runs on GPT-6.1 Terra, a model from the GPT-6 family tuned for visual reasoning and desktop interaction. The main architectural shift is how the model observes the machine: instead of capturing a sequence of individual screenshots, waiting for inference, and issuing one action at a time, GPT-6.1 Terra ingests a continuous live video feed of the desktop while processing voice input directly.",
+            "This streaming loop cuts the dead time that made earlier computer-use agents slow to supervise in practice. Rather than waiting minutes to see whether an agent clicked the wrong button inside a remote sandbox, the user watches actions unfold live on the local screen and intervenes when needed."
+          ],
+          "bullets": [
+            "Speed claims: OpenAI reports speeds over 10× higher than previous ChatGPT computer-use capabilities, with action response times 17× faster in default mode (and up to 26× in fastest mode) compared to screenshot-based execution on GPT-6.1 Terra.",
+            "OSWorld 2.1 benchmark: on this desktop-agent evaluation suite, OpenAI states that Skydive matches the accuracy of its prior computer-use setup while reducing average task completion time from roughly 11 minutes to about 2 minutes.",
+            "Live supervision: users can redirect the agent by voice or text mid-task and halt execution immediately by moving the mouse, pressing Escape twice, or clicking Stop."
+          ]
+        },
+        {
+          "label": "03 / Operational implications",
+          "title": "When it makes sense versus APIs, MCP, and RPA",
+          "paragraphs": [
+            "For engineering teams and companies, the key question is where real-time local computer use fits alongside existing automation layers. Wherever reliable APIs or Model Context Protocol (MCP) connectors exist, structured integrations remain faster, deterministic, easier to audit, and controllable through scoped credentials.",
+            "Skydive targets a different operational gap: legacy desktop applications, internal tools without APIs, and cross-application workflows where writing and maintaining Robotic Process Automation (RPA) scripts costs more than having an operator guide an agent live. Moving from cloud sandboxes and browser-only agents to the user's workstation turns the model into a supervised execution layer rather than an unattended background job."
+          ]
+        },
+        {
+          "label": "04 / Limitations",
+          "title": "Desktop permissions, error rates, and open questions",
+          "paragraphs": [
+            "Operating directly on a live workstation lowers friction for the user, but it also concentrates operational and security risk. Because the agent inherits the active desktop session, a misinterpreted instruction or an unexpected pop-up can affect live files, emails, or production interfaces before an operator reacts.",
+            "Before considering pilots in a business environment, four technical and governance points remain to be verified directly."
+          ],
+          "bullets": [
+            "Real-world error rates: speed gains and OSWorld 2.1 numbers come from OpenAI's internal evaluations; independent testing is needed on dense enterprise UIs, slow remote sessions, and multi-window workflows.",
+            "Permission surface: Skydive requires macOS system-level permissions to view the screen and control input inside the user's authenticated session, without the isolation of a cloud sandbox. OpenAI itself advises users to monitor actions closely before sending messages or touching sensitive data.",
+            "Data governance and compliance: streaming a live video feed of a corporate desktop to external inference servers raises data-minimization and privacy questions, underscored by the initial exclusion of Pro users in the EEA, UK, and Switzerland.",
+            "Costs and platform gaps: token consumption, rate limits under sustained daily use, and audit logging on Business Premium are not yet documented in detail, and the lack of Windows support excludes a large share of corporate fleets."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Skydive riduce la latenza del computer use su desktop passando dagli screenshot al flusso video continuo. Per le aziende ha senso valutarlo come assistenza supervisionata su software privi di API, mentre API strutturate e MCP restano preferibili dove servono affidabilità deterministica, audit e permessi granulari.",
+      "en": "Skydive lowers the latency barrier of desktop computer use by moving from screenshot loops to live video streaming. For companies, it is worth evaluating as supervised assistance on software without APIs, while structured APIs and MCP remain preferable wherever reliability, auditability, and strict permission boundaries are required."
+    }
+  },
+  {
+    "id": "openai-chatgpt-codex-energy-water",
+    "index": "040",
+    "slugs": {
+      "it": "consumi-chatgpt-codex-energia-acqua",
+      "en": "chatgpt-codex-energy-water-consumption"
+    },
+    "title": {
+      "it": "Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua",
+      "en": "How much energy and water does ChatGPT actually use?"
+    },
+    "dek": {
+      "it": "Un nuovo studio quantifica i consumi di ChatGPT e Codex, evidenziando quanto la complessità delle richieste incida sull'utilizzo delle risorse.",
+      "en": "OpenAI's latest study quantifies the resource consumption of ChatGPT and Codex, highlighting the impact of workload complexity."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "OpenAI",
+        "ChatGPT",
+        "Codex",
+        "Energia",
+        "Acqua",
+        "Inferenza"
+      ],
+      "en": [
+        "OpenAI",
+        "ChatGPT",
+        "Codex",
+        "Energy",
+        "Water",
+        "Inference"
+      ]
+    },
+    "published": "2026-12-12",
+    "readingTime": {
+      "it": "3 min",
+      "en": "3 min"
+    },
+    "socialVersion": "20261212a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Lo studio",
+          "title": "I consumi di ChatGPT e Codex",
+          "paragraphs": [
+            "Il 9 dicembre 2026 [OpenAI](https://openai.com/index/how-much-water-and-electricity-does-ai-use/) ha pubblicato uno studio sui consumi energetici e idrici di ChatGPT e Codex, analizzando un campione dello 0,1% delle richieste effettuate nel luglio 2026.",
+            "La ricerca combina misurazioni delle GPU e dati infrastrutturali forniti da Google Cloud, Microsoft Azure e CoreWeave."
+          ]
+        },
+        {
+          "label": "02 / I dati",
+          "title": "Quanto consuma una richiesta?",
+          "paragraphs": [
+            "La distanza tra media e mediana mostra quanto le attività più impegnative incidano sui consumi complessivi.",
+            "Una richiesta di traduzione e un agente incaricato di analizzare un intero repository software vengono entrambi conteggiati come richieste, nonostante comportino quantità di elaborazione molto diverse."
+          ],
+          "bullets": [
+            "Elettricità: mediana 0,33 Wh; media 2,9 Wh.",
+            "Acqua nel data center: mediana 0,002 ml; media 0,97 ml.",
+            "Acqua per produrre elettricità (siti statunitensi): mediana 0,91 ml; media 11 ml.",
+            "Emissioni di CO₂ equivalente (siti statunitensi): mediana 0,15 g; media 1,5 g."
+          ]
+        },
+        {
+          "label": "03 / Efficienza",
+          "title": "Il ruolo del software",
+          "paragraphs": [
+            "Tra marzo e luglio 2026, OpenAI riporta una riduzione del 27% del consumo elettrico medio per richiesta e del 49% del consumo idrico diretto, attribuendo gran parte del miglioramento alle ottimizzazioni software.",
+            "Per chi sviluppa sistemi AI aziendali, questo suggerisce di valutare l'efficienza dell'intero processo: scelta del modello, quantità di informazioni elaborate, chiamate agli strumenti e numero di operazioni necessarie per completare un'attività."
+          ]
+        },
+        {
+          "label": "04 / Limiti",
+          "title": "I limiti dello studio",
+          "paragraphs": [
+            "Il [rapporto tecnico](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) riguarda prevalentemente l'inferenza, ovvero l'esecuzione dei modelli, e copre poco più di un quarto della capacità infrastrutturale di inferenza di OpenAI.",
+            "Le cifre principali non comprendono l'addestramento, la produzione dei chip, la costruzione dei data center e il traffico API.",
+            "Inoltre, una maggiore efficienza per singola richiesta non implica necessariamente una riduzione dei consumi complessivi, soprattutto quando aumenta il numero di attività affidate all'intelligenza artificiale."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Study",
+          "title": "ChatGPT and Codex resource use",
+          "paragraphs": [
+            "On December 9, 2026, [OpenAI](https://openai.com/index/how-much-water-and-electricity-does-ai-use/) published a study examining the energy and water consumption of ChatGPT and Codex, based on a 0.1% sample of requests processed in July 2026.",
+            "The research combines GPU measurements with infrastructure data from Google Cloud, Microsoft Azure and CoreWeave."
+          ]
+        },
+        {
+          "label": "02 / Data",
+          "title": "Resource consumption per query",
+          "paragraphs": [
+            "The gap between median and mean consumption illustrates the disproportionate impact of computationally demanding workloads.",
+            "A translation request and an AI agent analysing an entire software repository both count as queries, despite requiring very different amounts of computation."
+          ],
+          "bullets": [
+            "Electricity: median 0.33 Wh; mean 2.9 Wh.",
+            "Onsite water: median 0.002 ml; mean 0.97 ml.",
+            "Water for electricity generation (US sites): median 0.91 ml; mean 11 ml.",
+            "CO₂-equivalent emissions (US sites): median 0.15 g; mean 1.5 g."
+          ]
+        },
+        {
+          "label": "03 / Efficiency",
+          "title": "The role of software efficiency",
+          "paragraphs": [
+            "Between March and July 2026, OpenAI reports a 27% reduction in average electricity consumption per query and a 49% reduction in direct water consumption, largely attributed to software improvements.",
+            "For enterprise AI developers, this suggests evaluating the efficiency of the entire workflow, including model selection, context size, tool calls and the number of operations required to complete a task."
+          ]
+        },
+        {
+          "label": "04 / Limitations",
+          "title": "What the study excludes",
+          "paragraphs": [
+            "The [technical report](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) primarily examines inference and covers slightly more than a quarter of OpenAI's inference capacity.",
+            "Its headline figures exclude model training, chip manufacturing, data centre construction and API traffic.",
+            "Lower consumption per query does not necessarily mean lower overall consumption, particularly as organisations delegate more work to AI systems."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Per valutare un sistema AI aziendale, una metrica utile potrebbe quindi essere il consumo per attività completata, anziché per singolo prompt.",
+      "en": "For enterprise AI, resource consumption per completed task may therefore be a more useful metric than consumption per prompt."
+    }
+  },
+  {
+    "id": "erp-automation-without-api",
+    "index": "039",
+    "slugs": {
+      "it": "automatizzare-gestionale-senza-api",
+      "en": "automate-erp-without-api"
+    },
+    "title": {
+      "it": "Come automatizzare un gestionale aziendale senza API",
+      "en": "How to automate an ERP system without APIs"
+    },
+    "dek": {
+      "it": "Le novità di UiPath riportano l'attenzione sulle applicazioni già in uso nelle PMI. Quando manca un'API, importazione di file e automazione dell'interfaccia possono ridurre il lavoro manuale, con vincoli diversi di affidabilità e manutenzione.",
+      "en": "UiPath's latest release brings attention back to the applications SMEs already use. When an API is unavailable, file imports and user-interface automation can reduce manual work, with different reliability and maintenance trade-offs."
+    },
+    "category": {
+      "it": "TECH NOTE / AUTOMATION",
+      "en": "TECH NOTE / AUTOMATION"
+    },
+    "tags": {
+      "it": [
+        "PMI",
+        "Gestionale",
+        "RPA",
+        "UiPath",
+        "Import export",
+        "Automazione"
+      ],
+      "en": [
+        "SMEs",
+        "ERP",
+        "RPA",
+        "UiPath",
+        "Import export",
+        "Automation"
+      ]
+    },
+    "published": "2026-12-12",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261212a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il contesto",
+          "title": "Un gestionale senza API può ancora essere automatizzato?",
+          "paragraphs": [
+            "Il 2 dicembre 2026 [UiPath ha rilasciato Automation Suite 2.2610.0](https://docs.uipath.com/automation-suite/automation-suite/2.2610/release-notes/automation-suite-2-2610-0) per Linux. La versione estende agli ambienti gestiti dal cliente le funzionalità agentiche già presenti in altre configurazioni della suite e rende AI Computer Vision installabile come prodotto autonomo. La piattaforma richiede un'infrastruttura adeguata; il servizio di visione richiede una GPU per replica.",
+            "Per una piccola impresa, il problema è spesso più circoscritto: il gestionale funziona, ma non offre un'interfaccia programmabile per l'operazione da automatizzare. Un dipendente deve consultare un programma, trasferire dati in un altro o compilare sempre le stesse schermate. Il nuovo rilascio è un'occasione per distinguere le tecniche utilizzabili, senza dare per scontato che una PMI debba acquistare una suite enterprise."
+          ]
+        },
+        {
+          "label": "02 / Le alternative",
+          "title": "API, file strutturati e automazione delle schermate",
+          "paragraphs": [
+            "La prima verifica riguarda le API, ossia le interfacce che permettono ai programmi di scambiarsi dati e richiedere operazioni. Per esempio, [Frappe documenta API REST](https://docs.frappe.io/framework/user/en/api/rest) per leggere e creare documenti con permessi appropriati. Un'API supportata dal produttore è generalmente la scelta preferibile quando serve un collegamento frequente o bidirezionale.",
+            "In mancanza di API adeguate, molti gestionali consentono importazioni di file CSV o Excel. [ERPNext, per esempio, documenta l'importazione di dati](https://docs.frappe.io/erpnext/data-import). Un'applicazione esterna può preparare il file secondo il tracciato previsto, convalidarlo e consegnarlo al gestionale. Occorre però verificare quali campi siano importabili, come vengono segnalati gli errori e se gli aggiornamenti parziali sono ammessi.",
+            "Se non esiste nemmeno un formato di scambio supportato, l'automazione robotica dei processi (RPA) può utilizzare l'interfaccia del programma. Invece di interrogare direttamente il gestionale, il robot individua finestre, campi e pulsanti e ripete operazioni definite. L'esecuzione deve avvenire con l'autorizzazione dell'azienda e nei limiti del software utilizzato."
+          ]
+        },
+        {
+          "label": "03 / Interfaccia",
+          "title": "Come funziona un robot che utilizza un programma desktop",
+          "paragraphs": [
+            "La [documentazione UiPath sulle attività UI Automation](https://docs.uipath.com/activities/other/latest/ui-automation/about-the-ui-automation-next-activities-pack) descrive diversi metodi di identificazione degli elementi: selettori basati sulle proprietà dell'interfaccia, riconoscimento visivo e testo. Anche [Microsoft Power Automate per desktop](https://learn.microsoft.com/it-it/power-automate/desktop-flows/ui-elements) permette di acquisire gli elementi di un'applicazione e utilizzarli in flussi automatizzati.",
+            "Quando disponibili, i selettori sono preferibili ai click su coordinate fisse, che possono fallire al variare della risoluzione o della posizione delle finestre. Il riconoscimento visivo può aiutare quando gli elementi non sono esposti al software di automazione. Nessuno dei due approcci garantisce che una modifica del programma, una finestra di errore o una sessione scaduta vengano sempre gestiti correttamente.",
+            "L'intelligenza artificiale può interpretare documenti variabili o aiutare a riconoscere una schermata, ma le regole aziendali restano esplicite. Un agente non dovrebbe inventare il codice di un prodotto, il prezzo o il cliente mancante."
+          ]
+        },
+        {
+          "label": "04 / Esempio PMI",
+          "title": "Dalla bolla di consegna al movimento di magazzino",
+          "paragraphs": [
+            "Consideriamo un esempio ipotetico: una PMI riceve bolle di consegna in PDF e registra manualmente nel gestionale le quantità ricevute. Il primo passaggio consiste nell'estrarre fornitore, numero documento, codici e quantità, poi confrontarli con l'ordine d'acquisto. Le differenze devono essere segnalate al responsabile.",
+            "Se il gestionale accetta un file strutturato, si genera il tracciato dopo la verifica. Se consente soltanto l'inserimento da schermo, un robot può compilare una bozza del movimento. Prima della conferma occorre controllare il numero di documento, le righe e le quantità; dopo il salvataggio, recuperare il riferimento registrato dal gestionale. In caso di timeout, verificare se il movimento esiste già prima di ripetere l'operazione.",
+            "Questo schema è un'estensione pratica della nostra nota [quando conviene integrare un gestionale invece di sostituirlo](https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/). Non descrive un progetto collaudato da EMPV né garantisce compatibilità con un gestionale specifico."
+          ]
+        },
+        {
+          "label": "05 / Decisione",
+          "title": "Quanto conviene automatizzare?",
+          "paragraphs": [
+            "Per confrontare le alternative bisogna misurare il tempo di preparazione, la percentuale di documenti che richiede intervento umano, le registrazioni corrette e i costi di manutenzione. A titolo illustrativo, 300 registrazioni al mese da quattro minuti corrispondono a 20 ore di lavoro iniziale. Se preparazione automatica e verifica lasciano un minuto e mezzo per documento, il tempo residuo è di 7,5 ore, prima di considerare eccezioni, licenze e manutenzione. Il risparmio teorico di 12,5 ore non è un risultato misurato.",
+            "Un primo collaudo dovrebbe utilizzare dati sintetici o autorizzati, un account dedicato con privilegi limitati, registri delle operazioni e una procedura per interrompere il flusso. Testare anche documenti duplicati, codici sconosciuti, errori di rete e aggiornamenti del programma. Per operazioni critiche, iniziare dalla preparazione di bozze con approvazione umana.",
+            "L'accesso diretto al database non è una scorciatoia equivalente a un'API: eventuali letture richiedono autorizzazione e conoscenza dello schema; le scritture non supportate possono aggirare controlli del gestionale. La soluzione va scelta dopo aver verificato con il fornitore le possibilità di integrazione e i costi dell'intero ciclo operativo."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Context",
+          "title": "Can an ERP without APIs still be automated?",
+          "paragraphs": [
+            "On December 2, 2026, [UiPath released Automation Suite 2.2610.0](https://docs.uipath.com/automation-suite/automation-suite/2.2610/release-notes/automation-suite-2-2610-0) for Linux. It extends agentic features previously available in other suite configurations to customer-managed environments and makes AI Computer Vision separately installable. The platform needs appropriate infrastructure; its vision service requires a GPU per replica.",
+            "For a small business, the problem is often narrower: the ERP works but does not expose a programmable interface for the operation to be automated. An employee must look up information in one application, transfer it to another or repeatedly fill in the same forms. The release provides a reason to compare available techniques, without assuming that SMEs need an enterprise automation suite."
+          ]
+        },
+        {
+          "label": "02 / Alternatives",
+          "title": "APIs, structured files and screen automation",
+          "paragraphs": [
+            "Start by checking APIs, the interfaces that let applications exchange data and request operations. For example, [Frappe documents REST APIs](https://docs.frappe.io/framework/user/en/api/rest) for reading and creating documents under appropriate permissions. A vendor-supported API is generally preferable when frequent or bidirectional integration is needed.",
+            "Where suitable APIs are unavailable, many ERP systems accept CSV or Excel files. [ERPNext, for example, documents data imports](https://docs.frappe.io/erpnext/data-import). An external application can prepare and validate the required format before passing it to the ERP. Check which fields can be imported, how errors are reported and whether partial updates are supported.",
+            "If no supported exchange format exists, robotic process automation (RPA) can operate through the application's interface. Rather than querying the ERP directly, a robot locates windows, fields and buttons and repeats defined operations. Execution must be authorized by the business and respect the software's restrictions."
+          ]
+        },
+        {
+          "label": "03 / Interface",
+          "title": "How a robot works with a desktop application",
+          "paragraphs": [
+            "[UiPath's UI Automation documentation](https://docs.uipath.com/activities/other/latest/ui-automation/about-the-ui-automation-next-activities-pack) describes methods for locating elements using interface properties, visual recognition and text. [Microsoft Power Automate for desktop](https://learn.microsoft.com/en-us/power-automate/desktop-flows/ui-elements) also allows developers to capture application elements and use them in automated flows.",
+            "Where available, selectors are preferable to fixed screen coordinates, which may fail when window positions or display resolutions change. Visual recognition may help when controls are not exposed to the automation software. Neither technique guarantees correct handling of application changes, error dialogs or expired sessions.",
+            "AI can interpret variable documents or help recognize screens, while business rules remain explicit. An agent should not invent missing product codes, prices or customers."
+          ]
+        },
+        {
+          "label": "04 / SME example",
+          "title": "From delivery note to inventory receipt",
+          "paragraphs": [
+            "Consider a hypothetical small company receiving PDF delivery notes and manually recording quantities in its ERP. First extract the supplier, document number, item codes and quantities, then compare them against the purchase order. Discrepancies must be flagged for the responsible employee.",
+            "If the ERP accepts structured files, generate the required import format after validation. If it only allows screen entry, a robot can fill a draft receipt. Check the document number, lines and quantities before confirmation; retrieve the resulting ERP reference after saving. Following a timeout, check whether the receipt already exists before retrying.",
+            "This is a practical extension of our note on [when to integrate an ERP instead of replacing it](https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/). It is not a tested EMPV deployment or a guarantee of compatibility with any particular ERP."
+          ]
+        },
+        {
+          "label": "05 / Decision",
+          "title": "How much automation is worthwhile?",
+          "paragraphs": [
+            "Compare alternatives by measuring preparation time, the share of documents requiring human intervention, correctly recorded transactions and maintenance costs. As an illustration, 300 monthly entries at four minutes each represent 20 hours of initial work. If automated preparation and review leave one and a half minutes per document, the remaining time is 7.5 hours, before exceptions, licensing and maintenance. The theoretical 12.5-hour reduction is not a measured result.",
+            "An initial test should use synthetic or authorized data, a dedicated least-privilege account, operation logs and a way to stop the flow. Test duplicate documents, unknown item codes, network errors and software updates. For critical operations, begin with drafts requiring human approval.",
+            "Direct database access is not equivalent to an API: reads require authorization and knowledge of the schema, and unsupported writes can bypass ERP controls. Select an approach after checking vendor-supported integration options and the cost of the full operational cycle."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Se manca un'API, verificare prima i formati di scambio supportati e poi l'automazione dell'interfaccia. Per una PMI contano la correttezza della registrazione, le eccezioni e la manutenzione, oltre al tempo risparmiato.",
+      "en": "When APIs are unavailable, check supported exchange formats before considering UI automation. For SMEs, correct records, exception handling and maintenance matter alongside time savings."
+    }
+  },
+  {
     "id": "always-on-ai-agents",
     "index": "038",
     "slugs": {

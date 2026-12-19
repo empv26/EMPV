@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile, copyFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -88,6 +89,88 @@ function wrapCardTitle(title, maxChars = 27, maxLines = 4) {
 function cardVisual(noteId, lang = "it") {
   const orange = "#ff5a24";
   const faint = "#d8d6cf";
+
+  if (noteId === "mistral-5-nano-flash-nemochonks-open-weight") {
+    return lang === "it"
+      ? `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-165" y="-175" width="330" height="360" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><text x="-145" y="-144" font-size="11" font-weight="700" letter-spacing="1.4" fill="#696862">MISTRAL 5 / NEMOCHONKS</text><line x1="-145" y1="-132" x2="145" y2="-132" stroke="#d8d6cf" stroke-width="1"/><rect x="-145" y="-118" width="290" height="118" rx="10" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="-129" y="-92" font-size="12" font-weight="700" letter-spacing="1" fill="#b96732">MISTRAL 5 NANO</text><text x="129" y="-92" font-size="11" font-weight="700" text-anchor="end" fill="#696862">1x GPU HOPPER</text><text x="-129" y="-56" font-size="30" font-weight="700" fill="#171715">95B</text><text x="-66" y="-56" font-size="13" fill="#696862">totali</text><text x="129" y="-56" font-size="22" font-weight="700" text-anchor="end" fill="#ff5a24">7B attivi</text><rect x="-129" y="-40" width="258" height="8" rx="4" fill="#f7f5ee"/><rect x="-129" y="-40" width="24" height="8" rx="4" fill="#ff5a24"/><text x="-129" y="-14" font-size="11" fill="#696862">API preview: $0,105 in / $0,30 out per 1M</text><rect x="-145" y="14" width="290" height="118" rx="10" fill="#f7f5ee" stroke="#171715" stroke-width="1.2"/><text x="-129" y="40" font-size="12" font-weight="700" letter-spacing="1" fill="#171715">MISTRAL 5 FLASH</text><text x="129" y="40" font-size="11" font-weight="700" text-anchor="end" fill="#696862">NODO MULTI-GPU</text><text x="-129" y="76" font-size="30" font-weight="700" fill="#171715">422B</text><text x="-48" y="76" font-size="13" fill="#696862">totali</text><text x="129" y="76" font-size="22" font-weight="700" text-anchor="end" fill="#b96732">24B attivi</text><rect x="-129" y="92" width="258" height="8" rx="4" fill="#d8d6cf"/><rect x="-129" y="92" width="18" height="8" rx="4" fill="#b96732"/><text x="-129" y="118" font-size="11" fill="#696862">API preview: $0,21 in / $0,60 out per 1M</text><rect x="-145" y="146" width="290" height="26" rx="6" fill="#171715"/><text x="0" y="163" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#f7f5ee">CONTESTO 1M · MULTIMODALE · OPEN-WEIGHT</text></g>`
+      : `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-165" y="-175" width="330" height="360" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><text x="-145" y="-144" font-size="11" font-weight="700" letter-spacing="1.4" fill="#696862">MISTRAL 5 / NEMOCHONKS</text><line x1="-145" y1="-132" x2="145" y2="-132" stroke="#d8d6cf" stroke-width="1"/><rect x="-145" y="-118" width="290" height="118" rx="10" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="-129" y="-92" font-size="12" font-weight="700" letter-spacing="1" fill="#b96732">MISTRAL 5 NANO</text><text x="129" y="-92" font-size="11" font-weight="700" text-anchor="end" fill="#696862">1x HOPPER GPU</text><text x="-129" y="-56" font-size="30" font-weight="700" fill="#171715">95B</text><text x="-66" y="-56" font-size="13" fill="#696862">total</text><text x="129" y="-56" font-size="22" font-weight="700" text-anchor="end" fill="#ff5a24">7B active</text><rect x="-129" y="-40" width="258" height="8" rx="4" fill="#f7f5ee"/><rect x="-129" y="-40" width="24" height="8" rx="4" fill="#ff5a24"/><text x="-129" y="-14" font-size="11" fill="#696862">API preview: $0.105 in / $0.30 out per 1M</text><rect x="-145" y="14" width="290" height="118" rx="10" fill="#f7f5ee" stroke="#171715" stroke-width="1.2"/><text x="-129" y="40" font-size="12" font-weight="700" letter-spacing="1" fill="#171715">MISTRAL 5 FLASH</text><text x="129" y="40" font-size="11" font-weight="700" text-anchor="end" fill="#696862">MULTI-GPU NODE</text><text x="-129" y="76" font-size="30" font-weight="700" fill="#171715">422B</text><text x="-48" y="76" font-size="13" fill="#696862">total</text><text x="129" y="76" font-size="22" font-weight="700" text-anchor="end" fill="#b96732">24B active</text><rect x="-129" y="92" width="258" height="8" rx="4" fill="#d8d6cf"/><rect x="-129" y="92" width="18" height="8" rx="4" fill="#b96732"/><text x="-129" y="118" font-size="11" fill="#696862">API preview: $0.21 in / $0.60 out per 1M</text><rect x="-145" y="146" width="290" height="26" rx="6" fill="#171715"/><text x="0" y="163" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#f7f5ee">1M CONTEXT · MULTIMODAL · OPEN-WEIGHT</text></g>`;
+  }
+
+  if (noteId === "nvidia-auto-ontology-business-context-agents") {
+    return lang === "it"
+      ? `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-170" y="-180" width="340" height="405" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><rect x="-140" y="-152" width="280" height="62" rx="8" fill="#f3dfce" stroke="#b96732" stroke-width="1.2"/><text x="0" y="-126" text-anchor="middle" font-size="13" font-weight="700" fill="#171715">SCHEMA SQL + LOG QUERY</text><text x="0" y="-104" text-anchor="middle" font-size="11" fill="#696862">Metadati · Bozza automatica</text><line x1="0" y1="-90" x2="0" y2="-66" stroke="#b96732" stroke-width="1.8"/><polygon points="-5,-68 5,-68 0,-60" fill="#b96732"/><rect x="-140" y="-60" width="280" height="92" rx="8" fill="#171715" stroke="#ff5a24" stroke-width="2"/><rect x="-86" y="-48" width="172" height="20" rx="10" fill="#ff5a24"/><text x="0" y="-34" text-anchor="middle" font-size="10" font-weight="700" fill="#f7f5ee">CERTIFICAZIONE UMANA</text><text x="0" y="-8" text-anchor="middle" font-size="15" font-weight="700" fill="#f7f5ee">ONTOLOGIA SEMANTICA</text><text x="0" y="14" text-anchor="middle" font-size="11" fill="#f3dfce">Terms · SQL Attributes · Joins</text><line x1="0" y1="32" x2="0" y2="56" stroke="#171715" stroke-width="1.8"/><polygon points="-5,54 5,54 0,62" fill="#171715"/><rect x="-140" y="62" width="280" height="66" rx="8" fill="#f7f5ee" stroke="#171715" stroke-width="1.5"/><text x="0" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#171715">MCP · REST API · CLI</text><text x="0" y="112" text-anchor="middle" font-size="11" fill="#696862">Agenti Analytics · Apache Ossie</text><line x1="-140" y1="150" x2="140" y2="150" stroke="#d8d6cf" stroke-width="1.2"/><text x="0" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#696862">BENCHMARK NVIDIA (DIC 2026)</text><text x="0" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#b96732">BIRD-Interact 24,9%  |  BEAVER 14,1%</text></g>`
+      : `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-170" y="-180" width="340" height="405" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><rect x="-140" y="-152" width="280" height="62" rx="8" fill="#f3dfce" stroke="#b96732" stroke-width="1.2"/><text x="0" y="-126" text-anchor="middle" font-size="13" font-weight="700" fill="#171715">SQL SCHEMA + QUERY LOG</text><text x="0" y="-104" text-anchor="middle" font-size="11" fill="#696862">Metadata · Automated draft</text><line x1="0" y1="-90" x2="0" y2="-66" stroke="#b96732" stroke-width="1.8"/><polygon points="-5,-68 5,-68 0,-60" fill="#b96732"/><rect x="-140" y="-60" width="280" height="92" rx="8" fill="#171715" stroke="#ff5a24" stroke-width="2"/><rect x="-86" y="-48" width="172" height="20" rx="10" fill="#ff5a24"/><text x="0" y="-34" text-anchor="middle" font-size="10" font-weight="700" fill="#f7f5ee">HUMAN CERTIFICATION</text><text x="0" y="-8" text-anchor="middle" font-size="15" font-weight="700" fill="#f7f5ee">SEMANTIC ONTOLOGY</text><text x="0" y="14" text-anchor="middle" font-size="11" fill="#f3dfce">Terms · SQL Attributes · Joins</text><line x1="0" y1="32" x2="0" y2="56" stroke="#171715" stroke-width="1.8"/><polygon points="-5,54 5,54 0,62" fill="#171715"/><rect x="-140" y="62" width="280" height="66" rx="8" fill="#f7f5ee" stroke="#171715" stroke-width="1.5"/><text x="0" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#171715">MCP · REST API · CLI</text><text x="0" y="112" text-anchor="middle" font-size="11" fill="#696862">Analytics Agents · Apache Ossie</text><line x1="-140" y1="150" x2="140" y2="150" stroke="#d8d6cf" stroke-width="1.2"/><text x="0" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#696862">NVIDIA BENCHMARKS (DEC 2026)</text><text x="0" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#b96732">BIRD-Interact 24.9%  |  BEAVER 14.1%</text></g>`;
+  }
+
+  if (noteId === "gemini-decision-2-multimodal-decision-model") {
+    return lang === "it"
+      ? `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-165" y="-175" width="330" height="365" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><text x="-140" y="-142" font-size="11" font-weight="700" fill="#696862" letter-spacing="1.4">DECISIONS API · SINGOLO PASSAGGIO</text><rect x="-140" y="-124" width="280" height="58" rx="8" fill="#f3dfce" stroke="#b96732" stroke-width="1"/><text x="-124" y="-98" font-size="14" font-weight="700" fill="#171715">262K CONTESTO CONDIVISO</text><text x="-124" y="-79" font-size="11" fill="#696862">Testo · Immagini · Audio · Video · PDF</text><line x1="0" y1="-66" x2="0" y2="-40" stroke="#171715" stroke-width="1.5"/><polygon points="-5,-42 5,-42 0,-34" fill="#171715"/><rect x="-140" y="-32" width="280" height="142" rx="8" fill="#171715"/><text x="-124" y="-6" font-size="11" font-weight="700" fill="#f3dfce" letter-spacing="1.2">FINO A 1.000 DOMANDE TIPIZZATE</text><text x="-124" y="24" font-size="12" fill="#f7f5ee">noul · policy_ok</text><rect x="20" y="13" width="84" height="10" rx="5" fill="#696862"/><rect x="20" y="13" width="78" height="10" rx="5" fill="#ff5a24"/><text x="112" y="23" font-size="11" font-weight="700" fill="#f7f5ee">0,94</text><text x="-124" y="56" font-size="12" fill="#f7f5ee">choice · coda</text><rect x="20" y="45" width="84" height="10" rx="5" fill="#696862"/><rect x="20" y="45" width="68" height="10" rx="5" fill="#b96732"/><text x="112" y="55" font-size="11" font-weight="700" fill="#f7f5ee">0,81</text><text x="-124" y="88" font-size="12" fill="#f7f5ee">score · rubrica</text><rect x="20" y="77" width="84" height="10" rx="5" fill="#696862"/><rect x="20" y="77" width="52" height="10" rx="5" fill="#f3dfce"/><text x="112" y="87" font-size="11" font-weight="700" fill="#f7f5ee">4,2/5</text><rect x="-140" y="124" width="134" height="48" rx="8" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="-126" y="146" font-size="15" font-weight="700" fill="#ff5a24">$0,10 / 1M</text><text x="-126" y="162" font-size="10" fill="#696862">INPUT · $0 OUTPUT</text><rect x="6" y="124" width="134" height="48" rx="8" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1"/><text x="20" y="146" font-size="15" font-weight="700" fill="#171715">120–170 ms</text><text x="20" y="162" font-size="10" fill="#696862">LATENZA API DICHIARATA</text></g>`
+      : `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-165" y="-175" width="330" height="365" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><text x="-140" y="-142" font-size="11" font-weight="700" fill="#696862" letter-spacing="1.4">DECISIONS API · SINGLE PREFILL</text><rect x="-140" y="-124" width="280" height="58" rx="8" fill="#f3dfce" stroke="#b96732" stroke-width="1"/><text x="-124" y="-98" font-size="14" font-weight="700" fill="#171715">262K SHARED CONTEXT</text><text x="-124" y="-79" font-size="11" fill="#696862">Text · Image · Audio · Video · PDF</text><line x1="0" y1="-66" x2="0" y2="-40" stroke="#171715" stroke-width="1.5"/><polygon points="-5,-42 5,-42 0,-34" fill="#171715"/><rect x="-140" y="-32" width="280" height="142" rx="8" fill="#171715"/><text x="-124" y="-6" font-size="11" font-weight="700" fill="#f3dfce" letter-spacing="1.2">UP TO 1,000 TYPED QUESTIONS</text><text x="-124" y="24" font-size="12" fill="#f7f5ee">noul · policy_ok</text><rect x="20" y="13" width="84" height="10" rx="5" fill="#696862"/><rect x="20" y="13" width="78" height="10" rx="5" fill="#ff5a24"/><text x="112" y="23" font-size="11" font-weight="700" fill="#f7f5ee">0.94</text><text x="-124" y="56" font-size="12" fill="#f7f5ee">choice · queue</text><rect x="20" y="45" width="84" height="10" rx="5" fill="#696862"/><rect x="20" y="45" width="68" height="10" rx="5" fill="#b96732"/><text x="112" y="55" font-size="11" font-weight="700" fill="#f7f5ee">0.81</text><text x="-124" y="88" font-size="12" fill="#f7f5ee">score · rubric</text><rect x="20" y="77" width="84" height="10" rx="5" fill="#696862"/><rect x="20" y="77" width="52" height="10" rx="5" fill="#f3dfce"/><text x="112" y="87" font-size="11" font-weight="700" fill="#f7f5ee">4.2/5</text><rect x="-140" y="124" width="134" height="48" rx="8" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="-126" y="146" font-size="15" font-weight="700" fill="#ff5a24">$0.10 / 1M</text><text x="-126" y="162" font-size="10" fill="#696862">INPUT · $0 OUTPUT</text><rect x="6" y="124" width="134" height="48" rx="8" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1"/><text x="20" y="146" font-size="15" font-weight="700" fill="#171715">120–170 ms</text><text x="20" y="162" font-size="10" fill="#696862">DECLARED API LATENCY</text></g>`;
+  }
+
+  if (noteId === "nvidia-nemotron-3-5-decision-8b-ai-agents") {
+    return lang === "it"
+      ? `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-165" y="-175" width="330" height="360" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><text x="-140" y="-144" font-size="11" font-weight="700" fill="#696862" letter-spacing="1.1">NEMOTRON 3.5 DECISION · 8B</text><text x="-140" y="-88" font-size="52" font-weight="700" fill="#171715">18 ms</text><text x="-140" y="-64" font-size="11" font-weight="700" fill="#b96732" letter-spacing="0.8">LATENZA MEDIANA · RTX PRO 6000</text><line x1="-140" y1="-46" x2="140" y2="-46" stroke="#d8d6cf" stroke-width="1"/><rect x="-140" y="-30" width="88" height="28" rx="6" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="-96" y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#171715">STATO</text><rect x="-44" y="-30" width="88" height="28" rx="6" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="0" y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#171715">DOMANDA</text><rect x="52" y="-30" width="88" height="28" rx="6" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="96" y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#171715">OPZIONI</text><line x1="0" y1="-2" x2="0" y2="18" stroke="#696862" stroke-width="1.5"/><polygon points="-5,16 5,16 0,23" fill="#696862"/><rect x="-140" y="26" width="280" height="28" rx="6" fill="#171715"/><text x="0" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#f7f5ee" letter-spacing="0.8">SINGOLO PASSAGGIO · 128K CTX</text><text x="-140" y="78" font-size="11" font-weight="700" fill="#171715">A · ESEGUI TOOL</text><text x="140" y="78" text-anchor="end" font-size="11" font-weight="700" fill="#ff5a24">0.89</text><rect x="-140" y="84" width="280" height="8" rx="4" fill="#d8d6cf"/><rect x="-140" y="84" width="249" height="8" rx="4" fill="#ff5a24"/><text x="-140" y="116" font-size="11" font-weight="700" fill="#171715">B · PASSA A LLM</text><text x="140" y="116" text-anchor="end" font-size="11" font-weight="700" fill="#b96732">0.08</text><rect x="-140" y="122" width="280" height="8" rx="4" fill="#d8d6cf"/><rect x="-140" y="122" width="28" height="8" rx="4" fill="#b96732"/><text x="-140" y="154" font-size="11" font-weight="700" fill="#171715">C · ESCALATION</text><text x="140" y="154" text-anchor="end" font-size="11" font-weight="700" fill="#696862">0.03</text><rect x="-140" y="160" width="280" height="8" rx="4" fill="#d8d6cf"/><rect x="-140" y="160" width="12" height="8" rx="4" fill="#696862"/></g>`
+      : `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif"><rect x="-165" y="-175" width="330" height="360" rx="14" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.5"/><text x="-140" y="-144" font-size="11" font-weight="700" fill="#696862" letter-spacing="1.1">NEMOTRON 3.5 DECISION · 8B</text><text x="-140" y="-88" font-size="52" font-weight="700" fill="#171715">18 ms</text><text x="-140" y="-64" font-size="11" font-weight="700" fill="#b96732" letter-spacing="0.8">MEDIAN LATENCY · RTX PRO 6000</text><line x1="-140" y1="-46" x2="140" y2="-46" stroke="#d8d6cf" stroke-width="1"/><rect x="-140" y="-30" width="88" height="28" rx="6" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="-96" y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#171715">STATE</text><rect x="-44" y="-30" width="88" height="28" rx="6" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="0" y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#171715">QUESTION</text><rect x="52" y="-30" width="88" height="28" rx="6" fill="#f3dfce" stroke="#d8d6cf" stroke-width="1"/><text x="96" y="-12" text-anchor="middle" font-size="11" font-weight="700" fill="#171715">OPTIONS</text><line x1="0" y1="-2" x2="0" y2="18" stroke="#696862" stroke-width="1.5"/><polygon points="-5,16 5,16 0,23" fill="#696862"/><rect x="-140" y="26" width="280" height="28" rx="6" fill="#171715"/><text x="0" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#f7f5ee" letter-spacing="0.8">SINGLE FORWARD PASS · 128K CTX</text><text x="-140" y="78" font-size="11" font-weight="700" fill="#171715">A · RUN TOOL</text><text x="140" y="78" text-anchor="end" font-size="11" font-weight="700" fill="#ff5a24">0.89</text><rect x="-140" y="84" width="280" height="8" rx="4" fill="#d8d6cf"/><rect x="-140" y="84" width="249" height="8" rx="4" fill="#ff5a24"/><text x="-140" y="116" font-size="11" font-weight="700" fill="#171715">B · ROUTE TO LLM</text><text x="140" y="116" text-anchor="end" font-size="11" font-weight="700" fill="#b96732">0.08</text><rect x="-140" y="122" width="280" height="8" rx="4" fill="#d8d6cf"/><rect x="-140" y="122" width="28" height="8" rx="4" fill="#b96732"/><text x="-140" y="154" font-size="11" font-weight="700" fill="#171715">C · ESCALATE</text><text x="140" y="154" text-anchor="end" font-size="11" font-weight="700" fill="#696862">0.03</text><rect x="-140" y="160" width="280" height="8" rx="4" fill="#d8d6cf"/><rect x="-140" y="160" width="12" height="8" rx="4" fill="#696862"/></g>`;
+  }
+
+  if (noteId === "openai-skydive-chatgpt-macos-computer-use") {
+    const copy = lang === "it"
+      ? { badge: "FLUSSO LIVE", mode: "VIDEO CONTINUO", sub: "CONTROLLO DESKTOP MACOS", action: "AZIONE DIRETTA" }
+      : { badge: "LIVE STREAM", mode: "CONTINUOUS VIDEO", sub: "MACOS DESKTOP CONTROL", action: "DIRECT ACTION" };
+    return `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif">
+      <!-- Subtle backdrop frame -->
+      <rect x="-156" y="-142" width="312" height="202" rx="16" fill="#f7f5ee" stroke="#171715" stroke-width="2.2"/>
+      <!-- macOS top bar -->
+      <path d="M-156 -110 H156" stroke="#d8d6cf" stroke-width="1.5"/>
+      <circle cx="-136" cy="-126" r="4.5" fill="#ff5a24"/>
+      <circle cx="-121" cy="-126" r="4.5" fill="#b96732"/>
+      <circle cx="-106" cy="-126" r="4.5" fill="#d8d6cf"/>
+      <!-- Live video stream pill -->
+      <rect x="44" y="-135" width="98" height="18" rx="9" fill="#f3dfce"/>
+      <circle cx="57" cy="-126" r="3.5" fill="#ff5a24"/>
+      <text x="67" y="-122" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#b96732">${xml(copy.badge)}</text>
+      <!-- Left app pane -->
+      <rect x="-138" y="-92" width="114" height="134" rx="8" fill="#efede6" stroke="#d8d6cf" stroke-width="1.2"/>
+      <rect x="-126" y="-76" width="66" height="8" rx="4" fill="#d8d6cf"/>
+      <rect x="-126" y="-58" width="90" height="7" rx="3.5" fill="#d8d6cf"/>
+      <rect x="-126" y="-42" width="76" height="7" rx="3.5" fill="#d8d6cf"/>
+      <rect x="-126" y="-14" width="90" height="40" rx="6" fill="#f7f5ee" stroke="#d8d6cf" stroke-width="1.2"/>
+      <path d="M-114 14 L-96 -2 L-78 8 L-52 -6" fill="none" stroke="#b96732" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Right active target pane -->
+      <rect x="-10" y="-92" width="148" height="134" rx="8" fill="#ffffff" stroke="#d8d6cf" stroke-width="1.2"/>
+      <rect x="4" y="-76" width="120" height="44" rx="6" fill="#f3dfce" stroke="#ff5a24" stroke-width="1.6"/>
+      <text x="64" y="-50" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.8" fill="#171715">${xml(copy.action)}</text>
+      <!-- Focus scan brackets around live target -->
+      <path d="M-1 -66 V-81 H14 M114 -81 H129 V-66 M-1 -42 V-27 H14 M114 -27 H129 V-42" fill="none" stroke="#ff5a24" stroke-width="2" stroke-linecap="round"/>
+      <!-- Minimal timeline / frame strip inside window -->
+      <rect x="4" y="-12" width="120" height="10" rx="5" fill="#efede6"/>
+      <rect x="4" y="-12" width="84" height="10" rx="5" fill="#b96732"/>
+      <circle cx="88" cy="-7" r="6" fill="#ff5a24"/>
+      <text x="64" y="22" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.6" fill="#696862">GPT-6.1 TERRA</text>
+      <!-- Precision pointer cursor -->
+      <path d="M98 -44 L98 -16 L106 -23 L113 -12 L118 -15 L111 -26 L121 -27 Z" fill="#171715" stroke="#f7f5ee" stroke-width="1.5"/>
+      <!-- Stream feedback connector -->
+      <path d="M0 60 V96" stroke="#ff5a24" stroke-width="2.2" stroke-dasharray="5 5"/>
+      <circle cx="0" cy="96" r="4.5" fill="#ff5a24"/>
+      <!-- Bottom editorial metric / caption -->
+      <rect x="-112" y="106" width="224" height="36" rx="18" fill="#171715"/>
+      <text x="0" y="129" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.4" fill="#f7f5ee">${xml(copy.mode)}</text>
+      <text x="0" y="170" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#696862">${xml(copy.sub)}</text>
+    </g>`;
+  }
+
+  if (noteId === "openai-chatgpt-codex-energy-water") {
+    return `<g transform="translate(960 285)" font-family="Arial, Helvetica, sans-serif">
+      <circle r="126" fill="none" stroke="#d8d6cf" stroke-width="2"/>
+      <circle r="103" fill="none" stroke="#d8d6cf" stroke-dasharray="5 8"/>
+      <circle r="78" fill="#f3dfce"/>
+      <path d="M8 -56 L-34 7 H-2 L-13 57 L38 -17 H6 Z" fill="#b96732"/>
+      <text y="174" text-anchor="middle" font-size="39" font-weight="700" fill="#171715">${lang === "it" ? "0,33" : "0.33"} Wh</text>
+      <text y="200" text-anchor="middle" font-size="15" letter-spacing="1.5" fill="#696862">${lang === "it" ? "RICHIESTA MEDIANA" : "MEDIAN QUERY"}</text>
+    </g>`;
+  }
+
 
 
   if (noteId === "digital-field-service-reports") {
@@ -306,6 +389,23 @@ function cardVisual(noteId, lang = "it") {
         <text x="0" y="328" font-size="13" font-weight="700" letter-spacing="1.0" fill="#77746e">24 DISTINCT LAYERS</text>
         <text x="0" y="350" font-size="13" font-weight="600" letter-spacing="0.8" fill="#ff5a24">48 LAYER APPLICATIONS</text>
         <text x="0" y="367" font-size="11" fill="#8d8981">SCHEMATIC / NOT TO SCALE</text>
+      </g>`;
+  }
+
+  if (noteId === "erp-automation-without-api") {
+    const labels = lang === "it"
+      ? { heading: "TRE PERCORSI", api: "API / DIRETTE", file: "FILE / CSV", ui: "INTERFACCIA / RPA", end: "GESTIONALE" }
+      : { heading: "THREE PATHS", api: "DIRECT / API", file: "FILES / CSV", ui: "INTERFACE / RPA", end: "ERP SYSTEM" };
+    return `
+      <g transform="translate(824 148)" font-family="Arial, Helvetica, sans-serif">
+        <text x="0" y="0" font-size="16" font-weight="700" letter-spacing="1.4" fill="#171715">${xml(labels.heading)}</text>
+        ${[labels.api,labels.file,labels.ui].map((label,i)=>`<rect x="0" y="${29+i*62}" width="246" height="46" rx="6" fill="${i===2?"#ff5a24":"#e2dfd8"}"/><text x="14" y="${58+i*62}" font-size="15" font-weight="700" fill="${i===2?"#fff8ee":"#171715"}">${xml(label)}</text><path d="M246 ${52+i*62} H269 V228 H123" fill="none" stroke="#77746e" stroke-width="1.5"/>`).join("")}
+        <path d="M123 228 V244 M117 238 L123 245 L129 238" fill="none" stroke="#ff5a24" stroke-width="2.5"/>
+        <rect x="0" y="247" width="246" height="87" rx="9" fill="#f7f5ee" stroke="#171715" stroke-width="2"/>
+        <path d="M0 267 H246" stroke="#171715" stroke-width="1.5"/>
+        <circle cx="12" cy="257" r="3" fill="#ff5a24"/>
+        <text x="14" y="298" font-size="20" font-weight="700" fill="#171715">${xml(labels.end)}</text>
+        <path d="M14 313 H177 M14 321 H113" stroke="#96938c" stroke-width="1.6"/>
       </g>`;
   }
 
@@ -926,7 +1026,23 @@ function approvedDotsSocialCardSvg(note, lang) {
 function socialCardSvg(note, lang) {
   if (note.id === "openai-dots") return approvedDotsSocialCardSvg(note, lang);
   const title = note.title[lang];
-  const lines = note.id === "medgemma-2"
+  const lines = note.id === "mistral-5-nano-flash-nemochonks-open-weight"
+    ? (lang === "it" ? ["Mistral 5", "Nano e Flash", "MoE fino a 1M", "di contesto"] : ["Mistral 5", "Nano and Flash", "Open MoE with", "1M context"])
+    : note.id === "nvidia-auto-ontology-business-context-agents"
+    ? (lang === "it" ? ["NVIDIA Auto-Ontology", "Contesto aziendale", "certificato per", "agenti AI e SQL"] : ["NVIDIA Auto-Ontology", "Certified business", "context for AI", "analytics agents"])
+    : note.id === "gemini-decision-2-multimodal-decision-model"
+    ? (lang === "it" ? ["Gemini Decision 2", "1.000 decisioni in un", "passaggio, zero testo"] : ["Gemini Decision 2", "1,000 decisions in one", "pass, zero text output"])
+    : note.id === "nvidia-nemotron-3-5-decision-8b-ai-agents"
+    ? (lang === "it" ? ["NVIDIA Nemotron 3.5", "Decision: scelte", "agentiche in 18 ms"] : ["NVIDIA Nemotron 3.5", "Decision: agent", "choices in 18 ms"])
+    : note.id === "openai-skydive-chatgpt-macos-computer-use"
+    ? (lang === "it"
+      ? ["OpenAI Skydive:", "ChatGPT controlla il Mac", "in tempo reale tramite", "flusso video"]
+      : ["OpenAI Skydive:", "ChatGPT controls macOS", "in real time over a", "live video feed"])
+    : note.id === "openai-chatgpt-codex-energy-water"
+    ? (lang === "it" ? ["Quanto consuma", "davvero ChatGPT?", "Energia e acqua"] : ["How much energy", "and water does", "ChatGPT use?"])
+    : note.id === "erp-automation-without-api"
+    ? (lang === "it" ? ["Come automatizzare", "un gestionale", "senza API"] : ["How to automate", "an ERP system", "without APIs"])
+    : note.id === "medgemma-2"
     ? (lang === "it" ? ["MedGemma 2:", "l’AI sanitaria di Google", "può funzionare", "anche offline"] : ["MedGemma 2:", "Google's medical AI", "can run offline"])
     : note.id === "openai-anthropic-post-quantum-cryptography"
     ? (lang === "it" ? ["OpenAI e Anthropic:", "la transizione alla", "crittografia", "post-quantistica"] : ["OpenAI and Anthropic:", "the transition to", "post-quantum", "cryptography"])
@@ -1051,6 +1167,16 @@ function routePath(route) {
 }
 
 const canonical = route => siteUrl + routePath(route);
+
+// Canonical landing path for each homepage service card (shared by JSON-LD and llms.txt).
+function servicePath(slug, lang) {
+  if (slug === "software-su-misura") return routePath({ kind: "commercial", lang, slug: "software" });
+  if (slug === "ai-locale-privata") return routePath({ kind: "commercial", lang, slug: "local-ai" });
+  if (slug === "automazioni-integrazioni") return routePath({ kind: "processPage", lang });
+  if (slug === "empv-discovery") return routePath({ kind: "aiConsultingPage", lang });
+  if (slug === "consulenza-ai-act") return routePath({ kind: "aiActPage", lang });
+  return routePath({ kind: "servicesPage", lang }) + "#" + slug;
+}
 
 function researchNoteSocialVersion(note) {
   return note.socialVersion || String(note.updated || note.published).replaceAll("-", "");
@@ -1252,8 +1378,8 @@ function homeMarkup(lang) {
     '<article class="person team-person person--', variant, '">',
     '<div class="team-card-surface">',
     '<div class="team-card-content">',
-    '<div class="team-portrait" role="img" aria-label="', esc(name), '">',
-    '<img src="', esc(withBase("/team/" + portrait)), '" alt="" width="170" height="170" loading="lazy" decoding="async">',
+    '<div class="team-portrait">',
+    '<img src="', esc(withBase("/team/" + portrait)), '" alt="', esc(name + " — " + role + ", EMPV"), '" width="170" height="170" loading="lazy" decoding="async">',
     '</div>',
     '<h3 class="team-name">', esc(name), '</h3>',
     '<p class="team-role">', esc(role), '</p>',
@@ -1767,7 +1893,30 @@ function structuredData(route) {
       },
       image: { "@id": siteUrl + "/#logo" },
       sameAs: ["https://www.linkedin.com/company/emp26/", "https://x.com/EMPV26", "https://github.com/empv26"],
-      address: { "@type": "PostalAddress", addressLocality: "Bergamo", addressCountry: "IT" },
+      address: { "@type": "PostalAddress", addressLocality: "Bergamo", addressRegion: "BG", addressCountry: "IT" },
+      vatID: "IT04942220163",
+      areaServed: [
+        { "@type": "City", name: "Bergamo" },
+        { "@type": "AdministrativeArea", name: "Lombardia" },
+        { "@type": "Country", name: "Italia" }
+      ],
+      knowsAbout: services[route.lang].map(service => service.name),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: route.lang === "it" ? "informazioni commerciali" : "sales",
+        email: "hello@empv.it",
+        telephone: "+39 379 243 8705",
+        availableLanguage: ["Italian", "English"]
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: route.lang === "it" ? "Servizi EMPV" : "EMPV services",
+        itemListElement: services[route.lang].map(service => ({
+          "@type": "Offer",
+          name: service.name,
+          url: siteUrl + servicePath(service.slug, route.lang)
+        }))
+      },
       member: [{ "@id": enricoId }, { "@id": micheleId }]
     },
     {
@@ -2009,6 +2158,37 @@ function structuredData(route) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
+// Default 1200x630 social card for indexable pages without a dedicated image
+// (homepage, services, commercial landings, projects, AI Lab, archives).
+// Research Notes and business cards keep their own approved images.
+const defaultSocialVersion = "20261211";
+const defaultSocialImagePath = lang => "/social/empv-default-" + lang + "-" + defaultSocialVersion + ".png";
+const defaultSocialHeadline = lang => manifest.home[lang].title.replace(/^EMPV\s+—\s+/, "");
+
+async function writeDefaultSocialCards() {
+  const dir = new URL("../dist/social/", import.meta.url);
+  await mkdir(dir, { recursive: true });
+  for (const lang of ["it", "en"]) {
+    const lines = wrapCardTitle(defaultSocialHeadline(lang), 24, 3);
+    const servicesLine = services[lang].map(item => item.name).slice(1, 5).join("  ·  ");
+    const svg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">',
+      '<rect width="1200" height="630" fill="#ecebe5"/>',
+      '<rect x="72" y="72" width="56" height="6" fill="#ff5a24"/>',
+      '<text x="72" y="150" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" letter-spacing="6" fill="#1f1f1c">EMPV</text>',
+      lines.map((line, i) => '<text x="72" y="' + (270 + i * 74) + '" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" fill="#1f1f1c">' + xml(line) + '</text>').join(""),
+      '<path d="M72 500 H1128" stroke="#c9c7bf" stroke-width="2"/>',
+      '<text x="72" y="545" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#55534c">' + xml(servicesLine) + '</text>',
+      '<text x="72" y="585" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1f1f1c">Bergamo  ·  empv.it</text>',
+      '</svg>'
+    ].join("");
+    await writeFile(
+      new URL("empv-default-" + lang + "-" + defaultSocialVersion + ".png", dir),
+      await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer()
+    );
+  }
+}
+
 function inject(html, route) {
   const pageCopy = copyFor(route);
   const url = canonical(route);
@@ -2022,7 +2202,7 @@ function inject(html, route) {
     ? shareBase + "/" + card.photo
     : note
       ? shareBase + researchNoteSocialImage(note, route.lang)
-      : null;
+      : shareBase + defaultSocialImagePath(route.lang);
   const shareImageType = shareImage?.toLowerCase().endsWith(".jpg") || shareImage?.toLowerCase().endsWith(".jpeg")
     ? "image/jpeg"
     : "image/png";
@@ -2030,7 +2210,7 @@ function inject(html, route) {
     ? card.name
     : note
       ? note.title[route.lang]
-      : "EMPV";
+      : "EMPV — " + defaultSocialHeadline(route.lang);
 
   html = html
     .replace(/\s*<meta name="robots"[^>]*>/g, "")
@@ -2057,6 +2237,7 @@ function inject(html, route) {
   }
   headParts.push(
     '    <link rel="describedby" href="' + siteUrl + '/llms.txt" type="text/markdown" />',
+    '    <link rel="alternate" type="application/rss+xml" title="EMPV Research Notes (' + route.lang.toUpperCase() + ')" href="' + siteUrl + '/' + route.lang + '/feed.xml" />',
     '    <meta property="og:title" content="' + esc(pageCopy.title) + '" />',
     '    <meta property="og:description" content="' + esc(pageCopy.description) + '" />',
     '    <meta property="og:type" content="' + (route.kind === "businessCard" ? "profile" : route.kind === "detail" || route.kind === "note" ? "article" : "website") + '" />',
@@ -2124,9 +2305,11 @@ for (const slug of ["privacy", "cookies", "legal"]) {
   for (const lang of ["it", "en"]) routes.push({ kind: "legal", lang, slug });
 }
 
+await writeDefaultSocialCards();
+
 for (const route of routes) {
   const path = routePath(route);
-  const dir = join(new URL("../dist/", import.meta.url).pathname, path.replace(/^\//, ""));
+  const dir = join(fileURLToPath(new URL("../dist/", import.meta.url)), path.replace(/^\//, ""));
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "index.html"), inject(template, route), "utf8");
 }
@@ -2218,14 +2401,44 @@ const latestResearchNoteDate = researchNotes
   .sort()
   .at(-1);
 
+const repoRootDir = fileURLToPath(new URL("..", import.meta.url));
+const gitLastmodCache = new Map();
+function gitLastmod(files) {
+  const key = files.join("|");
+  if (gitLastmodCache.has(key)) return gitLastmodCache.get(key);
+  let date = null;
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
+      cwd: repoRootDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) date = out;
+  } catch {
+    date = null;
+  }
+  const resolved = date || latestResearchNoteDate || new Date().toISOString().slice(0, 10);
+  gitLastmodCache.set(key, resolved);
+  return resolved;
+}
+
 function sitemapLastmod(route) {
   if (route.kind === "note") {
     const note = getResearchNoteById(route.noteId);
-    return note?.updated || note?.published || null;
+    return note?.updated || note?.published || latestResearchNoteDate;
   }
-  if (route.kind === "notesIndex") return latestResearchNoteDate || null;
-  return null;
+  if (route.kind === "notesIndex") return latestResearchNoteDate || gitLastmod(["src/researchNotesContent.ts"]);
+  if (route.kind === "home") return gitLastmod(["src/homeContent.ts", "src/servicesContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "servicesPage") return gitLastmod(["src/servicesContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "processPage") return gitLastmod(["src/processPageContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "aiConsultingPage") return gitLastmod(["src/aiConsultingContent.ts", "src/consultationMarkup.ts", "src/seo-manifest.json"]);
+  if (route.kind === "aiActPage") return gitLastmod(["src/aiActContent.ts", "src/consultationMarkup.ts", "src/seo-manifest.json"]);
+  if (route.kind === "commercial") return gitLastmod(["src/commercialContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "businessCard") return gitLastmod(["src/businessCardData.ts"]);
+  return gitLastmod(["src/detailContent.ts", "src/homeContent.ts", "src/seo-manifest.json"]);
 }
+
+const presentationLastmod = gitLastmod(["public/presentazione/index.html"]);
 
 const urls = indexable.map(route => {
   const loc = canonical(route);
@@ -2247,7 +2460,7 @@ await writeFile(
   new URL("../dist/sitemap.xml", import.meta.url),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-    urls + '\n  <url><loc>' + siteUrl + '/presentazione/</loc></url>\n</urlset>\n',
+    urls + '\n  <url>\n    <loc>' + siteUrl + '/presentazione/</loc>\n    <lastmod>' + xml(presentationLastmod) + '</lastmod>\n  </url>\n</urlset>\n',
   "utf8"
 );
 
@@ -2272,79 +2485,130 @@ await writeFile(
   "utf8"
 );
 
-const llmsLines = [
-  "# EMPV",
-  "",
-  "> EMPV is the bilingual portfolio of Enrico Peruffo and Michele Valleri in Bergamo, Italy. It documents systems, products, automation, AI and applied research built around business workflows and operating constraints.",
-  "",
-  "EMPV starts from people, handoffs, tools, data, constraints and decisions inside a workflow. The public site separates delivered projects from AI Lab research and keeps claims evidence-led.",
-  "",
-  "## Primary",
-  "",
-  "- [EMPV — Italiano](" + siteUrl + "/it/): Progetti, team, servizi EMPV e FAQ in italiano.",
-  "- [EMPV — English](" + siteUrl + "/en/): Projects, team, EMPV services and FAQ in English.",
-  "- [Progetti — Italiano](" + siteUrl + "/it/progetti/): Indice dei progetti EMPV.",
-  "- [Projects — English](" + siteUrl + "/en/projects/): EMPV project index.",
-  "- [AI Lab — Italiano](" + siteUrl + "/it/lab/): Indice delle linee di ricerca e dei prototipi AI.",
-  "- [AI Lab — English](" + siteUrl + "/en/lab/): AI research and prototype index.",
-  "",
-  "## Projects"
-];
+function buildLlmsDocument({ includeAllNotes }) {
+  const lines = [
+    "# EMPV",
+    "",
+    "> EMPV is the bilingual software, automation and applied AI studio of Enrico Peruffo and Michele Valleri in Bergamo, Italy (P.IVA IT04942220163). EMPV maps real business workflows and builds custom software, ERP/CRM integrations, applied AI, private on-premise AI and EU AI Act readiness support.",
+    "",
+    "EMPV operates from Bergamo across Lombardy and Italy (remote and on-site). The public site separates commercial services, delivered projects, AI Lab prototypes and evidence-led Research Notes.",
+    "",
+    "## Primary",
+    "",
+    "- [EMPV — Italiano](" + siteUrl + "/it/): Progetti, team, servizi EMPV e FAQ in italiano.",
+    "- [EMPV — English](" + siteUrl + "/en/): Projects, team, EMPV services and FAQ in English.",
+    "- [Progetti — Italiano](" + siteUrl + "/it/progetti/): Indice dei progetti EMPV.",
+    "- [Projects — English](" + siteUrl + "/en/projects/): EMPV project index.",
+    "- [AI Lab — Italiano](" + siteUrl + "/it/lab/): Indice delle linee di ricerca e dei prototipi AI.",
+    "- [AI Lab — English](" + siteUrl + "/en/lab/): AI research and prototype index.",
+    "- [Research Notes — Italiano](" + siteUrl + "/it/research-notes/): Archivio completo delle note tecniche in italiano.",
+    "- [Research Notes — English](" + siteUrl + "/en/research-notes/): Full archive of technical notes in English.",
+    "",
+    "## Services and processes",
+    ""
+  ];
 
-for (const project of selected.it) {
-  llmsLines.push("- [" + project.name + "](" + siteUrl + "/it/progetti/" + project.slug + "/): " + project.description);
-}
-for (const project of selected.en) {
-  llmsLines.push("- [" + project.name + "](" + siteUrl + "/en/projects/" + project.slug + "/): " + project.description);
-}
-
-llmsLines.push("", "## AI Lab", "");
-for (const lab of labs.it) {
-  llmsLines.push("- [" + lab.name + " — IT](" + siteUrl + "/it/lab/" + lab.slug + "/): " + lab.description);
-}
-for (const lab of labs.en) {
-  llmsLines.push("- [" + lab.name + " — EN](" + siteUrl + "/en/lab/" + lab.slug + "/): " + lab.description);
-}
-
-llmsLines.push("", "## Services and processes", "");
-for (const lang of ["it", "en"]) {
-  llmsLines.push("- [" + manifest.servicesPage[lang].title + "](" + siteUrl + routePath({ kind: "servicesPage", lang }) + "): " + manifest.servicesPage[lang].description);
-  for (const service of services[lang]) {
-    const servicePath = service.slug === "software-su-misura" ? routePath({kind:"commercial",lang,slug:"software"}) : service.slug === "ai-locale-privata" ? routePath({kind:"commercial",lang,slug:"local-ai"}) : service.slug === "automazioni-integrazioni" ? routePath({kind:"processPage",lang}) : service.slug === "empv-discovery" ? routePath({ kind: "aiConsultingPage", lang }) : service.slug === "consulenza-ai-act" ? routePath({ kind: "aiActPage", lang }) : routePath({ kind: "servicesPage", lang }) + "#" + service.slug;
-    llmsLines.push("- [" + service.name + " — " + lang.toUpperCase() + "](" + siteUrl + servicePath + "): " + service.description);
+  for (const lang of ["it", "en"]) {
+    lines.push("- [" + manifest.servicesPage[lang].title + "](" + siteUrl + routePath({ kind: "servicesPage", lang }) + "): " + manifest.servicesPage[lang].description);
+    for (const service of services[lang]) {
+      lines.push("- [" + service.name + " — " + lang.toUpperCase() + "](" + siteUrl + servicePath(service.slug, lang) + "): " + service.description);
+    }
+    lines.push("- [" + manifest.processPage[lang].title + "](" + siteUrl + routePath({ kind: "processPage", lang }) + "): " + manifest.processPage[lang].description);
+    lines.push("- [" + manifest.commercial.training[lang].title + "](" + siteUrl + routePath({ kind: "commercial", lang, slug: "training" }) + "): " + manifest.commercial.training[lang].description);
   }
-  llmsLines.push("- [" + manifest.processPage[lang].title + "](" + siteUrl + routePath({ kind: "processPage", lang }) + "): " + manifest.processPage[lang].description);
-  llmsLines.push("- [" + manifest.commercial.training[lang].title + "](" + siteUrl + routePath({ kind: "commercial", lang, slug: "training" }) + "): " + manifest.commercial.training[lang].description);
+
+  lines.push("", "## Projects", "");
+  for (const project of selected.it) {
+    lines.push("- [" + project.name + "](" + siteUrl + "/it/progetti/" + project.slug + "/): " + project.description);
+  }
+  for (const project of selected.en) {
+    lines.push("- [" + project.name + "](" + siteUrl + "/en/projects/" + project.slug + "/): " + project.description);
+  }
+
+  lines.push("", "## AI Lab", "");
+  for (const lab of labs.it) {
+    lines.push("- [" + lab.name + " — IT](" + siteUrl + "/it/lab/" + lab.slug + "/): " + lab.description);
+  }
+  for (const lab of labs.en) {
+    lines.push("- [" + lab.name + " — EN](" + siteUrl + "/en/lab/" + lab.slug + "/): " + lab.description);
+  }
+
+  const notesForDoc = includeAllNotes ? researchNotes : researchNotes.slice(0, 10);
+  lines.push("", includeAllNotes ? "## Research Notes (Full Archive)" : "## Latest Research Notes", "");
+  for (const note of notesForDoc) {
+    lines.push("- [" + note.title.it + " — IT](" + siteUrl + routePath({ kind: "note", lang: "it", noteId: note.id }) + "): " + note.dek.it);
+    lines.push("- [" + note.title.en + " — EN](" + siteUrl + routePath({ kind: "note", lang: "en", noteId: note.id }) + "): " + note.dek.en);
+  }
+  if (!includeAllNotes && researchNotes.length > notesForDoc.length) {
+    lines.push("- [Full Research Notes index (llms-full.txt)](" + siteUrl + "/llms-full.txt): Complete bilingual list of all " + researchNotes.length + " published Research Notes.");
+  }
+
+  lines.push(
+    "",
+    "## People",
+    "",
+    "- [Enrico Peruffo — AI Systems & Architecture](" + siteUrl + "/enrico/): digital business card and contact details.",
+    "- [Michele Valleri — AI Product & Process Design](" + siteUrl + "/michele/): digital business card and contact details.",
+    "",
+    "## Contact",
+    "",
+    "- [LinkedIn](https://www.linkedin.com/company/emp26/): EMPV company profile.",
+    "- [X](https://x.com/EMPV26): EMPV profile on X.",
+    "- [GitHub](https://github.com/empv26): Official EMPV GitHub organization.",
+    "- Email: hello@empv.it",
+    "- WhatsApp: +39 379 243 8705",
+    "",
+    "## Discovery",
+    "",
+    "- [Full LLM index (llms-full.txt)](" + siteUrl + "/llms-full.txt): Complete bilingual index including all Research Notes.",
+    "- [Agent content index](" + siteUrl + "/agent/index.json): Public page catalog with Markdown and JSON representations.",
+    "- [Public MCP server (read-only)](https://mcp.empv.it/mcp): Remote Streamable HTTP MCP endpoint serving only the public EMPV catalog and authorized documents via six read-only tools (`get_company`, `get_services`, `search_projects`, `search_research`, `search_public_content`, `get_document`). Requires manual client configuration; AI assistants do not automatically discover or use it.",
+    "- [RSS Feed — Italiano](" + siteUrl + "/it/feed.xml): Feed RSS delle Research Notes in italiano.",
+    "- [RSS Feed — English](" + siteUrl + "/en/feed.xml): RSS feed of Research Notes in English.",
+    "- [Sitemap](" + siteUrl + "/sitemap.xml): Indexable localized pages.",
+    "- [Robots](" + siteUrl + "/robots.txt): Crawler access rules.",
+    ""
+  );
+  return lines.join("\n");
 }
 
-llmsLines.push("", "## Research Notes", "");
-for (const note of researchNotes) {
-  llmsLines.push("- [" + note.title.it + " — IT](" + siteUrl + routePath({ kind: "note", lang: "it", noteId: note.id }) + "): " + note.dek.it);
-  llmsLines.push("- [" + note.title.en + " — EN](" + siteUrl + routePath({ kind: "note", lang: "en", noteId: note.id }) + "): " + note.dek.en);
+function buildRssFeed(lang) {
+  const isIt = lang === "it";
+  const feedUrl = siteUrl + "/" + lang + "/feed.xml";
+  const channelLink = siteUrl + routePath({ kind: "notesIndex", lang });
+  const channelTitle = isIt ? "EMPV — Research Notes (IT)" : "EMPV — Research Notes (EN)";
+  const channelDesc = copyFor({ kind: "notesIndex", lang, page: 1 }).description;
+  const lastBuild = new Date((latestResearchNoteDate || new Date().toISOString().slice(0, 10)) + "T09:00:00Z").toUTCString();
+  const items = researchNotes.map(note => {
+    const link = siteUrl + routePath({ kind: "note", lang, noteId: note.id });
+    const pubDate = new Date((note.updated || note.published) + "T09:00:00Z").toUTCString();
+    return [
+      "    <item>",
+      "      <title>" + xml(note.title[lang]) + "</title>",
+      "      <link>" + xml(link) + "</link>",
+      "      <guid isPermaLink=\"true\">" + xml(link) + "</guid>",
+      "      <pubDate>" + xml(pubDate) + "</pubDate>",
+      "      <category>" + xml(note.category[lang]) + "</category>",
+      "      <description>" + xml(note.dek[lang]) + "</description>",
+      "    </item>"
+    ].join("\n");
+  }).join("\n");
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    "  <channel>",
+    "    <title>" + xml(channelTitle) + "</title>",
+    "    <link>" + xml(channelLink) + "</link>",
+    '    <atom:link href="' + xml(feedUrl) + '" rel="self" type="application/rss+xml" />',
+    "    <description>" + xml(channelDesc) + "</description>",
+    "    <language>" + (isIt ? "it-IT" : "en-GB") + "</language>",
+    "    <lastBuildDate>" + xml(lastBuild) + "</lastBuildDate>",
+    items,
+    "  </channel>",
+    "</rss>",
+    ""
+  ].join("\n");
 }
-
-llmsLines.push(
-  "",
-  "## People",
-  "",
-  "- [Enrico Peruffo — AI Systems & Architecture](" + siteUrl + "/enrico/): digital business card and contact details.",
-  "- [Michele Valleri — AI Product & Process Design](" + siteUrl + "/michele/): digital business card and contact details.",
-  "",
-  "## Contact",
-  "",
-  "- [LinkedIn](https://www.linkedin.com/company/emp26/): EMPV company profile.",
-  "- [X](https://x.com/EMPV26): EMPV profile on X.",
-  "- Email: hello@empv.it",
-  "- WhatsApp: +39 379 243 8705",
-  "",
-  "## Discovery",
-  "",
-  "- [Agent content index](" + siteUrl + "/agent/index.json): Public page catalog with Markdown and JSON representations.",
-  "- [Public MCP server (read-only)](https://mcp.empv.it/mcp): Remote Streamable HTTP MCP endpoint serving only the public EMPV catalog and authorized documents via six read-only tools (`get_company`, `get_services`, `search_projects`, `search_research`, `search_public_content`, `get_document`). Requires manual client configuration; AI assistants do not automatically discover or use it.",
-  "- [Sitemap](" + siteUrl + "/sitemap.xml): Indexable localized pages.",
-  "- [Robots](" + siteUrl + "/robots.txt): Crawler access rules.",
-  ""
-);
 
 await writeFile(
   new URL("../dist/favicon-96x96.png", import.meta.url),
@@ -2363,10 +2627,22 @@ await writeFile(
 
 await writeFile(
   new URL("../dist/llms.txt", import.meta.url),
-  llmsLines.join("\n"),
+  buildLlmsDocument({ includeAllNotes: false }),
   "utf8"
 );
 
+await writeFile(
+  new URL("../dist/llms-full.txt", import.meta.url),
+  buildLlmsDocument({ includeAllNotes: true }),
+  "utf8"
+);
+
+for (const lang of ["it", "en"]) {
+  const feedDir = join(fileURLToPath(new URL("../dist/", import.meta.url)), lang);
+  await mkdir(feedDir, { recursive: true });
+  await writeFile(join(feedDir, "feed.xml"), buildRssFeed(lang), "utf8");
+}
+
 await writeAgentMode({ basePath, siteUrl, output: new URL("../dist/", import.meta.url) });
 
-console.log("SEO/GEO build: generated " + routes.length + " localized routes with static HTML, JSON-LD and llms.txt");
+console.log("SEO/GEO build: generated " + routes.length + " localized routes with static HTML, JSON-LD, llms.txt, llms-full.txt and RSS feeds");
