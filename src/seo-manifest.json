@@ -13,12 +13,12 @@
   },
   "processPage": {
     "it": {
-      "title": "Automazione processi aziendali a Bergamo | EMPV",
-      "description": "EMPV analizza i flussi tra email, ERP e team, verifica le integrazioni e sviluppa automazioni su misura per richieste, preventivi e commesse."
+      "title": "Metodo di lavoro: analisi tecnica, ERP e AI | EMPV",
+      "description": "Come lavora EMPV a Bergamo: analisi dei processi, integrazione di gestionali esistenti, controlli umani sui flussi AI e consegna graduale."
     },
     "en": {
-      "title": "Business process automation in Bergamo | EMPV",
-      "description": "EMPV maps workflows across email, ERP and teams, checks integration feasibility and builds tailored automation for requests, quotes and jobs."
+      "title": "How We Work: Technical Discovery, ERP & AI | EMPV",
+      "description": "How EMPV works in Bergamo: process discovery, existing ERP integration, human-in-the-loop AI controls, and phased software delivery."
     }
   },
   "servicesPage": {
@@ -54,12 +54,12 @@
     },
     "training": {
       "it": {
-        "title": "Formazione AI per aziende a Bergamo | EMPV",
-        "description": "Corsi di intelligenza artificiale per aziende: formazione pratica per dipendenti e responsabili, strumenti AI, verifica delle risposte e uso responsabile."
+        "title": "Formazione AI Aziendale per Team Operativi | EMPV",
+        "description": "Percorsi pratici di formazione AI per aziende a Bergamo e in Italia: casi d'uso su processi reali, limiti dei modelli, dati e AI Act."
       },
       "en": {
-        "title": "AI Training for Businesses in Bergamo | EMPV",
-        "description": "Practical AI training for employees and managers: AI tools, output verification, business workflows and responsible use."
+        "title": "Corporate AI Training for Operations Teams | EMPV",
+        "description": "Practical corporate AI training from Bergamo, Italy: real workflow use cases, LLM failure modes, data boundaries, and EU AI Act literacy."
       }
     }
   },
