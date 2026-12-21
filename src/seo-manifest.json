@@ -252,12 +252,12 @@
     "notes": {
       "gpt-live-1-2-full-duplex-video-operations": {
         "it": {
-          "title": "GPT-Live-1.2 con video full-duplex: supporto | EMPV",
-          "description": "OpenAI rilascia GPT-Live-1.2 su ChatGPT e OpenAI API con video full-duplex nativo su WebRTC a 0,07 dollari al minuto. Portarlo in assistenza tecnica e."
+          "title": "GPT-Live-1.2 video full-duplex: supporto operativo | EMPV",
+          "description": "OpenAI rilascia GPT-Live-1.2 su ChatGPT e API con video full-duplex WebRTC a 0,07 dollari/minuto: limiti di privacy, tracciabilità e uso in assistenza tecnica."
         },
         "en": {
-          "title": "GPT-Live-1.2 with full-duplex video: operational | EMPV",
-          "description": "OpenAI releases GPT-Live-1.2 in ChatGPT and the OpenAI API with native full-duplex video over WebRTC at $0.07/min. Using it for field support and."
+          "title": "GPT-Live-1.2 Full-Duplex Video for Field Ops | EMPV",
+          "description": "OpenAI launches GPT-Live-1.2 on ChatGPT and API with WebRTC full-duplex video at $0.07/min: privacy boundaries, auditability and field support trade-offs."
         }
       },
       "mistral-5-nano-flash-nemochonks-open-weight": {
