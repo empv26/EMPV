@@ -2005,6 +2005,7 @@ function structuredData(route) {
       "@id": enricoId,
       name: "Enrico Peruffo",
       url: siteUrl + "/enrico/",
+      sameAs: [businessCards.enrico.linkedin],
       jobTitle: copy[route.lang].enricoRole,
       worksFor: { "@id": orgId },
       memberOf: { "@id": orgId }
@@ -2014,6 +2015,7 @@ function structuredData(route) {
       "@id": micheleId,
       name: "Michele Valleri",
       url: siteUrl + "/michele/",
+      sameAs: [businessCards.michele.linkedin],
       jobTitle: copy[route.lang].micheleRole,
       worksFor: { "@id": orgId },
       memberOf: { "@id": orgId }
