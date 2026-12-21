@@ -26,6 +26,150 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "gpt-live-1-2-full-duplex-video-operations",
+    "index": "046",
+    "slugs": {
+      "it": "gpt-live-1-2-video-full-duplex-supporto-operativo",
+      "en": "gpt-live-1-2-full-duplex-video-real-time-operations"
+    },
+    "title": {
+      "it": "GPT-Live-1.2 con video full-duplex: supporto operativo, privacy in inquadratura e tracciabilità",
+      "en": "GPT-Live-1.2 with full-duplex video: operational support, in-frame privacy, and traceability"
+    },
+    "dek": {
+      "it": "OpenAI rilascia GPT-Live-1.2 su ChatGPT e OpenAI API con video full-duplex nativo su WebRTC a 0,07 dollari al minuto. Portarlo in assistenza tecnica e affiancamento operativo richiede di separare il canale vocale dalla delega al backend, mascherare i dati in inquadratura e registrare un audit trail delle istruzioni.",
+      "en": "OpenAI releases GPT-Live-1.2 in ChatGPT and the OpenAI API with native full-duplex video over WebRTC at $0.07/min. Using it for field support and screen-shared workflows requires separating low-latency dialogue from backend delegation, masking sensitive elements in frame, and logging an auditable trail of instructions."
+    },
+    "category": {
+      "it": "NEWS NOTE / MULTIMODAL SYSTEMS",
+      "en": "NEWS NOTE / MULTIMODAL SYSTEMS"
+    },
+    "tags": {
+      "it": [
+        "OpenAI",
+        "GPT-Live-1.2",
+        "Video Full-Duplex",
+        "WebRTC",
+        "Supporto Operativo",
+        "Privacy"
+      ],
+      "en": [
+        "OpenAI",
+        "GPT-Live-1.2",
+        "Full-Duplex Video",
+        "WebRTC",
+        "Field Operations",
+        "Privacy"
+      ]
+    },
+    "published": "2026-12-21",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261221a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "OpenAI porta il video full-duplex nativo su ChatGPT e API",
+          "paragraphs": [
+            "Il 18 dicembre 2026 [OpenAI](https://openai.com/index/introducing-gpt-live-1-2/) ha rilasciato **GPT-Live-1.2** su ChatGPT e tramite OpenAI API, aggiungendo il supporto nativo al video full-duplex alla propria architettura vocale in tempo reale. Se i precedenti modelli GPT-Live gestivano ascolto e parlato simultanei sul solo audio, GPT-Live-1.2 riceve un flusso continuo da fotocamera o condivisione schermo insieme alla voce e può rispondere o intervenire mentre l'utente sta ancora parlando.",
+            "Su ChatGPT il modello diventa l'opzione vocale predefinita per i piani Plus, Pro, Business ed Enterprise, con video live e condivisione schermo su iOS e Android, oltre a gestire la voce in Codex e nelle chiamate con dispositivi dedicati. I piani Free e Go ricevono **GPT-Live-1.2 Quip**, che migliora percezione audio e rispetto delle istruzioni rispetto a GPT-Live-1.1. Il rilascio aggiunge inoltre 15 nuove voci in ChatGPT (41 in totale su 11 lingue) e 10 nuove voci via API (40 complessive).",
+            "L'annuncio arriva due giorni dopo quello di [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) del 16 dicembre 2026 su **Gemini Live 1** e **Gemini Live Duplex 1**, che combinano audio sovrapposto e video live a 1 FPS tramite Live Interactions API. I due rilasci confermano lo stesso passaggio di fase: la co-presenza audio-video in tempo reale esce dalle demo consumer su smartphone per diventare un mattone programmabile via API."
+          ]
+        },
+        {
+          "label": "02 / Architettura e costi API",
+          "title": "Sessione WebRTC unica, delega al backend e tariffe al secondo",
+          "paragraphs": [
+            "Nelle OpenAI API, GPT-Live-1.2 opera su un'unica connessione **WebRTC** (`/v1/live/sessions`) che trasporta la traccia microfono e, in modo opzionale, la traccia video da fotocamera o schermo. L'applicazione può attivare o disattivare il video dinamicamente durante la sessione. Per regolare tempi di intervento e latenza iniziale, OpenAI mette a disposizione il parametro `speech_eagerness` (che controlla quanto rapidamente il modello interviene nelle pause) e **Instant Connect**, che consente di pre-negoziare la sessione WebRTC e la risposta SDP prima ancora che l'utente avvii la chiamata.",
+            "Un vincolo architetturale centrale è che il modello live gestisce il dialogo audio-video a bassa latenza ma non esegue direttamente catene complesse di strumenti. Le operazioni che richiedono query su database, chiamate a gestionali o ragionamento multi-step passano tramite **delega**: **Responses delegation** (un backend gestito da OpenAI con ciclo di tool) oppure **client delegation**, in cui il backend applicativo dell'azienda esegue gli strumenti e reinvia il contesto alla sessione via WebRTC o canale laterale.",
+            "La fatturazione API avviene al secondo in base allo stato della connessione: **0,05 dollari al minuto** (~3,00 dollari/ora) per il solo audio attivo, **0,07 dollari al minuto** (~4,20 dollari/ora) per audio e video attivi (+0,02 dollari/min applicati solo mentre il video è acceso) e **0,02 dollari al minuto** (~1,20 dollari/ora) in modalità standby con inferenza in pausa. I modelli di backend e i tool invocati tramite delega vengono fatturati a parte secondo le normali tariffe a token."
+          ]
+        },
+        {
+          "label": "03 / Supporto operativo e delega",
+          "title": "Disaccoppiare il canale live dai sistemi aziendali sul campo e su schermo",
+          "paragraphs": [
+            "Per le aziende l'interesse concreto del video full-duplex non riguarda il montaggio di mobili o la traduzione di cartelli, ma il **supporto operativo in tempo reale**: manutenzione sul campo, ispezioni tecniche, diagnostica guidata e affiancamento a schermo condiviso su gestionali o moduli di back-office. Un tecnico con le mani occupate può inquadrare un quadro elettrico, un codice di errore o una schermata applicativa e interrompere l'assistente a metà frase senza perdere il filo della sessione.",
+            "Per rendere questo schema affidabile in produzione, il confine più importante è la **client delegation**. GPT-Live-1.2 dovrebbe restare un livello percettivo e conversazionale a bassa latenza, mentre manuali certificati, checklist di sicurezza, storico degli impianti e apertura ticket restano nel backend aziendale. Quando il modello legge un codice o riconosce un componente, delega la ricerca al backend interno e restituisce a voce una procedura verificata, evitando di improvvisare a partire dai soli pesi di addestramento.",
+            "Anche la gestione selettiva del flusso video e del parametro `speech_eagerness` incide sull'operatività. Tenere la telecamera attiva per un'intera sessione di trenta minuti introduce rumore visivo e costi evitabili; attivarla solo nei passaggi di ispezione mantiene gran parte del tempo sulla tariffa audio da 0,05 dollari al minuto e riduce il traffico di frame non necessari."
+          ]
+        },
+        {
+          "label": "04 / Privacy in inquadratura e tracciabilità",
+          "title": "Ridurre la cattura accidentale e costruire un audit trail delle sessioni",
+          "paragraphs": [
+            "Portare una telecamera live o una condivisione schermo verso un modello cloud cambia il perimetro dei dati rispetto a una chat testuale. Anche con l'attivazione esplicita della fotocamera, un flusso continuo in reparto, in cantiere o in ufficio finisce facilmente per inquadrare colleghi, volti, badge, numeri seriali, lavagne, documenti clienti o schede del browser non pertinenti. Affidarsi soltanto all'attenzione dell'operatore è fragile.",
+            "In ambito aziendale servono controlli lato client prima che i frame entrino nell'encoder WebRTC: attivazione della camera in modalità **push-to-show** invece dello streaming sempre acceso, condivisione limitata alla singola finestra applicativa invece dell'intero monitor e, dove necessario, offuscamento locale di volti o ritaglio della sola area di interesse. Vanno inoltre definite regole chiare su quali reparti o aree riservate restano esclusi dallo streaming verso il cloud.",
+            "Il secondo nodo è la **tracciabilità**. Una guida vocale su un flusso video effimero non lascia una documentazione strutturata. Se un manutentore esegue un intervento seguendo un'indicazione vocale o un operatore compila una pratica sulla base di ciò che il modello ha letto a schermo, l'azienda ha bisogno di un audit trail: trascrizione con timestamp, istantanee chiave associate alle istruzioni critiche, log delle chiamate ai tool delegati e conferma esplicita dell'operatore sui passaggi sensibili."
+          ]
+        },
+        {
+          "label": "05 / Limiti e cosa resta da verificare",
+          "title": "Retention sui flussi WebRTC, banda in cantiere e garanzie visive da verificare",
+          "paragraphs": [
+            "Prima di passare da un pilota a un uso continuativo restano diversi punti da verificare. Il primo riguarda **retention e Zero Data Retention (ZDR)**: OpenAI offre policy enterprise di mancata conservazione dei dati per le API, ma occorre verificare contrattualmente come ZDR, eventuali eccezioni di monitoraggio sicurezza e residenza geografica dei dati si applichino in modo specifico alle tracce media WebRTC audio-video e ai log della Live API.",
+            "Il secondo punto è il **costo complessivo reale**: la tariffa di 0,07 dollari al minuto per il video non include i token consumati dai modelli di ragionamento invocati in delega né le ricerche documentali di backend, e mantenere molte sessioni WebRTC in standby a 0,02 dollari al minuto può incidere sul budget di un team numeroso. Il terzo rischio è la **stabilità di rete sul campo**: WebRTC riduce automaticamente il bitrate in presenza di perdita pacchetti o copertura 4G/5G irregolare in cantiere o in locali tecnici, degradando la leggibilità di etichette, colori dei cavi o strumenti senza sempre segnalare all'operatore che il modello sta vedendo un'immagine sfocata.",
+            "Infine, la documentazione pubblica del rilascio non specifica soglie garantite di risoluzione o frame rate per il riconoscimento visivo né fornisce una pipeline nativa di esportazione per la conformità che colleghi frame video e istruzioni vocali. Finché questi meccanismi non sono standardizzati, i flussi operativi ad alto impatto richiedono conferme umane esplicite e logging progettato lato integratore."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "OpenAI adds native full-duplex video to ChatGPT and the API",
+          "paragraphs": [
+            "On December 18, 2026, [OpenAI](https://openai.com/index/introducing-gpt-live-1-2/) released **GPT-Live-1.2** across ChatGPT and the OpenAI API, adding native full-duplex video to its real-time voice architecture. Where earlier GPT-Live models handled simultaneous listening and speaking over audio, GPT-Live-1.2 receives continuous camera video or screen sharing alongside the audio stream and can react while the user is still speaking.",
+            "In ChatGPT, GPT-Live-1.2 becomes the default voice model for Plus, Pro, Business, and Enterprise plans, with live camera and screen sharing on iOS and Android, plus voice integration in Codex and hardware calls. Free and Go plans receive **GPT-Live-1.2 Quip**, which upgrades audio perception and instruction following over GPT-Live-1.1. The release also adds 15 new voices in ChatGPT (41 total across 11 languages) and 10 new voices in the API (40 total).",
+            "The announcement arrived two days after [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) introduced **Gemini Live 1** and **Gemini Live Duplex 1** on December 16, 2026, with continuous 1 FPS video and overlapping audio over its Live Interactions API. Both releases point to the same transition: real-time audio-visual co-presence is moving from consumer mobile demos into programmable developer APIs."
+          ]
+        },
+        {
+          "label": "02 / Architecture and API pricing",
+          "title": "WebRTC streaming, backend delegation, and per-second billing",
+          "paragraphs": [
+            "In the OpenAI API, GPT-Live-1.2 runs over a single **WebRTC** peer connection (`/v1/live/sessions`) carrying microphone audio and optional camera or screen-sharing video tracks. Callers can toggle video dynamically mid-session. To tune conversational pacing and startup delay, OpenAI exposes `speech_eagerness` (adjusting how quickly the model jumps in during pauses) and **Instant Connect**, which lets applications pre-establish the WebRTC handshake and SDP answer before the user presses start.",
+            "A key design constraint is that the frontend real-time model focuses on low-latency speech and vision rather than executing complex tools directly. Work that requires database lookups, ERP queries, or multi-step reasoning is handed off via **delegation**: either **Responses delegation** (an OpenAI-managed backend model and tool loop) or **client delegation**, where the company's own application harness executes tools and injects results back over WebRTC or a sideband channel.",
+            "API sessions are billed per second according to connection state: **$0.05/min** (~$3.00/hour) for active audio-only, **$0.07/min** (~$4.20/hour) for active audio plus video (an additional $0.02/min only while video is enabled), and **$0.02/min** (~$1.20/hour) when a WebRTC session sits in standby with inference paused. Any backend model calls or tool loops triggered via delegation are billed separately at standard token rates."
+          ]
+        },
+        {
+          "label": "03 / Operational support and delegation",
+          "title": "Using GPT-Live-1.2 as a decoupled layer for field and screen support",
+          "paragraphs": [
+            "For companies, the practical interest of full-duplex video is not assembling furniture or translating street signs, but **real-time operational support**: field maintenance, site inspections, guided equipment troubleshooting, and screen-shared onboarding on internal software or back-office forms. An operator with hands occupied can show a control panel, an error code, or an ERP screen and interrupt the assistant mid-sentence without resetting context.",
+            "To make this reliable in production, the **client delegation** boundary matters more than the voice layer itself. GPT-Live-1.2 should act strictly as the perceptual and conversational front end, while verified manuals, safety checklists, asset histories, and ticketing writes stay inside the company's backend. When the model spots a component or hears a part number, it delegates the lookup to the enterprise backend and speaks back the grounded procedure rather than improvising from pre-training weights.",
+            "Controlling the pacing with `speech_eagerness` and keeping video off until needed also makes operational sense. Leaving video on continuously during a 30-minute call adds cost and visual noise; toggling the camera only during visual inspection steps keeps the session closer to the $0.05/min audio baseline and reduces unnecessary frame transmission."
+          ]
+        },
+        {
+          "label": "04 / In-frame privacy and traceability",
+          "title": "Managing accidental capture and building an audit trail",
+          "paragraphs": [
+            "Streaming a live camera or desktop screen to a cloud endpoint changes the enterprise data boundary compared to text chat. Even with an opt-in camera toggle, a live feed in a plant, warehouse, or office inevitably captures bystanders, faces, employee badges, serial numbers, whiteboards, customer invoices, or unrelated browser tabs. Relying on user discipline alone is fragile.",
+            "Production deployments need client-side guardrails before frames enter the WebRTC encoder: **push-to-show** camera activation instead of always-on streaming, window-scoped screen sharing rather than full-monitor capture, and on-device blurring or region-of-interest cropping where faces or sensitive documents appear. Policies should also define which environments or work areas are excluded from cloud video streaming altogether.",
+            "The second gap is **traceability**. Spoken guidance over ephemeral video leaves no natural paper trail. If a technician follows a verbal instruction on an electrical cabinet or a back-office clerk updates a customer record based on what the model read on screen, the organization needs an audit trail: timestamped transcripts, key reference snapshots captured at the moment of an instruction, logs of every delegated backend tool call, and explicit operator confirmation on critical steps."
+          ]
+        },
+        {
+          "label": "05 / Limitations and what remains to verify",
+          "title": "Retention policies, field bandwidth, and unverified grounding guarantees",
+          "paragraphs": [
+            "Several enterprise requirements remain to be verified before moving beyond pilot tests. First, **data retention and Zero Data Retention (ZDR)**: while OpenAI offers enterprise ZDR frameworks for API workloads, teams must verify contractually how ZDR, abuse-monitoring exceptions, and regional data residency apply specifically to live WebRTC media tracks and sideband logs in the Live API.",
+            "Second, **total session cost** can diverge from the $0.07/min headline rate. Heavy backend delegation to reasoning models, frequent RAG lookups, or keeping warm WebRTC sessions in standby at $0.02/min across a large support team can push unit economics well above simple per-minute estimates. Third, **network degradation in the field** is an underappreciated risk: WebRTC adapts bitrate under 4G/5G packet loss or basement dead zones, which can compress small labels, wire colors, or gauge readings into blurry frames without always signaling to the operator that visual reliability has dropped.",
+            "Finally, OpenAI's public announcement does not specify guaranteed minimum video resolution or frame rates for visual grounding, nor does it provide a turnkey enterprise compliance export linking video frames to spoken advice. Until those guarantees exist, high-stakes operational workflows still require human verification gates and custom logging on the client side."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "GPT-Live-1.2 rende la co-presenza audio-video in tempo reale una primitiva API a 0,07 dollari al minuto, aprendo scenari concreti per manutenzione, ispezioni e affiancamento a schermo condiviso. In produzione conviene però usarlo come interfaccia a bassa latenza disaccoppiata dal backend tramite client delegation, affiancata da controlli rigidi sulla privacy in inquadratura e da un log strutturato delle sessioni.",
+      "en": "GPT-Live-1.2 turns real-time audio-video co-presence into an API primitive priced at $0.07/min, making live visual assistance technically viable for maintenance, inspections, and screen-shared onboarding. In production, however, the model should stay a low-latency interface decoupled from backend systems via client delegation, wrapped with strict in-frame privacy controls and structured session logging."
+    }
+  },
+  {
     "id": "mistral-5-nano-flash-nemochonks-open-weight",
     "index": "045",
     "slugs": {

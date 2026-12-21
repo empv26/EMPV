@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "gpt-live-1-2-full-duplex-video-operations": {
+        "it": {
+          "title": "GPT-Live-1.2 con video full-duplex: supporto | EMPV",
+          "description": "OpenAI rilascia GPT-Live-1.2 su ChatGPT e OpenAI API con video full-duplex nativo su WebRTC a 0,07 dollari al minuto. Portarlo in assistenza tecnica e."
+        },
+        "en": {
+          "title": "GPT-Live-1.2 with full-duplex video: operational | EMPV",
+          "description": "OpenAI releases GPT-Live-1.2 in ChatGPT and the OpenAI API with native full-duplex video over WebRTC at $0.07/min. Using it for field support and."
+        }
+      },
       "mistral-5-nano-flash-nemochonks-open-weight": {
         "it": {
           "title": "Mistral 5 Nano e Flash: modelli aperti MoE con | EMPV",
