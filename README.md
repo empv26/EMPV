@@ -8,16 +8,22 @@ Bilingual editorial portfolio by **Enrico Peruffo** and **Michele Valleri**, bas
 
 ## What we do
 
-The website presents six areas of work, with **EMPV Discovery** as the initial process-mapping method:
+The website presents EMPV's operational areas, starting with **EMPV Discovery** as the initial process-mapping method:
 
 1. **EMPV Discovery** — understand workflows, tools, responsibilities and priorities before designing solutions.
-2. **Custom software** — build applications and operating systems around specific needs.
-3. **Automation & integrations** — connect existing software, data and workflows.
-4. **AI for business** — assess and build AI-enabled capabilities where appropriate.
-5. **Private & on-premise AI** — evaluate controlled infrastructure and local-model deployments.
+2. **Custom software & ERP modules** — build applications and operating layers around real workflows. [Italiano](https://empv.it/it/sviluppo-software-su-misura/) · [English](https://empv.it/en/custom-software-development/).
+3. **Process automation & integrations** — connect existing ERPs, spreadsheets, email and operational tools. [Italiano](https://empv.it/it/automazione-processi-aziendali/) · [English](https://empv.it/en/business-process-automation/).
+4. **AI consulting for business** — assess feasibility, risks and ROI before building AI workflows. [Italiano](https://empv.it/it/consulenza-intelligenza-artificiale/) · [English](https://empv.it/en/ai-consulting/).
+5. **Private & on-premise AI** — evaluate local open-weight models, hardware sizing and hybrid routing. [Italiano](https://empv.it/it/intelligenza-artificiale-locale-aziende/) · [English](https://empv.it/en/local-ai-for-businesses/).
 6. **AI Act consulting and compliance** — assessment, risk evaluation, documentation, training, implementation and ongoing support. [Italiano](https://empv.it/it/consulenza-ai-act/) · [English](https://empv.it/en/ai-act-consulting/).
+7. **Corporate AI training** — role-based practical training for leadership and operational teams. [Italiano](https://empv.it/it/formazione-ai-aziendale/) · [English](https://empv.it/en/corporate-ai-training/).
 
 [What we do (EN)](https://empv.it/en/what-we-do/) · [Cosa facciamo (IT)](https://empv.it/it/cosa-facciamo/)
+
+## Open repositories
+
+- [empv26/eu-ai-act-pmi-checklist](https://github.com/empv26/eu-ai-act-pmi-checklist) — bilingual (IT/EN) EU AI Act operational self-assessment checklist, AI system inventory CSV and Art. 4 literacy tracker for SMEs.
+- [empv26/local-llm-enterprise-eval](https://github.com/empv26/local-llm-enterprise-eval) — zero-dependency Python evaluation harness and engineering matrix to benchmark local/on-premise LLMs against cloud baselines.
 
 ## Selected work
 
