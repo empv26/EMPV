@@ -1846,17 +1846,80 @@ function aiConsultingPageMarkup(route) {
  '<main class="empv-consultation">',consultationMarkup("ai",lang,basePath),'</main>',footerMarkup(lang),'</div>'].join("");
 }
 function commercialPageMarkup(route) {
-  const {lang,slug}=route,c=commercialCopy[lang][slug],other=lang==="it"?"en":"it";
-  const related=(target,label)=>'<a class="process-related-item" href="'+esc(hrefFor(target))+'"><span><strong>'+esc(label)+'</strong></span> ↗</a>';
+  const { lang, slug } = route;
+  const c = commercialCopy[lang][slug];
+  const other = lang === "it" ? "en" : "it";
+  const related = (target, label) =>
+    '<a class="process-related-item" href="' + esc(hrefFor(target)) + '"><span><strong>' + esc(label) + '</strong></span> ↗</a>';
+  const relatedFromItem = (item) => {
+    if (item.kind === "processPage") return related({ kind: "processPage", lang }, item.label);
+    if (item.kind === "aiConsultingPage") return related({ kind: "aiConsultingPage", lang }, item.label);
+    if (item.kind === "aiActPage") return related({ kind: "aiActPage", lang }, item.label);
+    if (item.kind === "commercial" && item.slug) return related({ kind: "commercial", lang, slug: item.slug }, item.label);
+    if (item.kind === "detail" && item.detailKind && item.slug) {
+      return related({ kind: "detail", lang, detailKind: item.detailKind, slug: item.slug }, item.label);
+    }
+    if (item.kind === "note" && item.noteId) return related({ kind: "note", lang, noteId: item.noteId }, item.label);
+    return "";
+  };
+  const blocksHtml = c.sections
+    .map((x, i) => {
+      const bulletsHtml =
+        x.bullets && x.bullets.length
+          ? "<ul>" + x.bullets.map((b) => "<li>" + esc(b) + "</li>").join("") + "</ul>"
+          : "";
+      return (
+        '<article class="detail-block"><div class="eyebrow">' +
+        String(i + 1).padStart(2, "0") +
+        '</div><div class="detail-block-main"><h2>' +
+        esc(x.title) +
+        "</h2><p>" +
+        esc(x.text) +
+        "</p>" +
+        bulletsHtml +
+        "</div></article>"
+      );
+    })
+    .join("");
+  const faqHtml =
+    c.faqs && c.faqs.length
+      ? '<section class="faq section-pad" id="commercial-faq" aria-labelledby="commercial-faq-title">' +
+        '<div class="faq-layout"><div class="faq-intro"><div class="eyebrow">EMPV / FAQ</div><h2 id="commercial-faq-title">' +
+        esc(c.faqTitle) +
+        "</h2><p>" +
+        esc(c.faqIntro) +
+        '</p></div><div class="faq-list">' +
+        c.faqs
+          .map(
+            (item, idx) =>
+              '<details class="faq-item"><summary><span class="faq-index">' +
+              String(idx + 1).padStart(2, "0") +
+              '</span><span class="faq-question">' +
+              esc(item.question) +
+              '</span><span class="faq-toggle" aria-hidden="true">+</span></summary><div class="faq-answer"><p>' +
+              esc(item.answer) +
+              "</p></div></details>"
+          )
+          .join("") +
+        "</div></div></section>"
+      : "";
+  const extraRelated = (c.relatedLinks || []).map(relatedFromItem).join("");
   return [
     '<div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar">',
-    '<a class="wordmark" href="',esc(hrefFor({kind:"home",lang})),'">EMPV</a>',
-    '<a class="detail-nav-back" href="',esc(hrefFor({kind:"servicesPage",lang})),'">',lang==="it"?"Cosa facciamo":"What we do",'</a>',
-    '<a class="lang-switch" href="',esc(hrefFor({kind:"commercial",lang:other,slug})),'" hreflang="',other,'">',other.toUpperCase(),'</a></header><main>',
-    '<section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / ',slug==="software"?"SOFTWARE":slug==="training"?"AI TRAINING":"LOCAL AI",'</div><h1>',esc(c.title),'</h1><p>',esc(c.intro),'</p></div></section>',
-    '<section class="detail-blocks section-pad">',c.sections.map((x,i)=>'<article class="detail-block"><div class="eyebrow">0'+(i+1)+'</div><div class="detail-block-main"><h2>'+esc(x.title)+'</h2><p>'+esc(x.text)+'</p></div></article>').join(""),'</section>',
-    '<section class="process-related section-pad"><div class="process-related-list">',related({kind:"processPage",lang},c.related),related({kind:"aiConsultingPage",lang},lang==="it"?"Consulenza AI per aziende":"AI consulting for businesses"),slug==="training"?related({kind:"aiActPage",lang},lang==="it"?"Consulenza AI Act":"AI Act consulting"):"",'</div></section>',
-    '<section class="process-contact section-pad"><div class="process-contact-main"><h2>',esc(c.cta),'</h2><div class="process-contact-actions"><a data-contact-placement="commercial_page" href="mailto:hello@empv.it?subject=',esc(encodeURIComponent(lang==="it"?"EMPV — Richiesta consulenza":"EMPV — Consultation request")),'">',lang==="it"?"Scrivici":"Email us",' ↗</a><a data-contact-placement="commercial_page" href="https://wa.me/393792438705">WhatsApp ↗</a></div></div></section></main>',footerMarkup(lang),'</div>'
+    '<a class="wordmark" href="', esc(hrefFor({ kind: "home", lang })), '">EMPV</a>',
+    '<a class="detail-nav-back" href="', esc(hrefFor({ kind: "servicesPage", lang })), '">', lang === "it" ? "Cosa facciamo" : "What we do", '</a>',
+    '<a class="lang-switch" href="', esc(hrefFor({ kind: "commercial", lang: other, slug })), '" hreflang="', other, '">', other.toUpperCase(), '</a></header><main>',
+    '<section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / ', slug === "software" ? "SOFTWARE" : slug === "training" ? "AI TRAINING" : "LOCAL AI", '</div><h1>', esc(c.title), '</h1><p>', esc(c.intro), '</p></div></section>',
+    '<section class="detail-blocks section-pad">', blocksHtml, '</section>',
+    faqHtml,
+    '<section class="process-related section-pad"><div class="process-related-list">',
+    related({ kind: "processPage", lang }, c.related),
+    related({ kind: "aiConsultingPage", lang }, lang === "it" ? "Consulenza AI per aziende" : "AI consulting for businesses"),
+    extraRelated,
+    '</div></section>',
+    '<section class="process-contact section-pad"><div class="process-contact-main"><h2>', esc(c.cta), '</h2><div class="process-contact-actions"><a data-contact-placement="commercial_page" href="mailto:hello@empv.it?subject=', esc(encodeURIComponent(lang === "it" ? "EMPV — Richiesta consulenza" : "EMPV — Consultation request")), '">', lang === "it" ? "Scrivici" : "Email us", ' ↗</a><a data-contact-placement="commercial_page" href="https://wa.me/393792438705">WhatsApp ↗</a></div></div></section></main>',
+    footerMarkup(lang),
+    '</div>'
   ].join("");
 }
 
@@ -2124,6 +2187,18 @@ function structuredData(route) {
     };
     const serviceName = serviceNames[route.lang][route.slug];
     graph.push({ "@type": "Service", "@id": url + "#service", name: serviceName, description: pageCopy.description, serviceType: serviceName, url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
+    const commFaqs = commercialCopy[route.lang]?.[route.slug]?.faqs || [];
+    if (commFaqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        mainEntity: commFaqs.map(item => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer }
+        }))
+      });
+    }
     pushBreadcrumb([
       { name: "EMPV", item: homeUrl },
       { name: servicesHubLabel, item: servicesHubUrl },

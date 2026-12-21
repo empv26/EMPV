@@ -101,14 +101,12 @@ function PrivacySections({ lang }: { lang: SiteLang }): LegalSection[] {
         ),
       },
       {
-        title: "5. Google Fonts",
+        title: "5. Typography and fonts",
         body: (
           <p>
-            The current version of the site loads the Manrope typeface through Google
-            Fonts. The visitor&apos;s browser therefore connects to Google&apos;s servers
-            to obtain the font resources, which may involve processing technical
-            information such as the IP address. EMPV does not use this connection for
-            analytics or advertising.
+            The site serves the Manrope typeface directly from EMPV&apos;s own
+            hosting (self-hosted WOFF2) without connecting the visitor&apos;s
+            browser to external font servers such as Google Fonts.
           </p>
         ),
       },
@@ -250,14 +248,12 @@ function PrivacySections({ lang }: { lang: SiteLang }): LegalSection[] {
       ),
     },
     {
-      title: "5. Google Fonts",
+      title: "5. Font e risorse tipografiche",
       body: (
         <p>
-          La versione attuale del sito carica il carattere Manrope tramite Google Fonts.
-          Il browser del visitatore si collega quindi ai server di Google per ottenere le
-          risorse tipografiche e possono essere trattate informazioni tecniche come
-          l&apos;indirizzo IP. EMPV non utilizza tale collegamento per analytics o
-          pubblicità.
+          Il sito distribuisce il carattere Manrope direttamente dal proprio
+          hosting (WOFF2 self-hosted), senza collegare il browser del visitatore
+          a server tipografici esterni come Google Fonts.
         </p>
       ),
     },

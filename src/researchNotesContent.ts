@@ -112,7 +112,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Prima di passare da un pilota a un uso continuativo restano diversi punti da verificare. Il primo riguarda **retention e Zero Data Retention (ZDR)**: OpenAI offre policy enterprise di mancata conservazione dei dati per le API, ma occorre verificare contrattualmente come ZDR, eventuali eccezioni di monitoraggio sicurezza e residenza geografica dei dati si applichino in modo specifico alle tracce media WebRTC audio-video e ai log della Live API.",
             "Il secondo punto è il **costo complessivo reale**: la tariffa di 0,07 dollari al minuto per il video non include i token consumati dai modelli di ragionamento invocati in delega né le ricerche documentali di backend, e mantenere molte sessioni WebRTC in standby a 0,02 dollari al minuto può incidere sul budget di un team numeroso. Il terzo rischio è la **stabilità di rete sul campo**: WebRTC riduce automaticamente il bitrate in presenza di perdita pacchetti o copertura 4G/5G irregolare in cantiere o in locali tecnici, degradando la leggibilità di etichette, colori dei cavi o strumenti senza sempre segnalare all'operatore che il modello sta vedendo un'immagine sfocata.",
-            "Infine, la documentazione pubblica del rilascio non specifica soglie garantite di risoluzione o frame rate per il riconoscimento visivo né fornisce una pipeline nativa di esportazione per la conformità che colleghi frame video e istruzioni vocali. Finché questi meccanismi non sono standardizzati, i flussi operativi ad alto impatto richiedono conferme umane esplicite e logging progettato lato integratore."
+            "Infine, la documentazione pubblica del rilascio non specifica soglie garantite di risoluzione o frame rate per il riconoscimento visivo né fornisce una pipeline nativa di esportazione per la conformità che colleghi frame video e istruzioni vocali. Finché questi meccanismi non sono standardizzati, i flussi operativi ad alto impatto richiedono conferme umane esplicite e logging progettato lato integratore.",
+            "Quando si valuta un canale video live per assistenza tecnica o manutenzione, conviene integrarlo in un percorso strutturato di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/), verificare gli obblighi di supervisione e privacy tramite una [consulenza AI Act](https://empv.it/it/consulenza-ai-act/) e preparare i tecnici con una [formazione AI aziendale](https://empv.it/it/formazione-ai-aziendale/) dedicata."
           ]
         }
       ],
@@ -159,7 +160,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Several enterprise requirements remain to be verified before moving beyond pilot tests. First, **data retention and Zero Data Retention (ZDR)**: while OpenAI offers enterprise ZDR frameworks for API workloads, teams must verify contractually how ZDR, abuse-monitoring exceptions, and regional data residency apply specifically to live WebRTC media tracks and sideband logs in the Live API.",
             "Second, **total session cost** can diverge from the $0.07/min headline rate. Heavy backend delegation to reasoning models, frequent RAG lookups, or keeping warm WebRTC sessions in standby at $0.02/min across a large support team can push unit economics well above simple per-minute estimates. Third, **network degradation in the field** is an underappreciated risk: WebRTC adapts bitrate under 4G/5G packet loss or basement dead zones, which can compress small labels, wire colors, or gauge readings into blurry frames without always signaling to the operator that visual reliability has dropped.",
-            "Finally, OpenAI's public announcement does not specify guaranteed minimum video resolution or frame rates for visual grounding, nor does it provide a turnkey enterprise compliance export linking video frames to spoken advice. Until those guarantees exist, high-stakes operational workflows still require human verification gates and custom logging on the client side."
+            "Finally, OpenAI's public announcement does not specify guaranteed minimum video resolution or frame rates for visual grounding, nor does it provide a turnkey enterprise compliance export linking video frames to spoken advice. Until those guarantees exist, high-stakes operational workflows still require human verification gates and custom logging on the client side.",
+            "Before introducing live video AI into field support or maintenance, teams should fit it into controlled [business process automation](https://empv.it/en/business-process-automation/), review oversight and privacy duties through [AI Act consulting](https://empv.it/en/ai-act-consulting/), and align technicians via practical [corporate AI training](https://empv.it/en/ai-training-businesses/)."
           ]
         }
       ]
@@ -256,7 +258,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Entrambi i rilasci sono marcati esplicitamente come **Preview**. Pesi, stabilità nel tool calling e tariffe API possono cambiare prima della versione stabile: prima di adottarli in produzione conviene fissare le versioni dei checkpoint ed eseguire test di regressione sui propri flussi.",
             "Il requisito di una singola GPU Hopper per Nano resta comunque legato a hardware datacenter (H100 o H200), non a schede consumer. Inoltre l'architettura Hopper non dispone di tensor core FP4 nativi, quindi le prestazioni effettive dipendono da kernel dedicati o percorsi W4A8 in vLLM, SGLang e TensorRT-LLM. Sfruttare davvero la finestra da 1 milione di token aumenta inoltre in modo significativo il consumo di memoria della KV cache, oltre lo spazio richiesto dai soli pesi quantizzati.",
-            "Restano infine da verificare sul campo due aspetti ancora poco coperti da test indipendenti: la precisione reale del recupero di informazioni vicino al limite di 1 milione di token e il rischio di falsi positivi nel rifiuto di richieste legittime durante attività di audit o penetration testing autorizzato. Per le aziende con policy rigide sull'open source OSI, va inoltre tenuto presente che i vincoli su fatturato e MaaS distinguono questa licenza open-weight da una Apache 2.0."
+            "Restano infine da verificare sul campo due aspetti ancora poco coperti da test indipendenti: la precisione reale del recupero di informazioni vicino al limite di 1 milione di token e il rischio di falsi positivi nel rifiuto di richieste legittime durante attività di audit o penetration testing autorizzato. Per le aziende con policy rigide sull'open source OSI, va inoltre tenuto presente che i vincoli su fatturato e MaaS distinguono questa licenza open-weight da una Apache 2.0.",
+            "Per valutare se un modello open-weight MoE rientra nei vincoli di memoria, latenza e costi della propria infrastruttura, EMPV conduce verifiche dedicate di [AI locale e on-premise per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/) e percorsi di [consulenza AI aziendale](https://empv.it/it/consulenza-intelligenza-artificiale/)."
           ]
         }
       ],
@@ -303,7 +306,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Both checkpoints are explicitly labeled **Preview**. Model weights, tool-calling stability, and API pricing may shift before general availability, so production teams should pin versions and run regression suites before migrating critical workflows.",
             "Running Nano on a single Hopper GPU still requires enterprise-grade datacenter hardware (H100 or H200) rather than consumer cards. Furthermore, Hopper lacks native FP4 tensor cores, which means achieving advertised throughput depends on specialized kernels or W4A8 execution paths in vLLM, SGLang, or TensorRT-LLM. Filling the 1-million-token context window also scales KV-cache memory aggressively, well beyond the static footprint of the quantized weights.",
-            "Finally, two areas still need independent production verification: long-context retrieval accuracy near the 1M-token limit and potential over-refusal in legitimate penetration testing or security auditing workflows, where high refusal rates can occasionally block benign defensive queries. Because of the $1B revenue cap and MaaS clause, teams with strict OSI open-source compliance policies should also distinguish this open-weight license from Apache 2.0."
+            "Finally, two areas still need independent production verification: long-context retrieval accuracy near the 1M-token limit and potential over-refusal in legitimate penetration testing or security auditing workflows, where high refusal rates can occasionally block benign defensive queries. Because of the $1B revenue cap and MaaS clause, teams with strict OSI open-source compliance policies should also distinguish this open-weight license from Apache 2.0.",
+            "To assess whether an open-weight MoE model fits your infrastructure memory, latency and cost envelope, EMPV runs structured [on-premise AI assessments](https://empv.it/en/on-premise-ai-business/) alongside broader [AI consulting for businesses](https://empv.it/en/ai-consulting/)."
           ]
         }
       ]
@@ -399,7 +403,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "I risultati pubblicati dalla stessa NVIDIA impongono realismo. Arrivare primi su BEAVER con il **14,1% di execution accuracy** e secondi su BIRD-Interact con il **24,9%** indica che uno strato semantico migliora rispetto al solo schema SQL, ma conferma che anche le configurazioni migliori falliscono ancora sulla grande maggioranza delle query enterprise complesse. Mancano inoltre benchmark indipendenti di terze parti che verifichino questi miglioramenti su basi dati di produzione.",
             "Il secondo nodo è il costo operativo di manutenzione. Generare la bozza iniziale è automatico, ma aggiornare l'ontologia quando cambiano le tabelle del gestionale, le politiche di sconto o i criteri contabili richiede un processo di governance continuo tra IT, finanza e vendite. Senza una proprietà organizzativa chiara, anche un'ontologia certificata invecchia rapidamente.",
-            "Resta infine da valutare il peso infrastrutturale e la sovrapposizione con lo stack esistente. Gestire un servizio dedicato con PostgreSQL, `pgvector`, modelli di reasoning/embedding/reranking e server MCP introduce componenti aggiuntivi da presidiare. Le aziende che mantengono già un semantic layer consolidato su dbt, Snowflake o strumenti di BI dovranno verificare nella pratica la maturità dell'interoperabilità via Apache Ossie prima di aggiungere un ulteriore livello."
+            "Resta infine da valutare il peso infrastrutturale e la sovrapposizione con lo stack esistente. Gestire un servizio dedicato con PostgreSQL, `pgvector`, modelli di reasoning/embedding/reranking e server MCP introduce componenti aggiuntivi da presidiare. Le aziende che mantengono già un semantic layer consolidato su dbt, Snowflake o strumenti di BI dovranno verificare nella pratica la maturità dell'interoperabilità via Apache Ossie prima di aggiungere un ulteriore livello.",
+            "Nelle PMI il primo passo prima di introdurre layer semantici complessi resta consolidare definizioni, permessi e flussi tra ERP e reparti attraverso [software su misura integrato](https://empv.it/it/sviluppo-software-su-misura/) e [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -445,7 +450,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "The benchmark numbers published by NVIDIA themselves warrant caution. Ranking first on BEAVER at **14.1% execution accuracy** and second on BIRD-Interact at **24.9%** confirms that an ontology improves over schema-only baselines, yet even top-performing systems still fail on the vast majority of complex, multi-table enterprise queries. Independent third-party evaluations reproducing these gains on production warehouses are not yet available.",
             "Operational maintenance remains the main hidden cost. Drafting an initial ontology can be automated, but keeping definitions aligned when ERP schemas change, new discount rules are introduced, or finance revises revenue recognition requires continuous governance across departments. Without clear ownership, a certified ontology decays into stale documentation.",
-            "Finally, teams must weigh stack overhead. Operating a dedicated service with PostgreSQL and `pgvector`, reasoning/embedding/reranker endpoints, and an MCP server adds infrastructure to monitor. Organizations that already maintain a mature semantic layer in dbt, Snowflake, or their BI suite will need to verify how cleanly Apache Ossie interchange works in practice before introducing another component into their data stack."
+            "Finally, teams must weigh stack overhead. Operating a dedicated service with PostgreSQL and `pgvector`, reasoning/embedding/reranker endpoints, and an MCP server adds infrastructure to monitor. Organizations that already maintain a mature semantic layer in dbt, Snowflake, or their BI suite will need to verify how cleanly Apache Ossie interchange works in practice before introducing another component into their data stack.",
+            "For most SMEs, the practical step before adding standalone semantic layers is aligning ERP schemas, permissions and handoffs through [custom software and ERP integration](https://empv.it/en/custom-software-development/) and controlled [business process automation](https://empv.it/en/business-process-automation/)."
           ]
         }
       ]
@@ -542,7 +548,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Diversi aspetti operativi restano da verificare sul campo oltre quanto dichiarato da Google DeepMind. Il primo riguarda la **latenza reale in produzione**: la fascia 120–170 ms è un dato del fornitore riferito a carichi tipici. Prima di inserire il modello in percorsi sincroni critici occorre misurare le code di latenza (p95 e p99) su payload multimodali pesanti — PDF vicini ai 262K token, tracce audio/video o richieste con centinaia di domande simultanee — e da regioni di rete europee.",
             "Il secondo limite riguarda la **calibrazione delle probabilità su domini aziendali specifici**. Ottenere 79 sull'Artificial Analysis Decision Index non garantisce automaticamente che le probabilità siano ben calibrate su policy interne proprietarie, casistiche legali di confine o classi fortemente sbilanciate come le frodi. Definire soglie affidabili di automazione ed escalation richiede comunque un set di validazione interno etichettato.",
-            "Il terzo punto riguarda i **vincoli di adozione e la maturità dell'API**. `gemini-decision-2` è un modello a pesi chiusi, esposto tramite endpoint `v1beta` e attualmente in public preview su Gemini for business. Le organizzazioni con requisiti stringenti di residenza locale dei dati, vincoli di non uscita dal perimetro aziendale o necessità di addestrare i pesi sul proprio dominio continueranno a preferire decision model open-weight locali, riservando le API cloud multimodali ai carichi in cui l'ampiezza dei formati e l'assenza di gestione infrastrutturale prevalgono sul self-hosting."
+            "Il terzo punto riguarda i **vincoli di adozione e la maturità dell'API**. `gemini-decision-2` è un modello a pesi chiusi, esposto tramite endpoint `v1beta` e attualmente in public preview su Gemini for business. Le organizzazioni con requisiti stringenti di residenza locale dei dati, vincoli di non uscita dal perimetro aziendale o necessità di addestrare i pesi sul proprio dominio continueranno a preferire decision model open-weight locali, riservando le API cloud multimodali ai carichi in cui l'ampiezza dei formati e l'assenza di gestione infrastrutturale prevalgono sul self-hosting.",
+            "Prima di introdurre un decision model in flussi documentali o di triage, conviene definire regole di fallback e controlli umani nel quadro della [consulenza AI per aziende](https://empv.it/it/consulenza-intelligenza-artificiale/) e dell'[automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -589,7 +596,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Several operational aspects remain to be verified outside Google DeepMind's announcement. First, the **120–170 ms** end-to-end latency figure is a vendor-reported range for typical workloads. Production teams need to measure tail latency (p95 and p99) under heavy multimodal payloads—such as 256K-token PDFs, video clips, or requests carrying hundreds of concurrent questions—and from European network regions.",
             "Second, **probability calibration on domain-specific data** cannot be assumed from general benchmarks. A model that scores 79 on the Artificial Analysis Decision Index can still produce overconfident or skewed probabilities on proprietary corporate policies, legal edge cases, or imbalanced fraud classes. Setting safe escalation thresholds still requires an internal labeled evaluation set.",
-            "Third, **deployment constraints and API maturity** matter for regulated organizations. `gemini-decision-2` is closed-weight, accessed via a `v1beta` interface, and currently in public preview for Gemini for business. Teams with strict on-premise requirements, zero-external-egress policies, or a need to fine-tune weights on private data will still lean toward open-weight local decision models, keeping cloud decision APIs for workloads where multimodal breadth and zero infrastructure overhead outweigh self-hosting."
+            "Third, **deployment constraints and API maturity** matter for regulated organizations. `gemini-decision-2` is closed-weight, accessed via a `v1beta` interface, and currently in public preview for Gemini for business. Teams with strict on-premise requirements, zero-external-egress policies, or a need to fine-tune weights on private data will still lean toward open-weight local decision models, keeping cloud decision APIs for workloads where multimodal breadth and zero infrastructure overhead outweigh self-hosting.",
+            "Before wiring a decision model into document triage or routing pipelines, teams should define fallback thresholds and human sign-off within [AI consulting](https://empv.it/en/ai-consulting/) and [business process automation](https://empv.it/en/business-process-automation/)."
           ]
         }
       ]
@@ -679,7 +687,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Cosa resta da verificare in produzione",
           "paragraphs": [
             "I numeri pubblicati da NVIDIA mostrano un riferimento chiaro su hardware workstation di fascia alta, ma diversi aspetti operativi restano da verificare sul campo prima di assumere i 18 ms come valore standard per ambienti aziendali ordinari.",
-            "Per flussi a basso volume o prototipi in cui la latenza non è il vincolo principale, introdurre un secondo modello e curarne la calibrazione può richiedere più lavoro ingegneristico rispetto a regole deterministiche o a una singola chiamata LLM. Il ritorno architetturale diventa evidente quando un agente esegue decine di controlli di sicurezza, pertinenza e selezione dei tool per ciascuna operazione."
+            "Per flussi a basso volume o prototipi in cui la latenza non è il vincolo principale, introdurre un secondo modello e curarne la calibrazione può richiedere più lavoro ingegneristico rispetto a regole deterministiche o a una singola chiamata LLM. Il ritorno architetturale diventa evidente quando un agente esegue decine di controlli di sicurezza, pertinenza e selezione dei tool per ciascuna operazione.",
+            "Quando l'azienda valuta modelli compatti da 8B per classificazioni locali a bassa latenza, il dimensionamento rientra nelle verifiche di [AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/) e [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ],
           "bullets": [
             "Hardware di riferimento del benchmark: la latenza mediana di circa 18 ms è misurata da NVIDIA su una RTX PRO 6000 (96 GB di VRAM GDDR7) in formato NVFP4. Mancano ancora dati indipendenti su GPU aziendali più diffuse (come L4, L40S o A100) e su deploy locali via llama.cpp.",
@@ -724,7 +733,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "What remains to be verified in production",
           "paragraphs": [
             "The reported figures establish a clear ceiling on high-end workstation hardware, but several practical aspects remain to be tested outside NVIDIA's benchmark setup before treating 18 ms as a baseline for general enterprise deployments.",
-            "For low-volume workflows or prototypes where latency is secondary, adding a second model and maintaining its calibration may cost more engineering effort than keeping routing inside a single LLM or deterministic rules. The architectural payoff becomes clear once an agent executes dozens of guardrails, retrieval checks, and tool-selection steps per task."
+            "For low-volume workflows or prototypes where latency is secondary, adding a second model and maintaining its calibration may cost more engineering effort than keeping routing inside a single LLM or deterministic rules. The architectural payoff becomes clear once an agent executes dozens of guardrails, retrieval checks, and tool-selection steps per task.",
+            "When evaluating compact 8B decision models for low-latency local routing, hardware and calibration trade-offs are part of our [on-premise AI assessments](https://empv.it/en/on-premise-ai-business/) and [business process automation](https://empv.it/en/business-process-automation/) work."
           ],
           "bullets": [
             "Benchmark hardware gap: the ~18 ms median latency is measured by NVIDIA on an RTX PRO 6000 (96 GB GDDR7 VRAM) using NVFP4. Independent latency and throughput numbers on more common enterprise GPUs (such as L4, L40S, or A100) or on edge setups via llama.cpp still need verification.",
@@ -818,7 +828,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Permessi sul desktop, errori e aspetti da verificare",
           "paragraphs": [
             "Operare direttamente sulla postazione di lavoro riduce l'attrito per l'utente, ma concentra i rischi operativi e di sicurezza. Poiché l'agente agisce nella sessione autenticata attiva, un'istruzione fraintesa o una finestra imprevista possono incidere su file locali, email o interfacce di produzione prima che l'operatore riesca a fermarlo.",
-            "Prima di avviare test pilota in ambito aziendale restano da verificare quattro aspetti tecnici e di governance."
+            "Prima di avviare test pilota in ambito aziendale restano da verificare quattro aspetti tecnici e di governance.",
+            "L'uso di agenti desktop con accesso continuo allo schermo richiede regole chiare per il personale e valutazioni di rischio: per questo abbiniamo [formazione AI aziendale](https://empv.it/it/formazione-ai-aziendale/) e [consulenza AI Act](https://empv.it/it/consulenza-ai-act/)."
           ],
           "bullets": [
             "Tassi di errore sul campo: i dati su velocità e OSWorld 2.1 provengono da valutazioni interne di OpenAI; servono verifiche indipendenti su interfacce aziendali dense, sessioni remote lente e flussi multi-finestra.",
@@ -863,7 +874,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Desktop permissions, error rates, and open questions",
           "paragraphs": [
             "Operating directly on a live workstation lowers friction for the user, but it also concentrates operational and security risk. Because the agent inherits the active desktop session, a misinterpreted instruction or an unexpected pop-up can affect live files, emails, or production interfaces before an operator reacts.",
-            "Before considering pilots in a business environment, four technical and governance points remain to be verified directly."
+            "Before considering pilots in a business environment, four technical and governance points remain to be verified directly.",
+            "Desktop agents with continuous screen access require explicit staff boundaries and risk governance, combining practical [corporate AI training](https://empv.it/en/ai-training-businesses/) with [AI Act consulting](https://empv.it/en/ai-act-consulting/)."
           ],
           "bullets": [
             "Real-world error rates: speed gains and OSWorld 2.1 numbers come from OpenAI's internal evaluations; independent testing is needed on dense enterprise UIs, slow remote sessions, and multi-window workflows.",
@@ -1097,7 +1109,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Per confrontare le alternative bisogna misurare il tempo di preparazione, la percentuale di documenti che richiede intervento umano, le registrazioni corrette e i costi di manutenzione. A titolo illustrativo, 300 registrazioni al mese da quattro minuti corrispondono a 20 ore di lavoro iniziale. Se preparazione automatica e verifica lasciano un minuto e mezzo per documento, il tempo residuo è di 7,5 ore, prima di considerare eccezioni, licenze e manutenzione. Il risparmio teorico di 12,5 ore non è un risultato misurato.",
             "Un primo collaudo dovrebbe utilizzare dati sintetici o autorizzati, un account dedicato con privilegi limitati, registri delle operazioni e una procedura per interrompere il flusso. Testare anche documenti duplicati, codici sconosciuti, errori di rete e aggiornamenti del programma. Per operazioni critiche, iniziare dalla preparazione di bozze con approvazione umana.",
-            "L'accesso diretto al database non è una scorciatoia equivalente a un'API: eventuali letture richiedono autorizzazione e conoscenza dello schema; le scritture non supportate possono aggirare controlli del gestionale. La soluzione va scelta dopo aver verificato con il fornitore le possibilità di integrazione e i costi dell'intero ciclo operativo."
+            "L'accesso diretto al database non è una scorciatoia equivalente a un'API: eventuali letture richiedono autorizzazione e conoscenza dello schema; le scritture non supportate possono aggirare controlli del gestionale. La soluzione va scelta dopo aver verificato con il fornitore le possibilità di integrazione e i costi dell'intero ciclo operativo.",
+            "EMPV progetta connettori controllati e moduli intermedi intorno a gestionali privi di API native nell'ambito dei servizi di [sviluppo software su misura](https://empv.it/it/sviluppo-software-su-misura/) e [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -1143,7 +1156,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Compare alternatives by measuring preparation time, the share of documents requiring human intervention, correctly recorded transactions and maintenance costs. As an illustration, 300 monthly entries at four minutes each represent 20 hours of initial work. If automated preparation and review leave one and a half minutes per document, the remaining time is 7.5 hours, before exceptions, licensing and maintenance. The theoretical 12.5-hour reduction is not a measured result.",
             "An initial test should use synthetic or authorized data, a dedicated least-privilege account, operation logs and a way to stop the flow. Test duplicate documents, unknown item codes, network errors and software updates. For critical operations, begin with drafts requiring human approval.",
-            "Direct database access is not equivalent to an API: reads require authorization and knowledge of the schema, and unsupported writes can bypass ERP controls. Select an approach after checking vendor-supported integration options and the cost of the full operational cycle."
+            "Direct database access is not equivalent to an API: reads require authorization and knowledge of the schema, and unsupported writes can bypass ERP controls. Select an approach after checking vendor-supported integration options and the cost of the full operational cycle.",
+            "EMPV designs validated middleware and integration layers around legacy ERPs without native APIs through our [custom software development](https://empv.it/en/custom-software-development/) and [business process automation](https://empv.it/en/business-process-automation/) services."
           ]
         }
       ]
@@ -1286,7 +1300,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Una nuova categoria di software",
           "paragraphs": [
             "I prodotti disponibili condividono l’obiettivo di estendere l’assistenza AI oltre la singola conversazione, ma differiscono nel modo in cui organizzano l’esecuzione. OpenAI e Meta puntano sull’assistente personale. Anthropic e Google privilegiano il lavoro professionale e l’integrazione con gli strumenti aziendali. Grok Bot propone gruppi di agenti specializzati, mentre OpenClaw e Hermes Agent offrono maggiore libertà nella scelta dell’infrastruttura e dei modelli.",
-            "Le funzionalità descritte sono documentate dai rispettivi sviluppatori. Non costituiscono una misura comparativa indipendente dell’affidabilità dei prodotti. EMPV non ha ancora effettuato test comparativi diretti."
+            "Le funzionalità descritte sono documentate dai rispettivi sviluppatori. Non costituiscono una misura comparativa indipendente dell’affidabilità dei prodotti. EMPV non ha ancora effettuato test comparativi diretti.",
+            "Prima di autorizzare agenti AI sempre attivi sui sistemi aziendali, è opportuno stabilire perimetro operativo, permessi e responsabilità tramite [consulenza AI per aziende](https://empv.it/it/consulenza-intelligenza-artificiale/), [consulenza AI Act](https://empv.it/it/consulenza-ai-act/) e [formazione AI per il team](https://empv.it/it/formazione-ai-aziendale/)."
           ]
         }
       ],
@@ -1375,7 +1390,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "A new category of software",
           "paragraphs": [
             "These products share the objective of extending AI assistance beyond individual conversations, but differ in how they organize execution. OpenAI and Meta emphasize personal assistance. Anthropic and Google focus on professional work and integration with business applications. Grok Bot introduces teams of specialized agents, while OpenClaw and Hermes Agent provide greater freedom over infrastructure and model selection.",
-            "The capabilities described here are documented by their respective developers. They do not constitute an independent comparative assessment of product reliability. EMPV has not conducted direct comparative tests."
+            "The capabilities described here are documented by their respective developers. They do not constitute an independent comparative assessment of product reliability. EMPV has not conducted direct comparative tests.",
+            "Before approving always-on AI agents on business systems, organizations should establish permissions, oversight and staff guidelines through [AI consulting](https://empv.it/en/ai-consulting/), [AI Act consulting](https://empv.it/en/ai-act-consulting/) and [corporate AI training](https://empv.it/en/ai-training-businesses/)."
           ]
         }
       ]
@@ -1455,6 +1471,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "La prospettiva EMPV",
           "paragraphs": [
             "Una struttura sanitaria deve mappare i flussi informativi, le autorizzazioni e i sistemi prima di introdurre un assistente. L'inferenza locale può ridurre il trasferimento di dati verso servizi esterni, ma non garantisce da sola sicurezza o conformità al GDPR.",
+            "In contesti con dati sensibili la valutazione tecnica dell'inferenza locale va sempre affiancata a governance e perimetro normativo: approfondisci il nostro approccio su [AI locale e on-premise](https://empv.it/it/intelligenza-artificiale-locale-aziende/) e [consulenza AI Act](https://empv.it/it/consulenza-ai-act/).",
             "Un primo caso da valutare in ambiente di prova è la ricerca di informazioni in documenti sintetici, con accessi in sola lettura e verifica umana dei risultati. Le stesse verifiche sulla sicurezza, sulla qualità dei dati e sul carico di lavoro descritte nella nota [AI on-premise vs cloud](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/) restano necessarie. EMPV non ha ancora eseguito test clinici o benchmark indipendenti su MedGemma 2."
           ]
         }
@@ -1489,6 +1506,7 @@ export const researchNotes: ResearchNote[] = [
           "title": "The EMPV perspective",
           "paragraphs": [
             "Healthcare organizations need to map information flows, permissions and systems before introducing an assistant. Local inference can reduce transfers to external services but does not automatically ensure security or GDPR compliance.",
+            "In sensitive domains, technical benchmarking of local inference must sit alongside formal governance: see our work on [on-premise AI for businesses](https://empv.it/en/on-premise-ai-business/) and [AI Act consulting](https://empv.it/en/ai-act-consulting/).",
             "A starting use case to assess in a test environment is information retrieval from synthetic documents, with read-only access and human verification of results. The security, data quality and workload checks described in our [on-premise vs cloud AI note](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/) still apply. EMPV has not yet conducted clinical tests or independent benchmarks on MedGemma 2."
           ]
         }
@@ -2112,7 +2130,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Gestire il gateway non significa eseguire i modelli in locale",
           "paragraphs": [
             "Il self-hosting permette di controllare l'infrastruttura del gateway. Se una richiesta viene inoltrata a un modello ospitato da un provider esterno, i dati necessari all'inferenza vengono comunque trasmessi a quel provider. Vanno valutati accessi, registrazione del contenuto, conservazione e destinazioni consentite.",
-            "La documentazione dichiara che il progetto non accetta pull request esterne, pur consentendo segnalazioni e richieste tramite issue. Non abbiamo effettuato test indipendenti di affidabilità o risparmio su Tokedex. Prima dell'adozione conviene confrontare le regole del router con un modello fisso su attività aziendali reali."
+            "La documentazione dichiara che il progetto non accetta pull request esterne, pur consentendo segnalazioni e richieste tramite issue. Non abbiamo effettuato test indipendenti di affidabilità o risparmio su Tokedex. Prima dell'adozione conviene confrontare le regole del router con un modello fisso su attività aziendali reali.",
+            "La scelta tra routing multi-modello in cloud e inferenza privata dipende dai costi reali per workload e dai vincoli sui dati, aspetti che affrontiamo nella [consulenza AI aziendale](https://empv.it/it/consulenza-intelligenza-artificiale/) e negli studi di fattibilità su [AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/)."
           ]
         }
       ],
@@ -2147,7 +2166,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Operating a gateway does not mean running models locally",
           "paragraphs": [
             "Self-hosting gives teams control over the gateway infrastructure. If a request is forwarded to an externally hosted model, the data required for inference still goes to that provider. Access, content logging, retention and permitted destinations need separate consideration.",
-            "The documentation states that the project does not accept external pull requests, although users can file issues. EMPV has not independently tested Tokedex for reliability or savings. Before adoption, compare its routing rules against a fixed-model baseline using representative business tasks."
+            "The documentation states that the project does not accept external pull requests, although users can file issues. EMPV has not independently tested Tokedex for reliability or savings. Before adoption, compare its routing rules against a fixed-model baseline using representative business tasks.",
+            "Choosing between multi-model cloud routing and local inference depends on actual per-workload costs and data rules—criteria we examine in our [AI consulting](https://empv.it/en/ai-consulting/) and [on-premise AI assessments](https://empv.it/en/on-premise-ai-business/)."
           ]
         }
       ]
@@ -5671,7 +5691,8 @@ export const researchNotes: ResearchNote[] = [
           title: "La scelta del modello diventa una decisione ingegneristica, non una classifica.",
           paragraphs: [
             "Questo approccio permette anche a modelli più piccoli di essere utili quando soddisfano un contratto specifico, e impedisce di affidare lavoro critico a un modello grande soltanto perché è forte in media.",
-            "L'obiettivo non è trovare il modello migliore in assoluto. È sapere cosa può fare, in quale ambiente, con quali prove e con quali limiti."
+            "L'obiettivo non è trovare il modello migliore in assoluto. È sapere cosa può fare, in quale ambiente, con quali prove e con quali limiti.",
+            "Applichiamo questo protocollo di test sui documenti e sui flussi reali del cliente nei progetti di [AI locale e on-premise per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/) e nella [consulenza AI per PMI](https://empv.it/it/consulenza-intelligenza-artificiale/)."
           ],
         },
       ],
@@ -5719,7 +5740,8 @@ export const researchNotes: ResearchNote[] = [
           title: "Model selection becomes an engineering decision, not a leaderboard.",
           paragraphs: [
             "This approach can make smaller models useful when they satisfy a specific contract, while preventing a large model from receiving critical work simply because it performs well on average.",
-            "The goal is not to find the best model in general. It is to know what a model can do, in which environment, with what evidence and within which limits."
+            "The goal is not to find the best model in general. It is to know what a model can do, in which environment, with what evidence and within which limits.",
+            "We apply this evaluation protocol against each company's real documents and tasks during [on-premise AI assessments](https://empv.it/en/on-premise-ai-business/) and [AI consulting engagements](https://empv.it/en/ai-consulting/)."
           ],
         },
       ],
@@ -5788,7 +5810,8 @@ export const researchNotes: ResearchNote[] = [
           title: "Prima si definisce il confine del dato, poi si sceglie dove eseguire.",
           paragraphs: [
             "Una decisione utile parte da quattro domande: quali dati entrano, quali dati escono, quale capacità serve e quale livello di dipendenza esterna è accettabile.",
-            "Solo dopo ha senso confrontare costi, hardware, API e modelli."
+            "Solo dopo ha senso confrontare costi, hardware, API e modelli.",
+            "Se stai valutando quale infrastruttura adottare per documenti e flussi interni, consulta i dettagli su [AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/) e il supporto dedicato di [consulenza AI Act](https://empv.it/it/consulenza-ai-act/)."
           ],
         },
       ],
@@ -5828,7 +5851,8 @@ export const researchNotes: ResearchNote[] = [
           title: "Define the data boundary first, then decide where execution belongs.",
           paragraphs: [
             "A useful decision starts with four questions: what data enters, what data leaves, what capability is required and what level of external dependency is acceptable.",
-            "Only then does it make sense to compare costs, hardware, APIs and models."
+            "Only then does it make sense to compare costs, hardware, APIs and models.",
+            "If you are deciding between local, hybrid and cloud hosting for internal documents, see our [on-premise AI service](https://empv.it/en/on-premise-ai-business/) and [AI Act consulting](https://empv.it/en/ai-act-consulting/)."
           ],
         },
       ],
@@ -5897,7 +5921,8 @@ export const researchNotes: ResearchNote[] = [
           title: "L'AI serve soprattutto nella parte non strutturata.",
           paragraphs: [
             "Classificazione di email, lettura di testo libero e interpretazione di documenti variabili sono aree in cui un modello può aiutare. Validazioni deterministiche, regole di business e scrittura finale dovrebbero invece restare esplicite quando possibile.",
-            "Questo riduce il numero di decisioni affidate a un modello e rende il flusso più controllabile."
+            "Questo riduce il numero di decisioni affidate a un modello e rende il flusso più controllabile.",
+            "Progettiamo flussi email-to-ERP con validazione deterministica e verifica umana all'interno dei nostri interventi di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/) e [sviluppo software su misura](https://empv.it/it/sviluppo-software-su-misura/)."
           ],
         },
       ],
@@ -5937,7 +5962,8 @@ export const researchNotes: ResearchNote[] = [
           title: "AI is most useful in the unstructured part.",
           paragraphs: [
             "Email classification, free-text interpretation and variable document extraction are areas where a model can help. Deterministic validation, business rules and final writes should remain explicit where possible.",
-            "That reduces the number of decisions delegated to a model and makes the flow easier to control."
+            "That reduces the number of decisions delegated to a model and makes the flow easier to control.",
+            "We implement email-to-ERP pipelines with deterministic checks and human review as part of our [business process automation](https://empv.it/en/business-process-automation/) and [custom software development](https://empv.it/en/custom-software-development/) work."
           ],
         },
       ],
@@ -6006,7 +6032,8 @@ export const researchNotes: ResearchNote[] = [
           title: "Il team parte dal contesto, non dalla ricostruzione.",
           paragraphs: [
             "Il guadagno operativo nasce quando il commerciale o il tecnico apre la richiesta e trova già gli elementi necessari per una prima valutazione. Meno messaggi di chiarimento, meno re-entry e meno informazioni dimenticate.",
-            "L'automazione prepara la decisione. Non deve necessariamente prenderla."
+            "L'automazione prepara la decisione. Non deve necessariamente prenderla.",
+            "Per strutturare le richieste di preventivo mantenendo il controllo dei margini in mano al team commerciale, integriamo [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/), [software su misura](https://empv.it/it/sviluppo-software-su-misura/) e [formazione AI per i reparti](https://empv.it/it/formazione-ai-aziendale/)."
           ],
         },
       ],
@@ -6046,7 +6073,8 @@ export const researchNotes: ResearchNote[] = [
           title: "The team starts from context, not reconstruction.",
           paragraphs: [
             "The commercial or technical team should be able to open a request and already have the elements needed for an initial evaluation. That means fewer clarification messages, less re-entry and fewer forgotten details.",
-            "Automation prepares the decision. It does not necessarily need to make it."
+            "Automation prepares the decision. It does not necessarily need to make it.",
+            "To structure quote intake while keeping margin and pricing decisions with your sales team, we combine [business process automation](https://empv.it/en/business-process-automation/), [custom software](https://empv.it/en/custom-software-development/) and [corporate AI training](https://empv.it/en/ai-training-businesses/)."
           ],
         },
       ],
