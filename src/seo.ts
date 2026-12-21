@@ -3,7 +3,12 @@ import manifest from "./seo-manifest.json";
 import type { SiteLang } from "./detailContent";
 import { businessCards, type BusinessPerson } from "./businessCardData";
 import { notesPageCount } from "./researchNotesPagination";
-import { researchNotes, getResearchNoteById, getResearchNoteBySlug } from "./researchNotesContent";
+import {
+  researchNoteCount,
+  hasResearchNoteId,
+  getResearchNoteSlugById,
+  getResearchNoteIdBySlug,
+} from "virtual:research-notes-index";
 
 export type LegalSlug = "privacy" | "cookies" | "legal";
 export type DetailKind = "project" | "lab";
@@ -48,8 +53,7 @@ export function routePath(route: SiteRoute): string {
   if (route.kind === "aiActPage") return route.lang === "it" ? "/it/consulenza-ai-act/" : "/en/ai-act-consulting/";
   if (route.kind === "servicesPage") return route.lang === "it" ? "/it/cosa-facciamo/" : "/en/what-we-do/";
   if (route.kind === "note") {
-    const note = getResearchNoteById(route.noteId);
-    const slug = note?.slugs[route.lang] ?? route.noteId;
+    const slug = getResearchNoteSlugById(route.noteId, route.lang) ?? route.noteId;
     return `/${route.lang}/research-notes/${slug}/`;
   }
   if (route.slug === "privacy") return `/${route.lang}/privacy/`;
@@ -108,7 +112,7 @@ export function parseCurrentRoute(): SiteRoute {
     if (parts[0] === "research-notes" && !parts[1]) return { kind: "notesIndex", lang };
     if (parts[0] === "research-notes" && parts[1] === "page" && /^\d+$/.test(parts[2] ?? "") && parts.length === 3) {
       const page = Number(parts[2]);
-      if (page >= 1 && page <= notesPageCount(researchNotes.length)) return { kind: "notesIndex", lang, page };
+      if (page >= 1 && page <= notesPageCount(researchNoteCount)) return { kind: "notesIndex", lang, page };
     }
     if (!parts[1]) {
       const slug = (lang === "it" ? {"sviluppo-software-su-misura":"software","intelligenza-artificiale-locale-aziende":"local-ai","formazione-ai-aziendale":"training"} : {"custom-software-development":"software","on-premise-ai-business":"local-ai","ai-training-businesses":"training"}) as Record<string,"software"|"local-ai"|"training">;
@@ -123,8 +127,8 @@ export function parseCurrentRoute(): SiteRoute {
       if (!parts[1]) return { kind: "processPage", lang };
     }
     if (parts[0] === "research-notes" && parts[1]) {
-      const note = getResearchNoteBySlug(lang, parts[1]);
-      if (note) return { kind: "note", lang, noteId: note.id };
+      const noteId = getResearchNoteIdBySlug(lang, parts[1]);
+      if (noteId) return { kind: "note", lang, noteId };
     }
     if (parts[0] === "privacy") return { kind: "legal", lang, slug: "privacy" };
     if (parts[0] === "cookie-storage") return { kind: "legal", lang, slug: "cookies" };
@@ -137,7 +141,7 @@ export function parseCurrentRoute(): SiteRoute {
   const lab = params.get("lab");
   if (lab && labSlugs.has(lab)) return { kind: "detail", lang: queryLang, detailKind: "lab", slug: lab };
   const note = params.get("note");
-  if (note && getResearchNoteById(note)) return { kind: "note", lang: queryLang, noteId: note };
+  if (note && hasResearchNoteId(note)) return { kind: "note", lang: queryLang, noteId: note };
   if (params.get("notes") === "1") return { kind: "notesIndex", lang: queryLang };
   const legal = params.get("legal");
   if (legal === "privacy" || legal === "cookies" || legal === "legal") return { kind: "legal", lang: queryLang, slug: legal };

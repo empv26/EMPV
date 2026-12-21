@@ -13,12 +13,12 @@
   },
   "processPage": {
     "it": {
-      "title": "Metodo di lavoro: analisi tecnica, ERP e AI | EMPV",
-      "description": "Come lavora EMPV a Bergamo: analisi dei processi, integrazione di gestionali esistenti, controlli umani sui flussi AI e consegna graduale."
+      "title": "Automazione processi aziendali e ERP a Bergamo | EMPV",
+      "description": "Automazione dei processi aziendali a Bergamo: integriamo gestionali ERP, email e flussi operativi con controlli umani su preventivi, ordini e commesse."
     },
     "en": {
-      "title": "How We Work: Technical Discovery, ERP & AI | EMPV",
-      "description": "How EMPV works in Bergamo: process discovery, existing ERP integration, human-in-the-loop AI controls, and phased software delivery."
+      "title": "Business Process Automation & ERP Integration | EMPV",
+      "description": "Business process automation in Bergamo, Italy: we integrate existing ERPs, email and workflows with human-in-the-loop controls for quotes, orders and jobs."
     }
   },
   "servicesPage": {
@@ -153,55 +153,55 @@
     "system-twin": {
       "type": "lab",
       "it": {
-        "title": "System Twin — AI Lab | EMPV",
+        "title": "System Twin — Ricerca AI Lab sui sistemi digitali | EMPV",
         "description": "Ricerca su una rappresentazione interrogabile dei sistemi digitali che colleghi codice, runtime, configurazioni, API, documentazione ed evidenze."
       },
       "en": {
-        "title": "System Twin — AI Lab | EMPV",
+        "title": "System Twin — AI Lab Digital System Research | EMPV",
         "description": "Research into an interrogable representation of digital systems connecting code, runtime, configuration, APIs, documentation and evidence."
       }
     },
     "local-ai": {
       "type": "lab",
       "it": {
-        "title": "Local AI Capability Lab | EMPV",
+        "title": "Local AI Capability Lab — Test modelli locali | EMPV",
         "description": "Un laboratorio per misurare cosa può fare un modello AI locale su workload specifici, con test riproducibili ed evidenze."
       },
       "en": {
-        "title": "Local AI Capability Lab | EMPV",
+        "title": "Local AI Capability Lab — Local LLM Benchmarks | EMPV",
         "description": "A lab for measuring what local AI models can do on specific workloads using reproducible tests and explicit evidence."
       }
     },
     "opportunity-engine": {
       "type": "lab",
       "it": {
-        "title": "Opportunity Engine — AI Lab | EMPV",
+        "title": "Opportunity Engine — Ricerca commerciale AI Lab | EMPV",
         "description": "Un prototipo di ricerca commerciale che parte da problemi operativi osservabili per trovare e qualificare opportunità con fonti tracciabili."
       },
       "en": {
-        "title": "Opportunity Engine — AI Lab | EMPV",
+        "title": "Opportunity Engine — AI Lab Opportunity Research | EMPV",
         "description": "A commercial research prototype that starts from observable operational problems to find and qualify opportunities with traceable sources."
       }
     },
     "vertical-operations": {
       "type": "lab",
       "it": {
-        "title": "Vertical Operations — AI Lab | EMPV",
+        "title": "Vertical Operations — Sistemi operativi AI Lab | EMPV",
         "description": "Ricerca su sistemi operativi verticali in cui prenotazioni, capacità, servizi e attività del team appartengono allo stesso dominio."
       },
       "en": {
-        "title": "Vertical Operations — AI Lab | EMPV",
+        "title": "Vertical Operations — AI Lab Operating Systems | EMPV",
         "description": "Research into vertical operating systems where bookings, capacity, services and team activities belong to the same domain."
       }
     },
     "trustworthy-reasoning": {
       "type": "lab",
       "it": {
-        "title": "Trustworthy Reasoning — AI Lab | EMPV",
+        "title": "Trustworthy Reasoning — AI verificabile AI Lab | EMPV",
         "description": "Ricerca su sistemi AI che mantengono evidenze, tempo, contraddizioni e versioni invece di comprimerle automaticamente in una sola risposta."
       },
       "en": {
-        "title": "Trustworthy Reasoning — AI Lab | EMPV",
+        "title": "Trustworthy Reasoning — Verifiable AI Research | EMPV",
         "description": "Research into AI systems that preserve evidence, time, contradictions and versions instead of collapsing them into one answer."
       }
     }
@@ -252,52 +252,52 @@
     "notes": {
       "mistral-5-nano-flash-nemochonks-open-weight": {
         "it": {
-          "title": "Mistral 5 Nano e Flash: modelli aperti MoE con | EMPV",
-          "description": "Mistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con."
+          "title": "Mistral 5 Nano e Flash: MoE aperti da 1M token | EMPV",
+          "description": "Mistral AI e NVIDIA pubblicano Mistral 5 Nano (95B/7B attivi) e Flash (422B/24B attivi): modelli MoE multimodali da 1M token, difesa cyber e licenza open-weight."
         },
         "en": {
-          "title": "Mistral 5 Nano and Flash: open-weight MoE models | EMPV",
-          "description": "Mistral AI and NVIDIA release preview checkpoints of Mistral 5 Nano (95B total, 7B active) and Flash (422B total, 24B active): multimodal sparse MoE."
+          "title": "Mistral 5 Nano & Flash: 1M-Context Open MoE | EMPV",
+          "description": "Mistral AI and NVIDIA preview Mistral 5 Nano (95B/7B active) and Flash (422B/24B active): 1M-context multimodal sparse MoE models, cyber defense and pricing."
         }
       },
       "nvidia-auto-ontology-business-context-agents": {
         "it": {
-          "title": "NVIDIA Auto-Ontology: dare contesto aziendale | EMPV",
-          "description": "NVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla."
+          "title": "NVIDIA Auto-Ontology: contesto certificato per AI | EMPV",
+          "description": "NVIDIA rilascia Auto-Ontology (Apache 2.0): genera bozze di ontologie dai database e le certifica con esperti di dominio per ridurre errori degli agenti analytics."
         },
         "en": {
-          "title": "NVIDIA Auto-Ontology: giving AI analytics agents | EMPV",
-          "description": "NVIDIA releases Auto-Ontology under Apache 2.0: an open-source framework that drafts semantic layers from database metadata, lets domain experts certify."
+          "title": "NVIDIA Auto-Ontology: Certified Context for Agents | EMPV",
+          "description": "NVIDIA releases Auto-Ontology under Apache 2.0: drafts semantic layers from database metadata for domain-expert certification to ground analytics AI agents."
         }
       },
       "gemini-decision-2-multimodal-decision-model": {
         "it": {
-          "title": "Gemini Decision 2: classificazione e micro-decisioni | EMPV",
-          "description": "Il nuovo decision model di Google DeepMind valuta fino a 1.000 domande tipizzate su testo, immagini, audio, video e PDF in un singolo passaggio fino a."
+          "title": "Gemini Decision 2: micro-decisioni multimodali | EMPV",
+          "description": "Gemini Decision 2 di Google DeepMind valuta fino a 1.000 domande tipizzate su testo, immagini, audio, video e PDF in un singolo passaggio fino a 262K token."
         },
         "en": {
-          "title": "Gemini Decision 2: multimodal classification and | EMPV",
-          "description": "Google DeepMind's new decision model evaluates up to 1,000 typed questions across text, images, audio, video, and PDFs in a single forward pass up to."
+          "title": "Gemini Decision 2: Multimodal Decision Model | EMPV",
+          "description": "Google DeepMind's Gemini Decision 2 evaluates up to 1,000 typed questions across text, images, audio, video and PDFs in a single 262K-token pass."
         }
       },
       "nvidia-nemotron-3-5-decision-8b-ai-agents": {
         "it": {
-          "title": "NVIDIA Nemotron 3.5 Decision: un modello open da 8B | EMPV",
-          "description": "Invece di generare testo, il nuovo modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in un singolo passaggio restituendo."
+          "title": "NVIDIA Nemotron 3.5 Decision 8B per agenti AI | EMPV",
+          "description": "Il modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in 18 ms restituendo probabilità calibrate invece di generare testo."
         },
         "en": {
-          "title": "NVIDIA Nemotron 3.5 Decision: an open 8B model for | EMPV",
-          "description": "Instead of generating prose, NVIDIA's new open-weight 8B model evaluates state, question, and closed options in a single forward pass to return explicit."
+          "title": "NVIDIA Nemotron 3.5 Decision: 8B Model for Agents | EMPV",
+          "description": "NVIDIA's open-weight 8B decision model evaluates state, question and closed options in 18 ms, returning calibrated probabilities instead of generated prose."
         }
       },
       "openai-skydive-chatgpt-macos-computer-use": {
         "it": {
-          "title": "OpenAI Skydive: ChatGPT controlla il Mac in tempo | EMPV",
-          "description": "Basata su GPT-6.1 Terra, la nuova interfaccia dell'app desktop ChatGPT sostituisce il ciclo a screenshot con lo streaming continuo dello schermo. Cosa."
+          "title": "OpenAI Skydive: ChatGPT controlla macOS live | EMPV",
+          "description": "Basata su GPT-6.1 Terra, la nuova interfaccia desktop ChatGPT per macOS usa streaming continuo dello schermo invece degli screenshot: cosa cambia per le aziende."
         },
         "en": {
-          "title": "OpenAI Skydive: ChatGPT controls macOS in real time | EMPV",
-          "description": "Powered by GPT-6.1 Terra, the new ChatGPT macOS interface replaces screenshot loops with continuous screen streaming. What changes for enterprise."
+          "title": "OpenAI Skydive: ChatGPT Controls macOS Live | EMPV",
+          "description": "Powered by GPT-6.1 Terra, ChatGPT's macOS desktop interface replaces screenshot loops with continuous screen streaming: security, permissions and business limits."
         }
       },
       "openai-chatgpt-codex-energy-water": {

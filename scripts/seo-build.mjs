@@ -1877,7 +1877,7 @@ function structuredData(route) {
 
   const graph = [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": orgId,
       name: "EMPV",
       url: siteUrl,
@@ -1900,7 +1900,10 @@ function structuredData(route) {
         { "@type": "AdministrativeArea", name: "Lombardia" },
         { "@type": "Country", name: "Italia" }
       ],
-      knowsAbout: services[route.lang].map(service => service.name),
+      knowsAbout: [
+        ...services[route.lang].map(service => service.name),
+        route.lang === "it" ? "Formazione AI aziendale" : "Corporate AI training"
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: route.lang === "it" ? "informazioni commerciali" : "sales",
@@ -1911,11 +1914,18 @@ function structuredData(route) {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: route.lang === "it" ? "Servizi EMPV" : "EMPV services",
-        itemListElement: services[route.lang].map(service => ({
-          "@type": "Offer",
-          name: service.name,
-          url: siteUrl + servicePath(service.slug, route.lang)
-        }))
+        itemListElement: [
+          ...services[route.lang].map(service => ({
+            "@type": "Offer",
+            name: service.name,
+            url: siteUrl + servicePath(service.slug, route.lang)
+          })),
+          {
+            "@type": "Offer",
+            name: route.lang === "it" ? "Formazione AI aziendale" : "Corporate AI training",
+            url: siteUrl + routePath({ kind: "commercial", lang: route.lang, slug: "training" })
+          }
+        ]
       },
       member: [{ "@id": enricoId }, { "@id": micheleId }]
     },
@@ -1923,14 +1933,18 @@ function structuredData(route) {
       "@type": "Person",
       "@id": enricoId,
       name: "Enrico Peruffo",
+      url: siteUrl + "/enrico/",
       jobTitle: copy[route.lang].enricoRole,
+      worksFor: { "@id": orgId },
       memberOf: { "@id": orgId }
     },
     {
       "@type": "Person",
       "@id": micheleId,
       name: "Michele Valleri",
+      url: siteUrl + "/michele/",
       jobTitle: copy[route.lang].micheleRole,
+      worksFor: { "@id": orgId },
       memberOf: { "@id": orgId }
     },
     {
@@ -2060,25 +2074,112 @@ function structuredData(route) {
     });
   }
 
+  const serviceAreaServed = [
+    { "@type": "City", name: "Bergamo" },
+    { "@type": "AdministrativeArea", name: "Lombardia" },
+    { "@type": "Country", name: "Italia" }
+  ];
+  const pushBreadcrumb = (items) => {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": url + "#breadcrumb",
+      itemListElement: items.map((entry, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: entry.name,
+        item: entry.item
+      }))
+    });
+  };
+  const extractVisibleFaqItems = (htmlStr) => {
+    const decode = (s) => s
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/\s+/g, " ")
+      .trim();
+    return [...htmlStr.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi)]
+      .map(m => ({ question: decode(m[1]), answer: decode(m[2]) }))
+      .filter(item => item.question && item.answer);
+  };
+  const servicesHubLabel = route.lang === "it" ? "Cosa facciamo" : "What we do";
+  const servicesHubUrl = canonical({ kind: "servicesPage", lang: route.lang });
+  const homeUrl = canonical({ kind: "home", lang: route.lang });
+
   if (route.kind === "commercial") {
     const serviceNames = {
       it: { software: "Sviluppo software su misura", "local-ai": "Intelligenza artificiale locale per aziende", training: "Formazione AI aziendale" },
       en: { software: "Custom software development", "local-ai": "On-premise AI for businesses", training: "AI training for businesses" }
     };
     const serviceName = serviceNames[route.lang][route.slug];
-    graph.push({ "@type": "Service", "@id": url + "#service", name: serviceName, description: pageCopy.description, serviceType: serviceName, url, provider: { "@id": orgId } });
+    graph.push({ "@type": "Service", "@id": url + "#service", name: serviceName, description: pageCopy.description, serviceType: serviceName, url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
+    pushBreadcrumb([
+      { name: "EMPV", item: homeUrl },
+      { name: servicesHubLabel, item: servicesHubUrl },
+      { name: serviceName, item: url }
+    ]);
+  }
+  if (route.kind === "processPage") {
+    const serviceName = route.lang === "it" ? "Automazione processi aziendali" : "Business process automation";
+    graph.push({ "@type": "Service", "@id": url + "#service", name: serviceName, description: pageCopy.description, serviceType: serviceName, url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
+    pushBreadcrumb([
+      { name: "EMPV", item: homeUrl },
+      { name: servicesHubLabel, item: servicesHubUrl },
+      { name: serviceName, item: url }
+    ]);
   }
   if (route.kind === "aiConsultingPage") {
     const c = aiConsultingContent[route.lang];
-    graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI consulting", url, provider: { "@id": orgId } });
+    graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI consulting", url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
+    const visibleFaqs = extractVisibleFaqItems(consultationMarkup("ai", route.lang, basePath));
+    if (visibleFaqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        mainEntity: visibleFaqs.map(item => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer }
+        }))
+      });
+    }
+    pushBreadcrumb([
+      { name: "EMPV", item: homeUrl },
+      { name: servicesHubLabel, item: servicesHubUrl },
+      { name: c.title, item: url }
+    ]);
   }
 
   if (route.kind === "aiActPage") {
     const c = aiActContent[route.lang];
-    graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI Act consulting", url, provider: { "@id": orgId } });
+    graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI Act consulting", url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
+    const visibleFaqs = extractVisibleFaqItems(consultationMarkup("act", route.lang, basePath));
+    if (visibleFaqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        mainEntity: visibleFaqs.map(item => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer }
+        }))
+      });
+    }
+    pushBreadcrumb([
+      { name: "EMPV", item: homeUrl },
+      { name: servicesHubLabel, item: servicesHubUrl },
+      { name: c.title, item: url }
+    ]);
   }
 
   if (route.kind === "servicesPage") {
+    pushBreadcrumb([
+      { name: "EMPV", item: homeUrl },
+      { name: servicesHubLabel, item: url }
+    ]);
     graph.push({
       "@type": "CollectionPage",
       "@id": url + "#services",
@@ -2106,6 +2207,10 @@ function structuredData(route) {
   }
 
   if (route.kind === "notesIndex") {
+    pushBreadcrumb([
+      { name: "EMPV", item: homeUrl },
+      { name: "Research Notes", item: canonical({ kind: "notesIndex", lang: route.lang, page: 1 }) }
+    ]);
     graph.push({
       "@type": "CollectionPage",
       "@id": url + "#collection",
@@ -2152,6 +2257,11 @@ function structuredData(route) {
         author: [{ "@id": enricoId }, { "@id": micheleId }],
         publisher: { "@id": orgId }
       });
+      pushBreadcrumb([
+        { name: "EMPV", item: homeUrl },
+        { name: "Research Notes", item: canonical({ kind: "notesIndex", lang: route.lang, page: 1 }) },
+        { name: note.title[route.lang], item: url }
+      ]);
     }
   }
 
@@ -2319,7 +2429,10 @@ for (const route of routes) {
 // with an instant redirect to the canonical /it/ (or /en/ for ?lang=en).
 // Google treats a 0-second meta refresh as permanent; a server-side 301
 // remains preferable if the hosting configuration supports it in the future.
-await writeFile(new URL("../dist/404.html", import.meta.url), inject(template, { kind: "home", lang: "it" }), "utf8");
+const fallback404Html = inject(template, { kind: "home", lang: "it" })
+  .replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex,follow" />')
+  .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "");
+await writeFile(new URL("../dist/404.html", import.meta.url), fallback404Html, "utf8");
 
 const rootVerificationTag = template.match(/<meta name="google-site-verification"[^>]*>/)?.[0];
 if (!rootVerificationTag) throw new Error("Root redirect would drop Google site verification.");
@@ -2470,10 +2583,25 @@ await writeFile(
     "User-agent: OAI-SearchBot",
     "Allow: /",
     "",
+    "User-agent: GPTBot",
+    "Allow: /",
+    "",
+    "User-agent: ChatGPT-User",
+    "Allow: /",
+    "",
     "User-agent: Claude-SearchBot",
     "Allow: /",
     "",
+    "User-agent: ClaudeBot",
+    "Allow: /",
+    "",
+    "User-agent: Claude-User",
+    "Allow: /",
+    "",
     "User-agent: PerplexityBot",
+    "Allow: /",
+    "",
+    "User-agent: Google-Extended",
     "Allow: /",
     "",
     "User-agent: *",
@@ -2513,7 +2641,6 @@ function buildLlmsDocument({ includeAllNotes }) {
     for (const service of services[lang]) {
       lines.push("- [" + service.name + " — " + lang.toUpperCase() + "](" + siteUrl + servicePath(service.slug, lang) + "): " + service.description);
     }
-    lines.push("- [" + manifest.processPage[lang].title + "](" + siteUrl + routePath({ kind: "processPage", lang }) + "): " + manifest.processPage[lang].description);
     lines.push("- [" + manifest.commercial.training[lang].title + "](" + siteUrl + routePath({ kind: "commercial", lang, slug: "training" }) + "): " + manifest.commercial.training[lang].description);
   }
 
@@ -2538,9 +2665,6 @@ function buildLlmsDocument({ includeAllNotes }) {
   for (const note of notesForDoc) {
     lines.push("- [" + note.title.it + " — IT](" + siteUrl + routePath({ kind: "note", lang: "it", noteId: note.id }) + "): " + note.dek.it);
     lines.push("- [" + note.title.en + " — EN](" + siteUrl + routePath({ kind: "note", lang: "en", noteId: note.id }) + "): " + note.dek.en);
-  }
-  if (!includeAllNotes && researchNotes.length > notesForDoc.length) {
-    lines.push("- [Full Research Notes index (llms-full.txt)](" + siteUrl + "/llms-full.txt): Complete bilingual list of all " + researchNotes.length + " published Research Notes.");
   }
 
   lines.push(

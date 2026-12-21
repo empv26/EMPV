@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowDownRight, ArrowUpRight, Languages } from "lucide-react";
 import {
   AnimatePresence,
@@ -10,8 +10,6 @@ import {
 import AnalyticsConsent from "./AnalyticsConsent";
 import ContactPrompt from "./ContactPrompt";
 import TechnologyNetwork from "./TechnologyNetwork";
-import BackgroundLab from "./BackgroundLab";
-import BusinessCard from "./BusinessCard";
 import BackgroundEffect, {
   BACKGROUND_OPTIONS,
   DEFAULT_TUNING,
@@ -20,21 +18,70 @@ import BackgroundEffect, {
   type BackgroundTuning,
   type GalaxyPalette,
 } from "./backgrounds/BackgroundEffect";
-import ProjectDetail from "./ProjectDetail";
 import ProjectGlassCard from "./ProjectGlassCard";
-import ProcessPage from "./processPage";
-import ServicesPage from "./ServicesPage";
-import AiActPage from "./AiActPage";
-import AiConsultingPage from "./AiConsultingPage";
-import CommercialPage from "./CommercialPage";
-import LegalPage from "./LegalPage";
-import ResearchNotes from "./ResearchNotes";
-import SectionIndex from "./SectionIndex";
 import SiteFooter from "./SiteFooter";
 import { SeoHead, parseCurrentRoute, siteAssetHref, siteHref, type SiteRoute } from "./seo";
 import type { SiteLang } from "./detailContent";
 import { copy, faqs, type Lang } from "./homeContent";
 import { services, type ServiceCard } from "./servicesContent";
+
+const loadBackgroundLab = () => import("./BackgroundLab");
+const loadBusinessCard = () => import("./BusinessCard");
+const loadProjectDetail = () => import("./ProjectDetail");
+const loadProcessPage = () => import("./processPage");
+const loadServicesPage = () => import("./ServicesPage");
+const loadAiActPage = () => import("./AiActPage");
+const loadAiConsultingPage = () => import("./AiConsultingPage");
+const loadCommercialPage = () => import("./CommercialPage");
+const loadLegalPage = () => import("./LegalPage");
+const loadResearchNotes = () => import("./ResearchNotes");
+const loadSectionIndex = () => import("./SectionIndex");
+
+const BackgroundLab = lazy(loadBackgroundLab);
+const BusinessCard = lazy(loadBusinessCard);
+const ProjectDetail = lazy(loadProjectDetail);
+const ProcessPage = lazy(loadProcessPage);
+const ServicesPage = lazy(loadServicesPage);
+const AiActPage = lazy(loadAiActPage);
+const AiConsultingPage = lazy(loadAiConsultingPage);
+const CommercialPage = lazy(loadCommercialPage);
+const LegalPage = lazy(loadLegalPage);
+const ResearchNotes = lazy(loadResearchNotes);
+const SectionIndex = lazy(loadSectionIndex);
+
+export function preloadCurrentRouteChunk(): Promise<unknown> {
+  const normalizedPath = window.location.pathname.replace(/\/$/, "");
+  const backgroundLabEnabled = import.meta.env.VITE_ENABLE_BACKGROUND_LAB === "true";
+  if (backgroundLabEnabled && normalizedPath.endsWith("/background-lab")) {
+    return loadBackgroundLab();
+  }
+  const route = parseCurrentRoute();
+  switch (route.kind) {
+    case "businessCard":
+      return loadBusinessCard();
+    case "legal":
+      return loadLegalPage();
+    case "detail":
+      return loadProjectDetail();
+    case "processPage":
+      return loadProcessPage();
+    case "commercial":
+      return loadCommercialPage();
+    case "aiConsultingPage":
+      return loadAiConsultingPage();
+    case "aiActPage":
+      return loadAiActPage();
+    case "servicesPage":
+      return loadServicesPage();
+    case "sectionIndex":
+      return loadSectionIndex();
+    case "notesIndex":
+    case "note":
+      return loadResearchNotes();
+    default:
+      return Promise.resolve();
+  }
+}
 
 function ServiceRow({ service, href, lang }: { service: ServiceCard; href: string; lang: Lang }) {
   return <ProjectGlassCard project={service} href={href} lang={lang} kind="service" />;
@@ -785,7 +832,7 @@ function App() {
   return (
     <>
       {!isBackgroundLab && <SeoHead route={route as SiteRoute} />}
-      {page}
+      <Suspense fallback={null}>{page}</Suspense>
       {!isBackgroundLab && <AnalyticsConsent lang={initialLang} />}
     </>
   );
