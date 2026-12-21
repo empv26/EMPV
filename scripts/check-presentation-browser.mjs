@@ -67,6 +67,13 @@ try {
     });
     if (visibility.dark) assert.equal(visibility.background, 'rgb(16, 30, 53)', `${lang}/${width}/${slide+1}: dark slide lost its background`);
     assert.deepEqual(visibility.clipped, [], `${lang}/${width}/${slide+1}: text clipped vertically`);
+    if (slide>=6 && slide<=12) {
+      assert.ok(await page.locator('.active .product img').isVisible());
+      await page.click('.active .more');
+      assert.ok(await page.locator('.active .body').isVisible());
+      await page.click('.active .back-link');
+      assert.ok(await page.locator('.active .showcase').isVisible());
+    }
     if (slide===4) assert.equal(await page.locator('.areas button[data-go]').count(),4);
     if (slide===7) {
       const crm=page.locator('.crm .messages p');
@@ -89,12 +96,17 @@ try {
    assert.equal(await page.locator('.slide-frame').count(),19);
    await page.click('#grid');
    await page.click('#overlay button[data-go=scadenze]');
-   await page.click('.scadenze [data-action=zoom]');
+   await page.click('.scadenze .product>button');
+   assert.ok(await page.locator('dialog .display').isVisible());
+   await page.keyboard.press('Escape');
+   await page.click('.scadenze .more');
+   await page.click('.scadenze .screen [data-action=zoom]');
    assert.equal(await page.locator('dialog .renewals li').count(),3);
    await page.keyboard.press('Escape');
    await page.click('#grid');
    await page.click('#overlay button[data-go=crm]');
-   await page.click('.crm [data-action=zoom]');
+   await page.click('.crm .more');
+   await page.click('.crm .screen [data-action=zoom]');
    assert.ok(await page.locator('dialog .messages').isVisible());
    await page.keyboard.press('Escape');
    await page.locator('#pageSelect').selectOption('0');
