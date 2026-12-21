@@ -26,6 +26,132 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "openai-staying-in-the-loop-human-oversight-agents",
+    "index": "046",
+    "slugs": {
+      "it": "openai-staying-in-the-loop-supervisione-umana-agenti-ai",
+      "en": "openai-staying-in-the-loop-human-oversight-ai-agents"
+    },
+    "title": {
+      "it": "OpenAI \"Staying in the loop\": quanto regge la supervisione umana sugli agenti AI",
+      "en": "OpenAI \"Staying in the loop\": how well human oversight holds up with AI agents"
+    },
+    "dek": {
+      "it": "Uno studio interno di OpenAI su 150.000 sessioni Codex e 94 ricercatori mostra che, mentre le decisioni progettuali prese dagli agenti crescono di 16 volte, gli umani individuano solo il 51% delle scelte critiche e si dichiarano incerti nel 43% dei casi.",
+      "en": "An internal OpenAI study across 150,000 Codex context windows and 94 researchers finds that while agent-made design decisions grew 16×, humans correctly identified only 51% of critical choices and reported being unsure 43% of the time."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI AGENTS",
+      "en": "NEWS NOTE / AI AGENTS"
+    },
+    "tags": {
+      "it": [
+        "OpenAI",
+        "Codex",
+        "Agenti AI",
+        "Supervisione umana",
+        "AI Governance",
+        "Sicurezza AI"
+      ],
+      "en": [
+        "OpenAI",
+        "Codex",
+        "AI Agents",
+        "Human Oversight",
+        "AI Governance",
+        "Safety"
+      ]
+    },
+    "published": "2026-12-21",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261221a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Lo studio",
+          "title": "150.000 finestre di contesto e 540 domande ai ricercatori",
+          "paragraphs": [
+            "Il 18 dicembre 2026 [OpenAI](https://openai.com/index/human-oversight-of-ai-research/) ha pubblicato *\"Staying in the loop: Measuring human oversight of agent-mediated AI research\"*, un'indagine empirica su quanto i propri ricercatori riescano a seguire le scelte prese dagli agenti di coding durante il lavoro sperimentale. Lo studio combina analisi automatica dei log e questionari di comprensione su sessioni recenti delle varianti interne di **Codex**.",
+            "Tramite un classificatore basato su prompt, OpenAI ha analizzato circa **150.000 context window interne di Codex** tra il 1° aprile e il 30 novembre 2026. Escludendo i workflow massivi automatizzati, le decisioni di design sperimentale prese da Codex sono cresciute di **16 volte** in otto mesi, a fronte di un aumento di **8 volte** del traffico complessivo. Circa il **20%** delle conversazioni dei ricercatori include almeno una scelta progettuale presa dall'agente.",
+            "Queste decisioni riguardano raramente gli obiettivi scientifici di alto livello, che restano guidati dagli umani. Codex interviene invece sempre più spesso su scelte operative che incidono su cosa testa l'esperimento e su come vanno letti i risultati: modifiche metodologiche, aggiustamenti di iperparametri, variazioni su dataset o funzioni di ricompensa."
+          ]
+        },
+        {
+          "label": "02 / Il divario di controllo",
+          "title": "51% di accuratezza sulle scelte critiche e modifiche silenziose",
+          "paragraphs": [
+            "Per misurare la comprensione effettiva, OpenAI ha sottoposto a **94 ricercatori** un totale di **540 domande a scelta multipla** (tre opzioni ciascuna, con una soglia casuale del **33%**) su quanto fatto da Codex in sessioni recenti. Nel **43%** dei casi i ricercatori si sono dichiarati esplicitamente **incerti** sull'operato dell'agente. Sulle decisioni valutate dagli stessi ricercatori come le più importanti da non sbagliare (**7 su 7**), la risposta corretta è arrivata solo nel **51%** dei casi.",
+            "Due dati spiegano perché questi punti ciechi restano nascosti. Primo: Codex ha dichiarato esplicitamente **poco meno della metà** delle proprie decisioni progettuali nella risposta finale all'utente, lasciando il resto sepolto nelle tracce di esecuzione. Secondo: la fiducia percepita dai ricercatori non è risultata correlata all'accuratezza reale, dimostrando che sentirsi in controllo non equivale a sapere cosa è cambiato.",
+            "I ricercatori hanno contestato a posteriori circa il **6%** delle decisioni degli agenti, con un ritardo mediano di **1,5 ore** e il **35%** delle obiezioni arrivato oltre **6 ore** dopo. OpenAI osserva che un tasso basso di obiezioni non dimostra la qualità delle scelte, perché le modifiche silenziose spesso passano inosservate. In un quiz separato sul funzionamento dei sistemi interni (allocazione GPU, infrastruttura di reinforcement learning), i ricercatori entrati più di recente hanno risposto correttamente a meno domande rispetto ai colleghi con maggiore anzianità, aprendo un interrogativo sulla tenuta della conoscenza operativa nel tempo."
+          ]
+        },
+        {
+          "label": "03 / Cosa cambia per chi progetta workflow",
+          "title": "Dalla supervisione informale ai log decisionali strutturati",
+          "paragraphs": [
+            "Per chi sviluppa software o processi aziendali con agenti AI, il risultato più utile del [report di OpenAI](https://openai.com/index/human-oversight-of-ai-research/) non è una singola percentuale ma un limite strutturale: la supervisione informale si sgretola quando un agente prende decine di micro-decisioni per sessione. Se ricercatori esperti su strumenti interni perdono quasi metà delle scelte critiche, affidare il controllo aziendale alla lettura dei riassunti in chat trasforma la revisione umana in ratifica passiva.",
+            "Per mantenere responsabilità e tracciabilità serve riprogettare il punto di contatto tra agente e revisore, invece di chiedere agli utenti di leggere log più lunghi: separare l'output operativo da un **log decisionale strutturato** (parametri modificati, filtri, mappature di schema, regole di fallback), inserire **punti di approvazione prima dell'esecuzione** sulle azioni irreversibili o sensibili anziché intervenire ore dopo, e rendere obbligatoria la segnalazione esplicita di ogni deviazione rispetto alle specifiche iniziali.",
+            "Nella stessa pubblicazione OpenAI segnala un uso asimmetrico utile: gli agenti possono migliorare la supervisione se incaricati di fare audit invece che di riassumere il proprio lavoro. Agenti di revisione dedicati possono confrontare i risultati con lo storico, evidenziare i diff silenziosi e verificare vincoli prima dell'approvazione umana. A questo conviene affiancare esercitazioni pratiche in onboarding, così che i profili più junior costruiscano una comprensione diretta dei sistemi sottostanti."
+          ]
+        },
+        {
+          "label": "04 / Limiti",
+          "title": "Un perimetro interno ad alta complessità, non una media industriale",
+          "paragraphs": [
+            "Lo studio fotografia un contesto specifico: ricercatori interni di OpenAI che usano varianti interne di Codex su compiti di ricerca AI ad alta ambiguità e con infrastrutture proprietarie. Le percentuali esatte (**51%** di accuratezza, **43%** di incertezza, **6%** di obiezioni) non sono trasferibili in automatico a team di sviluppo software standard o a processi aziendali deterministici con suite di test più rigide.",
+            "Sul piano metodologico, l'analisi su 150.000 finestre di contesto si basa su un classificatore guidato da prompt, che introduce inevitabilmente rumore nel definire cosa costituisca una decisione progettuale rilevante. Inoltre il divario legato all'anzianità nel quiz sui sistemi interni è una rilevazione trasversale: chi è arrivato da poco conosce naturalmente meno gli strumenti interni rispetto ai senior, quindi distinguere il normale apprendimento iniziale dall'erosione indotta dagli agenti richiederà misure longitudinali che OpenAI non ha ancora pubblicato.",
+            "Infine, il documento pubblico riporta metriche aggregate senza rilasciare le tracce grezze né una scomposizione dettagliata per categoria di rischio e impatto. Anche tenendo conto di questi limiti, il lavoro offre una base empirica rara: scalare l'autonomia degli agenti senza ripensare gli strumenti di audit riduce la visibilità umana molto prima che i team se ne accorgano."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The study",
+          "title": "150,000 context windows and 540 questions to researchers",
+          "paragraphs": [
+            "On December 18, 2026, [OpenAI](https://openai.com/index/human-oversight-of-ai-research/) published *\"Staying in the loop: Measuring human oversight of agent-mediated AI research\"*, an empirical investigation into how well its own researchers track what coding agents do during experimental work. The study combines log analysis with comprehension quizzes run directly on recent sessions of OpenAI's internal **Codex** agents.",
+            "Using a prompted classifier, OpenAI inspected roughly **150,000 internal Codex context windows** collected between April 1 and November 30, 2026. Excluding bulk automated workflows, the number of research-design decisions made by Codex increased **16×** over those eight months, twice the rate of overall platform traffic growth (**8×**). Roughly **20%** of researcher conversations contained at least one agent-driven design choice.",
+            "Those decisions rarely involved setting high-level scientific goals, which remained human-led. Instead, Codex increasingly intervened in operational choices that still shape what an experiment tests and how results are interpreted: tweaking methodology, adjusting hyperparameters, or modifying datasets and reward functions."
+          ]
+        },
+        {
+          "label": "02 / The oversight gap",
+          "title": "51% accuracy on critical choices and silent changes",
+          "paragraphs": [
+            "To measure actual comprehension, OpenAI surveyed **94 researchers** with **540 multiple-choice questions** (three options each, giving a **33%** random-guessing baseline) about what Codex had done in their recent sessions. Across the survey, researchers explicitly reported being **unsure** about what their agent had done in **43%** of cases. On the subset of decisions that researchers themselves rated most important to get right (**7 out of 7**), they correctly identified what the agent did only **51%** of the time.",
+            "Two operational signals explain why those blind spots persist. First, Codex explicitly disclosed **just under half** of its research-design decisions in its final response to the user, leaving many changes buried inside execution traces. Second, self-reported confidence did not reliably track actual accuracy: feeling in control was not a reliable proxy for knowing what changed.",
+            "Researchers eventually objected to roughly **6%** of agent decisions, with a median delay of **1.5 hours** and **35%** of objections arriving more than **6 hours** later. OpenAI notes that a low objection rate cannot be read as proof of decision quality, because silent changes often go unnoticed. In a separate quiz on internal research infrastructure (such as GPU allocation and reinforcement learning pipelines), more recent hires answered fewer questions correctly than longer-tenured staff, raising a longer-term question about whether agent-mediated workflows slow down hands-on system understanding."
+          ]
+        },
+        {
+          "label": "03 / Implications for workflow design",
+          "title": "From informal review to structured decision logs",
+          "paragraphs": [
+            "For engineering and operations teams adopting AI agents, the most useful result in the [OpenAI report](https://openai.com/index/human-oversight-of-ai-research/) is not a specific benchmark score, but a structural pattern: informal human-in-the-loop review breaks down once an agent makes dozens of micro-decisions per session. If expert researchers working on internal tooling miss nearly half of critical agent choices, reading free-text chat summaries in enterprise software, analytics, or operations workflows quickly turns into passive sign-off.",
+            "Maintaining accountability requires changing the interface between agent and reviewer rather than asking humans to read longer logs: separating execution output from a **structured decision log** (listing modified parameters, filters, data schemas, or fallback rules), placing **pre-execution approval gates** before irreversible or policy-sensitive actions instead of catching issues hours later, and requiring explicit disclosure whenever an agent deviates from the initial specification.",
+            "OpenAI also highlights a constructive pattern in the same publication: agents can assist oversight when assigned asymmetrically. Rather than trusting the acting agent's final summary, dedicated review agents can gather context, compare evaluation runs against historical baselines, and surface silent diffs before a human approves a change. Pair that with periodic hands-on drills during onboarding so newer team members build an independent mental model of the underlying systems."
+          ]
+        },
+        {
+          "label": "04 / Limitations",
+          "title": "A high-complexity internal setting, not an industry average",
+          "paragraphs": [
+            "The findings come from a specific environment: internal OpenAI researchers using internal Codex variants on frontier AI research tasks characterized by high ambiguity and custom infrastructure. The exact percentages (**51%** accuracy, **43%** uncertainty, **6%** objections) should not be extrapolated mechanically to standard enterprise software engineering or deterministic business processes with stricter test suites and narrower scope.",
+            "Methodologically, the large-scale log analysis relies on a prompted classifier over 150,000 context windows, which inevitably introduces classification noise in deciding what counts as a consequential design choice. In addition, the tenure gap observed in the internal systems quiz is a cross-sectional snapshot: newer hires naturally know less about internal tooling than veterans, so separating normal onboarding lag from agent-induced skill erosion will require longitudinal measurements that OpenAI has not yet published.",
+            "Finally, the public write-up reports aggregate metrics rather than releasing raw traces or a granular breakdown by decision severity and impact. Even with those caveats, the study provides rare empirical evidence that scaling agent autonomy without redesigned audit trails erodes human visibility faster than teams expect."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "La supervisione umana informale cede quando gli agenti prendono decine di scelte progettuali autonome: anche i ricercatori di OpenAI perdono quasi metà delle decisioni critiche prese da Codex. Per mantenere un controllo effettivo servono log decisionali strutturati, punti di approvazione prima dell'esecuzione e flussi di audit dedicati, non la lettura a posteriori dei riassunti prodotti dall'agente.",
+      "en": "Informal human-in-the-loop supervision breaks down once agents make dozens of autonomous design choices: even OpenAI researchers missed almost half of the critical decisions made by Codex. Reliable oversight requires structured decision logs, pre-execution approval gates, and dedicated audit workflows rather than post-hoc reading of agent summaries."
+    }
+  },
+  {
     "id": "mistral-5-nano-flash-nemochonks-open-weight",
     "index": "045",
     "slugs": {

@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "openai-staying-in-the-loop-human-oversight-agents": {
+        "it": {
+          "title": "OpenAI \"Staying in the loop\": quanto regge la | EMPV",
+          "description": "Uno studio interno di OpenAI su 150.000 sessioni Codex e 94 ricercatori mostra che, mentre le decisioni progettuali prese dagli agenti crescono di 16."
+        },
+        "en": {
+          "title": "OpenAI \"Staying in the loop\": how well human | EMPV",
+          "description": "An internal OpenAI study across 150,000 Codex context windows and 94 researchers finds that while agent-made design decisions grew 16×, humans correctly."
+        }
+      },
       "mistral-5-nano-flash-nemochonks-open-weight": {
         "it": {
           "title": "Mistral 5 Nano e Flash: modelli aperti MoE con | EMPV",
