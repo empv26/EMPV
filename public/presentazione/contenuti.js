@@ -1,9 +1,9 @@
 // Each line contains equivalent Italian, English and French copy.
 // A tilde separates the fields of a row in a table or demonstration.
 const editions = {
- Executive: ['cover','before','team','areas','discovery','crm','case','contact'],
- Corporate: ['cover','before','about','team','areas','discovery','software','crm','flow','field','assistant','dashboard','case','local','lab','act','method','contact'],
- Technology: ['cover','before','about','team','areas','discovery','software','crm','flow','field','assistant','dashboard','integration','case','local','lab','benchmark','act','method','contact']
+ Executive: ['cover','before','team','areas','discovery','scadenze','crm','case','contact'],
+ Corporate: ['cover','before','about','team','areas','discovery','software','crm','flow','scadenze','field','assistant','dashboard','case','local','lab','act','method','contact'],
+ Technology: ['cover','before','about','team','areas','discovery','software','crm','flow','scadenze','field','assistant','dashboard','integration','case','local','lab','benchmark','act','method','contact']
 };
 
 const copy = {
@@ -15,10 +15,10 @@ before: `Prima e dopo|Before and after|Avant et après
 Dove si perde tempo su un ordine?|Where does an order slow down?|Qu’est-ce qui ralentit une commande ?
 Prima~Con un sistema condiviso|Before~With a shared system|Avant~Avec un système partagé
 La richiesta resta in una casella email.~Il CRM la assegna a un referente.|A request sits in an inbox.~The CRM assigns it to a team member.|La demande reste dans une boîte mail.~Le CRM la confie à un responsable.
-L’ufficio ricopia i dati dal preventivo.~Il gestionale li recupera dall’offerta accettata.|Staff retype information from the quote.~The system imports it from the accepted quote.|Le bureau ressaisit les données du devis.~Le logiciel les reprend dans le devis accepté.
-Il commerciale chiama il reparto per avere notizie.~Il reparto aggiorna lo stato della commessa.|Sales calls the workshop for an update.~The workshop updates the job record.|Le commercial appelle l’atelier pour se renseigner.~L’atelier met à jour le dossier.
-La direzione aspetta il report di fine settimana.~La direzione vede quali ordini sono in ritardo.|Managers wait for the weekly report.~Managers can see which orders are late.|La direction attend le bilan hebdomadaire.~La direction voit quelles commandes sont en retard.
-Esempio di gestione di un ordine|Illustrative order workflow|Exemple de traitement d’une commande`,
+L’ufficio ricopia i dati dal preventivo.~Il gestionale li recupera dall’offerta accettata.|Staff retype information from the quote.~The system imports it from the accepted quote.|Le bureau ressaisit les données du devis.~Le logiciel importe le devis accepté.
+Il commerciale chiama il reparto per avere notizie.~Il reparto aggiorna lo stato della commessa.|Sales calls the workshop for an update.~The workshop updates the job record.|Le commercial appelle l’atelier.~L’atelier met à jour le dossier.
+La direzione aspetta il report di fine settimana.~La direzione vede quali ordini sono in ritardo.|Managers wait for the weekly report.~Managers can see which orders are late.|La direction attend le bilan de la semaine.~La direction voit quelles commandes sont en retard.
+Gestione degli ordini|Order management|Gestion des commandes`,
 
 about: `Chi siamo|About us|Qui sommes-nous ?
 Partiamo dal lavoro in reparto|We start on the shop floor|Tout commence dans l’atelier
@@ -42,7 +42,7 @@ Consulenza e formazione~Analisi dei processi con EMPV Discovery e supporto sull�
 discovery: `EMPV Discovery
 Da quale processo partiamo?|Which process should we start with?|Par quel processus commencer ?
 Prima di scegliere un software, ricostruiamo un’attività con chi la svolge. Individuiamo i vincoli e definiamo insieme le priorità.|Before choosing software, we map a task with the people who do it. Together we identify constraints and set priorities.|Avant de choisir un logiciel, nous étudions une tâche avec les équipes. Ensemble, nous identifions les contraintes et les priorités.
-Esempio di analisi|Example assessment|Exemple d’analyse
+Analisi del processo|Workflow assessment|Analyse du processus
 Attività~Aprire una commessa dopo la conferma di un preventivo.|Task~Open a job once a customer accepts a quote.|Tâche~Ouvrir un dossier après acceptation du devis.
 Criticità~L’ufficio ricopia indirizzo e articoli in due sistemi.|Problem~Staff enter the address and items twice.|Problème~Le bureau saisit l’adresse et les articles deux fois.
 Vincolo~Il responsabile deve approvare la data di consegna.|Constraint~A manager must approve the delivery date.|Contrainte~Le responsable doit valider la date de livraison.
@@ -63,7 +63,7 @@ Contabilità~Fattura~Da emettere|Accounts~Invoice~Pending|Comptabilité~Facture~
 crm: `CRM e WhatsApp|CRM and WhatsApp|CRM et WhatsApp
 Il tuo CRM su WhatsApp|Your CRM on WhatsApp|Votre CRM sur WhatsApp
 Consulta le offerte e registra un promemoria mentre sei fuori ufficio.|Check quotes and set a reminder while you’re out of the office.|Consultez les devis et créez un rappel en déplacement.
-La demo mostra lettura e aggiornamento del CRM. I permessi per singolo ruolo sono previsti per la versione commerciale.|The demo shows CRM lookups and updates. Role-specific permissions are planned for the commercial release.|La démo illustre la consultation et la mise à jour du CRM. Les droits par rôle sont prévus pour la version commerciale.
+I permessi per singolo ruolo sono previsti per la versione commerciale.|Role-specific permissions are planned for the commercial release.|Les droits par rôle sont prévus pour la version commerciale.
 Quali offerte devo seguire oggi?|Which quotes need my attention today?|Quels devis dois-je suivre aujourd’hui ?
 L’offerta 412 scade domani. Il cliente aspetta una chiamata.|Quote 412 expires tomorrow. The customer is expecting a call.|Le devis 412 expire demain. Le client attend un appel.
 Ricordami di chiamarlo alle 15.|Remind me to call at 3 pm.|Rappelle-moi de l’appeler à 15 h.
@@ -78,6 +78,18 @@ CRM~Apertura attività|CRM~Create task|CRM~Création de tâche
 Reparto~Assegnazione|Team~Assign owner|Équipe~Affectation
 Gestionale~Aggiornamento|ERP~Update record|ERP~Mise à jour
 E se manca il codice articolo?~L’automazione si ferma e chiede una verifica all’ufficio ordini.|What if an item code is missing?~The workflow pauses and asks the orders team to check.|Et si la référence manque ?~Le traitement s’arrête et le service des commandes vérifie le dossier.`,
+
+scadenze: `Scadenze aziendali|Renewals|Suivi des échéances
+Quali patentini scadono nei prossimi 90 giorni?|Which operator licences expire in the next 90 days?|Quelles habilitations expirent dans les 90 jours ?
+Dal documento al rinnovo|From document to renewal|Du document au renouvellement
+Possiamo configurare l’AI per leggere la data di scadenza sul patentino. Il referente la verifica e sceglie quando ricevere gli avvisi.|We can configure AI to read the expiry date on a licence. The person in charge checks the date and chooses when to receive reminders.|Nous pouvons configurer l’IA pour lire la date d’expiration sur le document. Le responsable la vérifie et choisit quand recevoir les rappels.
+Avvisi a 90, 60 e 30 giorni|Reminders at 90, 60 and 30 days|Rappels à 90, 60 et 30 jours
+Quando il referente registra il rinnovo, il sistema aggiorna i prossimi avvisi.|When the person in charge records a renewal, the system reschedules the reminders.|Lorsque le responsable enregistre le renouvellement, le système recalcule les dates de rappel.
+Scadenziario|Renewal calendar|Calendrier des échéances
+Patentino gruista~Tra 30 giorni~In scadenza|Crane operator licence~In 30 days~Due soon|Habilitation grutier~Dans 30 jours~À renouveler
+Polizza aziendale~Da 2 giorni~Scaduta|Business insurance~2 days ago~Expired|Assurance entreprise~Depuis 2 jours~Expirée
+Revisione autocarro~Tra 8 mesi~In regola|Truck inspection~In 8 months~Valid|Contrôle du camion~Dans 8 mois~À jour
+Lo stesso scadenziario può gestire attestati di formazione, visite mediche, certificazioni e manutenzioni.|The same calendar can track training certificates, medical checks, certifications and scheduled maintenance.|Le même calendrier peut suivre les attestations de formation, les visites médicales, les certifications et les opérations de maintenance.`,
 
 field: `Reparti e logistica|Operations and logistics|Atelier et logistique
 Chi aggiorna la commessa?|Who updates the job record?|Qui met à jour le dossier ?
@@ -108,7 +120,7 @@ CM-2612~Data da confermare~Ufficio tecnico|CM-2612~Date pending~Engineering|CM-2
 
 integration: `Regole di integrazione|Integration rules|Règles d’intégration
 Come evitiamo gli ordini duplicati?|How do we prevent duplicate orders?|Comment éviter les doublons ?
-Esempio di collegamento tra CRM e gestionale|Sample connection between CRM and ERP|Exemple de liaison entre le CRM et l’ERP
+Collegamento tra CRM e gestionale|Connecting CRM and ERP|Liaison entre le CRM et l’ERP
 Evento~Controllo~Azione|Event~Check~Action|Événement~Contrôle~Action
 Offerta accettata~Il codice cliente esiste?~Cerca la commessa associata all’offerta.|Quote accepted~Does the customer ID exist?~Find the job linked to this quote.|Devis accepté~Le code client existe-t-il ?~Rechercher le dossier lié au devis.
 Primo invio~Nessuna commessa collegata~Apri la commessa e registra il codice nel CRM.|First delivery~No linked job~Create a job and save its ID in the CRM.|Premier envoi~Aucun dossier lié~Créer le dossier et inscrire son code dans le CRM.
@@ -152,7 +164,7 @@ Come usate l’AI in azienda?|How does your company use AI?|Comment utilisez-vou
 Analisi~Censiamo gli strumenti in uso e valutiamo rischi e obblighi per ciascuna applicazione.|Assessment~We inventory the tools in use and assess risks and obligations for each application.|Analyse~Nous recensons les outils et étudions les risques et obligations pour chaque usage.
 Piano di intervento~Definiamo responsabilità e priorità. Prepariamo procedure e documentazione.|Action plan~We agree on responsibilities and priorities, then draft procedures and documentation.|Plan d’action~Nous précisons les responsabilités et les priorités, puis rédigeons les procédures et la documentation.
 Formazione e assistenza~Affianchiamo i reparti e aggiorniamo le procedure quando cambiano gli utilizzi.|Training and support~We work with teams and update procedures as uses change.|Formation et suivi~Nous accompagnons les équipes et adaptons les procédures aux nouveaux usages.
-Esempio di dossier di valutazione|Illustrative assessment report in Italian|Exemple de dossier d’évaluation en italien
+Modello di dossier di valutazione|Assessment report template in Italian|Modèle de dossier d’évaluation en italien
 Offriamo supporto tecnico e organizzativo. Non rilasciamo certificazioni di conformità.|We provide technical and organisational support. We do not issue compliance certificates.|Nous proposons un accompagnement technique et organisationnel. Nous ne délivrons pas de certificat de conformité.
 Consulenza AI Act|AI Act consulting|Conseil sur l’AI Act`,
 

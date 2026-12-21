@@ -22,18 +22,29 @@ try {
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   assert.equal((await page.goto(url)).status(),200);
   await page.evaluate(()=>document.fonts.ready);
-  assert.equal(await page.locator('.slide-frame').count(),18);
+  assert.equal(await page.locator('.slide-frame').count(),19);
   for (const lang of ['it','en','fr']) {
    await page.locator(`[data-empv-language="${lang}"]`).click();
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    await page.selectOption('#edition','Technology');
-   assert.equal(await page.locator('.slide-frame').count(),20);
+   assert.equal(await page.locator('.slide-frame').count(),21);
    await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));
-   for (let slide=0;slide<20;slide++) {
+   const counters=await page.locator('main footer .page-number').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).fontSize));
+   assert.equal(counters.length,21);
+   assert.equal(new Set(counters).size,1);
+   assert.doesNotMatch(await page.locator('main').textContent(),/simulazione|simulation|d[e�]mo\b/i);
+   let firstCounter;
+   for (let slide=0;slide<21;slide++) {
     await page.locator('#pageSelect').selectOption(String(slide));
     const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,images:[...document.querySelectorAll('.slide-frame.active img')].map(i=>i.complete&&i.naturalWidth>0)}));
     assert.ok(layout.scroll<=width+3, `${lang}/${width}/${slide+1}: horizontal overflow ${layout.scroll}`);
     assert.ok(layout.images.every(Boolean),`${lang}/${width}/${slide+1}: image failed`);
+    const counter=await page.locator('.slide-frame.active').evaluate(frame=>{
+      const box=frame.getBoundingClientRect(), label=frame.querySelector('.page-number').getBoundingClientRect();
+      return [box.right-label.right,box.bottom-label.bottom];
+    });
+    firstCounter ??= counter;
+    assert.ok(counter.every((value,i)=>Math.abs(value-firstCounter[i])<1), lang+'/'+width+'/'+slide+' inconsistent footer');
     const visibility = await page.locator('.slide-frame.active').evaluate(frame => {
      const style = getComputedStyle(frame);
      const walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
@@ -62,15 +73,25 @@ try {
       assert.equal(await crm.count(),4);
       assert.ok((await crm.last().textContent()).includes('CRM'));
     }
-    if (slide===17) {
+    if (slide===9) {
+     assert.equal(await page.locator('.active .renewals strong').count(),3);
+     assert.equal(new URL(page.url()).hash,'#technology/scadenze');
+     await page.screenshot({path:join(folder,`${lang}-${width}-scadenze.png`),fullPage:true});
+    }
+    if (slide===18) {
       assert.equal(await page.locator('.act .rows>div').count(),3);
       assert.match(await page.locator('.act .body>small').textContent(),/certifica/i);
     }
    }
    await page.selectOption('#edition','Executive');
-   assert.equal(await page.locator('.slide-frame').count(),8);
+   assert.equal(await page.locator('.slide-frame').count(),9);
    await page.selectOption('#edition','Corporate');
-   assert.equal(await page.locator('.slide-frame').count(),18);
+   assert.equal(await page.locator('.slide-frame').count(),19);
+   await page.click('#grid');
+   await page.click('#overlay button[data-go=scadenze]');
+   await page.click('.scadenze [data-action=zoom]');
+   assert.equal(await page.locator('dialog .renewals li').count(),3);
+   await page.keyboard.press('Escape');
    await page.click('#grid');
    await page.click('#overlay button[data-go=crm]');
    await page.click('.crm [data-action=zoom]');
@@ -91,5 +112,5 @@ try {
   assert.deepEqual(errors,[]);
   await page.close();
  }
- console.log('Presentation browser checks PASS: 20 slides × 3 languages × 5 widths, loaded images, no horizontal overflow, persisted language.');
+ console.log('Presentation browser checks PASS: 21 slides × 3 languages × 5 widths, loaded images, no horizontal overflow, persisted language.');
 } finally { await browser.close(); await new Promise(done=>server.close(done)); }

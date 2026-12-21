@@ -19,12 +19,11 @@ const rows = (items,numbered=false) => `<div class="rows">${items.map((s,i)=>{
 const table = items => `<table>${items.map((line,i)=>`<tr>${cells(line).map(v=>i?`<td>${v}</td>`:`<th>${v}</th>`).join('')}</tr>`).join('')}</table>`;
 function content(id) {
  const [topic,title,...d] = copy[id].split('\n').map(t);
- const demo = t('Simulazione|Simulation|Simulation');
- const replay = `<button data-action="replay">${icon('rotate-ccw')} ${t('Ripeti demo|Replay demo|Rejouer la démo')}</button>`;
+ const replay = `<button data-action="replay">${icon('rotate-ccw')} ${t('Rivedi|Replay|Revoir')}</button>`;
  const zoom = `<button data-action="zoom" aria-label="${t('Ingrandisci|Enlarge|Agrandir')}">${icon('expand')}</button>`;
  const head = `<div class="eyebrow">${topic}</div><h2>${title}</h2>`;
  const link = (a,b,label) => ext(site(a,b),label);
- const app = (name,inside) => `<div class="screen"><div class="bar">${name}<small>${demo}</small>${zoom}</div>${inside}</div>`;
+ const app = (name,inside) => `<div class="screen"><div class="bar">${name}${zoom}</div>${inside}</div>`;
  const split = (a,b) => `<div class="split"><div>${a}</div><div>${b}</div></div>`;
  switch(id) {
  case 'cover':return `${logo}<div><h1>${title}</h1><p>${d[0]}</p></div>`;
@@ -42,7 +41,16 @@ function content(id) {
  case 'discovery':return split(head+`<p>${d[0]}</p>`+link('cosa-facciamo/#empv-discovery','what-we-do/#empv-discovery',d[6]),`<div class="paper"><h3>${d[1]}</h3>${rows(d.slice(2,6))}</div>`);
  case 'software':return split(head+`<p>${d[0]}</p>`+link('sviluppo-software-su-misura/','custom-software-development/',topic),app(d[1],table(d.slice(2))));
  case 'crm':return split(head+`<p class="lead">${d[0]}</p><p class="note">${d[1]}</p>${replay}`,app('WhatsApp / EMPV',`<div class="messages">${d.slice(2).map((s,i)=>`<p style="--step:${i}">${s}</p>`).join('')}</div>`));
- case 'flow':return head+`<p>${d[0]}</p><div class="flow">${d.slice(1,6).map((s,i)=>`<div style="--step:${i}">${icon(['mail','file-check','contact','users','database'][i])}<b>${cells(s)[0]}</b><span>${cells(s)[1]}</span></div>`).join('')}</div><div class="exception"><div><b>${cells(d[6])[0]}</b> ${cells(d[6])[1]}</div>${replay}</div><small>${demo}</small>`;
+ case 'flow':return head+`<p>${d[0]}</p><div class="flow">${d.slice(1,6).map((s,i)=>`<div style="--step:${i}">${icon(['mail','file-check','contact','users','database'][i])}<b>${cells(s)[0]}</b><span>${cells(s)[1]}</span></div>`).join('')}</div><div class="exception"><div><b>${cells(d[6])[0]}</b> ${cells(d[6])[1]}</div>${replay}</div>`;
+ case 'scadenze': {
+  const entries = d.slice(5,8).map((row,i)=>{
+   const [item,when,state]=cells(row);
+   const [kind,symbol]=[['due','clock'],['expired','alert-circle'],['valid','check-circle']][i];
+   return `<li class="${kind}"><div><b>${item}</b><small>${when}</small></div><strong>${icon(symbol)} ${state}</strong></li>`;
+  }).join('');
+  const details=`<h3>${d[0]}</h3><p>${d[1]}</p><b class="notice">${icon('bell-ring')} ${d[2]}</b><p>${d[3]}</p>`;
+  return head+split(details,app(d[4],`<ul class="renewals">${entries}</ul>`))+`<p class="scope">${d[8]}</p>`;
+ }
  case 'field':return pic(12)+`<div>${head}${rows(d)}</div>`;
  case 'assistant':return head+app(d[0],`<div class="archive"><aside>${d.slice(1,4).map(s=>`<div>${icon('file-text')}<b>${cells(s)[0]}</b><small>${cells(s)[1]}</small></div>`).join('')}</aside><article><h3>${d[4]}</h3><p>${d[5]}</p><b>${icon('book-open')} ${cells(d[1]).join(', ')}, ${d[6]}</b></article></div>`)+`<small>${d[7]}</small>`;
  case 'dashboard':return split(head+`<p>${d[0]}</p>`+link('automazione-processi-aziendali/','business-process-automation/',topic),app('CRM / ERP',`<div class="stats"><h3>19 <span>${d[1]}</span></h3><div class="stack">${[4,9,6].map(n=>`<b style="flex:${n}">${n}</b>`).join('')}</div><div class="legend">${cells(d[2]).map(s=>`<span>${s}</span>`).join('')}</div><b>${d[3]}</b>${rows(d.slice(4).map(s=>s.replace(/~([^~]+)$/,' / $1')))}</div>`));
@@ -91,7 +99,7 @@ function draw(){
  main.innerHTML=list().map((id,i)=>{
   const dark=['cover','discovery','flow','case','lab','contact'].includes(id);
   return `<section class="slide-frame ${id} ${dark?'bg-navy':''}" data-slide="${id}" aria-label="${nameOf(id)}">
-  <div class="body">${content(id)}</div><footer>${['cover','contact'].includes(id)?'<span></span>':logo}<span>${number(i+1)} / ${number(list().length)}</span></footer></section>`;
+  <div class="body">${content(id)}</div><footer>${['cover','contact'].includes(id)?'<span></span>':logo}<span class="page-number">${number(i+1)} / ${number(list().length)}</span></footer></section>`;
  }).join('');
  lucide.createIcons();
  for(const [id,value] of Object.entries(titles)){
