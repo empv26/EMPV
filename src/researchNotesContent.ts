@@ -4931,7 +4931,7 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "According to [Mistral](https://mistral.ai/news/mistral-large-4/), ML4 was trained from scratch on 3,800 NVIDIA Grace Blackwell GPUs in the company's European data centers. The public preview is served from that same infrastructure. This is a concrete infrastructure decision: for this version, model training and inference do not depend on consuming a US vendor's model API.",
             "For an enterprise, however, “AI sovereignty” can refer to different boundaries: data location, inference operations, log custody, service continuity and portability. Releasing the weights would introduce a self-deployment option, but it would not make a model of this size straightforward to run on ordinary enterprise hardware.",
-            "The same decision boundary appears in our note on [on-premise versus cloud AI](https://empv.it/en/research-notes/on-premise-vs-cloud-when-it-makes-sense/): deployment location should follow data requirements, integration constraints and the team's ability to operate the system."
+            "The same decision boundary appears in our note on [on-premise versus cloud AI](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/): deployment location should follow data requirements, integration constraints and the team's ability to operate the system."
           ]
         },
         {
@@ -5088,7 +5088,7 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "The [model card](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2) separates a 270M text-only component, a 170M vision encoder and a 300M audio encoder. Text plus images uses 440M parameters, text plus audio 570M, and the complete configuration 740M.",
             "In the [launch post](https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/), Google reports that with quantization on a Pixel 11 Pro the text-only weights require roughly 191 MB of active RAM and the complete multimodal model roughly 567 MB. These are vendor-reported measurements rather than independent benchmarks, but they show the intended target: retrieval on laptops, phones and edge devices rather than exclusively through a cloud API.",
-            "This connects directly to the choice between [local and cloud AI](https://empv.it/en/research-notes/on-premise-vs-cloud-when-it-makes-sense/): generating embeddings close to the corpus can reduce external dependencies and data transfers, but files, vector databases, permissions and indexing pipelines still need their own security boundary."
+            "This connects directly to the choice between [local and cloud AI](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/): generating embeddings close to the corpus can reduce external dependencies and data transfers, but files, vector databases, permissions and indexing pipelines still need their own security boundary."
           ]
         },
         {
@@ -5319,7 +5319,7 @@ export const researchNotes: ResearchNote[] = [
     "updated": "2026-10-01",
     "socialVersion": "20261001c",
     "socialImage": {
-      "it": "/social/research-notes/openai-dots-it-20261001c.jpg"
+      "it": "/social/research-notes/openai-dots-it-20261001b.jpg"
     },
     "readingTime": {
       "it": "6 min",
