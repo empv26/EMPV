@@ -22,11 +22,14 @@ try {
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   assert.equal((await page.goto(url)).status(),200);
   await page.evaluate(()=>document.fonts.ready);
-  assert.equal(await page.locator('.slide-frame').count(),16);
+  assert.equal(await page.locator('.slide-frame').count(),18);
   for (const lang of ['it','en','fr']) {
    await page.locator(`[data-empv-language="${lang}"]`).click();
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
-   for (let slide=0;slide<16;slide++) {
+   await page.selectOption('#edition','Technology');
+   assert.equal(await page.locator('.slide-frame').count(),20);
+   await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));
+   for (let slide=0;slide<20;slide++) {
     await page.locator('#pageSelect').selectOption(String(slide));
     const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,images:[...document.querySelectorAll('.slide-frame.active img')].map(i=>i.complete&&i.naturalWidth>0)}));
     assert.ok(layout.scroll<=width+3, `${lang}/${width}/${slide+1}: horizontal overflow ${layout.scroll}`);
@@ -53,35 +56,31 @@ try {
     });
     if (visibility.dark) assert.equal(visibility.background, 'rgb(16, 30, 53)', `${lang}/${width}/${slide+1}: dark slide lost its background`);
     assert.deepEqual(visibility.clipped, [], `${lang}/${width}/${slide+1}: text clipped vertically`);
-    if (slide === 2) {
-     const band=page.locator('#empv-solutions-slide .empv-ai-act-band');
-     assert.equal(await band.count(),1);
-     assert.ok(await band.isVisible());
+    if (slide===4) assert.equal(await page.locator('.areas button[data-go]').count(),4);
+    if (slide===7) {
+      const crm=page.locator('.crm .messages p');
+      assert.equal(await crm.count(),4);
+      assert.ok((await crm.last().textContent()).includes('CRM'));
     }
-    if (slide === 13) {
-     const ai=page.locator('#empv-ai-act-slide');
-     assert.equal(await ai.locator('.ai-act-step').count(),6);
-     const title={it:"AI Act. Dall'analisi all'adeguamento aziendale.",en:"AI Act. From assessment to business compliance.",fr:"AI Act. De l’analyse à la mise en conformité de l’entreprise."}[lang];
-     assert.equal(await ai.locator('h2').innerText(),title);
-     await page.screenshot({path:join(folder,`${lang}-${width}-ai-act.png`),fullPage:true});
-    }
-    if (slide === 4) {
-     const caption = await page.locator('#empv-crm-example').evaluate(figure => {
-      const photo=figure.querySelector('.empv-crm-photo').getBoundingClientRect();
-      const caption=figure.querySelector('figcaption').getBoundingClientRect();
-      return {outside:caption.top>=photo.bottom, height:caption.height, text:figure.querySelector('figcaption').textContent.trim()};
-     });
-     assert.ok(caption.outside && caption.height>20, `${lang}/${width}: CRM caption must remain outside photo crop`);
-     const label={it:'CRM aziendale connesso',en:'Connected CRM',fr:'CRM connecté'}[lang];
-     assert.ok(caption.text.includes(label), `${lang}/${width}: CRM caption translation`);
-     await page.screenshot({path:join(folder,`${lang}-${width}-whatsapp.png`),fullPage:true});
+    if (slide===17) {
+      assert.equal(await page.locator('.act .rows>div').count(),3);
+      assert.match(await page.locator('.act .body>small').textContent(),/certifica/i);
     }
    }
+   await page.selectOption('#edition','Executive');
+   assert.equal(await page.locator('.slide-frame').count(),8);
+   await page.selectOption('#edition','Corporate');
+   assert.equal(await page.locator('.slide-frame').count(),18);
+   await page.click('#grid');
+   await page.click('#overlay button[data-go=crm]');
+   await page.click('.crm [data-action=zoom]');
+   assert.ok(await page.locator('dialog .messages').isVisible());
+   await page.keyboard.press('Escape');
    await page.locator('#pageSelect').selectOption('0');
    await page.screenshot({path:join(folder,`${lang}-${width}-cover.png`),fullPage:true});
    if (width >= 1100) {
     const cover = await page.locator('.slide-frame.active').evaluate(frame => {
-     const logo=frame.querySelector('svg[aria-label]'), r=logo.getBoundingClientRect(), f=frame.getBoundingClientRect();
+     const logo=frame.querySelector('.brand'), r=logo.getBoundingClientRect(), f=frame.getBoundingClientRect();
      return {top:r.top-f.top,left:r.left-f.left,height:f.height,width:f.width};
     });
     assert.ok(cover.top < cover.height * .18 && cover.left < cover.width * .08, 'Cover logo belongs at top left');
@@ -92,5 +91,5 @@ try {
   assert.deepEqual(errors,[]);
   await page.close();
  }
- console.log('Presentation browser checks PASS: 16 slides × 3 languages × 5 widths, loaded images, no horizontal overflow, persisted language.');
+ console.log('Presentation browser checks PASS: 20 slides × 3 languages × 5 widths, loaded images, no horizontal overflow, persisted language.');
 } finally { await browser.close(); await new Promise(done=>server.close(done)); }

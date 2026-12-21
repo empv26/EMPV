@@ -2,18 +2,28 @@ import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const root = 'dist/presentazione/';
 const html = readFileSync(root + 'index.html', 'utf8');
-assert.equal((html.match(/<section class="slide-frame/g) || []).length, 16);
+const data = readFileSync(root+'contenuti.js','utf8');
+const app = readFileSync(root+'presentazione.js','utf8');
 assert.ok(html.includes('https://empv.it/presentazione/'));
-assert.ok(html.includes('id="empv-ai-act-slide"'));
-assert.equal((html.match(/class="ai-act-step"/g)||[]).length,6);
-assert.ok(html.includes('class="empv-ai-act-band"'));
-assert.equal((html.match(/<option value="/g)||[]).length,16);
+for (const [mode, count] of Object.entries({ Executive:8, Corporate:18, Technology:20 })) {
+  const row = data.split('\n').find(line=>line.trimStart().startsWith(mode+':'));
+  const keys = [...row.matchAll(/'([a-z]+)'/g)].map(m=>m[1]);
+  assert.equal(keys.length,count);
+  assert.equal(new Set(keys).size,count);
+  assert.equal(keys.at(-1),'contact');
+  for(const key of keys) {
+    assert.ok(data.includes(key+': `'));
+    assert.ok(app.includes("case '"+key+"':"));
+  }
+}
+assert.ok(!data.includes('Invitalia'));
+assert.ok(data.includes('Non rilasciamo certificazioni'));
 assert.ok(!html.includes('data:image/'));
 assert.ok(!html.includes('cdn.tailwindcss.com') && !html.includes('unpkg.com'));
 for (const [, asset] of html.matchAll(/(?:src|href)="(assets\/[^"#]+)"/g)) assert.ok(existsSync(root + asset), asset);
 for (const lang of ['it', 'en', 'fr']) assert.ok(html.includes(`data-empv-language="${lang}"`));
-assert.ok(html.includes('empv.brochure.language.v1'));
+assert.ok(app.includes('empv.brochure.language.v1'));
 assert.ok(existsSync(root + 'assets/social-cover.jpg'));
 assert.ok(readFileSync('dist/sitemap.xml', 'utf8').includes('/presentazione/</loc>'));
 assert.ok(!/\(V\d+\)/.test(html), 'No internal version labels');
-console.log('Presentation static checks PASS: 16 slides, local assets, language controls, canonical and social metadata.');
+console.log('Presentation static checks PASS: 3 editions, local assets, language controls, canonical and social metadata.');

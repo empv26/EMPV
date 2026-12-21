@@ -1,0 +1,174 @@
+// Each line contains equivalent Italian, English and French copy.
+// A tilde separates the fields of a row in a table or demonstration.
+const editions = {
+ Executive: ['cover','before','team','areas','discovery','crm','case','contact'],
+ Corporate: ['cover','before','about','team','areas','discovery','software','crm','flow','field','assistant','dashboard','case','local','lab','act','method','contact'],
+ Technology: ['cover','before','about','team','areas','discovery','software','crm','flow','field','assistant','dashboard','integration','case','local','lab','benchmark','act','method','contact']
+};
+
+const copy = {
+cover: `Presentazione|Overview|Présentation
+Software, automazioni e AI su misura per la tua azienda|Custom software, automation and AI for your business|Logiciels, automatisation et IA sur mesure pour votre entreprise
+Colleghiamo gli strumenti che usi ogni giorno, dal primo preventivo alla consegna.|We connect the tools your teams use every day, from the first quote to delivery.|Nous relions vos outils du quotidien, du premier devis à la livraison.`,
+
+before: `Prima e dopo|Before and after|Avant et après
+Dove si perde tempo su un ordine?|Where does an order slow down?|Qu’est-ce qui ralentit une commande ?
+Prima~Con un sistema condiviso|Before~With a shared system|Avant~Avec un système partagé
+La richiesta resta in una casella email.~Il CRM la assegna a un referente.|A request sits in an inbox.~The CRM assigns it to a team member.|La demande reste dans une boîte mail.~Le CRM la confie à un responsable.
+L’ufficio ricopia i dati dal preventivo.~Il gestionale li recupera dall’offerta accettata.|Staff retype information from the quote.~The system imports it from the accepted quote.|Le bureau ressaisit les données du devis.~Le logiciel les reprend dans le devis accepté.
+Il commerciale chiama il reparto per avere notizie.~Il reparto aggiorna lo stato della commessa.|Sales calls the workshop for an update.~The workshop updates the job record.|Le commercial appelle l’atelier pour se renseigner.~L’atelier met à jour le dossier.
+La direzione aspetta il report di fine settimana.~La direzione vede quali ordini sono in ritardo.|Managers wait for the weekly report.~Managers can see which orders are late.|La direction attend le bilan hebdomadaire.~La direction voit quelles commandes sont en retard.
+Esempio di gestione di un ordine|Illustrative order workflow|Exemple de traitement d’une commande`,
+
+about: `Chi siamo|About us|Qui sommes-nous ?
+Partiamo dal lavoro in reparto|We start on the shop floor|Tout commence dans l’atelier
+In EMPV uniamo esperienza industriale e sviluppo software.|EMPV brings industrial experience and software development together.|Chez EMPV, nous associons expérience industrielle et développement logiciel.
+Seguiamo una commessa insieme a chi la gestisce. Dove si fermano i dati? Chi deve controllarli? Quali strumenti funzionano già bene?|We follow a job with the people who handle it. Where does information stop? Who checks it? Which tools already work well?|Nous suivons un dossier avec les équipes. Où l’information se perd-elle ? Qui la vérifie ? Quels outils fonctionnent déjà bien ?
+Chi progetta il software parla direttamente con chi lo userà.|Our developers speak directly with the people who will use the software.|Nos développeurs échangent directement avec les futurs utilisateurs.`,
+
+team: `Il team|Our team|L’équipe
+Con chi lavorerai|Who you’ll work with|Vos interlocuteurs
+Sistemi e architetture AI~Enrico progetta software e integrazioni. Definisce dove eseguire i modelli AI e come collegarli ai sistemi aziendali.|AI systems and architecture~Enrico designs software and integrations. He decides where to run AI models and how to connect them to business systems.|Systèmes et architectures IA~Enrico conçoit les logiciels et les intégrations. Il définit où exécuter les modèles et comment les relier aux systèmes de l’entreprise.
+Processi e prodotti digitali~Michele attinge alla sua esperienza nel settore Oil & Gas per tradurre le esigenze dei reparti in applicazioni e automazioni.|Processes and digital products~Michele draws on his oil and gas experience to turn operational needs into applications and automated workflows.|Processus et produits numériques~Michele s’appuie sur son expérience du secteur pétrolier et gazier pour traduire les besoins des équipes en applications et en automatisations.
+Contatti|Contact details|Coordonnées`,
+
+areas: `Soluzioni|Solutions|Solutions
+Dove possiamo intervenire|Where we can help|Nos domaines d’intervention
+Software aziendale~Gestionali per le commesse e CRM per le vendite|Business software~Job management and sales CRM|Logiciels métier~Gestion des dossiers et CRM commercial
+Automazione e integrazione~Ordini, documenti e dati condivisi tra reparti|Automation and integration~Orders, documents and data across departments|Automatisation et intégration~Commandes, documents et données en commun
+Intelligenza artificiale~Assistenti per gli archivi e modelli su infrastrutture dedicate|Artificial intelligence~Document assistants and models on dedicated infrastructure|Intelligence artificielle~Assistants documentaires et modèles sur infrastructure dédiée
+Consulenza e formazione~Analisi dei processi con EMPV Discovery e supporto sull’AI Act|Consulting and training~Workflow analysis with EMPV Discovery and AI Act support|Conseil et formation~Analyse des processus avec EMPV Discovery et accompagnement sur l’AI Act`,
+
+discovery: `EMPV Discovery
+Da quale processo partiamo?|Which process should we start with?|Par quel processus commencer ?
+Prima di scegliere un software, ricostruiamo un’attività con chi la svolge. Individuiamo i vincoli e definiamo insieme le priorità.|Before choosing software, we map a task with the people who do it. Together we identify constraints and set priorities.|Avant de choisir un logiciel, nous étudions une tâche avec les équipes. Ensemble, nous identifions les contraintes et les priorités.
+Esempio di analisi|Example assessment|Exemple d’analyse
+Attività~Aprire una commessa dopo la conferma di un preventivo.|Task~Open a job once a customer accepts a quote.|Tâche~Ouvrir un dossier après acceptation du devis.
+Criticità~L’ufficio ricopia indirizzo e articoli in due sistemi.|Problem~Staff enter the address and items twice.|Problème~Le bureau saisit l’adresse et les articles deux fois.
+Vincolo~Il responsabile deve approvare la data di consegna.|Constraint~A manager must approve the delivery date.|Contrainte~Le responsable doit valider la date de livraison.
+Priorità~Trasferire i dati e lasciare la conferma al responsabile.|Priority~Transfer the data and keep the approval step.|Priorité~Transférer les données et conserver la validation.
+Scopri il metodo|Explore the method|Découvrir la méthode`,
+
+software: `Software su misura|Custom software|Logiciels sur mesure
+Dal preventivo alla fattura|From quote to invoice|Du devis à la facture
+L’ufficio apre la commessa. Magazzino e produzione aggiornano la stessa scheda, così chi prepara la fattura trova anche i dati di consegna.|The office opens the job. The warehouse and workshop update the same record, so billing staff can see the delivery details.|Le bureau ouvre le dossier. L’entrepôt et l’atelier complètent la même fiche. La facturation dispose ainsi des données de livraison.
+Commessa CM-2604|Job CM-2604|Dossier CM-2604
+Fase~Documento o attività~Stato|Stage~Document or task~Status|Étape~Document ou tâche~État
+Vendite~Offerta 412~Accettata|Sales~Quote 412~Accepted|Ventes~Devis 412~Accepté
+Magazzino~Materiali~Riservati|Warehouse~Materials~Reserved|Entrepôt~Matériaux~Réservés
+Produzione~Lavorazione~Conclusa|Production~Assembly~Complete|Atelier~Fabrication~Terminée
+Spedizione~DDT 842~Emesso|Shipping~Delivery note 842~Issued|Expédition~Bon de livraison 842~Émis
+Contabilità~Fattura~Da emettere|Accounts~Invoice~Pending|Comptabilité~Facture~À émettre`,
+
+crm: `CRM e WhatsApp|CRM and WhatsApp|CRM et WhatsApp
+Il tuo CRM su WhatsApp|Your CRM on WhatsApp|Votre CRM sur WhatsApp
+Consulta le offerte e registra un promemoria mentre sei fuori ufficio.|Check quotes and set a reminder while you’re out of the office.|Consultez les devis et créez un rappel en déplacement.
+La demo mostra lettura e aggiornamento del CRM. I permessi per singolo ruolo sono previsti per la versione commerciale.|The demo shows CRM lookups and updates. Role-specific permissions are planned for the commercial release.|La démo illustre la consultation et la mise à jour du CRM. Les droits par rôle sont prévus pour la version commerciale.
+Quali offerte devo seguire oggi?|Which quotes need my attention today?|Quels devis dois-je suivre aujourd’hui ?
+L’offerta 412 scade domani. Il cliente aspetta una chiamata.|Quote 412 expires tomorrow. The customer is expecting a call.|Le devis 412 expire demain. Le client attend un appel.
+Ricordami di chiamarlo alle 15.|Remind me to call at 3 pm.|Rappelle-moi de l’appeler à 15 h.
+Ho registrato il promemoria nel CRM per le 15.|I’ve added a 3 pm reminder to the CRM.|J’ai ajouté un rappel dans le CRM pour 15 h.`,
+
+flow: `Automazioni|Automation|Automatisation
+Cosa succede quando arriva un ordine?|What happens when an order arrives?|Que se passe-t-il à la réception d’une commande ?
+Il sistema legge il PDF allegato e controlla i campi necessari prima di aggiornare il gestionale.|The system reads the attached PDF and checks required fields before updating the ERP.|Le système lit le PDF joint et vérifie les champs requis avant de mettre à jour le logiciel de gestion.
+Email~Ricezione del PDF|Inbox~Receive PDF|Courriel~Réception du PDF
+Verifica~Controllo dei dati|Checks~Validate fields|Contrôle~Vérification
+CRM~Apertura attività|CRM~Create task|CRM~Création de tâche
+Reparto~Assegnazione|Team~Assign owner|Équipe~Affectation
+Gestionale~Aggiornamento|ERP~Update record|ERP~Mise à jour
+E se manca il codice articolo?~L’automazione si ferma e chiede una verifica all’ufficio ordini.|What if an item code is missing?~The workflow pauses and asks the orders team to check.|Et si la référence manque ?~Le traitement s’arrête et le service des commandes vérifie le dossier.`,
+
+field: `Reparti e logistica|Operations and logistics|Atelier et logistique
+Chi aggiorna la commessa?|Who updates the job record?|Qui met à jour le dossier ?
+Ufficio tecnico~Assegna il lavoro e allega i disegni aggiornati.|Engineering~Assigns the job and attaches the latest drawings.|Bureau technique~Attribue la tâche et joint les plans à jour.
+Officina~Registra le lavorazioni e segnala eventuali anomalie.|Workshop~Logs work and flags issues.|Atelier~Consigne les opérations et signale les anomalies.
+Magazzino~Controlla i materiali e prepara la spedizione.|Warehouse~Checks materials and prepares the shipment.|Entrepôt~Vérifie les matériaux et prépare l’expédition.
+Direzione~Vede le scadenze a rischio e decide dove intervenire.|Management~Reviews deadlines at risk and decides where to intervene.|Direction~Repère les échéances à risque et décide où intervenir.`,
+
+assistant: `Assistente documentale|Document assistant|Assistant documentaire
+Una domanda ai documenti aziendali|Ask your company documents a question|Interroger les documents de l’entreprise
+Archivio interno|Internal archive|Archives internes
+Procedura spedizioni~Revisione 4|Shipping procedure~Revision 4|Procédure d’expédition~Révision 4
+Manuale qualità~Revisione 2|Quality manual~Revision 2|Manuel qualité~Révision 2
+Condizioni di vendita~Revisione 6|Terms of sale~Revision 6|Conditions de vente~Révision 6
+Quali documenti devo allegare alla spedizione per il cliente Rossi?|Which documents do I need for the Rossi shipment?|Quels documents joindre à l’expédition pour le client Rossi ?
+Prepara il documento di trasporto, il certificato di conformità e il report di collaudo.|Include the delivery note, the certificate of conformity and the test report.|Préparez le bon de livraison, le certificat de conformité et le rapport d’essai.
+Pagina 12|Page 12|Page 12
+L’operatore può verificare la risposta nella procedura originale.|Staff can check the answer against the original procedure.|L’équipe peut vérifier la réponse dans la procédure d’origine.`,
+
+dashboard: `Integrazioni|Integration|Intégration
+A che punto sono gli ordini?|Where do our orders stand?|Où en sont les commandes ?
+Il CRM registra l’offerta accettata. Il gestionale apre la commessa e la logistica aggiorna lo stato della spedizione.|The CRM records the accepted quote. The ERP opens a job and logistics updates the shipment status.|Le CRM enregistre le devis accepté. L’ERP ouvre le dossier et la logistique actualise le suivi de l’expédition.
+Ordini aperti|Open orders|Commandes en cours
+In preparazione~In lavorazione~Pronti per la spedizione|In preparation~In production~Ready to ship|En préparation~En production~Prêtes à expédier
+Da verificare oggi|For review today|À vérifier aujourd’hui
+CM-2608~Materiale mancante~Magazzino|CM-2608~Missing material~Warehouse|CM-2608~Matériel manquant~Entrepôt
+CM-2612~Data da confermare~Ufficio tecnico|CM-2612~Date pending~Engineering|CM-2612~Date à confirmer~Bureau technique`,
+
+integration: `Regole di integrazione|Integration rules|Règles d’intégration
+Come evitiamo gli ordini duplicati?|How do we prevent duplicate orders?|Comment éviter les doublons ?
+Esempio di collegamento tra CRM e gestionale|Sample connection between CRM and ERP|Exemple de liaison entre le CRM et l’ERP
+Evento~Controllo~Azione|Event~Check~Action|Événement~Contrôle~Action
+Offerta accettata~Il codice cliente esiste?~Cerca la commessa associata all’offerta.|Quote accepted~Does the customer ID exist?~Find the job linked to this quote.|Devis accepté~Le code client existe-t-il ?~Rechercher le dossier lié au devis.
+Primo invio~Nessuna commessa collegata~Apri la commessa e registra il codice nel CRM.|First delivery~No linked job~Create a job and save its ID in the CRM.|Premier envoi~Aucun dossier lié~Créer le dossier et inscrire son code dans le CRM.
+Invio ripetuto~Codice già presente~Restituisci il riferimento esistente.|Retry~ID already present~Return the existing reference.|Nouvel envoi~Code déjà présent~Renvoyer la référence existante.
+Dati incoerenti~Cliente diverso a parità di codice~Sospendi l’invio e avvisa il referente.|Conflicting data~Same ID, different customer~Pause and notify the owner.|Données incohérentes~Même code, client différent~Suspendre et avertir le responsable.`,
+
+case: `Progetto EMPV|EMPV project|Projet EMPV
+Dal sopralluogo alla posa|From site survey to installation|Du relevé sur site à la pose
+Prima del progetto|Before the project|Avant le projet
+Le misure passavano dal cantiere all’ufficio e poi in officina. Per ricostruire una commessa servivano cartelle Windows, software specialistico e telefonate ai colleghi.|Measurements travelled from the site to the office and then to the workshop. Teams had to piece each job together from Windows folders, specialist software and calls to colleagues.|Les mesures passaient du chantier au bureau puis à l’atelier. Pour reconstituer un dossier, les équipes devaient consulter des dossiers Windows, un logiciel métier et leurs collègues.
+La piattaforma EMPV|The EMPV platform|La plateforme EMPV
+Chi effettua il rilievo inserisce i dati nella scheda della commessa. Ufficio e officina riutilizzano le misure e vedono quali materiali o attività mancano.|The surveyor enters measurements in the job record. Office and workshop staff reuse them and see outstanding tasks and missing materials.|Le technicien saisit les mesures dans le dossier. Le bureau et l’atelier les réutilisent et voient les matériaux manquants et les tâches en attente.
+Il sistema prepara ordini e comunicazioni. Un operatore decide se inviarli.|The system drafts orders and messages. A person decides whether to send them.|Le système prépare les commandes et les messages. Un opérateur en valide l’envoi.
+Leggi il progetto|View project|Voir le projet`,
+
+local: `AI privata|Private AI|IA privée
+Dove elaborare i dati aziendali?|Where should your data be processed?|Où traiter les données de l’entreprise ?
+Confrontiamo costi e prestazioni sullo stesso carico di lavoro. La scelta dipende anche da chi può accedere ai dati e da chi gestirà i sistemi.|We compare costs and performance on the same workload. The choice also depends on who can access the data and maintain the systems.|Nous comparons les coûts et les performances à charge identique. Le choix dépend aussi des droits d’accès et de l’équipe qui assure la maintenance.
+Cloud~Il modello gira presso un fornitore. Valutiamo i dati da trasmettere e i costi a consumo.|Cloud~A provider runs the model. We assess what data to send and the usage fees.|Cloud~Un prestataire exécute le modèle. Nous étudions les données à transmettre et le coût à l’usage.
+Ibrido~Definiamo quali operazioni restano in azienda e quali passano a servizi esterni.|Hybrid~We define which tasks run in-house and which use external services.|Hybride~Nous déterminons les opérations à garder en interne et celles à confier au prestataire.
+Locale~Il modello gira su hardware dedicato. Stimiamo la capacità necessaria e gli oneri di gestione.|On premises~The model runs on dedicated hardware. We estimate capacity and maintenance needs.|Sur site~Le modèle tourne sur du matériel dédié. Nous évaluons la capacité et les besoins de maintenance.`,
+
+lab: `EMPV AI Infrastructure Lab
+Quale hardware serve per l’AI locale?|What hardware does local AI need?|Quel matériel pour l’IA locale ?
+Ricerca e sviluppo|Research and development|Recherche et développement
+Stiamo sviluppando una piattaforma per confrontare configurazioni hardware prima di investire in un’infrastruttura AI.|We are developing a platform to compare hardware configurations before investing in AI infrastructure.|Nous développons une plateforme pour comparer des configurations matérielles avant d’investir dans une infrastructure IA.
+Caso d’uso~Quante persone interrogheranno l’archivio nello stesso momento?|Use case~How many people will search the archive at once?|Usage~Combien de personnes interrogeront les archives en même temps ?
+Test previsti~Confrontare tempi di risposta e memoria occupata da più modelli sugli stessi documenti.|Planned tests~Compare response times and memory use across models using the same documents.|Essais prévus~Comparer les temps de réponse et la mémoire utilisée par différents modèles sur les mêmes documents.
+Obiettivo~Produrre un report di fattibilità con le configurazioni adatte al carico previsto.|Goal~Produce a feasibility report with configurations suited to the expected workload.|Objectif~Produire un rapport de faisabilité adapté à la charge prévue.
+Approfondisci la ricerca|Explore the research|Découvrir la recherche`,
+
+benchmark: `Benchmark
+Velocità di generazione su una GPU|Generation speed on one GPU|Vitesse de génération sur un GPU
+Misure pubblicate da Vadi Taslim, esterne a EMPV. NVIDIA RTX PRO 6000 Blackwell Max-Q da 96 GB, un utente, tre ripetizioni.|Third-party measurements by Vadi Taslim. NVIDIA RTX PRO 6000 Blackwell Max-Q with 96 GB, one user, three runs.|Mesures externes publiées par Vadi Taslim. NVIDIA RTX PRO 6000 Blackwell Max-Q de 96 Go, un utilisateur, trois essais.
+Token generati al secondo (TG128)|Tokens generated per second (TG128)|Jetons générés par seconde (TG128)
+I modelli usano formati Q4 diversi. Il test misura la velocità di generazione e non valuta la qualità delle risposte.|The models use different Q4 formats. The test measures generation speed only. It does not assess answer quality.|Les modèles utilisent différents formats Q4. Le test porte sur la vitesse de génération et ne mesure pas la qualité des réponses.
+Fonte e condizioni di prova|Source and test conditions|Source et conditions d’essai`,
+
+act: `AI Act
+Come usate l’AI in azienda?|How does your company use AI?|Comment utilisez-vous l’IA en entreprise ?
+Analisi~Censiamo gli strumenti in uso e valutiamo rischi e obblighi per ciascuna applicazione.|Assessment~We inventory the tools in use and assess risks and obligations for each application.|Analyse~Nous recensons les outils et étudions les risques et obligations pour chaque usage.
+Piano di intervento~Definiamo responsabilità e priorità. Prepariamo procedure e documentazione.|Action plan~We agree on responsibilities and priorities, then draft procedures and documentation.|Plan d’action~Nous précisons les responsabilités et les priorités, puis rédigeons les procédures et la documentation.
+Formazione e assistenza~Affianchiamo i reparti e aggiorniamo le procedure quando cambiano gli utilizzi.|Training and support~We work with teams and update procedures as uses change.|Formation et suivi~Nous accompagnons les équipes et adaptons les procédures aux nouveaux usages.
+Esempio di dossier di valutazione|Illustrative assessment report in Italian|Exemple de dossier d’évaluation en italien
+Offriamo supporto tecnico e organizzativo. Non rilasciamo certificazioni di conformità.|We provide technical and organisational support. We do not issue compliance certificates.|Nous proposons un accompagnement technique et organisationnel. Nous ne délivrons pas de certificat de conformité.
+Consulenza AI Act|AI Act consulting|Conseil sur l’AI Act`,
+
+method: `Il metodo|Our approach|Notre méthode
+Come si sviluppa il progetto?|How does the project progress?|Comment se déroule le projet ?
+Discovery~Ricostruiamo il flusso e concordiamo il primo problema da risolvere.|Discovery~We map the workflow and agree on the first problem to solve.|Diagnostic~Nous décrivons le processus et choisissons le premier problème à résoudre.
+Progettazione~Definiamo cosa vedrà ogni reparto e quali dati dovranno passare tra i sistemi.|Design~We define what each team sees and what data moves between systems.|Conception~Nous définissons les vues de chaque équipe et les données à échanger.
+Sviluppo~Proviamo una prima versione con le persone che la useranno.|Development~We test a first version with the people who will use it.|Développement~Nous testons une première version avec les futurs utilisateurs.
+Avvio~Affianchiamo il personale sulle prime commesse.|Launch~We support staff through their first jobs.|Lancement~Nous accompagnons les équipes sur les premiers dossiers.
+Verifica~Confrontiamo i risultati con la situazione iniziale e decidiamo cosa migliorare.|Review~We compare results with the starting point and decide what to improve.|Suivi~Nous comparons les résultats à la situation initiale et choisissons les améliorations.
+Cosa misurare su un ordine|What to measure per order|Que mesurer par commande ?
+Tempo di gestione~Dati reinseriti a mano~Correzioni richieste|Processing time~Fields retyped by hand~Corrections required|Temps de traitement~Champs ressaisis~Corrections nécessaires`,
+
+contact: `Contatti|Contact|Contact
+Quale attività vorresti semplificare?|Which task would you like to simplify?|Quelle tâche aimeriez-vous simplifier ?
+Raccontaci come la gestisci oggi e dove perdi più tempo. Nel primo incontro valutiamo insieme da quale passaggio iniziare.|Tell us how you handle it today and where you lose time. In our first meeting, we’ll decide together where to start.|Expliquez-nous comment vous procédez et où vous perdez du temps. Lors du premier échange, nous choisirons ensemble par où commencer.
+Richiedi un incontro|Request a meeting|Demander un rendez-vous
+Inquadra per scriverci|Scan to email us|Scannez pour nous écrire`
+};
