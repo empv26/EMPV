@@ -58,8 +58,9 @@ function content(id) {
   const [role,bio]=cells(d[i]);
   return `<article><img src="../team/${name.toLowerCase().replace(' ','-')}.webp" alt="${name}"><h3>${name}</h3><b>${role}</b><p>${bio}</p>${ext('https://empv.it/'+name.split(' ')[0].toLowerCase()+'/',d[2])}</article>`;
  }).join('')}</div>`;
+ case 'ai':return head+rows(d);
  case 'areas':return head+`<div class="areas">${d.map((line,i)=>{
-  const [label,detail]=cells(line),dest=['software','flow','assistant','act'][i];
+  const [label,detail]=cells(line),dest=['assistant','software','discovery'][i];
   const hint=list().includes(dest)?'':' (Corporate)';
   return `<button data-go="${dest}"><em>${number(i+1)}</em><b>${label}</b><span>${detail}${hint}</span>${icon('arrow-up-right')}</button>`;
  }).join('')}</div><small>${t('Le schermate illustrano possibili configurazioni su misura.|The screens illustrate possible custom configurations. The interface is shown in Italian.|Les écrans en italien illustrent des configurations sur mesure.')}</small>`;
@@ -125,7 +126,7 @@ function draw(){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
  $('#pageSelect').innerHTML=list().map((id,i)=>`<option value="${i}">${number(i+1)}  ${nameOf(id)}</option>`).join('');
  main.innerHTML=list().map((id,i)=>{
-  const dark=['cover','about','discovery','flow','case','assistant','lab','contact'].includes(id);
+  const dark=['cover','about','ai','discovery','flow','case','assistant','lab','contact'].includes(id);
   const feature=Object.hasOwn(exhibits,id);
   return `<section class="slide-frame ${id} ${dark?'bg-navy':''}" data-slide="${id}" aria-label="${nameOf(id)}">
   ${feature?`<div class="showcase">${productView(id,nameOf(id))}</div>`:''}

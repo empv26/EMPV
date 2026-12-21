@@ -1,30 +1,30 @@
 // Each line contains equivalent Italian, English and French copy.
 // A tilde separates the fields of a row in a table or demonstration.
 const editions = {
- Executive: ['cover','before','team','areas','discovery','scadenze','crm','case','contact'],
- Corporate: ['cover','before','about','team','areas','discovery','software','crm','flow','scadenze','field','assistant','dashboard','case','local','lab','act','method','contact'],
- Technology: ['cover','before','about','team','areas','discovery','software','crm','flow','scadenze','field','assistant','dashboard','integration','case','local','lab','benchmark','act','method','contact']
+ Executive: ['cover','before','team','ai','areas','discovery','scadenze','crm','case','contact'],
+ Corporate: ['cover','before','about','team','ai','areas','discovery','crm','flow','scadenze','assistant','software','field','dashboard','case','local','lab','act','method','contact'],
+ Technology: ['cover','before','about','team','ai','areas','discovery','crm','flow','scadenze','assistant','software','field','dashboard','integration','case','local','lab','benchmark','act','method','contact']
 };
 
 const copy = {
 cover: `Presentazione|Overview|Présentation
-Software, automazioni e AI su misura per la tua azienda|Custom software, automation and AI for your business|Logiciels, automatisation et IA sur mesure pour votre entreprise
-Colleghiamo gli strumenti che usi ogni giorno, dal primo preventivo alla consegna.|We connect the tools your teams use every day, from the first quote to delivery.|Nous relions vos outils du quotidien, du premier devis à la livraison.`,
+Intelligenza artificiale, software e automazione per le imprese|Artificial intelligence, software and automation for businesses|Intelligence artificielle, logiciels et automatisation pour les entreprises
+Progettiamo sistemi AI e soluzioni digitali su misura per migliorare il modo in cui le aziende lavorano.|We design AI systems and custom digital tools to improve the way businesses work.|Nous concevons des systèmes d’IA et des outils numériques sur mesure pour faciliter le travail des équipes.`,
 
 before: `Prima e dopo|Before and after|Avant et après
-Gli ordini prima e dopo l’integrazione|Orders before and after integration|Les commandes avant et après intégration
-Prima~Con un sistema condiviso|Before~With a shared system|Avant~Avec un système partagé
-La richiesta resta in una casella email.~Il CRM la assegna a un referente.|A request sits in an inbox.~The CRM assigns it to a team member.|La demande reste dans une boîte mail.~Le CRM la confie à un responsable.
-L’ufficio ricopia i dati dal preventivo.~Il gestionale li recupera dall’offerta accettata.|Staff retype information from the quote.~The system imports it from the accepted quote.|Le bureau ressaisit les données du devis.~Le logiciel importe le devis accepté.
-Il commerciale chiama il reparto per avere notizie.~Il reparto aggiorna lo stato della commessa.|Sales calls the workshop for an update.~The workshop updates the job record.|Le commercial appelle l’atelier.~L’atelier met à jour le dossier.
+Come cambia la gestione di un ordine|How order processing changes|Comment évolue le traitement des commandes
+Prima~Con AI e automazione|Before~With AI and automation|Avant~Avec l’IA et l’automatisation
+L’ufficio ricopia quantità e prezzi dal PDF.~L’AI estrae i dati dall’ordine allegato all’email.|Staff retype quantities and prices from a PDF.~AI extracts the data from the attached order.|Le bureau recopie les quantités et les prix du PDF.~L’IA extrait les données du bon de commande joint.
+Un addetto confronta ordine e preventivo riga per riga.~L’AI evidenzia le differenze per chi deve verificarle.|Staff compare the order and quote line by line.~AI highlights discrepancies for staff to review.|Un agent compare commande et devis ligne par ligne.~L’IA signale les écarts à vérifier.
+Dopo la verifica, l’ufficio reinserisce i dati.~Il gestionale apre la commessa con i dati approvati.|Staff enter the data again after review.~The system opens a job with the approved data.|Après vérification, le bureau ressaisit les données.~Le logiciel ouvre un dossier avec les données validées.
 La direzione aspetta il report di fine settimana.~La direzione vede quali ordini sono in ritardo.|Managers wait for the weekly report.~Managers can see which orders are late.|La direction attend le bilan de la semaine.~La direction voit quelles commandes sont en retard.
 Gestione degli ordini|Order management|Gestion des commandes`,
 
 about: `Chi siamo|About us|Qui sommes-nous ?
-Il software nasce in reparto|Software shaped on the shop floor|Des logiciels conçus avec l’atelier
-In EMPV uniamo esperienza industriale e sviluppo software.|EMPV brings industrial experience and software development together.|Chez EMPV, nous associons expérience industrielle et développement logiciel.
-Seguiamo una commessa dal primo rilievo alla consegna. Con chi la gestisce individuiamo dove si perdono informazioni e quali controlli servono.|We follow a job from the first survey to delivery. Staff show us where information gets lost and which checks matter.|Nous suivons un dossier du relevé à la livraison. Avec les équipes, nous repérons les pertes d’information et les contrôles utiles.
-Chi progetta il software parla direttamente con chi lo userà.|Our developers speak directly with the people who will use the software.|Nos développeurs échangent directement avec les futurs utilisateurs.`,
+Partiamo dal lavoro in reparto|We start on the shop floor|Tout commence dans l’atelier
+In EMPV uniamo esperienza industriale, intelligenza artificiale e sviluppo software.|EMPV combines industrial experience, AI and software development.|EMPV associe expérience industrielle, intelligence artificielle et développement logiciel.
+Seguiamo una commessa dal rilievo alla consegna. Con chi la gestisce scegliamo quali dati affidare all’AI e quali passaggi automatizzare.|We follow a job from survey to delivery. Staff help us decide which data AI can use and which steps to automate.|Nous suivons un dossier du relevé à la livraison. Avec les équipes, nous choisissons les données à confier à l’IA et les étapes à automatiser.
+Con il reparto definiamo dove serve una verifica umana.|We agree with the team where human review is needed.|Avec les équipes, nous précisons les étapes à valider.`,
 
 team: `Il team|Our team|L’équipe
 Il team di progetto|Your project team|L’équipe projet
@@ -32,21 +32,28 @@ Sistemi e architetture AI~Enrico progetta software e integrazioni. Definisce dov
 Processi e prodotti digitali~Michele attinge alla sua esperienza nel settore Oil & Gas per tradurre le esigenze dei reparti in applicazioni e automazioni.|Processes and digital products~Michele draws on his oil and gas experience to turn operational needs into applications and automated workflows.|Processus et produits numériques~Michele s’appuie sur son expérience du secteur pétrolier et gazier pour traduire les besoins des équipes en applications et en automatisations.
 Contatti|Contact details|Coordonnées`,
 
+ai: `L’AI nei reparti|AI at work|L’IA au quotidien
+Cosa può fare l’intelligenza artificiale nella tua azienda?|What can artificial intelligence do for your business?|Que peut faire l’intelligence artificielle dans votre entreprise ?
+Commerciale~Quali clienti hanno preventivi aperti da più di 30 giorni?|Sales~Which customers have had quotes open for over 30 days?|Ventes~Quels clients ont des devis en attente depuis plus de 30 jours ?
+Risorse umane~Quali operatori devono rinnovare il patentino nei prossimi tre mesi?|Human resources~Which operators need to renew their licences in the next three months?|Ressources humaines~Quels opérateurs doivent renouveler leur habilitation dans les trois prochains mois ?
+Ufficio tecnico~Trova le specifiche tecniche di questa commessa e mostrami la fonte.|Engineering~Find the technical specifications for this job and show me the source.|Bureau d’études~Retrouve les spécifications de ce dossier et indique la source.
+Amministrazione~Confronta l’ordine con il preventivo approvato e segnala le differenze.|Administration~Compare the order with the approved quote and flag any differences.|Administration~Compare la commande au devis validé et signale les écarts.
+Direzione~Riassumi le commesse a rischio di ritardo e indicami il motivo.|Management~Which jobs could be delayed and why?|Direction~Quels dossiers risquent de prendre du retard et pourquoi ?`,
+
 areas: `Soluzioni|Solutions|Solutions
 Le aree di intervento|Our services|Nos domaines d’intervention
-Software aziendale~Gestionali per le commesse e CRM per le vendite|Business software~Job management and sales CRM|Logiciels métier~Gestion des dossiers et CRM commercial
-Automazione e integrazione~Ordini, documenti e dati condivisi tra reparti|Automation and integration~Orders, documents and data across departments|Automatisation et intégration~Commandes, documents et données en commun
-Intelligenza artificiale~Assistenti per gli archivi e modelli su infrastrutture dedicate|Artificial intelligence~Document assistants and models on dedicated infrastructure|Intelligence artificielle~Assistants documentaires et modèles sur infrastructure dédiée
-Consulenza e formazione~Analisi dei processi con EMPV Discovery e supporto sull’AI Act|Consulting and training~Workflow analysis with EMPV Discovery and AI Act support|Conseil et formation~Analyse des processus avec EMPV Discovery et accompagnement sur l’AI Act`,
+Intelligenza artificiale~Assistenti che consultano documenti e dati, agenti AI che preparano attività da approvare. Anche su server aziendali.|Artificial intelligence~Assistants search records and documents. AI agents prepare actions for approval. Both can run on your own servers.|Intelligence artificielle~Les assistants consultent vos données. Les agents IA préparent des actions à valider. Hébergement possible sur vos serveurs.
+Software e automazione~Gestionali e CRM su misura, integrazioni e automazioni per collegare uffici, magazzino e produzione.|Software and automation~Custom software, CRM and automated workflows connecting the office, warehouse and shop floor.|Logiciels et automatisation~Logiciels métier, CRM et automatisations sur mesure pour relier bureaux, entrepôt et atelier.
+Consulenza e innovazione~Analisi dei processi con EMPV Discovery, adozione dell’AI, formazione, supporto sull’AI Act e ricerca sull’AI locale.|Consulting and innovation~Process reviews with EMPV Discovery, AI adoption, training, AI Act guidance and on-premises AI research.|Conseil et innovation~Analyse des processus avec EMPV Discovery, adoption de l’IA, formation, conseil sur l’AI Act et recherche sur l’IA locale.`,
 
 discovery: `EMPV Discovery
 Il primo processo da migliorare|Choosing a process to improve|Le premier processus à améliorer
-Prima di scegliere un software, ricostruiamo un’attività con chi la svolge. Individuiamo i vincoli e definiamo insieme le priorità.|Before choosing software, we map a task with the people who do it. Together we identify constraints and set priorities.|Avant de choisir un logiciel, nous étudions une tâche avec les équipes. Ensemble, nous identifions les contraintes et les priorités.
+Con chi svolge l’attività valutiamo dove l’AI può essere utile, quali passaggi seguono regole precise e quali decisioni spettano alle persone.|We work with your team to identify where AI can help, which steps follow fixed rules and which decisions people should make.|Avec vos équipes, nous identifions où l’IA peut aider, quelles étapes suivent des règles précises et quelles décisions reviennent aux personnes.
 Analisi del processo|Workflow assessment|Analyse du processus
 Attività~Aprire una commessa dopo la conferma di un preventivo.|Task~Open a job once a customer accepts a quote.|Tâche~Ouvrir un dossier après acceptation du devis.
 Criticità~L’ufficio ricopia indirizzo e articoli in due sistemi.|Problem~Staff enter the address and items twice.|Problème~Le bureau saisit l’adresse et les articles deux fois.
 Vincolo~Il responsabile deve approvare la data di consegna.|Constraint~A manager must approve the delivery date.|Contrainte~Le responsable doit valider la date de livraison.
-Priorità~Trasferire i dati e lasciare la conferma al responsabile.|Priority~Transfer the data and keep the approval step.|Priorité~Transférer les données et conserver la validation.
+Priorità~Far estrarre i dati all’AI e trasferirli solo dopo la verifica.|Priority~Use AI to extract data and transfer it only after review.|Priorité~Faire extraire les données par l’IA et les transférer après validation.
 Scopri il metodo|Explore the method|Découvrir la méthode`,
 
 software: `Software su misura|Custom software|Logiciels sur mesure
@@ -60,18 +67,18 @@ Produzione~Lavorazione~Conclusa|Production~Assembly~Complete|Atelier~Fabrication
 Spedizione~DDT 842~Emesso|Shipping~Delivery note 842~Issued|Expédition~Bon de livraison 842~Émis
 Contabilità~Fattura~Da emettere|Accounts~Invoice~Pending|Comptabilité~Facture~À émettre`,
 
-crm: `CRM e WhatsApp|CRM and WhatsApp|CRM et WhatsApp
+crm: `AI e CRM|AI and CRM|IA et CRM
 Il tuo CRM su WhatsApp|Your CRM on WhatsApp|Votre CRM sur WhatsApp
-Consulta le offerte e registra un promemoria mentre sei fuori ufficio.|Check quotes and set a reminder while you’re out of the office.|Consultez les devis et créez un rappel en déplacement.
+Puoi chiedere all’assistente AI quali offerte seguire e quando richiamare un cliente.|Ask the AI assistant which quotes need attention and when to call a customer back.|Demandez à l’assistant IA quels devis suivre et quand rappeler un client.
 I permessi per singolo ruolo sono previsti per la versione commerciale.|Role-specific permissions are planned for the commercial release.|Les droits par rôle sont prévus pour la version commerciale.
 Quali offerte devo seguire oggi?|Which quotes need my attention today?|Quels devis dois-je suivre aujourd’hui ?
 L’offerta 412 scade domani. Il cliente aspetta una chiamata.|Quote 412 expires tomorrow. The customer is expecting a call.|Le devis 412 expire demain. Le client attend un appel.
 Ricordami di chiamarlo alle 15.|Remind me to call at 3 pm.|Rappelle-moi de l’appeler à 15 h.
 Ho registrato il promemoria nel CRM per le 15.|I’ve added a 3 pm reminder to the CRM.|J’ai ajouté un rappel dans le CRM pour 15 h.`,
 
-flow: `Automazioni|Automation|Automatisation
+flow: `AI e automazione|AI and automation|IA et automatisation
 Cosa succede quando arriva un ordine?|What happens when an order arrives?|Que se passe-t-il à la réception d’une commande ?
-Il sistema legge il PDF allegato e controlla i campi necessari prima di aggiornare il gestionale.|The system reads the attached PDF and checks required fields before updating the ERP.|Le système lit le PDF joint et vérifie les champs requis avant de mettre à jour le logiciel de gestion.
+L’AI può estrarre i dati dal PDF. Prima di aggiornare il gestionale, il sistema controlla i campi obbligatori.|AI can extract data from the PDF. The system checks required fields before updating the job record.|L’IA peut extraire les données du PDF. Le logiciel vérifie les champs obligatoires avant de mettre le dossier à jour.
 Email~Ricezione del PDF|Inbox~Receive PDF|Courriel~Réception du PDF
 Verifica~Controllo dei dati|Checks~Validate fields|Contrôle~Vérification
 CRM~Apertura attività|CRM~Create task|CRM~Création de tâche
@@ -98,7 +105,7 @@ Officina~Registra le lavorazioni e segnala eventuali anomalie.|Workshop~Logs wor
 Magazzino~Controlla i materiali e prepara la spedizione.|Warehouse~Checks materials and prepares the shipment.|Entrepôt~Vérifie les matériaux et prépare l’expédition.
 Direzione~Vede le scadenze a rischio e decide dove intervenire.|Management~Reviews deadlines at risk and decides where to intervene.|Direction~Repère les échéances à risque et décide où intervenir.`,
 
-assistant: `Assistente documentale|Document assistant|Assistant documentaire
+assistant: `Assistente AI|AI assistant|Assistant IA
 Una domanda ai documenti aziendali|Ask your company documents a question|Interroger les documents de l’entreprise
 Archivio interno|Internal archive|Archives internes
 Procedura spedizioni~Revisione 4|Shipping procedure~Revision 4|Procédure d’expédition~Révision 4
@@ -109,9 +116,9 @@ Prepara il documento di trasporto, il certificato di conformità e il report di 
 Pagina 12|Page 12|Page 12
 L’operatore può verificare la risposta nella procedura originale.|Staff can check the answer against the original procedure.|L’équipe peut vérifier la réponse dans la procédure d’origine.`,
 
-dashboard: `Integrazioni|Integration|Intégration
+dashboard: `AI e pianificazione|AI and scheduling|IA et planification
 A che punto sono gli ordini?|Where do our orders stand?|Où en sont les commandes ?
-Il CRM registra l’offerta accettata. Il gestionale apre la commessa e la logistica aggiorna lo stato della spedizione.|The CRM records the accepted quote. The ERP opens a job and logistics updates the shipment status.|Le CRM enregistre le devis accepté. L’ERP ouvre le dossier et la logistique actualise le suivi de l’expédition.
+L’AI può riassumere le criticità segnalate dai reparti. Il responsabile verifica i dati prima di cambiare il piano.|AI can summarise issues reported by each team. A manager checks the data before adjusting the schedule.|L’IA peut résumer les difficultés signalées par les équipes. Le responsable vérifie les données avant de modifier le planning.
 Ordini aperti|Open orders|Commandes en cours
 In preparazione~In lavorazione~Pronti per la spedizione|In preparation~In production~Ready to ship|En préparation~En production~Prêtes à expédier
 Da verificare oggi|For review today|À vérifier aujourd’hui
@@ -193,13 +200,13 @@ Per la passerella CM-2604, l’officina vede il disegno aggiornato e le lavorazi
 La saldatura è in corso. Il prossimo controllo precede la zincatura.|Welding is underway. The next inspection comes before galvanising.|Le soudage est en cours. Le contrôle précède la galvanisation.
 Apri le fasi|View job stages|Voir les étapes`,
 
- crm: `Un promemoria da WhatsApp|A reminder from WhatsApp|Un rappel depuis WhatsApp
-L’offerta 412 scade domani. Il commerciale chiede all’assistente di ricordargli la chiamata delle 15. Il CRM registra l’attività.|Quote 412 expires tomorrow. The salesperson asks for a reminder to call at 3 pm. The CRM records the task.|Le devis 412 expire demain. Le commercial demande un rappel pour son appel de 15 h. Le CRM enregistre la tâche.
+ crm: `Le offerte da seguire su WhatsApp|Quote follow-ups on WhatsApp|Le suivi des devis sur WhatsApp
+L’assistente AI può consultare il CRM e segnalare che l’offerta 412 scade domani. Su richiesta del commerciale, registra la chiamata delle 15.|An AI assistant can check the CRM and flag that quote 412 expires tomorrow. At the salesperson’s request, it schedules a 3 pm call.|L’assistant IA peut consulter le CRM et signaler que le devis 412 expire demain. À la demande du commercial, il programme un appel à 15 h.
 I permessi per ruolo sono previsti per la versione commerciale.|Role permissions are planned for the commercial release.|Les droits par rôle sont prévus pour la version commerciale.
 Rivedi la conversazione|Replay conversation|Revoir la conversation`,
 
  flow: `Il controllo degli ordini in arrivo|Checking incoming orders|Le contrôle des commandes
-Il sistema legge il PDF dell’ordine 1842. Trova la quantità di tubi, ma manca il codice articolo.|The system reads purchase order 1842. It finds the number of pipes, but the item code is missing.|Le système lit la commande 1842. Il repère la quantité de tubes, mais la référence manque.
+L’AI può leggere l’ordine 1842 in PDF ed estrarre la quantità di tubi. Il controllo automatico segnala che manca il codice articolo.|AI can extract the quantity of pipes from purchase order 1842 in PDF format. An automatic check flags the missing item code.|L’IA peut extraire le nombre de tubes du bon de commande 1842 en PDF. Un contrôle automatique signale la référence manquante.
 L’ufficio verifica il codice a catalogo prima che il gestionale registri l’ordine.|Staff check the catalogue code before the ERP records the order.|Le bureau vérifie la référence dans le catalogue avant l’enregistrement de la commande.
 Segui il processo|Follow the workflow|Voir le processus`,
 
@@ -214,12 +221,12 @@ La scheda distingue i pezzi disponibili da quelli già riservati.|The record sho
 Ruoli e attività|Roles and tasks|Rôles et tâches`,
 
  assistant: `La risposta accanto alla fonte|The answer alongside its source|La réponse et sa source
-Prima di spedire, l’operatore chiede quali documenti servono al cliente Rossi.|Before dispatch, the operator asks which documents the Rossi shipment needs.|Avant l’expédition, l’opérateur demande quels documents joindre pour le client Rossi.
-L’assistente indica i tre allegati e apre la procedura a pagina 12 per la verifica.|The assistant lists the three attachments and opens the procedure on page 12 for review.|L’assistant indique les trois pièces à joindre et ouvre la procédure à la page 12 pour vérification.
+Quali documenti servono per la spedizione al cliente Rossi? L’assistente AI può cercare la risposta nelle procedure interne.|Which documents are needed for the shipment to Rossi? An AI assistant can search internal procedures for the answer.|Quels documents faut-il pour l’envoi au client Rossi ? L’assistant IA peut chercher la réponse dans les procédures internes.
+L’operatore può verificare i tre allegati richiesti a pagina 12 della procedura.|The operator can verify the three required attachments on page 12 of the procedure.|L’opérateur peut vérifier les trois pièces demandées à la page 12 de la procédure.
 Consulta la risposta|View the answer|Consulter la réponse`,
 
- dashboard: `Il piano di produzione|Production schedule|Le planning de production
-Il materiale per la commessa CM-2608 manca. Il responsabile vede quale lavorazione rischia di slittare e chi può intervenire.|Job CM-2608 is short of materials. The manager can see which operation may slip and who can help.|Il manque des matériaux pour le dossier CM-2608. Le responsable voit quelle opération risque de prendre du retard et qui peut intervenir.
-Il piano riunisce i dati di vendita, magazzino e officina.|The schedule combines sales, warehouse and workshop data.|Le planning réunit les données des ventes, de l’entrepôt et de l’atelier.
+ dashboard: `Quali consegne sono a rischio?|Which deliveries are at risk?|Quelles livraisons sont à risque ?
+L’AI può incrociare il piano di produzione con le note del magazzino. Per la commessa CM-2608 segnala un possibile ritardo per mancanza di materiale.|AI can compare the production plan with warehouse notes. It flags a potential delay on job CM-2608 due to missing materials.|L’IA peut croiser le planning avec les notes de l’entrepôt. Elle signale un retard possible sur le dossier CM-2608 faute de matériel.
+Il responsabile verifica le scorte e decide se riprogrammare il lavoro.|The manager checks stock and decides whether to reschedule the job.|Le responsable vérifie les stocks et décide s’il faut déplacer l’intervention.
 Riepilogo ordini|Order summary|Bilan des commandes`
 };

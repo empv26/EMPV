@@ -5,13 +5,14 @@ const html = readFileSync(root + 'index.html', 'utf8');
 const data = readFileSync(root+'contenuti.js','utf8');
 const app = readFileSync(root+'presentazione.js','utf8');
 assert.ok(html.includes('https://empv.it/presentazione/'));
-for (const [mode, count] of Object.entries({ Executive:9, Corporate:19, Technology:21 })) {
+for (const [mode, count] of Object.entries({ Executive:10, Corporate:20, Technology:22 })) {
   const row = data.split('\n').find(line=>line.trimStart().startsWith(mode+':'));
   const keys = [...row.matchAll(/'([a-z]+)'/g)].map(m=>m[1]);
   assert.equal(keys.length,count);
   assert.equal(new Set(keys).size,count);
   assert.equal(keys.at(-1),'contact');
-  assert.equal(keys[mode==='Executive'?5:9], 'scadenze');
+  assert.equal(keys[keys.indexOf('team')+1], 'ai');
+  assert.equal(keys[mode==='Executive'?6:9], 'scadenze');
   for(const key of keys) {
     assert.ok(data.includes(key+': `'));
     assert.ok(app.includes("case '"+key+"':"));

@@ -462,3 +462,17 @@ footer .brand{width:6.65em}
  main .before td{padding:.7em .4em}
  main .before td:last-child,main .before th:last-child{padding-left:.6em}
 }
+
+.ai .body{justify-content:flex-start}
+.ai h2{max-width:18em;text-wrap:pretty}
+.ai .rows{margin:auto 0}
+.ai .rows>div{padding:1.55em 0}
+.ai .rows b{color:var(--mint);flex-basis:21%}
+.ai .rows span{color:white;font-size:1.7em;line-height:1.4}
+.areas .areas button{align-items:center;padding:1.75em 0}
+.areas .areas button span{line-height:1.4;font-size:1.53em}
+@media screen and (max-width:760px),screen and (orientation:portrait){
+ main .ai .rows>div{padding:1.25em 0}
+ main .ai .rows b{flex-basis:100%}
+ main .ai .rows span{font-size:1.6em}
+}
