@@ -529,6 +529,24 @@
 .research-note-block li::marker {
   color: var(--galaxy-accent, var(--signal));
 }
+.research-note-block strong,
+.research-note-takeaway strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.research-note-block code,
+.research-note-takeaway code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.1em 0.36em;
+  border-radius: 4px;
+  background: rgba(23, 23, 21, 0.06);
+  color: var(--ink);
+}
+.research-note-block em,
+.research-note-takeaway em {
+  font-style: italic;
+}
 /* Match section spacing in the Research Notes index. */
 .notes-index-list {
   padding-bottom: var(--empv-space-section);
