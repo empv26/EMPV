@@ -602,7 +602,7 @@ footer {
 
 
 .section-pad {
-  padding: 104px var(--page-gutter);
+  padding: 104px var(--empv-content-gutter);
 }
 
 .manifesto {
@@ -1458,7 +1458,7 @@ footer {
   }
 
   .section-pad {
-    padding: 88px 18px;
+    padding-block: 88px;
   }
 
   .manifesto,
@@ -1562,7 +1562,6 @@ footer {
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
-  --detail-max: 1480px;
 }
 
 .detail-topbar {
@@ -1588,7 +1587,7 @@ footer {
 .detail-hero {
   position: relative;
   min-height: 88svh;
-  padding: 112px 32px 42px;
+  padding: 112px var(--empv-content-gutter) 42px;
   overflow: hidden;
   border-bottom: 1px solid var(--hairline);
 }
@@ -1611,7 +1610,6 @@ footer {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: var(--detail-max);
   min-height: calc(88svh - 154px);
   margin: 0 auto;
   display: flex;
@@ -1720,11 +1718,13 @@ footer {
 .detail-comparison,
 .detail-blocks,
 .detail-boundary,
-.detail-end {
-  width: calc(100% - 64px);
-  max-width: var(--detail-max);
-  margin-left: auto;
-  margin-right: auto;
+.detail-end,
+.process-related,
+.process-contact,
+.process-context-link,
+.research-note-end {
+  width: var(--empv-content-width);
+  margin-inline: auto;
 }
 
 .detail-comparison {
@@ -1873,14 +1873,14 @@ footer {
 }
 
 .detail-footer .footer-meta {
-  max-width: var(--detail-max);
+  max-width: var(--empv-content-max);
   margin-left: auto;
   margin-right: auto;
 }
 
 .detail-not-found {
   min-height: 100svh;
-  padding: 150px 32px 40px;
+  padding: 150px var(--empv-content-gutter) 40px;
 }
 
 .detail-not-found h1 {
@@ -1910,7 +1910,7 @@ footer {
 
   .detail-hero {
     min-height: auto;
-    padding: 104px 18px 28px;
+    padding-block: 104px 28px;
   }
 
   .detail-hero-inner {
@@ -1926,13 +1926,6 @@ footer {
   .detail-hero-bottom {
     grid-template-columns: 1fr;
     gap: 34px;
-  }
-
-  .detail-comparison,
-  .detail-blocks,
-  .detail-boundary,
-  .detail-end {
-    width: calc(100% - 36px);
   }
 
   .detail-comparison {
@@ -2425,7 +2418,7 @@ footer {
 
 .notes-index-hero {
   min-height: 72svh;
-  padding: 132px var(--page-gutter) 72px;
+  padding: 132px var(--empv-content-gutter) 72px;
   border-bottom: 1px solid var(--hairline);
   display: flex;
   align-items: flex-end;
@@ -2433,8 +2426,6 @@ footer {
 
 .notes-index-hero-inner {
   width: 100%;
-  max-width: 1480px;
-  margin: 0 auto;
 }
 
 .notes-index-hero h1 {
@@ -2463,8 +2454,6 @@ footer {
 }
 
 .research-note-list {
-  max-width: 1480px;
-  margin: 0 auto;
   border-top: 1px solid var(--hairline);
 }
 
@@ -2585,9 +2574,6 @@ footer {
 
 
 .research-note-end {
-  width: calc(100% - 64px);
-  max-width: var(--detail-max);
-  margin-inline: auto;
   padding-block: var(--empv-space-row);
   border-top: 1px solid var(--hairline);
   display: flex;
@@ -2692,7 +2678,6 @@ footer {
 
 @media (max-width: 700px) {
   .research-note-end {
-    width: calc(100% - 36px);
     flex-direction: column;
     align-items: flex-start;
   }
@@ -2719,12 +2704,7 @@ footer {
 @media (max-width: 900px) {
   .notes-index-hero {
     min-height: 68svh;
-    padding: 118px 18px 56px;
-  }
-
-  .notes-index-list {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-block: 118px 56px;
   }
 
   .research-note-row {
@@ -3013,13 +2993,6 @@ footer {
   line-height: var(--empv-leading-page);
   max-width: 1200px;
 }
-.process-related,
-.process-contact,
-.process-context-link {
-  width: calc(100% - 64px);
-  max-width: var(--detail-max, 1480px);
-  margin-inline: auto;
-}
 .process-related {
   padding: 96px 0 108px;
   border-bottom: 1px solid var(--hairline);
@@ -3134,9 +3107,6 @@ footer {
   text-decoration-color: var(--muted);
 }
 @media (max-width: 900px) {
-  .process-related,
-  .process-contact,
-  .process-context-link { width: calc(100% - 36px); }
   .process-related { padding-block: 64px 76px; }
   .process-contact,
   .process-context-link { grid-template-columns: 1fr; gap: 26px; }

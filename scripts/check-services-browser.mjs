@@ -43,6 +43,45 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const sizes = [320, 390, 768, 1440, 1920];
 let checks = 0;
 try {
+  // A wide screen used to separate the index heading from its cards by hundreds of pixels.
+  for (const lang of ["it", "en"]) {
+    const projects = lang === "it" ? "progetti" : "projects";
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    try {
+      for (const path of ["", projects + "/", "lab/", projects + "/commesse-posa/"]) {
+        await page.goto(base + "/" + lang + "/" + path, { waitUntil: "networkidle" });
+        await page.evaluate(() => document.fonts.ready);
+        for (const width of [1024, 1920, 2560]) {
+          await page.setViewportSize({ width, height: Math.round(width * 9 / 16) });
+          const errors = await page.evaluate(() => {
+            const rect = el => el.getBoundingClientRect();
+            const panel = rect(document.querySelector(".empv-glass-panel"));
+            const errors = [];
+            for (const el of document.querySelectorAll(".notes-index-hero-inner, .detail-hero-inner, .detail-blocks, .process-context-link, .empv-card-grid, .contact-prompt-main, .faq-layout")) {
+              const { left, right } = rect(el);
+              if (Math.abs(left - panel.left) > 1 || Math.abs(right - panel.right) > 1) errors.push(el.className + " margins");
+            }
+            const cards = [...document.querySelectorAll(".empv-glass-card")];
+            if (cards.length) {
+              for (const el of document.querySelectorAll(".labs-head > p, .contact-prompt-main > p, .faq-list")) {
+                if (Math.abs(rect(el).left - rect(cards[1]).left) > 1) errors.push(el.className + " second column");
+              }
+              for (let i = 1; i < cards.length; i += 2) {
+                for (const el of cards[i].children) {
+                  const peer = cards[i - 1].querySelector("." + el.className);
+                  if (Math.abs(rect(el).top - rect(peer).top) > 1) errors.push(el.className + " in pair " + (i + 1) / 2);
+                }
+              }
+            }
+            return errors;
+          });
+          assert.deepEqual(errors, [], lang + "/" + path + " at " + width + "px: " + errors.join(", "));
+        }
+      }
+    } finally { await page.close(); }
+    console.log("PASS " + lang + " desktop alignment");
+  }
+
   // Internal browsers must not load GA or send events, even with granted consent.
   {
     const page = await browser.newPage({ reducedMotion: "reduce" });

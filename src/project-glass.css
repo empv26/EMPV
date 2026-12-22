@@ -10,7 +10,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
-  gap: clamp(18px, 2vw, 28px);
+  gap: var(--empv-grid-gap);
   border-top: 0;
   perspective: 1400px;
 }
@@ -280,6 +280,25 @@
 
 .empv-glass-card--lab .empv-card-action {
   margin-top: 23px;
+}
+
+/* Each pair shares five rows: header, title, copy, details and link.
+   Keep the flex layout for single cards and browsers without subgrid. */
+@media (width > 700px) {
+  @supports (grid-template-rows: subgrid) {
+    .empv-card-entry,
+    .empv-glass-card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .empv-card-meta,
+    .empv-card-tags {
+      margin-top: 0;
+    }
+  }
 }
 
 @media (max-width: 1130px) {

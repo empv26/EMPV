@@ -10,7 +10,7 @@
 .empv-consultation h1,.empv-consultation h2,.empv-consultation h3{font-weight:600;letter-spacing:-.055em;line-height:1.13}
 .empv-consultation p{line-height:1.72;color:var(--muted);font-size:var(--body)}
 .empv-consultation .mono{font-family:'DM Mono',ui-monospace,monospace;font-size:.75rem;letter-spacing:.035em;text-transform:uppercase;line-height:1.5}
-.empv-consultation .wrap{max-width:1480px;margin:auto;padding-inline:var(--gutter)}
+.empv-consultation .wrap{width:var(--empv-content-width);margin-inline:auto}
 .empv-consultation .previewbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 16px;background:#1a1b1b;color:white;flex-wrap:wrap}
 .empv-consultation .previewbar .mono{opacity:.7}
 .empv-consultation .switch{display:flex;gap:4px;border:1px solid #666;padding:3px;border-radius:30px}
@@ -172,7 +172,9 @@
   outline: 2px solid #c9ddf8; outline-offset: 4px;
 }
 .empv-consultation section[aria-labelledby="ai-act-faq"] .wrap {
+  width: auto;
   max-width: 1160px;
+  padding-inline: var(--gutter);
   grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
   column-gap: clamp(24px,4vw,60px);
 }
