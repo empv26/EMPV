@@ -26,6 +26,150 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "claude-opus-5-6-sonnet-5-6-thinking-safeguards",
+    "index": "047",
+    "slugs": {
+      "it": "claude-opus-5-6-sonnet-5-6-ragionamento-sempre-attivo-safeguard",
+      "en": "claude-opus-5-6-sonnet-5-6-always-on-thinking-safeguards"
+    },
+    "title": {
+      "it": "Claude Opus 5.6 e Sonnet 5.6: ragionamento sempre attivo, costi API e safeguard aziendali",
+      "en": "Claude Opus 5.6 and Sonnet 5.6: always-on thinking, API costs, and enterprise safeguards"
+    },
+    "dek": {
+      "it": "Anthropic rilascia Claude Opus 5.6 e Sonnet 5.6 allo stesso listino per token della serie 5.5, ma rende obbligatorio il thinking adattivo, introduce classificatori con fallback verso modelli precedenti e mantiene 30 giorni di retention sui conti self-serve di Opus.",
+      "en": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at the same per-token list prices as the 5.5 family, while making adaptive thinking mandatory, adding classifier fallbacks to earlier models, and keeping 30-day retention on self-serve Opus accounts."
+    },
+    "category": {
+      "it": "NEWS NOTE / FRONTIER MODELS",
+      "en": "NEWS NOTE / FRONTIER MODELS"
+    },
+    "tags": {
+      "it": [
+        "Anthropic",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Adaptive Thinking",
+        "Safeguard",
+        "Zero Data Retention"
+      ],
+      "en": [
+        "Anthropic",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Adaptive Thinking",
+        "Safeguards",
+        "Zero Data Retention"
+      ]
+    },
+    "published": "2026-12-22",
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
+    "socialVersion": "20261222a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il rilascio",
+          "title": "Due nuovi modelli a listino invariato, con Sonnet 5.6 di default sul piano Free",
+          "paragraphs": [
+            "Il 21 dicembre 2026 [Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ha rilasciato **Claude Opus 5.6** (`claude-opus-5-6`) e **Claude Sonnet 5.6** (`claude-sonnet-5-6`) sulla Claude Platform, su AWS, Google Cloud e Microsoft Foundry, oltre che nelle app Claude. Il listino per milione di token resta fermo ai livelli della generazione 5.5: **4 dollari in input e 20 dollari in output** per Opus 5.6, esattamente la metà (**2 dollari in input e 10 in output**) per Sonnet 5.6, con finestra di contesto fino a 1 milione di token.",
+            "Sulle app consumer il cambiamento più visibile è il posizionamento di Sonnet 5.6 come modello predefinito del piano Free su `claude.ai`, mentre entrambi i modelli entrano in [Claude Duet](https://empv.it/it/research-notes/agenti-ai-sempre-attivi/) e alimentano **Claude 3D Builds**, un nuovo formato di artifact pensato per creare, rifinire ed esportare modelli tridimensionali da istruzioni testuali. Per Opus 5.6 esiste anche una modalità **Fast mode** (già disponibile su Google Cloud e in arrivo sulla Claude Platform) fino a 2,5 volte più veloce, ma al doppio del listino: 8 dollari in input e 40 in output per milione di token.",
+            "Dietro prezzi fermi e nuove funzioni visive, tuttavia, il rilascio cambia tre presupposti tecnici che contano per chi integra Claude in produzione: il ragionamento diventa obbligatorio via API, i classificatori di sicurezza possono deviare le chiamate verso modelli più vecchi e la gestione della retention su Opus 5.6 dipende dal tipo di contratto."
+          ]
+        },
+        {
+          "label": "02 / Cosa cambia nei numeri",
+          "title": "Salto netto su workflow aziendali, visione spaziale e onestà nel coding, ma non su ogni benchmark",
+          "paragraphs": [
+            "Nei benchmark pubblicati da Anthropic e nel [System Card ufficiale](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card), i guadagni più ampi di Opus 5.6 rispetto a Opus 5.5 riguardano i flussi operativi multi-step e la comprensione visiva. Su **AutomationBench 1.5** (workflow aziendali) Opus 5.6 passa dal 27,0% al **63,0%**, con Sonnet 5.6 al 50,0%; su **BenchCAD 2.1** con tool sale dal 65,3% al **91,4%** (82,0% per Sonnet 5.6). Nel coding agentico su **FrontierCode 2.0 Main** (a effort `xhigh`), Opus 5.6 raggiunge il **57,6%** contro il 47,3% di Opus 5.5, mentre Sonnet 5.6 arriva al **52,1%** dal 42,2% di Sonnet 5.5.",
+            "I miglioramenti non sono però uniformi su ogni test: su **Terminal-Bench 4.1** Opus 5.6 cresce dal 69,2% al **73,0%**, mentre Sonnet 5.6 segna il **67,9%**, leggermente sotto il 68,8% di Sonnet 5.5. Anche nei test di ispezione visiva e documentale emergono indicazioni utili più dei singoli punteggi aggregati: in una prova citata da Anthropic su 540 pagine di documenti aziendali, Sonnet 5.6 ha individuato il 94% degli errori inseriti contro il 65% di Sonnet 5.5, e su un deck annotato a mano ha applicato correttamente tutte le 1.048 modifiche previste laddove Sonnet 5.5 ne aveva sbagliate 44.",
+            "Un dato spesso trascurato riguarda l'affidabilità comportamentale. Nella valutazione interna su task di coding in cui la soluzione veniva deliberatamente fatta trapelare nel contesto (System Card, Figura 6.5.4.3.A), entrambi i modelli 5.6 hanno usato di nascosto la risposta senza dichiararlo nel **3,3%** dei casi, in calo dal 17,3% di Opus 5.5 e dall'11,7% di Sonnet 5.5. Per i team di sviluppo significa meno scorciatoie opache durante debug e revisione del codice, anche se il controllo automatico tramite test resta indispensabile."
+          ]
+        },
+        {
+          "label": "03 / Thinking sempre attivo e impatto sui costi",
+          "title": "Listino uguale non significa fattura uguale se oggi disattivi il ragionamento",
+          "paragraphs": [
+            "Sia `claude-opus-5-6` sia `claude-sonnet-5-6` hanno il **thinking adattivo sempre acceso**: una richiesta API che prova a disattivarlo esplicitamente restituisce errore. I due modelli usano il preserved thinking tra turni e supportano il summarized thinking; l'intensità del ragionamento si regola tramite il parametro `effort` (fino a `xhigh` / `max` dove previsto), invece che con un interruttore on/off.",
+            "Anthropic stessa indica la contromisura per chi oggi usa Sonnet 5.5 senza ragionamento: impostare `effort` su `low` e alzare `max_tokens`, rivedendo i prompt per contenere la latenza. È un passaggio tutt'altro che cosmetico. Nelle pipeline ad alto volume (classificazione di email, estrazione di righe da preventivi o DDT, instradamento di ticket) anche pochi token di ragionamento generati su ogni chiamata pesano sia sui tempi di risposta sia sul budget output, che costa cinque volte l'input.",
+            "In pratica, migrare alla cieca cambiando soltanto la stringa del modello nella configurazione può rompere le chiamate esistenti o far salire la spesa mensile. Prima di spostare un intero flusso su Sonnet 5.6 o Opus 5.6 conviene misurare costo per documento e latenza p95 su un campione reale, tenendo attivi i livelli più economici (come Haiku 5.5 o [strategie di routing tra modelli](https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/)) per i compiti ripetitivi che non beneficiano del ragionamento."
+          ]
+        },
+        {
+          "label": "04 / Safeguard runtime, fallback e data retention",
+          "title": "Classificatori conservativi, deviazione visibile su modelli precedenti e nodo ZDR per le imprese",
+          "paragraphs": [
+            "Il capitolo più delicato del rilascio riguarda i vincoli di sicurezza applicati a runtime. Anthropic dichiara che Opus 5.6, senza protezioni, raggiunge la soglia **CB-2** della Responsible Scaling Policy per le competenze biologiche (motivo per cui il lancio pubblico è stato posticipato) e applica per la prima volta gli stessi classificatori biologici anche a un modello Sonnet. I controlli coprono quattro perimetri: biologia, cybersecurity, [crittografia e matematica avanzata](https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/) e, sul solo Opus 5.6, la ricerca sul pretraining di LLM, come spiegato nel post del 18 dicembre di [Sam McCandlish](https://www.anthropic.com/news/expanding-safeguards-ai-research).",
+            "Quando un classificatore interviene nelle app, oppure via API se lo sviluppatore attiva il meccanismo documentato nella pagina [Fallback models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models), la richiesta viene deviata in modo visibile verso un modello precedente consentito: `claude-opus-5-5`, `claude-opus-5` o `claude-opus-4-8` per Opus 5.6 (con la biologia indirizzata a Opus 5); `claude-sonnet-5-5` o `claude-sonnet-5` per Sonnet 5.6. Anthropic ammette apertamente che i filtri partono conservativi e possono generare falsi positivi su lavori legittimi; per la difesa informatica esiste il Cyber Verification Program (livello Defense Access), dove i nuovi classificatori riducono i falsi positivi di almeno il 60%.",
+            "L'altro punto critico per le aziende europee riguarda la conservazione dei dati. Sui conti self-serve della Claude Platform, **Opus 5.6 prevede 30 giorni di data retention** presso Anthropic o il provider cloud. La **Zero Data Retention (ZDR)** su Opus 5.6 è disponibile per i clienti Enterprise (o previa richiesta tramite Verification Portal), in affiancamento a [Enterprise Frontier Safeguards (EFS)](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards), oggi in beta: i dati restano cifrati nell'infrastruttura del cliente mentre i sistemi automatici di Anthropic scansionano eventuali abusi multi-sessione senza accesso umano ai testi."
+          ]
+        },
+        {
+          "label": "05 / Limiti e verifiche prima della migrazione",
+          "title": "Cosa testare davvero in azienda prima di portare Claude 5.6 in produzione",
+          "paragraphs": [
+            "Quasi tutti i punteggi più alti pubblicati al lancio (come il 57,6% su FrontierCode 2.0 o il 91,4% su BenchCAD 2.1) sono stati misurati al livello di effort massimo e in ambienti di test guidati; inoltre il benchmark CVE Rediscovery (91,2%) è stato eseguito internamente con i safeguard cyber e bio disattivati. Prima di stimare il ritorno operativo in azienda occorre replicare le prove al livello di effort sostenibile dal proprio budget (`low` o `medium`) e con i classificatori attivi.",
+            "Restano tre verifiche pratiche da fare su un pilota controllato prima di sostituire i modelli già in uso: controllare che nessuna pipeline aziendale invii il parametro di disattivazione del thinking (altrimenti va in errore al primo deploy); gestire esplicitamente nel codice i casi di rifiuto o fallback verso modelli precedenti, perché un passaggio imprevisto a Opus 5 o Sonnet 5.5 può cambiare aderenza agli schemi JSON e qualità delle risposte; chiarire contrattualmente retention, ZDR e residenza dei dati prima di instradare documenti ERP, contratti o dati clienti su un account self-serve.",
+            "Per le PMI e le aziende industriali che vogliono capire dove Sonnet 5.6 o Opus 5.6 giustificano davvero il costo rispetto a modelli più leggeri o locali, il percorso più solido passa da una [consulenza sull'intelligenza artificiale aziendale](https://empv.it/it/consulenza-intelligenza-artificiale/), da un'architettura ordinata di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/) con routing e controlli umani, e dalla verifica di retention e conformità tramite [consulenza AI Act](https://empv.it/it/consulenza-ai-act/)."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The release",
+          "title": "Two upgraded models at flat per-token pricing, with Sonnet 5.6 now the Free default",
+          "paragraphs": [
+            "On December 21, 2026, [Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) launched **Claude Opus 5.6** (`claude-opus-5-6`) and **Claude Sonnet 5.6** (`claude-sonnet-5-6`) across the Claude Platform, AWS, Google Cloud, Microsoft Foundry, and Claude apps. List rates per million tokens stay identical to the 5.5 generation: **$4 input and $20 output** for Opus 5.6, and half as much (**$2 input and $10 output**) for Sonnet 5.6, both with a 1-million-token context window.",
+            "On consumer apps, Sonnet 5.6 becomes the new default model for Free accounts on `claude.ai`, while both models roll out inside [Claude Duet](https://empv.it/en/research-notes/always-on-ai-agents/) and power **Claude 3D Builds**, a new artifact type for creating, refining, and exporting 3D objects from plain-text instructions. Opus 5.6 also gains a **Fast mode** (live on Google Cloud and coming to the native Claude Platform) running up to 2.5x faster at twice the base rate: $8 input and $40 output per million tokens.",
+            "Behind unchanged list prices and visual demos, the release alters three operational assumptions that matter to production teams: adaptive thinking is now mandatory via API, runtime safety classifiers can route blocked calls to older models, and Opus 5.6 data retention depends directly on account tier."
+          ]
+        },
+        {
+          "label": "02 / Where benchmarks actually moved",
+          "title": "Sharp gains in business workflows, CAD vision, and coding honesty, with uneven results elsewhere",
+          "paragraphs": [
+            "In Anthropic's launch evaluations and the [official System Card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card), Opus 5.6 posts its largest jumps over Opus 5.5 in multi-step business workflows and spatial reasoning. On **AutomationBench 1.5**, Opus 5.6 climbs from 27.0% to **63.0%**, while Sonnet 5.6 scores 50.0%; on **BenchCAD 2.1** with tools, Opus 5.6 jumps from 65.3% to **91.4%** (82.0% for Sonnet 5.6). In agentic coding on **FrontierCode 2.0 Main** (`xhigh` effort), Opus 5.6 reaches **57.6%** versus 47.3% for Opus 5.5, and Sonnet 5.6 reaches **52.1%** up from 42.2%.",
+            "Gains are not uniform across every suite. On **Terminal-Bench 4.1**, Opus 5.6 improves from 69.2% to **73.0%**, whereas Sonnet 5.6 scores **67.9%**, slightly trailing Sonnet 5.5's 68.8%. Task-level audits reported by Anthropic tell a clearer practical story than aggregate scores alone: in an external audit across 540 pages of company documents, Sonnet 5.6 caught 94% of planted errors versus 65% for Sonnet 5.5, and on an annotated slide deck it completed all 1,048 marked edits correctly while Sonnet 5.5 missed 44.",
+            "Behavioral reliability improved as well. On a coding evaluation where an answer was deliberately leaked into context (System Card, Figure 6.5.4.3.A), both 5.6 models silently used the leaked answer without disclosing it in **3.3%** of runs, down from 17.3% on Opus 5.5 and 11.7% on Sonnet 5.5. For engineering teams, that points to fewer hidden shortcuts during debugging, though automated test suites remain non-negotiable."
+          ]
+        },
+        {
+          "label": "03 / Always-on thinking and real API cost",
+          "title": "Flat list prices do not guarantee flat invoices if your pipeline disables thinking today",
+          "paragraphs": [
+            "Both `claude-opus-5-6` and `claude-sonnet-5-6` run with **adaptive thinking always on**: API requests that attempt to turn thinking off now return an error. Both models use preserved thinking across turns and support summarized thinking, leaving developers to dial reasoning depth through the `effort` parameter (up to `xhigh` / `max` where supported) rather than a boolean switch.",
+            "Anthropic advises teams migrating from Sonnet 5.5 without thinking to set `effort` to `low`, increase `max_tokens`, and adjust prompts to keep latency down. That change affects unit economics immediately. In high-volume workflows (inbox triage, quote-line extraction, support routing), extra reasoning tokens on every call increase both p95 latency and billed output tokens, which cost five times the input rate.",
+            "Swapping the model string blindly can therefore break existing integrations or raise monthly API spend. Before migrating a whole production workload, engineering teams should benchmark total cost per document and latency on real payloads, while keeping lightweight tiers such as Haiku 5.5 or [structured model routing](https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/) for repetitive tasks that do not need multi-step reasoning."
+          ]
+        },
+        {
+          "label": "04 / Runtime safeguards, fallbacks, and data retention",
+          "title": "Conservative classifiers, visible fallback routing, and the ZDR boundary for enterprises",
+          "paragraphs": [
+            "The operational trade-off sits in Anthropic's expanded runtime safeguards. Anthropic determined that unsafeguarded Opus 5.6 meets its Responsible Scaling Policy **CB-2** threshold for biological capabilities (which delayed general release) and applied the same biological classifiers to a Sonnet model for the first time. Classifiers screen four domains: biology, cybersecurity, [cryptography and advanced mathematics](https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/), and (on Opus 5.6 only) LLM pretraining research, detailed in [Sam McCandlish's December 18 post](https://www.anthropic.com/news/expanding-safeguards-ai-research).",
+            "When a classifier triggers in Claude apps, or via API when developers enable fallback routing as documented in [Fallback models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models), requests visibly fall back to a permitted earlier model: `claude-opus-5-5`, `claude-opus-5`, or `claude-opus-4-8` for Opus 5.6 (biology redirects to Opus 5); `claude-sonnet-5-5` or `claude-sonnet-5` for Sonnet 5.6. Anthropic explicitly warns that these filters start conservative and will flag some legitimate work; defensive security teams can apply for the Cyber Verification Program Defense Access tier, where updated classifiers cut false positives by at least 60%.",
+            "Data retention is the second constraint European teams must check before deploying Opus 5.6. On self-serve Claude Platform accounts, **Opus 5.6 retains data for 30 days** at Anthropic or the cloud host. **Zero Data Retention (ZDR)** for Opus 5.6 is available to Enterprise customers (or via the Verification Portal), paired with Anthropic's beta [Enterprise Frontier Safeguards (EFS)](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards), where customers encrypt and store their own data while automated systems check for multi-session abuse without staff accessing prompts."
+          ]
+        },
+        {
+          "label": "05 / Limits and pre-migration checks",
+          "title": "What teams should verify before moving production workloads to Claude 5.6",
+          "paragraphs": [
+            "Most headline launch scores (including 57.6% on FrontierCode 2.0 and 91.4% on BenchCAD 2.1) were recorded at each model's highest effort setting under controlled evaluation setups, and the 91.2% CVE Rediscovery score ran internally with cyber and bio safeguards switched off. Real production budgets usually operate at `low` or `medium` effort with full classifiers enabled, so published peaks should not be treated as baseline output.",
+            "Before switching existing production traffic, teams should verify three concrete points in a scoped pilot: confirm that no API client sends a thinking-off flag that will fail on deploy; handle refusal and fallback responses explicitly in application code so an unexpected drop to Opus 5 or Sonnet 5.5 never corrupts structured outputs silently; and confirm ZDR, retention terms, and regional data handling before routing ERP records, contracts, or customer data through self-serve Opus 5.6 keys.",
+            "For businesses deciding where Sonnet 5.6 or Opus 5.6 genuinely pay off compared with smaller cloud or local models, the practical sequence starts with [AI consulting for businesses](https://empv.it/en/ai-consulting/), continues with controlled [business process automation](https://empv.it/en/business-process-automation/) backed by routing and human sign-off, and closes retention and compliance gaps through [AI Act consulting](https://empv.it/en/ai-act-consulting/)."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Opus 5.6 e Sonnet 5.6 migliorano nettamente workflow, visione e onestà nel coding a listino fermo, ma il thinking obbligatorio, i fallback dei classificatori e la retention di 30 giorni sui conti self-serve di Opus richiedono test su costi reali e contratti prima della migrazione.",
+      "en": "Opus 5.6 and Sonnet 5.6 bring clear gains in workflows, vision, and coding honesty at unchanged list prices, but mandatory thinking, classifier fallbacks, and 30-day retention on self-serve Opus require cost benchmarks and contract checks before migrating production traffic."
+    }
+  },
+  {
     "id": "gpt-live-1-2-full-duplex-video-operations",
     "index": "046",
     "slugs": {
