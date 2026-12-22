@@ -17,8 +17,8 @@ type ResearchNotesProps = {
 };
 
 
-function renderInlineLinks(text: string): ReactNode[] {
-  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+function renderInlineLinks(text: string, depth = 0): ReactNode[] {
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|`([^`\n]+)`|\*\*([^*\n]+?)\*\*|\*(?!\s)([^*\n]+?)(?<!\s)\*/g;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -26,11 +26,27 @@ function renderInlineLinks(text: string): ReactNode[] {
 
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
-    nodes.push(
-      <a key={"link-" + key++} href={match[2]} target="_blank" rel="noreferrer noopener">
-        {match[1]}
-      </a>,
-    );
+    if (match[1] !== undefined && match[2] !== undefined) {
+      nodes.push(
+        <a key={"link-" + depth + "-" + key++} href={match[2]} target="_blank" rel="noreferrer noopener">
+          {match[1]}
+        </a>,
+      );
+    } else if (match[3] !== undefined) {
+      nodes.push(<code key={"code-" + depth + "-" + key++}>{match[3]}</code>);
+    } else if (match[4] !== undefined) {
+      nodes.push(
+        <strong key={"strong-" + depth + "-" + key++}>
+          {depth < 2 ? renderInlineLinks(match[4], depth + 1) : match[4]}
+        </strong>,
+      );
+    } else if (match[5] !== undefined) {
+      nodes.push(
+        <em key={"em-" + depth + "-" + key++}>
+          {depth < 2 ? renderInlineLinks(match[5], depth + 1) : match[5]}
+        </em>,
+      );
+    }
     lastIndex = pattern.lastIndex;
   }
 
@@ -381,7 +397,7 @@ function ResearchNoteArticle({ lang, noteId }: { lang: SiteLang; noteId: string 
             </div>
 
             <div className="detail-hero-bottom">
-              <p className="detail-lead">{note.dek[lang]}</p>
+              <p className="detail-lead">{renderInlineLinks(note.dek[lang])}</p>
 
               <div className="detail-status">
                 <span>{lang === "it" ? "Pubblicata" : "Published"}</span>
@@ -431,7 +447,7 @@ function ResearchNoteArticle({ lang, noteId }: { lang: SiteLang; noteId: string 
 
         <section className="detail-boundary section-pad research-note-takeaway">
           <div className="section-code">EMPV / TAKEAWAY</div>
-          <p>{note.takeaway[lang]}</p>
+          <p>{renderInlineLinks(note.takeaway[lang])}</p>
         </section>
 
         {(noteId === "quote-intake" || noteId === "email-to-order" || noteId === "integrate-not-replace") && (

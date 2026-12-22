@@ -1237,16 +1237,24 @@ const esc = value => String(value ?? "")
   .replaceAll(">", "&gt;");
 
 
-const inlineMarkup = value => {
+const inlineMarkup = (value, depth = 0) => {
   const source = String(value ?? "");
-  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|`([^`\n]+)`|\*\*([^*\n]+?)\*\*|\*(?!\s)([^*\n]+?)(?<!\s)\*/g;
   let html = "";
   let lastIndex = 0;
   let match;
 
   while ((match = pattern.exec(source)) !== null) {
     html += esc(source.slice(lastIndex, match.index));
-    html += '<a href="' + esc(match[2]) + '" target="_blank" rel="noreferrer noopener">' + esc(match[1]) + '</a>';
+    if (match[1] !== undefined && match[2] !== undefined) {
+      html += '<a href="' + esc(match[2]) + '" target="_blank" rel="noreferrer noopener">' + esc(match[1]) + '</a>';
+    } else if (match[3] !== undefined) {
+      html += '<code>' + esc(match[3]) + '</code>';
+    } else if (match[4] !== undefined) {
+      html += '<strong>' + (depth < 2 ? inlineMarkup(match[4], depth + 1) : esc(match[4])) + '</strong>';
+    } else if (match[5] !== undefined) {
+      html += '<em>' + (depth < 2 ? inlineMarkup(match[5], depth + 1) : esc(match[5])) + '</em>';
+    }
     lastIndex = pattern.lastIndex;
   }
 
@@ -1679,13 +1687,13 @@ function noteMarkup(route) {
     '<section class="detail-hero research-note-hero"><div class="detail-hero-inner">',
     '<div class="detail-kicker-row"><span class="eyebrow">EMPV / RESEARCH NOTES</span><span class="detail-index">NOTE / ', esc(note.index), '</span></div>',
     '<div class="detail-title-wrap detail-title-project research-note-title"><p class="detail-kicker">', esc(note.category[lang]), '</p><h1>', esc(note.title[lang]), '</h1></div>',
-    '<div class="detail-hero-bottom"><p class="detail-lead">', esc(note.dek[lang]), '</p><div class="detail-status"><span>',
+    '<div class="detail-hero-bottom"><p class="detail-lead">', inlineMarkup(note.dek[lang]), '</p><div class="detail-status"><span>',
     lang === "it" ? "Pubblicata" : "Published",
     '</span><strong>', esc(note.published), ' · ', esc(note.readingTime[lang]), '</strong></div></div>',
     '<div class="tags detail-tags">', note.tags[lang].map(tag => '<span>' + esc(tag) + '</span>').join(""), '</div>',
     '</div></section>',
     '<section class="detail-blocks section-pad research-note-blocks">', blocks, '</section>',
-    '<section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>', esc(note.takeaway[lang]), '</p></section>',
+    '<section class="detail-boundary section-pad research-note-takeaway"><div class="section-code">EMPV / TAKEAWAY</div><p>', inlineMarkup(note.takeaway[lang]), '</p></section>',
     (note.id === "quote-intake" || note.id === "email-to-order" || note.id === "integrate-not-replace") ? processContextMarkup(lang, "note") : "",
     '<section class="research-note-end"><a class="research-note-back" href="', esc(hrefFor({ kind: "notesIndex", lang })), '"><span aria-hidden="true">←</span><span>Research Notes</span></a>',
     shareMarkup(route, note), '</section>',
