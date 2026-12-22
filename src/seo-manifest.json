@@ -711,5 +711,17 @@
         }
       }
     }
+  },
+  "notes": {
+    "claude-opus-5-6-sonnet-5-6-thinking-safeguards": {
+      "it": {
+        "title": "Claude Opus 5.6 e Sonnet 5.6: costi e safeguard | EMPV",
+        "description": "Anthropic lancia Claude Opus 5.6 e Sonnet 5.6 a listino invariato ma con thinking sempre attivo, fallback dei classificatori e retention 30 giorni self-serve."
+      },
+      "en": {
+        "title": "Claude Opus 5.6 & Sonnet 5.6: costs and safeguards | EMPV",
+        "description": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at flat token rates, adding always-on thinking, classifier fallbacks, and 30-day self-serve retention."
+      }
+    }
   }
 }
