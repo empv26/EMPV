@@ -6,10 +6,14 @@ import { fileURLToPath } from "node:url";
 
 const children = node => node.childNodes ?? [];
 const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value;
+const hasClass = (node, name) => (attr(node, "class") ?? "").split(/\s+/).includes(name);
 const hidden = node => attr(node, "aria-hidden") === "true" || attr(node, "hidden") !== undefined ||
-  ["script", "style", "svg", "canvas", "template", "noscript", "button", "input", "select", "textarea"].includes(node.tagName) ||
-  (attr(node, "class") ?? "").split(/\s+/).some(c => ["research-note-share-actions", "sr-only", "visually-hidden"].includes(c));
+  ["script", "style", "svg", "canvas", "template", "noscript", "input", "select", "textarea"].includes(node.tagName) ||
+  (node.tagName === "button" && !hasClass(node, "tech-node")) ||
+  (attr(node, "class") ?? "").split(/\s+/).some(c => ["research-note-share-actions", "sr-only", "visually-hidden", "tech-status"].includes(c));
 const findMain = node => node.tagName === "main" ? node : children(node).map(findMain).find(Boolean);
+const isHeading = node => /^h[1-6]$/.test(node.tagName ?? "");
+const findHeading = node => hidden(node) ? null : isHeading(node) ? node : children(node).map(findHeading).find(Boolean);
 const text = node => hidden(node) ? "" : node.nodeName === "#text" ? node.value : children(node).map(text).join(" ");
 const clean = value => String(value ?? "").replace(/\s+/g, " ").trim();
 const escape = value => value.replace(/\\/g, "\\\\").replace(/[\[\]*_\x60]/g, "\\$&")
@@ -30,25 +34,43 @@ export function extractPublicPage(markup, canonical) {
   const main = findMain(parseFragment(markup));
   if (!main) throw new Error("Missing public main: " + canonical);
   const links = new Map();
+  const linkedHeadings = new WeakMap();
   function render(node) {
     if (hidden(node)) return "";
     if (node.nodeName === "#text") return escape(node.value.replace(/\s+/g, " "));
     if (node.nodeName === "#comment") return "";
     const tag = node.tagName;
+    if (tag === "button") {
+      // Only the public labels on the technology logos carry document content.
+      const label = clean(attr(node, "aria-label"));
+      return label ? "\n- " + escape(label) : "";
+    }
     if (tag === "img") {
       const alt = clean(attr(node, "alt"));
       return alt ? " " + escape(alt) + " " : "";
     }
     if (tag === "br" || tag === "hr") return "\n";
-    const body = children(node).map(render).join("");
+    const renderChildren = () => children(node).map((child, i, siblings) => {
+      const adjacentLinks = child.tagName === "a" && siblings[i - 1]?.tagName === "a";
+      return (adjacentLinks ? " " : "") + render(child);
+    }).join("");
     if (tag === "a") {
       const url = resolveLink(attr(node, "href"), canonical);
-      const label = clean(text(node)).replace(/[↗←↓→]\s*$/u, "").trim();
-      if (!url || !label) return body;
+      const heading = findHeading(node);
+      const label = clean(text(heading ?? node)).replace(/[↗←↓→]\s*$/u, "").trim();
+      if (!url || !label) return renderChildren();
       if (!links.has(url)) links.set(url, label);
-      return hasBlock(node) ? body + "\n\n" + linkMarkdown(label, url) + "\n\n" : linkMarkdown(label, url);
+      // A linked card already contains the full description. Link its heading once.
+      if (heading) {
+        linkedHeadings.set(heading, linkMarkdown(label, url));
+        return renderChildren();
+      }
+      return hasBlock(node) ? renderChildren() + "\n\n" + linkMarkdown(label, url) + "\n\n" : linkMarkdown(label, url);
     }
-    if (/^h[1-6]$/.test(tag ?? "")) return "\n\n" + "#".repeat(Number(tag[1])) + " " + clean(body) + "\n\n";
+    let body = renderChildren();
+    // The static home copy serializes two paragraphs as an array separated by a comma.
+    if (hasClass(node, "hero-bottom")) body = body.replace(/([.!?]),(?=\p{Lu})/gu, "$1\n\n");
+    if (isHeading(node)) return "\n\n" + "#".repeat(Number(tag[1])) + " " + (linkedHeadings.get(node) ?? clean(body)) + "\n\n";
     if (tag === "summary") return "\n\n### " + clean(body) + "\n\n";
     if (tag === "li") return "\n- " + clean(body) + "\n";
     if (blocks.has(tag) || tag === "main" || tag === "dl" || tag === "dt" || tag === "dd") return "\n\n" + body + "\n\n";

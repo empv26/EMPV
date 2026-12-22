@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Check, Copy, Languages, Share2 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import SiteFooter from "./SiteFooter";
 import ProcessContextLink from "./ProcessContextLink";
 import { trackAnalyticsEvent } from "./analytics";

@@ -1,13 +1,15 @@
 .empv-cookie-consent {
   position: fixed;
-  z-index: 12000;
+  z-index: 100;
   left: 50%;
   bottom: 20px;
   width: min(560px, calc(100vw - 32px));
   transform: translateX(-50%);
   display: grid;
-  gap: 14px;
-  padding: 18px 20px;
+  gap: 12px;
+  padding: 16px 18px;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
   border: 1px solid var(--hairline);
   border-radius: 18px;
   background: color-mix(in srgb, var(--paper) 96%, transparent);
@@ -17,29 +19,10 @@
   -webkit-backdrop-filter: blur(18px);
 }
 
-.empv-cookie-consent-copy {
-  max-width: none;
-}
-
-.empv-cookie-consent-kicker {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-}
-
-.empv-cookie-consent strong {
-  display: block;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
-}
-
 .empv-cookie-consent p {
-  margin: 7px 0 8px;
+  margin: 0;
   color: var(--text-soft);
-  font-size: 0.78rem;
+  font-size: var(--empv-type-small);
   line-height: 1.45;
 }
 
@@ -53,7 +36,9 @@
 }
 
 .empv-cookie-consent a {
-  font-size: 0.74rem;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .empv-cookie-consent-actions {
@@ -63,14 +48,14 @@
 }
 
 .empv-cookie-consent-actions button {
-  min-height: 38px;
-  padding: 0 15px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 1px solid var(--hairline);
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: var(--empv-type-small);
   font-weight: 600;
   cursor: pointer;
 }
@@ -94,27 +79,62 @@
   cursor: pointer;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 900px) {
   .empv-cookie-consent {
-    bottom: 12px;
-    width: calc(100vw - 24px);
-    padding: 16px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(520px, calc(100vw - 24px));
+    gap: 8px;
+    padding: 10px 12px;
     border-radius: 16px;
   }
 
-  .empv-cookie-consent-actions {
-    justify-content: stretch;
-  }
-
   .empv-cookie-consent-actions button {
-    flex: 1;
+    flex: 1 1 0;
+    padding-inline: 5px;
   }
 }
 
-@media (max-width: 380px) {
-  .empv-cookie-consent-actions {
-    flex-direction: column;
+/* Use the space below the header on the first phone screen. */
+@media (max-width: 900px) {
+  .site-shell[data-at-top="true"] ~ .empv-cookie-consent {
+    top: 74px;
+    bottom: auto;
   }
+}
+
+@media (max-width: 900px), (max-height: 800px) {
+  .empv-cookie-consent p span { display: none; }
+}
+
+@media (max-width: 380px) {
+  .empv-cookie-consent { padding: 8px 10px; gap: 5px; }
+  .empv-cookie-consent p { font-size: var(--empv-type-meta); }
+  .empv-cookie-consent-actions button {
+    font-size: var(--empv-type-meta);
+  }
+}
+
+@media (min-width: 600px) and (max-height: 800px) {
+  .empv-cookie-consent {
+    width: min(820px, calc(100vw - 24px));
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 8px 12px;
+  }
+  .empv-cookie-consent-actions button { flex: auto; padding-inline: 12px; }
+  .site-shell[data-at-top="true"] ~ .empv-cookie-consent {
+    top: 84px;
+    bottom: auto;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1090px) and (min-height: 801px) {
+  .empv-cookie-consent { width: 390px; }
+}
+
+/* Keep the non-modal notice behind an explicitly opened menu or panel. */
+#root:has(.mobile-nav-panel, .visual-studio-panel) .empv-cookie-consent {
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

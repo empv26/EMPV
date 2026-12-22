@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { ArrowLeft, ArrowUpRight, Languages } from "lucide-react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import type { SiteLang } from "./detailContent";
 import { processPageContent } from "./processPageContent";
 import { siteHref } from "./seo";

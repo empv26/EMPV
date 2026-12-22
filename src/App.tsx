@@ -1,8 +1,9 @@
 import { Suspense, lazy, useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowDownRight, ArrowUpRight, Languages } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Languages, SlidersHorizontal } from "lucide-react";
+import * as motion from "motion/react-m";
 import {
   AnimatePresence,
-  motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -269,6 +270,8 @@ function persistVisualPreferences(
 }
 
 function VisualStudio({
+  open,
+  onToggle,
   background,
   onBackgroundChange,
   palette,
@@ -277,6 +280,8 @@ function VisualStudio({
   onTuningChange,
   onReset,
 }: {
+  open: boolean;
+  onToggle: () => void;
   background: BackgroundName;
   onBackgroundChange: (background: BackgroundName) => void;
   palette: GalaxyPalette;
@@ -285,10 +290,6 @@ function VisualStudio({
   onTuningChange: (tuning: BackgroundTuning) => void;
   onReset: () => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const currentBackground =
-    BACKGROUND_OPTIONS.find((item) => item.id === background) ?? BACKGROUND_OPTIONS[0];
-
   const setNumber = (
     key: keyof Omit<BackgroundTuning, "pointer">,
     value: number,
@@ -300,8 +301,8 @@ function VisualStudio({
         className={`visual-studio-toggle ${open ? "is-open" : ""}`}
         type="button"
         aria-expanded={open}
-        aria-controls="visual-studio-panel"
-        onClick={() => setOpen((value) => !value)}
+        aria-controls={open ? "visual-studio-panel" : undefined}
+        onClick={onToggle}
       >
         <span className="visual-studio-toggle-dot" aria-hidden="true" />
         {open ? "Close" : "Customize"}
@@ -311,6 +312,8 @@ function VisualStudio({
         {open && (
           <motion.aside
             id="visual-studio-panel"
+            aria-label="Customize"
+            lang="en"
             className="visual-studio-panel"
             initial={{ opacity: 0, y: 16, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -323,7 +326,7 @@ function VisualStudio({
                 <strong>Customize</strong>
                 <p>Change the graphic, color and movement. The system adapts to your choices.</p>
               </div>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close customizer">
+              <button type="button" onClick={onToggle} aria-label="Close customizer">
                 ×
               </button>
             </div>
@@ -399,6 +402,7 @@ function VisualStudio({
                 <button
                   className={`visual-pointer-toggle ${tuning.pointer ? "is-active" : ""}`}
                   type="button"
+                  aria-pressed={tuning.pointer}
                   onClick={() => onTuningChange({ ...tuning, pointer: !tuning.pointer })}
                 >
                   <span>Follow cursor</span>
@@ -442,11 +446,37 @@ function PortfolioApp({
 }) {
   const [lang] = useState<Lang>(initialLang);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [studioOpen, setStudioOpen] = useState(false);
+  const [atTop, setAtTop] = useState(() => window.scrollY < 24);
   const [activeSection, setActiveSection] = useState("");
   const reduceMotion = useReducedMotion();
   const c = copy[lang];
   const serviceList = useMemo(() => services[lang], [lang]);
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => {
+    if ((y < 24) !== atTop) setAtTop(y < 24);
+  });
+
+  function toggleStudio() {
+    setMenuOpen(false);
+    setStudioOpen((open) => !open);
+  }
+
+  useEffect(() => {
+    if (!menuOpen && !studioOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      const selector = menuOpen ? ".mobile-menu-toggle" : ".visual-studio-toggle, .studio-shortcut";
+      const trigger = Array.from(document.querySelectorAll<HTMLButtonElement>(selector))
+        .find((button) => button.offsetWidth > 0);
+      setMenuOpen(false);
+      setStudioOpen(false);
+      trigger?.focus({ preventScroll: true });
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen, studioOpen]);
+
   const heroY = useTransform(scrollYProgress, [0, 0.22], [0, reduceMotion ? 0 : -90]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0.35]);
 
@@ -480,13 +510,26 @@ function PortfolioApp({
   };
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-at-top={atTop}>
       <header className="topbar topbar-home">
-        <a className="wordmark wordmark-pill" href="#top" aria-label="EMPV home">
-          EMPV
-        </a>
+        <div className="topbar-brand">
+          <a className="wordmark wordmark-pill" href="#top" aria-label="EMPV home">
+            EMPV
+          </a>
+          <button
+            type="button"
+            className="studio-shortcut"
+            aria-label="Customize"
+            title="Customize"
+            aria-expanded={studioOpen}
+            aria-controls={studioOpen ? "visual-studio-panel" : undefined}
+            onClick={toggleStudio}
+          >
+            <SlidersHorizontal size={17} strokeWidth={1.7} aria-hidden="true" />
+          </button>
+        </div>
 
-        <nav className="desktop-nav" aria-label="Primary navigation">
+        <nav className="desktop-nav" aria-label={lang === "it" ? "Navigazione principale" : "Primary navigation"}>
           <a className={activeSection === "people" ? "is-active" : ""} href="#people">
             <span>{c.nav.people}</span>
           </a>
@@ -518,16 +561,19 @@ function PortfolioApp({
             <a href={siteHref({kind:"home",lang})} aria-current="page">Human</a>
             <a href={siteAssetHref("agent/" + lang + "/")}>Agent</a>
           </nav>
-          <button className="lang-switch desktop-lang" type="button" onClick={toggleLang}>
+          <button className="lang-switch desktop-lang" type="button" onClick={toggleLang} aria-label={lang === "it" ? "English" : "Italiano"}>
             <Languages size={15} strokeWidth={1.6} />
             {c.language}
           </button>
           <button
             className={`mobile-menu-toggle ${menuOpen ? "is-open" : ""}`}
             type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={lang === "it" ? (menuOpen ? "Chiudi menu" : "Apri menu") : (menuOpen ? "Close menu" : "Open menu")}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              setStudioOpen(false);
+              setMenuOpen((open) => !open);
+            }}
           >
             <span />
             <span />
@@ -539,7 +585,7 @@ function PortfolioApp({
         {menuOpen && (
           <motion.nav
             className="mobile-nav-panel"
-            aria-label="Mobile navigation"
+            aria-label={lang === "it" ? "Navigazione mobile" : "Mobile navigation"}
             initial={{ opacity: 0, y: -12, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.99 }}
@@ -588,6 +634,8 @@ function PortfolioApp({
       </AnimatePresence>
 
       <VisualStudio
+        open={studioOpen}
+        onToggle={toggleStudio}
         background={activeBackground}
         onBackgroundChange={onBackgroundChange}
         palette={galaxyPalette}

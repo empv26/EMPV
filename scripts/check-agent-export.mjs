@@ -10,11 +10,22 @@ assert.ok(fixture.markdown.includes("[documento](<" + origin + "/it/fonte/>)"));
 assert.match(fixture.markdown, /Risposta\./);
 assert.doesNotMatch(fixture.markdown, /IGNORE_|javascript:/);
 assert.equal(fixture.links.length, 1);
+const card = extractPublicPage(
+  '<main><h1>EMPV</h1><a href="/it/lab/"><div><h2>AI Lab</h2><p>Una sola descrizione.</p></div></a>' +
+  '<button>IGNORE_CONTROL</button><button class="tech-node" aria-label="Python — Sviluppo">Python</button>' +
+  '<button class="tech-node" aria-hidden="true" aria-label="IGNORE_HIDDEN"></button></main>', origin + "/it/"
+);
+assert.equal(card.markdown.split("Una sola descrizione.").length, 2);
+assert.ok(card.markdown.includes("## [AI Lab](<" + origin + "/it/lab/>)"));
+assert.deepEqual(card.links, [{ url: origin + "/it/lab/", label: "AI Lab" }]);
+assert.match(card.markdown, /- Python — Sviluppo/);
+assert.doesNotMatch(card.markdown, /IGNORE_/);
 
 const index = JSON.parse(await read("agent/index.json"));
 assert.equal(index.schemaVersion, 1);
 assert.equal(index.siteUrl, origin);
 const sitemap = await read("sitemap.xml");
+const lastmod = new Map([...sitemap.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 const canonicalUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).filter(url => url !== origin + "/presentazione/");
 assert.deepEqual(index.pages.map(p => p.url).sort(), canonicalUrls.sort());
 assert.equal(new Set(index.pages.map(p => p.url)).size, index.pages.length);
@@ -36,6 +47,16 @@ for (const page of index.pages) {
   assert.equal(json.url, page.url);
   assert.equal(json.language, page.language);
   assert.equal(json.type, page.type);
+  assert.equal(json.updated, page.updated);
+  if (page.updated) {
+    assert.equal(page.updated, lastmod.get(page.url), page.url + " sitemap date");
+    assert.ok(md.includes("\nLast updated: " + page.updated + "\n"));
+  }
+  if (page.type === "home") {
+    assert.doesNotMatch(json.markdown, /[.!?],\p{Lu}/u);
+    assert.equal((json.markdown.match(/^- .+ — .+$/gm) ?? []).length, 10, page.language + " tech labels");
+    assert.equal((json.markdown.match(/^### \[.+\]\(<https?:/gm) ?? []).length, 6, page.language + " linked services");
+  }
   assert.ok(md.startsWith("Canonical: " + page.url + "\n"));
   assert.ok(md.includes(json.markdown));
   const html = await read(new URL(page.url).pathname.slice(1) + "index.html");

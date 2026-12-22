@@ -1,5 +1,5 @@
 import { ArrowLeft, Languages } from "lucide-react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import SiteFooter from "./SiteFooter";
 import ContactPrompt from "./ContactPrompt";
 import ProjectGlassCard from "./ProjectGlassCard";

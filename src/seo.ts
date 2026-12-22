@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import manifest from "./seo-manifest.json";
+import { basePath, details, siteOrigin } from "./seo-manifest.json";
 import type { SiteLang } from "./detailContent";
 import { businessCards, type BusinessPerson } from "./businessCardData";
 import { notesPageCount } from "./researchNotesPagination";
@@ -28,11 +28,11 @@ export type SiteRoute =
   | { kind: "note"; lang: SiteLang; noteId: string }
   | { kind: "legal"; lang: SiteLang; slug: LegalSlug };
 
-const projectSlugs = new Set(Object.entries(manifest.details).filter(([, v]) => v.type === "project").map(([slug]) => slug));
-const labSlugs = new Set(Object.entries(manifest.details).filter(([, v]) => v.type === "lab").map(([slug]) => slug));
+const projectSlugs = new Set(Object.entries(details).filter(([, v]) => v.type === "project").map(([slug]) => slug));
+const labSlugs = new Set(Object.entries(details).filter(([, v]) => v.type === "lab").map(([slug]) => slug));
 
-const runtimeSiteOrigin = import.meta.env.VITE_SITE_ORIGIN ?? manifest.siteOrigin;
-const runtimeBasePath = import.meta.env.VITE_SITE_BASE_PATH ?? manifest.basePath;
+const runtimeSiteOrigin = import.meta.env.VITE_SITE_ORIGIN ?? siteOrigin;
+const runtimeBasePath = import.meta.env.VITE_SITE_BASE_PATH ?? basePath;
 export const SITE_URL = `${runtimeSiteOrigin}${runtimeBasePath}`;
 
 export function routePath(route: SiteRoute): string {
@@ -148,7 +148,9 @@ export function parseCurrentRoute(): SiteRoute {
   return { kind: "home", lang: queryLang };
 }
 
-function copyFor(route: SiteRoute): { title: string; description: string } {
+type SeoManifest = typeof import("./seo-manifest.json");
+
+function copyFor(route: SiteRoute, manifest: SeoManifest): { title: string; description: string } {
   if (route.kind === "home") return manifest.home[route.lang];
   if (route.kind === "businessCard") {
     const card = businessCards[route.person];
@@ -190,8 +192,8 @@ function link(selector: string, attrs: Record<string, string>) {
   Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v));
 }
 
-export function applySeo(route: SiteRoute) {
-  const copy = copyFor(route);
+function applySeo(route: SiteRoute, manifest: SeoManifest) {
+  const copy = copyFor(route, manifest);
   const canonical = canonicalUrl(route);
   const it = canonicalUrl({ ...route, lang: "it" } as SiteRoute);
   const en = canonicalUrl({ ...route, lang: "en" } as SiteRoute);
@@ -227,6 +229,16 @@ export function applySeo(route: SiteRoute) {
 }
 
 export function SeoHead({ route }: { route: SiteRoute }) {
-  useEffect(() => applySeo(route), [route]);
+  useEffect(() => {
+    // The static build already supplies the exact metadata for every canonical URL.
+    // Only development and legacy query URLs need the full bilingual catalogue.
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical?.href === canonicalUrl(route)) return;
+    let active = true;
+    import("./seo-manifest.json?raw").then(({ default: raw }) => {
+      if (active) applySeo(route, JSON.parse(raw));
+    });
+    return () => { active = false; };
+  }, [route]);
   return null;
 }

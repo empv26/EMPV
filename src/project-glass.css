@@ -129,7 +129,7 @@
   line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: .07em;
-  color: var(--pg-accent);
+  color: var(--empv-label-color);
   overflow-wrap: anywhere;
 }
 
@@ -160,10 +160,10 @@
   margin: 0 0 19px;
   color: var(--ink);
   font-family: var(--ui);
-  font-size: clamp(28px, 2.55vw, 38px);
+  font-size: var(--empv-type-list-title);
   font-weight: 600;
-  line-height: 1.17;
-  letter-spacing: -.062em;
+  line-height: var(--empv-leading-subheading);
+  letter-spacing: var(--empv-tracking-heading);
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -172,8 +172,8 @@
   max-width: 630px;
   margin: 0 0 25px;
   color: var(--text-soft);
-  font-size: clamp(.875rem, 1vw, 1rem);
-  line-height: 1.8;
+  font-size: var(--empv-type-body);
+  line-height: var(--empv-leading-body);
   overflow-wrap: anywhere;
 }
 
@@ -186,15 +186,17 @@
   padding-bottom: 27px;
 }
 
-.empv-card-tags span {
+.empv-card-tags span,
+.detail-tags span {
+  max-width: 100%;
   border: 1px solid var(--hairline);
   border-radius: 999px;
   padding: 7px 10px;
-  color: var(--muted);
+  color: var(--text-soft);
   font-family: var(--ui);
-  font-size: .69rem;
+  font-size: var(--empv-type-meta);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
@@ -207,7 +209,7 @@
   padding-top: 18px;
   border-top: 1px solid var(--hairline);
   color: var(--ink);
-  font-size: var(--empv-type-meta, .75rem);
+  font-size: var(--empv-type-small);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -238,7 +240,7 @@
 .empv-card-question {
   margin: 0 0 27px;
   color: var(--ink);
-  font-size: clamp(15px, 1.28vw, 18px);
+  font-size: var(--empv-type-body);
   font-weight: 500;
   line-height: 1.62;
   letter-spacing: -.022em;
@@ -262,8 +264,8 @@
 .empv-card-meta small {
   display: block;
   margin-bottom: 8px;
-  color: var(--pg-accent);
-  font-size: .72rem;
+  color: var(--empv-label-color);
+  font-size: var(--empv-type-meta);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: .045em;
@@ -273,7 +275,7 @@
 .empv-card-meta p {
   margin: 0;
   color: var(--text-soft);
-  font-size: .78rem;
+  font-size: var(--empv-type-small);
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
@@ -307,9 +309,16 @@
 }
 
 @media (max-width: 900px) {
-  .empv-card-title { font-size: 27px; }
-  .empv-glass-card--lab { min-height: 585px; }
   .empv-card-meta { grid-template-columns: 1fr; }
+  .empv-glass-card { padding: clamp(20px, 3.5vw, 28px); }
+  .empv-glass-card .empv-card-top { margin-bottom: 24px; }
+  .empv-card-disc { flex-basis: 50px; width: 50px; height: 50px; }
+  .empv-card-title { margin-bottom: 14px; }
+  .empv-card-question, .empv-card-description { margin-bottom: 20px; }
+  .empv-card-meta { gap: 14px; padding-top: 16px; }
+  .empv-card-meta small { margin-bottom: 5px; }
+  .empv-glass-card--lab .empv-card-action { margin-top: 18px; }
+  .empv-card-action { padding-top: 15px; }
 }
 
 @media (max-width: 700px) {
@@ -317,31 +326,23 @@
   .lab-list.empv-card-grid {
     grid-template-columns: 1fr;
   }
-  .empv-glass-card { min-height: 400px; }
-  .empv-glass-card--lab { min-height: 465px; }
+  .empv-glass-card,
+  .empv-glass-card--lab { min-height: 0; padding: clamp(20px, 6vw, 28px); border-radius: 25px; }
   .empv-card-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .empv-card-top { margin-bottom: 44px; }
 }
 
 @media (max-width: 520px) {
-  .empv-glass-card { padding: 27px; border-radius: 25px; }
-  .empv-card-title { font-size: 28px; }
-  .empv-card-description { font-size: 13px; }
-  .empv-glass-card--lab { min-height: 520px; }
   .empv-card-meta { grid-template-columns: 1fr; }
-  .empv-card-action { margin-top: 0; }
-  .empv-glass-card--lab .empv-card-action { margin-top: 23px; }
-}
-
-@media (max-width: 350px) {
-  .empv-glass-card--lab { min-height: 550px; }
 }
 
 @media (hover: none), (pointer: coarse) {
   .empv-glass-card {
     transform: none !important;
-    will-change: auto;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
+  /* The radial gradient is already soft. Avoid a large blur layer per card. */
+  .empv-glass-card::before { filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

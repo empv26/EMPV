@@ -1,6 +1,7 @@
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
 import type { Lang, Project } from "./homeContent";
 import type { ServiceCard } from "./servicesContent";
 import "./project-glass.css";
@@ -65,6 +66,7 @@ export default function ProjectGlassCard({
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const reducedMotion = useReducedMotion();
+  const reveal = !reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const isLab = kind === "lab";
   const isService = kind === "service";
 
@@ -94,8 +96,8 @@ export default function ProjectGlassCard({
   return (
     <motion.div
       className="empv-card-entry"
-      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reveal ? { opacity: 0, y: 18 } : false}
+      whileInView={reveal ? { opacity: 1, y: 0 } : undefined}
       viewport={{ once: true, margin: "-8%" }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >

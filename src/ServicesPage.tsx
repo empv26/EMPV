@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowLeft, ArrowUpRight, Languages } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
 import type { SiteLang } from "./detailContent";
 import { services, servicesPageCopy } from "./servicesContent";
 import { aiActContent } from "./aiActContent";

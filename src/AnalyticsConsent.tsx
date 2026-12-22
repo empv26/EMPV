@@ -36,7 +36,7 @@ function readInitialState(): { choice: AnalyticsConsent | null; open: boolean } 
 }
 
 export default function AnalyticsConsent({ lang }: { lang: SiteLang }) {
-  const initial = readInitialState();
+  const [initial] = useState(readInitialState);
   const [choice, setChoice] = useState<AnalyticsConsent | null>(initial.choice);
   const [open, setOpen] = useState(initial.open);
   const isIt = lang === "it";
@@ -65,21 +65,19 @@ export default function AnalyticsConsent({ lang }: { lang: SiteLang }) {
       className="empv-cookie-consent"
       role="dialog"
       aria-label={isIt ? "Preferenze analytics" : "Analytics preferences"}
+      aria-describedby="analytics-description"
     >
-      <div className="empv-cookie-consent-copy">
-        <span className="empv-cookie-consent-kicker">EMPV / PRIVACY</span>
-        <strong>
-          {isIt ? "Analytics solo se li accetti." : "Analytics only if you accept."}
-        </strong>
-        <p>
-          {isIt
-            ? "Usiamo Google Analytics 4 per capire come viene usato il sito e quali contenuti vengono consultati. Senza consenso GA4 non viene caricato. Puoi cambiare scelta in qualsiasi momento."
-            : "We use Google Analytics 4 to understand how the site is used and which content is viewed. Without consent GA4 is not loaded. You can change your choice at any time."}
-        </p>
+      <p id="analytics-description">
+        {isIt
+          ? "Google Analytics 4 misura le visite solo se accetti."
+          : "Google Analytics 4 measures visits only if you accept."}{" "}
+        <span>
+          {isIt ? "Puoi cambiare scelta in ogni momento." : "You can change your choice at any time."}{" "}
+        </span>
         <a href={siteHref({ kind: "legal", lang, slug: "cookies" })}>
           {isIt ? "Informativa cookie" : "Cookie policy"}
         </a>
-      </div>
+      </p>
 
       <div className="empv-cookie-consent-actions">
         <button type="button" onClick={() => choose("denied")}>

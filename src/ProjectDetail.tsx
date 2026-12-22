@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Languages } from "lucide-react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { getDetail, type SiteLang } from "./detailContent";
 import SiteFooter from "./SiteFooter";
 import ContactPrompt from "./ContactPrompt";

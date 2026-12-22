@@ -57,6 +57,23 @@ try {
             const rect = el => el.getBoundingClientRect();
             const panel = rect(document.querySelector(".empv-glass-panel"));
             const errors = [];
+            const nav = document.querySelector(".topbar-home .desktop-nav");
+            if (nav) {
+              const { left, right } = rect(nav);
+              if (Math.abs(left + right - document.documentElement.clientWidth) > 2) errors.push("navigation centering");
+              const cue = rect(document.querySelector(".scroll-cue"));
+              const studio = rect(document.querySelector(".visual-studio-toggle"));
+              if (studio.left < cue.right && studio.bottom > cue.top && studio.top < cue.bottom) errors.push("Customize covers projects link");
+            }
+            const tags = [...document.querySelectorAll(".detail-tags span")];
+            for (let i = 1; i < tags.length; i++) {
+              const prev = rect(tags[i - 1]), next = rect(tags[i]);
+              if (next.top < prev.bottom && next.left - prev.right < 4) errors.push("missing tag spacing");
+            }
+            for (const selector of [".eyebrow", "h2", "p"]) {
+              const pair = document.querySelectorAll(".detail-comparison article > " + selector);
+              if (pair.length === 2 && Math.abs(rect(pair[0]).top - rect(pair[1]).top) > 1) errors.push("comparison " + selector);
+            }
             for (const el of document.querySelectorAll(".notes-index-hero-inner, .detail-hero-inner, .detail-blocks, .process-context-link, .empv-card-grid, .contact-prompt-main, .faq-layout")) {
               const { left, right } = rect(el);
               if (Math.abs(left - panel.left) > 1 || Math.abs(right - panel.right) > 1) errors.push(el.className + " margins");
@@ -330,6 +347,8 @@ try {
       assert.equal(await page.locator("main a[href$='" + consultingPath + "']").count(), 1);
       const consulting = await page.goto(base + consultingPath, {waitUntil:"networkidle"});
       assert.equal(consulting.status(),200);
+      // Wait for the interactive page before checking the calculator and step count.
+      await page.locator("#root > .detail-shell:not([data-prerendered]) #hours-result").waitFor({state:"attached"});
       assert.equal(await page.locator("main h1").count(),1);
       assert.equal(await page.locator("section[aria-labelledby='ai-consulting-steps'] .item").count(),4);
       assert.equal(await page.locator(".empv-consultation .dept").count(),6);
@@ -357,6 +376,7 @@ try {
       }
       const ai = await page.goto(base + aiPath, { waitUntil: "networkidle" });
       assert.equal(ai.status(), 200);
+      await page.locator("#root > .detail-shell:not([data-prerendered]) #checklist").waitFor({state:"attached"});
       assert.equal(await page.locator("main h1").count(), 1);
       assert.equal(await page.locator("section[aria-labelledby='ai-act-steps'] .item").count(),6);
       assert.equal(await page.locator(".empv-consultation .intro a[href^='mailto:']").count(),1);
@@ -406,6 +426,13 @@ try {
     });
     console.log("MOBILE DIAGNOSTICS " + lang + " " + JSON.stringify(mobileState));
     assert.ok(await menu.isVisible(), lang + ": touch mobile toggle must be visible");
+    const cookie = await page.locator(".empv-cookie-consent").boundingBox();
+    const heading = await page.locator(".hero h1").boundingBox();
+    assert.ok(cookie.y + cookie.height < heading.y, lang + ": notice fits above the phone headline");
+    await menu.click();
+    await page.keyboard.press("Escape");
+    await page.locator(".mobile-nav-panel").waitFor({ state: "hidden" });
+    assert.ok(await menu.evaluate(button => button === document.activeElement), lang + ": Escape restores menu focus");
     await menu.click();
     assert.ok(await page.locator(".mobile-nav-panel a[href$='/lab/']").isVisible(), lang + ": AI Lab must remain accessible on mobile");
     const mobileNav = page.locator(".mobile-nav-panel");
@@ -415,6 +442,11 @@ try {
     await page.waitForFunction(() => location.hash === "#services");
     await mobileNav.waitFor({state:"hidden"});
     assert.equal(await menu.getAttribute("aria-expanded"), "false");
+    await page.locator(".studio-shortcut").click();
+    await page.locator("#visual-studio-panel").waitFor();
+    assert.ok(await page.locator(".visual-studio-toggle").isHidden(), lang + ": no overlay on mobile services");
+    await page.keyboard.press("Escape");
+    await page.locator("#visual-studio-panel").waitFor({state:"hidden"});
     assert.ok(await page.locator("#services").evaluate(el => { const r=el.getBoundingClientRect(); return r.top >= 0 && r.top < 240; }), lang + ": mobile services anchor position");
     await page.goto(base + "/" + lang + (lang === "it" ? "/progetti/" : "/projects/"), { waitUntil: "networkidle" });
     assert.equal(await page.locator("main a.empv-glass-card").count(),4,lang+": projects index preserved");

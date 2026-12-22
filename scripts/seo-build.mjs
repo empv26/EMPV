@@ -1478,7 +1478,8 @@ function detailMarkup(route) {
     ? '<section class="detail-comparison section-pad"><article><div class="eyebrow">' +
       esc(detail.comparison.leftLabel) + '</div><h2>' + esc(detail.comparison.leftTitle) +
       '</h2><p>' + esc(detail.comparison.leftBody) +
-      '</p></article><article><div class="eyebrow">' + esc(detail.comparison.rightLabel) +
+      '</p></article><div class="detail-transition" aria-hidden="true">↗</div>' +
+      '<article><div class="eyebrow">' + esc(detail.comparison.rightLabel) +
       '</div><h2>' + esc(detail.comparison.rightTitle) + '</h2><p>' +
       esc(detail.comparison.rightBody) + '</p></article></section>'
     : "";
@@ -1503,7 +1504,7 @@ function detailMarkup(route) {
     '<div class="detail-kicker-row"><span class="eyebrow">EMPV / ',
     detail.type === "project" ? (isIt ? "Progetto" : "Project") : "AI Lab",
     '</span><span class="detail-index">', esc(detail.index), '</span></div>',
-    '<div class="detail-title-wrap"><p class="detail-kicker">', esc(detail.kicker), '</p>',
+    '<div class="detail-title-wrap', detail.type === "project" ? " detail-title-project" : "", '"><p class="detail-kicker">', esc(detail.kicker), '</p>',
     detail.type === "project" ? '<p class="detail-project-name">' + esc(detail.title) + '</p>' : "",
     '<h1>', esc(mainTitle), '</h1></div>',
     '<div class="detail-hero-bottom"><p class="detail-lead">', esc(detail.lead),
@@ -2577,22 +2578,6 @@ await writeFile(new URL("../dist/index.html", import.meta.url), rootRedirectHtml
 
 const indexable = routes.filter(route => route.kind !== "legal");
 
-// Export the same public routes and prerendered main content; no client or UI changes.
-await writeAgentExport({
-  siteUrl,
-  output: new URL("../dist/", import.meta.url),
-  pages: indexable.map(route => {
-    const meta = copyFor(route);
-    const note = route.kind === "note" ? getResearchNoteById(route.noteId) : null;
-    return {
-      path: routePath(route), url: canonical(route), lang: route.lang,
-      type: route.kind === "detail" ? route.detailKind : route.kind,
-      title: meta.title, description: meta.description,
-      updated: note ? note.updated || note.published : null,
-      markup: staticMarkup(route)
-    };
-  })
-});
 const latestResearchNoteDate = researchNotes
   .map(note => note.updated || note.published)
   .filter(Boolean)
@@ -2615,12 +2600,11 @@ function gitLastmod(files) {
   } catch {
     date = null;
   }
-  const resolved = date || latestResearchNoteDate || new Date().toISOString().slice(0, 10);
-  gitLastmodCache.set(key, resolved);
-  return resolved;
+  gitLastmodCache.set(key, date);
+  return date;
 }
 
-function sitemapLastmod(route) {
+function contentLastmod(route) {
   if (route.kind === "note") {
     const note = getResearchNoteById(route.noteId);
     return note?.updated || note?.published || latestResearchNoteDate;
@@ -2636,11 +2620,29 @@ function sitemapLastmod(route) {
   return gitLastmod(["src/detailContent.ts", "src/homeContent.ts", "src/seo-manifest.json"]);
 }
 
-const presentationLastmod = gitLastmod(["public/presentazione/index.html"]);
+// Use the same source dates for the catalog and sitemap. An export without Git
+// history leaves unknown document dates null instead of dating them as news.
+await writeAgentExport({
+  siteUrl,
+  output: new URL("../dist/", import.meta.url),
+  pages: indexable.map(route => {
+    const meta = copyFor(route);
+    return {
+      path: routePath(route), url: canonical(route), lang: route.lang,
+      type: route.kind === "detail" ? route.detailKind : route.kind,
+      title: meta.title, description: meta.description,
+      updated: contentLastmod(route),
+      markup: staticMarkup(route)
+    };
+  })
+});
+
+const sitemapFallback = latestResearchNoteDate || new Date().toISOString().slice(0, 10);
+const presentationLastmod = gitLastmod(["public/presentazione/index.html"]) || sitemapFallback;
 
 const urls = indexable.map(route => {
   const loc = canonical(route);
-  const lastmod = sitemapLastmod(route);
+  const lastmod = contentLastmod(route) || sitemapFallback;
   const lastmodLine = lastmod ? '    <lastmod>' + xml(lastmod) + '</lastmod>\n' : '';
   if (route.kind === "businessCard") {
     return '  <url>\n    <loc>' + loc + '</loc>\n' + lastmodLine + '  </url>';
