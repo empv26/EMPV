@@ -87,6 +87,18 @@ try {
      assert.equal(new URL(page.url()).hash,'#technology/scadenze');
      await page.screenshot({path:join(folder,`${lang}-${width}-scadenze.png`),fullPage:true});
     }
+    if (id==='verifica') {
+     assert.equal(new URL(page.url()).hash,'#technology/verifica');
+     assert.equal(await page.locator('.active .job-review .rows>div').count(),3);
+     await page.click('.active [data-action=draft]');
+     assert.ok(await page.locator('dialog.draft article').isVisible());
+     assert.match(await page.locator('dialog.draft h3').textContent(),/10.+20/);
+     await page.keyboard.press('Escape');
+    }
+    if (id==='software') {
+     assert.match(await page.locator('.active .screen .bar').textContent(),/CM-2604/);
+     assert.match(await page.locator('.active figcaption').textContent(),/CM-2604/);
+    }
     if (id==='act') {
       assert.equal(await page.locator('.act .rows>div').count(),3);
       assert.match(await page.locator('.act .body>small').textContent(),/certifica/i);
@@ -94,6 +106,9 @@ try {
    }
    await page.selectOption('#edition','Executive');
    assert.equal(await page.locator('.slide-frame').count(),10);
+   await page.goto(url+'#executive/case');
+   await page.waitForSelector('.verifica.active');
+   assert.equal(new URL(page.url()).hash,'#executive/verifica');
    await page.selectOption('#edition','Corporate');
    assert.equal(await page.locator('.slide-frame').count(),20);
    await page.click('#grid');

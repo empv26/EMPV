@@ -81,7 +81,9 @@ function content(id) {
  case 'assistant':return head+app(d[0],`<div class="archive"><aside>${d.slice(1,4).map(s=>`<div>${icon('file-text')}<b>${cells(s)[0]}</b><small>${cells(s)[1]}</small></div>`).join('')}</aside><article><h3>${d[4]}</h3><p>${d[5]}</p><b>${icon('book-open')} ${cells(d[1]).join(', ')}, ${d[6]}</b></article></div>`)+`<small>${d[7]}</small>`;
  case 'dashboard':return split(head+`<p>${d[0]}</p>`+link('automazione-processi-aziendali/','business-process-automation/',topic),app('CRM / ERP',`<div class="stats"><h3>19 <span>${d[1]}</span></h3><div class="stack">${[4,9,6].map(n=>`<b style="flex:${n}">${n}</b>`).join('')}</div><div class="legend">${cells(d[2]).map(s=>`<span>${s}</span>`).join('')}</div><b>${d[3]}</b>${rows(d.slice(4).map(s=>s.replace(/~([^~]+)$/,' / $1')))}</div>`));
  case 'integration':return head+`<p>${d[0]}</p>`+table(d.slice(1));
- case 'case':return pic('survey')+head+`<div class="story"><article><h3>${d[0]}</h3><p>${d[1]}</p></article><article><h3>${d[2]}</h3><p>${d[3]}</p></article></div><b>${d[4]}</b>`+link('progetti/commesse-posa/','projects/commesse-posa/',d[5]);
+ case 'verifica':return pic('cantiere')+`<div class="job-review">${head}<p>${d[0]}</p>
+  ${rows(d.slice(1,4))}<p>${d[4]}</p>
+  <button class="more" data-action="draft" aria-haspopup="dialog">${d[5]} ${icon('arrow-right')}</button></div>`;
  case 'local':return head+`<p>${d[0]}</p>${rows(d.slice(1))}`+link('intelligenza-artificiale-locale-aziende/','on-premise-ai-business/',topic);
  case 'lab':return pic('server')+`<div>${head}<p><b>${d[0]}</b>. ${d[1]}</p>${rows(d.slice(2,5),true)}${link('lab/local-ai/','lab/local-ai/',d[5])}</div>`;
  case 'benchmark':return head+`<p>${d[0]}</p><h3>${d[1]}</h3><div class="bench">${['Mistral Nemo 12B Q4_0','Qwen 2.5 32B Q4_K_M','Llama 3.1 70B Q4_K_M'].map((model,i)=>{const n=[158,56,27][i];return `<div><span>${model}</span><div><div style="width:${n/158*100}%"></div></div><b>${n}</b></div>`}).join('')}</div><small>${d[2]}</small><div>${ext('https://www.vaditaslim.com/blog/ai/local-llm-benchmarks-rtx-pro-6000',d[3])} ${ext('https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md','llama-bench')}</div>`;
@@ -126,7 +128,7 @@ function draw(){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
  $('#pageSelect').innerHTML=list().map((id,i)=>`<option value="${i}">${number(i+1)}  ${nameOf(id)}</option>`).join('');
  main.innerHTML=list().map((id,i)=>{
-  const dark=['cover','about','ai','discovery','flow','case','assistant','lab','contact'].includes(id);
+  const dark=['cover','about','ai','discovery','flow','verifica','lab','contact'].includes(id);
   const feature=Object.hasOwn(exhibits,id);
   return `<section class="slide-frame ${id} ${dark?'bg-navy':''}" data-slide="${id}" aria-label="${nameOf(id)}">
   ${feature?`<div class="showcase">${productView(id,nameOf(id))}</div>`:''}
@@ -141,7 +143,8 @@ function draw(){
 function route(){
  const [ed,slide]=location.hash.slice(1).split('/');
  mode=Object.keys(editions).find(x=>x.toLowerCase()===ed)||'Corporate';
- page=Math.max(0,list().indexOf(slide));draw();
+ // Preserve old bookmarks for the case study replaced by the job review.
+ page=Math.max(0,list().indexOf(slide==='case'?'verifica':slide));draw();
 }
 function setScroll(enabled){
  scrolling=enabled; document.body.classList.toggle('all',enabled);
@@ -154,8 +157,9 @@ function go(id){
  if(!list().includes(id)){mode='Corporate';page=list().indexOf(id);draw()}
  else move(list().indexOf(id));
 }
-function modal(grid){
- dialog.className=grid?'index':'zoom';
+function modal(view){
+ const grid=view==='index';
+ dialog.className=view;
  $('.top strong').textContent=grid?t(titles.grid):nameOf(list()[page]);
  const overlay=$('#overlay');overlay.replaceChildren();
  if(grid) frames().forEach((el,i)=>{
@@ -165,6 +169,12 @@ function modal(grid){
   thumb.inert=true;thumb.setAttribute('aria-hidden','true');
   button.append(thumb,number(i+1)+'  '+nameOf(el.dataset.slide));overlay.append(button);
  });
+ else if(view==='draft'){
+  const [label,subject,...lines]=supplierDraft.split('\n').map(t);
+  const review=lines.pop();
+  $('.top strong').textContent=label;
+  overlay.innerHTML=`<article><h3>${subject}</h3>${lines.map(line=>`<p>${line}</p>`).join('')}<small>${review}</small></article>`;
+ }
  else {
   const frame=frames()[page];
   const image=frame.querySelector('.showcase .display');
@@ -175,7 +185,7 @@ function modal(grid){
  dialog.showModal();dialog.scrollTop=0;overlay.scrollLeft=0;overlay.scrollTop=0;
 }
 dialog.onclose=()=>$('#overlay').replaceChildren();
-$('#grid').onclick=()=>modal(true);
+$('#grid').onclick=()=>modal('index');
 $('#close').onclick=()=>dialog.close();
 $('#edition').onchange=e=>{mode=e.target.value;page=0;draw()};
 $('#pageSelect').onchange=e=>move(+e.target.value);
@@ -205,9 +215,10 @@ document.addEventListener('click',e=>{
   frame.querySelector(detail?'.back-link':'.more').focus({preventScroll:true});
   if(scrolling)frame.scrollIntoView();else window.scrollTo(0,0);
  }
+ if(button.dataset.action==='draft')modal('draft');
  if(button.dataset.action==='zoom'){
   page=frames().indexOf(button.closest('.slide-frame'));
-  status();modal(false);
+  status();modal('zoom');
  }
  if(button.dataset.action==='replay'){
   const frame=button.closest('.slide-frame');

@@ -1,15 +1,15 @@
 // Each line contains equivalent Italian, English and French copy.
 // A tilde separates the fields of a row in a table or demonstration.
 const editions = {
- Executive: ['cover','before','team','ai','areas','discovery','scadenze','crm','case','contact'],
- Corporate: ['cover','before','about','team','ai','areas','discovery','crm','flow','scadenze','assistant','software','field','dashboard','case','local','lab','act','method','contact'],
- Technology: ['cover','before','about','team','ai','areas','discovery','crm','flow','scadenze','assistant','software','field','dashboard','integration','case','local','lab','benchmark','act','method','contact']
+ Executive: ['cover','before','team','ai','areas','discovery','scadenze','verifica','crm','contact'],
+ Corporate: ['cover','before','about','team','ai','areas','discovery','crm','flow','scadenze','verifica','assistant','software','field','dashboard','local','lab','act','method','contact'],
+ Technology: ['cover','before','about','team','ai','areas','discovery','crm','flow','scadenze','verifica','assistant','software','field','dashboard','integration','local','lab','benchmark','act','method','contact']
 };
 
 const copy = {
 cover: `Presentazione|Overview|Présentation
 Intelligenza artificiale, software e automazione per le imprese|Artificial intelligence, software and automation for businesses|Intelligence artificielle, logiciels et automatisation pour les entreprises
-Progettiamo sistemi AI e soluzioni digitali su misura per migliorare il modo in cui le aziende lavorano.|We design AI systems and custom digital tools to improve the way businesses work.|Nous concevons des systèmes d’IA et des outils numériques sur mesure pour faciliter le travail des équipes.`,
+Progettiamo sistemi AI su misura che leggono documenti, collegano i dati e aiutano i reparti a gestire le commesse.|We design custom AI systems that read documents, connect data and help teams manage jobs.|Nous concevons des systèmes d’IA sur mesure pour lire les documents, croiser les données et faciliter le suivi des dossiers.`,
 
 before: `Prima e dopo|Before and after|Avant et après
 Come cambia la gestione di un ordine|How order processing changes|Comment évolue le traitement des commandes
@@ -27,7 +27,7 @@ Seguiamo una commessa dal rilievo alla consegna. Con chi la gestisce scegliamo q
 Con il reparto definiamo dove serve una verifica umana.|We agree with the team where human review is needed.|Avec les équipes, nous précisons les étapes à valider.`,
 
 team: `Il team|Our team|L’équipe
-Il team di progetto|Your project team|L’équipe projet
+Chi segue il progetto|Who works on your project|Vos interlocuteurs
 Sistemi e architetture AI~Enrico progetta software e integrazioni. Definisce dove eseguire i modelli AI e come collegarli ai sistemi aziendali.|AI systems and architecture~Enrico designs software and integrations. He decides where to run AI models and how to connect them to business systems.|Systèmes et architectures IA~Enrico conçoit les logiciels et les intégrations. Il définit où exécuter les modèles et comment les relier aux systèmes de l’entreprise.
 Processi e prodotti digitali~Michele attinge alla sua esperienza nel settore Oil & Gas per tradurre le esigenze dei reparti in applicazioni e automazioni.|Processes and digital products~Michele draws on his oil and gas experience to turn operational needs into applications and automated workflows.|Processus et produits numériques~Michele s’appuie sur son expérience du secteur pétrolier et gazier pour traduire les besoins des équipes en applications et en automatisations.
 Contatti|Contact details|Coordonnées`,
@@ -41,31 +41,31 @@ Amministrazione~Confronta l’ordine con il preventivo approvato e segnala le di
 Direzione~Riassumi le commesse a rischio di ritardo e indicami il motivo.|Management~Which jobs could be delayed and why?|Direction~Quels dossiers risquent de prendre du retard et pourquoi ?`,
 
 areas: `Soluzioni|Solutions|Solutions
-Le aree di intervento|Our services|Nos domaines d’intervention
-Intelligenza artificiale~Assistenti che consultano documenti e dati, agenti AI che preparano attività da approvare. Anche su server aziendali.|Artificial intelligence~Assistants search records and documents. AI agents prepare actions for approval. Both can run on your own servers.|Intelligence artificielle~Les assistants consultent vos données. Les agents IA préparent des actions à valider. Hébergement possible sur vos serveurs.
-Software e automazione~Gestionali e CRM su misura, integrazioni e automazioni per collegare uffici, magazzino e produzione.|Software and automation~Custom software, CRM and automated workflows connecting the office, warehouse and shop floor.|Logiciels et automatisation~Logiciels métier, CRM et automatisations sur mesure pour relier bureaux, entrepôt et atelier.
-Consulenza e innovazione~Analisi dei processi con EMPV Discovery, adozione dell’AI, formazione, supporto sull’AI Act e ricerca sull’AI locale.|Consulting and innovation~Process reviews with EMPV Discovery, AI adoption, training, AI Act guidance and on-premises AI research.|Conseil et innovation~Analyse des processus avec EMPV Discovery, adoption de l’IA, formation, conseil sur l’AI Act et recherche sur l’IA locale.`,
+Dove interveniamo|What we do|Nos domaines d’intervention
+Intelligenza artificiale~Creiamo assistenti che citano le fonti e agenti AI che preparano risposte da approvare, anche su server aziendali.|Artificial intelligence~We build assistants that cite their sources and AI agents that draft replies for review. Both can run on your servers.|Intelligence artificielle~Nos assistants citent leurs sources et nos agents IA préparent des réponses à valider, y compris sur vos serveurs.
+Software e automazione~Sviluppiamo gestionali e CRM su misura. Colleghiamo i sistemi per trasferire i dati dal preventivo alla commessa.|Software and automation~We build custom business software and CRM tools. We connect them to transfer data from quotes to job records.|Logiciels et automatisation~Nous développons des logiciels métier et des CRM sur mesure. Nous les relions pour transférer les données du devis au dossier.
+Consulenza e innovazione~Con EMPV Discovery scegliamo da dove partire. Formiamo i reparti sull’uso dell’AI e offriamo supporto sull’AI Act.|Consulting and innovation~EMPV Discovery helps you choose a starting point. We train teams to use AI and provide guidance on the AI Act.|Conseil et innovation~Avec EMPV Discovery, nous fixons les priorités. Nous formons les équipes à l’IA et les accompagnons sur l’AI Act.`,
 
 discovery: `EMPV Discovery
 Il primo processo da migliorare|Choosing a process to improve|Le premier processus à améliorer
 Con chi svolge l’attività valutiamo dove l’AI può essere utile, quali passaggi seguono regole precise e quali decisioni spettano alle persone.|We work with your team to identify where AI can help, which steps follow fixed rules and which decisions people should make.|Avec vos équipes, nous identifions où l’IA peut aider, quelles étapes suivent des règles précises et quelles décisions reviennent aux personnes.
 Analisi del processo|Workflow assessment|Analyse du processus
 Attività~Aprire una commessa dopo la conferma di un preventivo.|Task~Open a job once a customer accepts a quote.|Tâche~Ouvrir un dossier après acceptation du devis.
-Criticità~L’ufficio ricopia indirizzo e articoli in due sistemi.|Problem~Staff enter the address and items twice.|Problème~Le bureau saisit l’adresse et les articles deux fois.
+Criticità~L’ufficio ricopia in due sistemi i dati dell’ordine in PDF.|Problem~Staff retype the order details from a PDF into two systems.|Problème~Le bureau ressaisit les données du PDF dans deux logiciels.
 Vincolo~Il responsabile deve approvare la data di consegna.|Constraint~A manager must approve the delivery date.|Contrainte~Le responsable doit valider la date de livraison.
-Priorità~Far estrarre i dati all’AI e trasferirli solo dopo la verifica.|Priority~Use AI to extract data and transfer it only after review.|Priorité~Faire extraire les données par l’IA et les transférer après validation.
+Priorità~L’AI legge l’ordine. Il gestionale importa i dati che l’ufficio conferma.|Priority~AI reads the order. The system imports the details staff confirm.|Priorité~L’IA lit la commande. Le logiciel importe les données validées.
 Scopri il metodo|Explore the method|Découvrir la méthode`,
 
 software: `Software su misura|Custom software|Logiciels sur mesure
-Dal preventivo alla fattura|From quote to invoice|Du devis à la facture
-L’ufficio apre la commessa. Magazzino e produzione aggiornano la stessa scheda, così chi prepara la fattura trova anche i dati di consegna.|The office opens the job. The warehouse and workshop update the same record, so billing staff can see the delivery details.|Le bureau ouvre le dossier. L’entrepôt et l’atelier complètent la même fiche. La facturation dispose ainsi des données de livraison.
-Commessa CM-2598|Job CM-2598|Dossier CM-2598
-Fase~Documento o attività~Stato|Stage~Document or task~Status|Étape~Document ou tâche~État
-Vendite~Offerta 412~Accettata|Sales~Quote 412~Accepted|Ventes~Devis 412~Accepté
-Magazzino~Materiali~Riservati|Warehouse~Materials~Reserved|Entrepôt~Matériaux~Réservés
-Produzione~Lavorazione~Conclusa|Production~Assembly~Complete|Atelier~Fabrication~Terminée
-Spedizione~DDT 842~Emesso|Shipping~Delivery note 842~Issued|Expédition~Bon de livraison 842~Émis
-Contabilità~Fattura~Da emettere|Accounts~Invoice~Pending|Comptabilité~Facture~À émettre`,
+La passerella di servizio|Service walkway|Passerelle de service
+L’officina lavora sul disegno PS-04, revisione 03. Prima della zincatura, il caporeparto deve verificare le saldature.|The workshop uses drawing PS-04, revision 03. The supervisor must check the welds before galvanising.|L’atelier utilise le plan PS-04, révision 03. Le chef d’atelier doit contrôler les soudures avant la galvanisation.
+Commessa CM-2604|Job CM-2604|Dossier CM-2604
+Fase~Attività~Stato|Stage~Task~Status|Étape~Opération~État
+Rilievo~Misure~Completato|Survey~Measurements~Complete|Relevé~Mesures~Terminé
+Taglio~Profili~Completato|Cutting~Sections~Complete|Découpe~Profilés~Terminée
+Saldatura~Assemblaggio~In corso|Welding~Assembly~In progress|Soudage~Assemblage~En cours
+Zincatura~Trattamento~Da avviare|Galvanising~Coating~Pending|Galvanisation~Traitement~À lancer
+Spedizione~Consegna~Da avviare|Dispatch~Delivery~Pending|Expédition~Livraison~À lancer`,
 
 crm: `AI e CRM|AI and CRM|IA et CRM
 Il tuo CRM su WhatsApp|Your CRM on WhatsApp|Votre CRM sur WhatsApp
@@ -89,14 +89,14 @@ E se manca il codice articolo?~L’automazione si ferma e chiede una verifica al
 scadenze: `Scadenze aziendali|Renewals|Suivi des échéances
 Quali patentini scadono nei prossimi 90 giorni?|Which operator licences expire in the next 90 days?|Quelles habilitations expirent dans les 90 jours ?
 Dal documento al rinnovo|From document to renewal|Du document au renouvellement
-Possiamo configurare l’AI per leggere la data di scadenza sul patentino. Il referente la verifica e sceglie quando ricevere gli avvisi.|We can configure AI to read the expiry date on a licence. The person in charge checks the date and chooses when to receive reminders.|Nous pouvons configurer l’IA pour lire la date d’expiration sur le document. Le responsable la vérifie et choisit quand recevoir les rappels.
+L’AI può leggere un PDF o una foto e proporre titolare e scadenza. Se una data è illeggibile, chiede al referente di verificarla sull’originale.|AI can read a PDF or photo and suggest a holder and expiry date. If a date is unclear, it asks the coordinator to check the original.|L’IA peut lire un PDF ou une photo pour proposer un titulaire et une échéance. Si une date est illisible, elle invite le responsable à vérifier l’original.
 Avvisi a 90, 60 e 30 giorni|Reminders at 90, 60 and 30 days|Rappels à 90, 60 et 30 jours
-Quando il referente registra il rinnovo, il sistema aggiorna i prossimi avvisi.|When the person in charge records a renewal, the system reschedules the reminders.|Lorsque le responsable enregistre le renouvellement, le système recalcule les dates de rappel.
-Scadenziario|Renewal calendar|Calendrier des échéances
-Patentino gruista~Tra 30 giorni~In scadenza|Crane operator licence~In 30 days~Due soon|Habilitation grutier~Dans 30 jours~À renouveler
-Polizza autocarro~Da 3 giorni~Scaduta|Truck insurance~3 days ago~Expired|Assurance camion~Depuis 3 jours~Expirée
-Revisione autocarro~Tra 5 mesi~In regola|Truck inspection~In 5 months~Valid|Contrôle du camion~Dans 8 mois~À jour
-Lo stesso scadenziario può gestire attestati di formazione, visite mediche, certificazioni e manutenzioni.|The same calendar can track training certificates, medical checks, certifications and scheduled maintenance.|Le même calendrier peut suivre les attestations de formation, les visites médicales, les certifications et les opérations de maintenance.`,
+Dopo la conferma, il sistema pianifica gli avvisi. Quando arriva il rinnovo, aggiorna il calendario.|After confirmation, the system schedules reminders. It updates the calendar when the licence is renewed.|Après validation, le logiciel programme les rappels. Au renouvellement, il actualise le calendrier.
+Scadenze al 16 maggio 2026|As of 16 May 2026|Échéances au 16 mai 2026
+Patentino gruista~15 giugno 2026~In scadenza|Crane operator licence~15 June 2026~Due soon|Habilitation grutier~15 juin 2026~À renouveler
+Polizza autocarro~13 maggio 2026~Scaduta|Truck insurance~13 May 2026~Expired|Assurance camion~13 mai 2026~Expirée
+Manutenzione gru~10 novembre 2026~In regola|Crane service~10 November 2026~On schedule|Entretien grue~10 novembre 2026~À jour
+Lo stesso registro può raccogliere attestati di formazione, visite mediche, certificazioni, polizze, revisioni e manutenzioni.|The register can also track training certificates, medical checks, certifications, insurance, inspections and maintenance.|Le registre peut aussi suivre les formations, visites médicales, certifications, assurances, contrôles et opérations de maintenance.`,
 
 field: `Reparti e logistica|Operations and logistics|Atelier et logistique
 Chi aggiorna la commessa?|Who updates the job record?|Qui met à jour le dossier ?
@@ -134,20 +134,20 @@ Primo invio~Nessuna commessa collegata~Apri la commessa e registra il codice nel
 Invio ripetuto~Codice già presente~Restituisci il riferimento esistente.|Retry~ID already present~Return the existing reference.|Nouvel envoi~Code déjà présent~Renvoyer la référence existante.
 Dati incoerenti~Cliente diverso a parità di codice~Sospendi l’invio e avvisa il referente.|Conflicting data~Same ID, different customer~Pause and notify the owner.|Données incohérentes~Même code, client différent~Suspendre et avertir le responsable.`,
 
-case: `Progetto EMPV|EMPV project|Projet EMPV
-Dal sopralluogo alla posa|From site survey to installation|Du relevé sur site à la pose
-Prima del progetto|Before the project|Avant le projet
-Le misure passavano dal cantiere all’ufficio e poi in officina. I dati erano sparsi tra cartelle Windows e software specialistici.|Measurements went from site to office to workshop. The data was scattered across Windows folders and specialist software.|Les mesures passaient du chantier au bureau puis à l’atelier. Les données se trouvaient dans des dossiers Windows et des logiciels métier.
-La piattaforma EMPV|The EMPV platform|La plateforme EMPV
-Il tecnico registra il rilievo nella commessa. Ufficio e officina riutilizzano le misure e vedono cosa manca per la posa.|The surveyor records measurements on the job. Office and workshop staff reuse them and see what is missing for installation.|Le technicien saisit les mesures dans le dossier. Le bureau et l’atelier les réutilisent et voient ce qui manque pour la pose.
-Il sistema prepara ordini e comunicazioni. Un operatore decide se inviarli.|The system drafts orders and messages. A person decides whether to send them.|Le système prépare les commandes et les messages. Un opérateur en valide l’envoi.
-Leggi il progetto|View project|Voir le projet`,
+verifica: `Verifica di commessa|Job review|Contrôle du chantier
+Il patentino scade a lavori in corso|The licence expires halfway through the job|L’habilitation expire en cours de chantier
+Il gestionale confronta le scadenze con le date del cantiere, dal 10 al 20 giugno. L’AI riassume i punti da verificare.|The system compares expiry dates with the site schedule, 10–20 June. AI summarises what needs checking.|Le logiciel croise les échéances avec les dates du chantier, du 10 au 20 juin. L’IA résume les points à vérifier.
+Gruista OP-042~Il patentino scade il 15 giugno, cinque giorni prima della fine dei lavori.|Operator OP-042~The licence expires on 15 June, five days before work ends.|Grutier OP-042~L’habilitation expire le 15 juin, cinq jours avant la fin des travaux.
+Autogrù~Prossima manutenzione il 10 novembre.|Mobile crane~Next service on 10 November.|Grue mobile~Prochain entretien le 10 novembre.
+Fornitore~Manca la scheda tecnica delle imbracature di sollevamento.|Supplier~The lifting sling data sheet is missing.|Fournisseur~Il manque la fiche technique des élingues.
+Il responsabile può organizzare il rinnovo. Prima di scrivere al fornitore, verifica la bozza preparata dall’AI.|The manager can arrange the renewal and review the request drafted by AI before sending it to the supplier.|Le responsable peut organiser le renouvellement et relire le message rédigé par l’IA avant de l’envoyer au fournisseur.
+Leggi la bozza per il fornitore|Read the draft request|Lire le brouillon`,
 
 local: `AI privata|Private AI|IA privée
 Dove elaborare i dati aziendali|Where to process business data|Où traiter les données de l’entreprise
-Confrontiamo costi e prestazioni sullo stesso carico di lavoro. La scelta dipende anche da chi può accedere ai dati e da chi gestirà i sistemi.|We compare costs and performance on the same workload. The choice also depends on who can access the data and maintain the systems.|Nous comparons les coûts et les performances à charge identique. Le choix dépend aussi des droits d’accès et de l’équipe qui assure la maintenance.
+Per un assistente che consulta documenti interni, valutiamo chi può leggerli, dove elaborarli e quanto costa gestire il servizio.|For an assistant that searches internal documents, we consider who can read them, where to process them and the cost of running the service.|Pour un assistant documentaire, nous étudions les droits d’accès, le lieu de traitement des données et les coûts du service.
 Cloud~Il modello gira presso un fornitore. Valutiamo i dati da trasmettere e i costi a consumo.|Cloud~A provider runs the model. We assess what data to send and the usage fees.|Cloud~Un prestataire exécute le modèle. Nous étudions les données à transmettre et le coût à l’usage.
-Ibrido~Definiamo quali operazioni restano in azienda e quali passano a servizi esterni.|Hybrid~We define which tasks run in-house and which use external services.|Hybride~Nous déterminons les opérations à garder en interne et celles à confier au prestataire.
+Ibrido~Possiamo tenere gli originali in azienda e inviare al servizio esterno solo i passaggi autorizzati.|Hybrid~We can keep originals in-house and send only approved excerpts to an external service.|Hybride~Les originaux peuvent rester en interne. Seuls les extraits autorisés sont transmis au prestataire.
 Locale~Il modello gira su hardware dedicato. Stimiamo la capacità necessaria e gli oneri di gestione.|On premises~The model runs on dedicated hardware. We estimate capacity and maintenance needs.|Sur site~Le modèle tourne sur du matériel dédié. Nous évaluons la capacité et les besoins de maintenance.`,
 
 lab: `EMPV AI Infrastructure Lab
@@ -168,8 +168,8 @@ Fonte e condizioni di prova|Source and test conditions|Source et conditions d’
 
 act: `AI Act
 Gli usi dell’AI in azienda|How teams use AI|Les usages de l’IA en entreprise
-Analisi~Censiamo gli strumenti in uso e valutiamo rischi e obblighi per ciascuna applicazione.|Assessment~We inventory the tools in use and assess risks and obligations for each application.|Analyse~Nous recensons les outils et étudions les risques et obligations pour chaque usage.
-Piano di intervento~Definiamo responsabilità e priorità. Prepariamo procedure e documentazione.|Action plan~We agree on responsibilities and priorities, then draft procedures and documentation.|Plan d’action~Nous précisons les responsabilités et les priorités, puis rédigeons les procédures et la documentation.
+Analisi~Rileviamo gli usi dell’AI e valutiamo rischi e obblighi per ogni attività.|Assessment~We identify AI uses and assess risks and obligations for each task.|Analyse~Nous recensons les usages de l’IA et évaluons les risques et les obligations.
+Piano di intervento~Definiamo responsabilità e priorità. Prepariamo procedure e documenti.|Action plan~We agree priorities and responsibilities, then prepare procedures and records.|Plan d’action~Nous fixons les priorités, répartissons les rôles et rédigeons les procédures.
 Formazione e assistenza~Affianchiamo i reparti e aggiorniamo le procedure quando cambiano gli utilizzi.|Training and support~We work with teams and update procedures as uses change.|Formation et suivi~Nous accompagnons les équipes et adaptons les procédures aux nouveaux usages.
 Modello di dossier di valutazione|Assessment report template in Italian|Modèle de dossier d’évaluation en italien
 Offriamo supporto tecnico e organizzativo. Non rilasciamo certificazioni di conformità.|We provide technical and organisational support. We do not issue compliance certificates.|Nous proposons un accompagnement technique et organisationnel. Nous ne délivrons pas de certificat de conformité.
@@ -178,10 +178,10 @@ Consulenza AI Act|AI Act consulting|Conseil sur l’AI Act`,
 method: `Il metodo|Our approach|Notre méthode
 Le fasi del progetto|Project stages|Les étapes du projet
 Discovery~Ricostruiamo il flusso e concordiamo il primo problema da risolvere.|Discovery~We map the workflow and agree on the first problem to solve.|Diagnostic~Nous décrivons le processus et choisissons le premier problème à résoudre.
-Progettazione~Definiamo cosa vedrà ogni reparto e quali dati dovranno passare tra i sistemi.|Design~We define what each team sees and what data moves between systems.|Conception~Nous définissons les vues de chaque équipe et les données à échanger.
+Progettazione~Definiamo quali dati collegare e chi può consultarli.|Design~We define which data to connect and who can access it.|Conception~Nous déterminons les données à relier et les droits d’accès.
 Sviluppo~Proviamo una prima versione con le persone che la useranno.|Development~We test a first version with the people who will use it.|Développement~Nous testons une première version avec les futurs utilisateurs.
 Avvio~Affianchiamo il personale sulle prime commesse.|Launch~We support staff through their first jobs.|Lancement~Nous accompagnons les équipes sur les premiers dossiers.
-Verifica~Confrontiamo i risultati con la situazione iniziale e decidiamo cosa migliorare.|Review~We compare results with the starting point and decide what to improve.|Suivi~Nous comparons les résultats à la situation initiale et choisissons les améliorations.
+Verifica~Confrontiamo tempi ed errori prima e dopo l’avvio.|Review~We compare processing times and errors before and after launch.|Suivi~Nous comparons les délais et les erreurs avant et après le lancement.
 Cosa misurare su un ordine|What to measure per order|Que mesurer par commande ?
 Tempo di gestione~Dati reinseriti a mano~Correzioni richieste|Processing time~Fields retyped by hand~Corrections required|Temps de traitement~Champs ressaisis~Corrections nécessaires`,
 
@@ -192,41 +192,50 @@ Richiedi un incontro|Request a meeting|Demander un rendez-vous
 Inquadra per scriverci|Scan to email us|Scannez pour nous écrire`
 };
 
+// The request is an illustration. This view never sends messages.
+const supplierDraft = `Bozza da verificare|Draft for review|Brouillon à vérifier
+Scheda tecnica delle imbracature per i lavori del 10–20 giugno|Lifting sling data sheet for the work scheduled for 10–20 June|Fiche technique des élingues pour le chantier du 10 au 20 juin
+Buongiorno,|Hello,|Bonjour,
+tra i documenti ricevuti per l’intervento del 10 giugno non troviamo la scheda tecnica delle imbracature di sollevamento.|We couldn’t find the lifting sling data sheet in the documents we received for the work starting on 10 June.|Nous ne trouvons pas la fiche technique des élingues dans les documents reçus pour le chantier qui débute le 10 juin.
+Potreste inviarcela prima dell’avvio dei lavori, indicando a quali modelli si riferisce?|Could you send it before work starts and confirm which models it covers?|Pourriez-vous nous la transmettre avant le début des travaux et préciser les modèles concernés ?
+Grazie per la collaborazione.|Thank you for your help.|Merci pour votre aide.
+Il responsabile controlla destinatario, riferimenti e allegati prima dell’invio.|The manager checks the recipient, references and attachments before sending.|Le responsable vérifie le destinataire, les références et les pièces jointes avant l’envoi.`;
+
 // Short captions accompany the Italian product views. Detailed views use the
 // translated records above and remain accessible even without embedded text.
 const exhibits = {
- software: `Una scheda per ogni commessa|One record for each job|Un dossier par commande
-Per la passerella CM-2604, l’officina vede il disegno aggiornato e le lavorazioni ancora da fare.|For walkway CM-2604, the workshop sees the latest drawing and the work still to do.|Pour la passerelle CM-2604, l’atelier consulte le plan à jour et les opérations restantes.
-La saldatura è in corso. Il prossimo controllo precede la zincatura.|Welding is underway. The next inspection comes before galvanising.|Le soudage est en cours. Le contrôle précède la galvanisation.
+ software: `La commessa tra ufficio e officina|One job, from office to workshop|Un dossier entre bureau et atelier
+Per la passerella CM-2604, ufficio e officina consultano lo stesso disegno e la stessa data di consegna.|The office and the workshop share the same drawing and delivery date for walkway CM-2604.|Pour la passerelle CM-2604, le bureau et l’atelier consultent le même plan et la même date de livraison.
+La saldatura è in corso. L’ufficio vede che manca ancora il controllo delle saldature e può concordare con il fornitore quando avviare la zincatura.|Welding is underway. The office can see the weld inspection is still pending and agree a date for galvanising with the supplier.|Le soudage est en cours. Le bureau voit que le contrôle des soudures reste à faire et peut convenir d’une date de galvanisation avec le fournisseur.
 Apri le fasi|View job stages|Voir les étapes`,
 
- crm: `Le offerte da seguire su WhatsApp|Quote follow-ups on WhatsApp|Le suivi des devis sur WhatsApp
-L’assistente AI può consultare il CRM e segnalare che l’offerta 412 scade domani. Su richiesta del commerciale, registra la chiamata delle 15.|An AI assistant can check the CRM and flag that quote 412 expires tomorrow. At the salesperson’s request, it schedules a 3 pm call.|L’assistant IA peut consulter le CRM et signaler que le devis 412 expire demain. À la demande du commercial, il programme un appel à 15 h.
-I permessi per ruolo sono previsti per la versione commerciale.|Role permissions are planned for the commercial release.|Les droits par rôle sont prévus pour la version commerciale.
+ crm: `Quali clienti devo richiamare oggi?|Who should I call today?|Quels clients rappeler aujourd’hui ?
+Da WhatsApp, il commerciale può chiedere all’assistente AI di controllare le offerte nel CRM.|Sales staff can ask the AI assistant on WhatsApp to check open quotes in the CRM.|Depuis WhatsApp, le commercial peut demander à l’assistant IA de vérifier les devis du CRM.
+L’offerta 412 scade domani. Il cliente aspetta una chiamata. Basta chiedere un promemoria per le 15 e l’assistente registra l’attività.|Quote 412 expires tomorrow. The customer is waiting for a call. At the salesperson’s request, the assistant adds a 3 pm reminder to the CRM.|Le devis 412 expire demain. Le client attend un appel. À la demande du commercial, l’assistant ajoute un rappel à 15 h dans le CRM.
 Rivedi la conversazione|Replay conversation|Revoir la conversation`,
 
- flow: `Il controllo degli ordini in arrivo|Checking incoming orders|Le contrôle des commandes
-L’AI può leggere l’ordine 1842 in PDF ed estrarre la quantità di tubi. Il controllo automatico segnala che manca il codice articolo.|AI can extract the quantity of pipes from purchase order 1842 in PDF format. An automatic check flags the missing item code.|L’IA peut extraire le nombre de tubes du bon de commande 1842 en PDF. Un contrôle automatique signale la référence manquante.
-L’ufficio verifica il codice a catalogo prima che il gestionale registri l’ordine.|Staff check the catalogue code before the ERP records the order.|Le bureau vérifie la référence dans le catalogue avant l’enregistrement de la commande.
+ flow: `Un ordine senza codice articolo|An order with a missing item code|Une commande sans référence
+L’AI può leggere l’ordine 1842 nel PDF allegato all’email. Per i tubi trova la quantità, ma manca il codice articolo.|AI can read the PDF attached to the email. Order 1842 lists the number of pipes but lacks the item code.|L’IA peut lire le PDF joint au courriel. La commande 1842 indique le nombre de tubes, mais la référence manque.
+Il sistema sospende la registrazione. L’ufficio ordini controlla la voce nel catalogo e conferma il codice corretto.|The system pauses the import. The orders team checks the catalogue and confirms the right code.|Le logiciel suspend l’enregistrement. Le service des commandes vérifie le catalogue et confirme la bonne référence.
 Segui il processo|Follow the workflow|Voir le processus`,
 
- scadenze: `Il rinnovo dei patentini|Operator licence renewals|Le renouvellement des habilitations
-L’AI può leggere la scadenza del patentino. Il referente verifica la data e imposta gli avvisi a 90, 60 e 30 giorni.|AI can read the expiry date on a licence. The coordinator checks the date and sets reminders for 90, 60 and 30 days before expiry.|L’IA peut lire la date d’expiration. Le responsable la vérifie et programme les rappels à 90, 60 et 30 jours.
-Lo stesso registro raccoglie attestati, visite mediche, certificazioni, polizze, revisioni e manutenzioni.|The register can also track training, medical checks, certifications, insurance, inspections and maintenance.|Le registre suit aussi les formations, visites médicales, certifications, assurances, contrôles et opérations de maintenance.
+ scadenze: `Dal patentino allo scadenziario|From licence to renewal calendar|De l’habilitation au calendrier des échéances
+L’AI può leggere il PDF o la foto di un patentino, riconoscere il titolare e la scadenza e segnalare i dati mancanti.|AI can read a licence from a PDF or photo, identify the holder and expiry date, and flag missing information.|L’IA peut lire un PDF ou une photo, identifier le titulaire et la date d’expiration et signaler les données manquantes.
+Per il gruista OP-042, il referente apre l’attestato, conferma la scadenza del 15 giugno e controlla gli avvisi previsti a 90, 60 e 30 giorni.|For crane operator OP-042, the coordinator opens the source document, confirms 15 June and checks the 90, 60 and 30-day reminders.|Pour le grutier OP-042, le responsable consulte l’original, confirme la date du 15 juin et vérifie les rappels à 90, 60 et 30 jours.
 Vedi gli avvisi|View reminders|Voir les rappels`,
 
- field: `I materiali riservati alla commessa|Materials reserved for the job|Les matériaux réservés au chantier
+ field: `Il materiale è già riservato?|Is the material already reserved?|Le matériel est-il déjà réservé ?
 Per la passerella CM-2604 servono 12 profili in acciaio. Il magazziniere li trova nella corsia B, posizione 04.|Walkway CM-2604 needs 12 steel sections. Warehouse staff can find them in aisle B, bay 04.|La passerelle CM-2604 nécessite 12 profilés en acier. Le magasinier les trouve dans l’allée B, emplacement 04.
-La scheda distingue i pezzi disponibili da quelli già riservati.|The record shows available stock separately from reserved items.|La fiche distingue les pièces disponibles des pièces réservées.
+Prima di confermare un’altra commessa, l’ufficio può verificare quanti pezzi restano disponibili dopo la prenotazione.|Before confirming another job, the office can check how many sections will remain available after the reservation.|Avant de confirmer un autre chantier, le bureau peut vérifier combien de profilés resteront disponibles après la réservation.
 Ruoli e attività|Roles and tasks|Rôles et tâches`,
 
- assistant: `La risposta accanto alla fonte|The answer alongside its source|La réponse et sa source
-Quali documenti servono per la spedizione al cliente Rossi? L’assistente AI può cercare la risposta nelle procedure interne.|Which documents are needed for the shipment to Rossi? An AI assistant can search internal procedures for the answer.|Quels documents faut-il pour l’envoi au client Rossi ? L’assistant IA peut chercher la réponse dans les procédures internes.
-L’operatore può verificare i tre allegati richiesti a pagina 12 della procedura.|The operator can verify the three required attachments on page 12 of the procedure.|L’opérateur peut vérifier les trois pièces demandées à la page 12 de la procédure.
+ assistant: `Quali documenti servono per la spedizione?|Which documents must go with the shipment?|Quels documents joindre à l’expédition ?
+L’assistente AI può cercare la procedura del cliente Rossi e indicare quali allegati servono per la spedizione.|The AI assistant can look up the shipping procedure for customer Rossi and identify the documents required.|L’assistant IA peut retrouver la procédure du client Rossi et indiquer les pièces à joindre à l’expédition.
+A pagina 12 della procedura, l’operatore verifica i tre allegati richiesti. Sono il documento di trasporto, il certificato di conformità e il report di collaudo.|The operator checks the list on page 12 of the procedure. It calls for a delivery note, a certificate of conformity and a test report.|À la page 12, l’opérateur vérifie les trois documents demandés. Il faut le bon de livraison, le certificat de conformité et le rapport d’essai.
 Consulta la risposta|View the answer|Consulter la réponse`,
 
  dashboard: `Quali consegne sono a rischio?|Which deliveries are at risk?|Quelles livraisons sont à risque ?
-L’AI può incrociare il piano di produzione con le note del magazzino. Per la commessa CM-2608 segnala un possibile ritardo per mancanza di materiale.|AI can compare the production plan with warehouse notes. It flags a potential delay on job CM-2608 due to missing materials.|L’IA peut croiser le planning avec les notes de l’entrepôt. Elle signale un retard possible sur le dossier CM-2608 faute de matériel.
-Il responsabile verifica le scorte e decide se riprogrammare il lavoro.|The manager checks stock and decides whether to reschedule the job.|Le responsable vérifie les stocks et décide s’il faut déplacer l’intervention.
+L’AI può confrontare le note del magazzino con il piano di produzione e segnalare le commesse a rischio di ritardo.|AI can compare warehouse notes with the production schedule to flag jobs at risk of delay.|L’IA peut croiser les notes de l’entrepôt avec le planning pour repérer les dossiers qui risquent de prendre du retard.
+Per la CM-2608 manca il materiale. Il responsabile verifica quando arriverà la fornitura prima di riprogrammare il lavoro.|Job CM-2608 is short of materials. The manager checks when supplies will arrive before rescheduling the work.|Il manque du matériel pour le dossier CM-2608. Le responsable vérifie la date d’arrivée des fournitures avant de revoir le planning.
 Riepilogo ordini|Order summary|Bilan des commandes`
 };

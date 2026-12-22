@@ -13,12 +13,16 @@ for (const [mode, count] of Object.entries({ Executive:10, Corporate:20, Technol
   assert.equal(keys.at(-1),'contact');
   assert.equal(keys[keys.indexOf('team')+1], 'ai');
   assert.equal(keys[mode==='Executive'?6:9], 'scadenze');
+  assert.equal(keys[keys.indexOf('scadenze')+1], 'verifica');
+  assert.ok(!keys.includes('case'));
   for(const key of keys) {
     assert.ok(data.includes(key+': `'));
     assert.ok(app.includes("case '"+key+"':"));
   }
 }
 assert.ok(!data.includes('Invitalia'));
+assert.ok(!app.includes('commesse-posa/'));
+assert.ok(existsSync(root + 'assets/industria/cantiere.webp'));
 assert.ok(data.includes('Non rilasciamo certificazioni'));
 assert.ok(!html.includes('data:image/'));
 assert.ok(!html.includes('cdn.tailwindcss.com') && !html.includes('unpkg.com'));
