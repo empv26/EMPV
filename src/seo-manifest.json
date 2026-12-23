@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "google-ai-search-website-traffic-impact": {
+        "it": {
+          "title": "Google ammette il calo dei clic dall'AI Search | EMPV",
+          "description": "In un post del 15 dicembre sul blog di Google Cloud poi rimosso, Google riconosce che i motori di risposta AI portano \"molte meno persone\" a visitare."
+        },
+        "en": {
+          "title": "Google Admits AI Search Cuts Website Visits | EMPV",
+          "description": "In a December 15 Google Cloud blog post later removed, Google acknowledged that AI answer engines lead \"far fewer people\" to visit cited websites."
+        }
+      },
       "cloudflare-ai-attacks-autonomous-waf": {
         "it": {
           "title": "Attacchi cyber guidati da agenti AI e Autonomous WAF | EMPV",
