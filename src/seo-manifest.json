@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "cloudflare-ai-attacks-autonomous-waf": {
+        "it": {
+          "title": "Attacchi cyber guidati da agenti AI e Autonomous WAF | EMPV",
+          "description": "Cloudflare registra un aumento del 3.000% delle richieste di incident response dal 1° dicembre per attacchi guidati da framework offensivi agentici contro."
+        },
+        "en": {
+          "title": "AI-Driven Cyber Attacks and Cloudflare Autonomous WAF | EMPV",
+          "description": "Cloudflare reports a 3,000% jump in incident response calls since December 1 driven by agentic offensive frameworks targeting staging sites, APIs."
+        }
+      },
       "claude-opus-5-6-sonnet-5-6-thinking-safeguards": {
         "it": {
           "title": "Claude Opus 5.6 e Sonnet 5.6: costi e safeguard | EMPV",
