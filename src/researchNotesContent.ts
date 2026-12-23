@@ -26,6 +26,162 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "google-ai-search-website-traffic-impact",
+    "index": "049",
+    "slugs": {
+      "it": "google-ai-search-calo-traffico-siti-web-aziende",
+      "en": "google-ai-search-website-traffic-drop-business-impact"
+    },
+    "title": {
+      "it": "Google ammette il calo dei clic dall'AI Search: cosa cambia per i siti aziendali",
+      "en": "Google Admits AI Search Cuts Website Visits: What Changes for Business Sites"
+    },
+    "dek": {
+      "it": "In un post del 15 dicembre sul blog di Google Cloud poi rimosso, Google riconosce che i motori di risposta AI portano \"molte meno persone\" a visitare i siti citati. Anche senza dati quantitativi ufficiali, il caso spinge le aziende a rivedere metriche SEO, contenuti e acquisizione contatti.",
+      "en": "In a December 15 Google Cloud blog post later removed, Google acknowledged that AI answer engines lead \"far fewer people\" to visit cited websites. Even without official click metrics, the episode pushes companies to rethink SEO KPIs, site content, and lead acquisition."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI SEARCH & BUSINESS",
+      "en": "NEWS NOTE / AI SEARCH & BUSINESS"
+    },
+    "tags": {
+      "it": [
+        "Google",
+        "AI Search",
+        "SEO",
+        "Traffico Organico",
+        "Lead Generation",
+        "AI Overviews"
+      ],
+      "en": [
+        "Google",
+        "AI Search",
+        "SEO",
+        "Organic Traffic",
+        "Lead Generation",
+        "AI Overviews"
+      ]
+    },
+    "published": "2026-12-23",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261223a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Cosa è successo",
+          "title": "Il post rimosso di Google Cloud e la rottura del patto sui clic",
+          "paragraphs": [
+            "Il 15 dicembre 2026 un articolo pubblicato sul blog di Google Cloud ha riconosciuto apertamente che le funzioni di ricerca AI portano **\"molte meno persone\"** a visitare i siti citati. Il post, intitolato *Is your website AI-crawler ready? How to optimize content so bots can read it*, è stato segnalato da Barry Schwartz su Search Engine Roundtable e ripreso da [The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites) il 22 dicembre.",
+            "Firmato da Vinod Muralidhar (Group Product Manager, Cloud CDN) e Mike Hansen (Enterprise Customer Engineer), il testo spiegava che il patto durato 25 anni tra siti web e crawler si sta rompendo. Nella SEO (Search Engine Optimization) tradizionale, i bot indicizzavano l'HTML e restituivano dieci link blu su cui l'utente cliccava.",
+            "Secondo gli autori, i motori di risposta basati su AI lavorano in modo diverso: acquisiscono direttamente i contenuti delle pagine, li sintetizzano e consegnano una sola risposta. Il post usava questa premessa per promuovere strumenti Google Cloud pensati per servire ai bot formati leggeri come Markdown o file `llms.txt`.",
+            "Dopo le reazioni di editori e addetti ai lavori, Google ha rimosso la pagina. Un portavoce ha parlato di una \"svista editoriale\" del team Cloud Networking, spiegando che l'articolo era stato impostato in modo troppo ampio rispetto a casi d'uso specifici e non rifletteva le linee guida ufficiali di Google Search."
+          ]
+        },
+        {
+          "label": "02 / Impatto sul business",
+          "title": "Meno visite informative, ma decisioni prese prima del clic",
+          "paragraphs": [
+            "La rimozione rapida del post non cambia ciò che molte aziende osservano già nel 2026. Per anni imprese B2B e PMI hanno costruito l'acquisizione organica su guide informative, FAQ e articoli introduttivi pensati per portare traffico sul sito e trasformarlo in contatti.",
+            "Quando AI Overviews e motori conversazionali rispondono alle domande iniziali direttamente nella pagina dei risultati, le visite esplorative diminuiscono anche se il sito aziendale fornisce le informazioni di base. Per il business cambiano tre meccanismi concreti:"
+          ],
+          "bullets": [
+            "**Visibilità senza clic:** essere citati in una sintesi AI mantiene la presenza del marchio durante la ricerca, ma non genera una visita al sito né un dato nei report di traffico tradizionali.",
+            "**Imbuto commerciale più corto:** chi clicca ancora sul sito ha spesso già confrontato le alternative nella risposta AI e cerca dettagli concreti come prezzi, tempi di consegna e casi reali.",
+            "**ROI SEO da rileggere:** valutare l'investimento nei contenuti solo dal numero di visite organiche rischia di sottostimare le pagine che orientano la scelta senza produrre traffico diretto."
+          ]
+        },
+        {
+          "label": "03 / Cosa fare sul sito aziendale",
+          "title": "Come adattare contenuti, metriche e canali di acquisizione",
+          "paragraphs": [
+            "Per la maggior parte delle aziende la risposta non è abbandonare la ricerca organica né rincorrere ogni nuovo formato tecnico per i crawler AI. La priorità è allineare il sito al modo in cui clienti e buyer valutano un fornitore quando un assistente AI fa la prima scrematura.",
+            "Una revisione pratica del sito aziendale può partire da quattro interventi mirati:"
+          ],
+          "bullets": [
+            "**Aggiornare i KPI organici:** affiancare al traffico totale indicatori legati al business, come richieste qualificate, ricerche del nome azienda, tasso di conversione delle pagine servizi e verifiche periodiche su come i sistemi AI descrivono l'offerta.",
+            "**Pubblicare dettagli proprietari:** puntare su casi di progetto, fasce di prezzo indicative, vincoli operativi e modalità di lavoro reali che una sintesi generica non può sostituire senza rimandare al fornitore.",
+            "**Chiarire il posizionamento in modo esplicito:** indicare con precisione cosa fa l'azienda, per quali clienti lavora, in quali aree opera e con quali tempi. I motori di risposta estraggono meglio fatti concreti rispetto a slogan promozionali.",
+            "**Ridurre la dipendenza da un solo canale:** bilanciare la ricerca organica con newsletter, relazioni dirette, contenuti di settore e pagine commerciali costruite per chi arriva già informato."
+          ]
+        },
+        {
+          "label": "04 / Limiti e punti aperti",
+          "title": "Un'ammissione qualitativa, non una statistica ufficiale di Search",
+          "paragraphs": [
+            "L'episodio è rilevante per chi lo ha scritto, ma non costituisce una prova statistica completa. Trattare un articolo rimosso del blog Cloud come telemetria ufficiale di Google Search significherebbe forzare la portata del testo.",
+            "Prima di trarre conclusioni generalizzate o spostare budget, vanno tenuti fermi quattro limiti:"
+          ],
+          "bullets": [
+            "**Nessun dato numerico rilasciato:** il post rimosso faceva un'affermazione qualitativa (\"far fewer people\"), senza pubblicare percentuali di calo dei clic, confronti per settore o dati interni di Google Search.",
+            "**Contesto del documento:** l'articolo arrivava dal team Cloud Networking/CDN in un'ottica commerciale e non rappresenta la posizione ufficiale della divisione Google Search, che continua a definire stabili i volumi complessivi di clic.",
+            "**Fonte originale non più online:** la pagina del 15 dicembre restituisce errore 404; le citazioni si basano sui passaggi riportati da [The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites) e da Search Engine Roundtable prima della rimozione.",
+            "**Impatto diverso tra settori:** la riduzione dei clic non colpisce allo stesso modo editoria, e-commerce e B2B locale. Ogni azienda dovrebbe verificare i propri dati di ricerca e conversione prima di spostare budget."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / What happened",
+          "title": "The removed Google Cloud post and the breaking click contract",
+          "paragraphs": [
+            "On December 15, 2026, a post on the Google Cloud blog openly acknowledged that AI search features are sending **\"far fewer people\"** to the websites they cite. The article, titled *Is your website AI-crawler ready? How to optimize content so bots can read it*, was spotted by Barry Schwartz on Search Engine Roundtable and reported by [The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites) on December 22.",
+            "Written by Google Cloud representatives Vinod Muralidhar (Group Product Manager, Cloud CDN) and Mike Hansen (Enterprise Customer Engineer), the post argued that the 25-year contract between websites and crawlers is breaking. In traditional Search Engine Optimization (SEO), bots indexed HTML and returned ten blue links for humans to click.",
+            "According to the authors, AI answer engines operate differently: they ingest page content directly, summarize it, and deliver a single response. The article used this shift to pitch Google Cloud services for serving lightweight formats such as Markdown or `llms.txt` files to bots.",
+            "After the post drew wide attention across the publishing and SEO industry, Google removed it. A spokesperson called the publication an \"editorial lapse\" written by the Cloud Networking team for specific use cases, adding that it was framed too broadly and did not reflect official Google Search guidance."
+          ]
+        },
+        {
+          "label": "02 / Business impact",
+          "title": "Fewer informational visits, with decisions made before the click",
+          "paragraphs": [
+            "Google's quick retraction does not erase the operational reality many companies already see in 2026. For years, B2B firms and small-to-medium businesses relied on informational pages, guides, and FAQs to capture search traffic and convert readers into leads.",
+            "When AI Overviews and conversational search tools answer introductory questions directly on the results page, top-of-funnel visits drop even when a company's site supplies the underlying facts. That changes how websites contribute to revenue across three areas:"
+          ],
+          "bullets": [
+            "**Visibility without clicks:** Being cited in an AI summary keeps a brand present during research, but it no longer produces a site session or a standard analytics event.",
+            "**Shorter sales funnels:** Visitors who still click through have often already compared options inside the AI answer and look for concrete details such as pricing, timelines, and case proof.",
+            "**Distorted SEO ROI:** Judging content investments solely by organic session volume risks undervaluing pages that influence buyer decisions without generating raw traffic."
+          ]
+        },
+        {
+          "label": "03 / Practical response",
+          "title": "How to adapt content, metrics, and acquisition channels",
+          "paragraphs": [
+            "For most companies, the answer is not to abandon organic search or chase every new technical format for AI crawlers. It is to align the website with how buyers actually evaluate vendors when an AI assistant handles the first screening.",
+            "A practical review of a business website can start from four concrete adjustments:"
+          ],
+          "bullets": [
+            "**Update organic KPIs:** Pair total traffic with business-linked indicators such as qualified inquiries, branded search volume, conversion rates on service pages, and manual checks of how AI engines describe the company.",
+            "**Publish proprietary specifics:** Focus on real project examples, indicative price ranges, operational constraints, and clear service scopes that an AI summary cannot replace without pointing buyers to the provider.",
+            "**Clarify positioning in plain language:** State explicitly what the company does, who it serves, where it operates, and how delivery works. Answer engines extract clear facts far better than vague marketing slogans.",
+            "**Reduce single-channel dependence:** Balance organic search with direct channels such as newsletters, partner referrals, industry communities, and landing pages built for informed buyers ready to talk."
+          ]
+        },
+        {
+          "label": "04 / Limitations",
+          "title": "A qualitative admission, not official Search telemetry",
+          "paragraphs": [
+            "The episode matters because of who wrote it, not because it provides hard statistical proof. Treating a removed Cloud blog post as official Search telemetry would overstate what was actually published.",
+            "Before drawing broad conclusions or changing budgets, four boundaries should stay clear:"
+          ],
+          "bullets": [
+            "**No quantitative figures:** The removed post made a qualitative statement (\"far fewer people\") and did not disclose click-through-rate drops, sector benchmarks, or internal Google Search telemetry.",
+            "**Internal team scope:** The text came from Google Cloud Networking/CDN authors in a product-marketing context, not from Google Search leadership, which maintains that overall click volumes remain stable.",
+            "**Source page removed:** The original December 15 post now returns a 404 error, so public verification relies on excerpts preserved by [The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites) and Search Engine Roundtable prior to deletion.",
+            "**Uneven sector impact:** Click loss varies widely across media publishers, e-commerce, and local B2B services. Companies should verify trends in their own search and lead data before reallocating marketing budgets."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Anche se Google ha rimosso il post di Cloud senza pubblicare numeri sui clic, il caso conferma un cambio concreto per le aziende: la ricerca organica premia sempre meno il traffico informativo generico e sempre più pagine chiare, specifiche e pronte a convertire chi arriva già orientato.",
+      "en": "Even though Google removed the Cloud blog post and released no click figures, the episode highlights a concrete shift for businesses: organic search increasingly rewards clear, specific company information and conversion-ready pages over high-volume introductory traffic."
+    }
+  },
+  {
     "id": "cloudflare-ai-attacks-autonomous-waf",
     "index": "048",
     "slugs": {
