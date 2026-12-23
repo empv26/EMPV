@@ -59,6 +59,10 @@ export const aiActContent = {
       [
         "Ci seguite anche dopo la valutazione iniziale?",
         "Sì. Il servizio può comprendere assistenza continuativa, aggiornamento della documentazione e valutazione dei nuovi strumenti introdotti in azienda."
+      ],
+      [
+        "Cosa include una consulenza tecnica per l'adeguamento all'EU AI Act in azienda?",
+        "Una consulenza tecnica sull'AI Act parte dalla mappatura dei sistemi AI usati o sviluppati in azienda, inclusi strumenti di terze parti e modelli interni. Si classificano i casi d'uso per livello di rischio, si definiscono i requisiti di documentazione tecnica, tracciabilità dei dati e supervisione umana, e si impostano policy operative per ridurre l'uso non governato di strumenti AI, affiancando i consulenti legali sulla parte architetturale."
       ]
     ],
     "contactTitle": "Parliamo della tua azienda",
@@ -130,6 +134,10 @@ export const aiActContent = {
       [
         "Do you provide support after the initial assessment?",
         "Yes. The service can include ongoing support, documentation updates and assessment of new tools introduced into the business."
+      ],
+      [
+        "What does technical EU AI Act consulting cover for a business?",
+        "Technical EU AI Act consulting starts with an inventory of all AI systems built or used across the company, including third-party tools and internal models. It covers risk-tier classification, technical documentation requirements, data lineage, human-oversight controls, and internal usage policies. The goal is to align software architecture and operational workflows with regulatory obligations alongside your legal counsel."
       ]
     ],
     "contactTitle": "Let's talk about your business",
