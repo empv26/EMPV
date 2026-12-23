@@ -65,22 +65,22 @@
   },
   "aiConsultingPage": {
     "it": {
-      "title": "Consulenza AI per aziende a Bergamo | EMPV",
-      "description": "Consulenza AI per aziende e PMI a Bergamo: analisi dei reparti, valutazione dei casi d'uso e fattibilità di integrazioni AI locali o cloud."
+      "title": "Consulenza AI e Intelligenza Artificiale a Bergamo | EMPV",
+      "description": "Consulenza AI per aziende a Bergamo e in Lombardia: analisi tecnica dei processi, scelta tra modelli cloud o locali, integrazione ERP e costi chiari."
     },
     "en": {
-      "title": "AI Consulting for Businesses in Bergamo | EMPV",
-      "description": "AI consulting for businesses and SMEs in Bergamo: workflow assessment, AI use cases and feasibility of local or cloud AI integration."
+      "title": "AI Consulting for Businesses: Architecture & ERP | EMPV",
+      "description": "Technical AI consulting for businesses in Italy and Europe: workflow audits, cloud vs on-premise architecture, ERP integration, and clear cost estimates."
     }
   },
   "aiActPage": {
     "it": {
-      "title": "Consulenza AI Act per aziende a Bergamo | EMPV",
-      "description": "Consulenza AI Act per aziende. Analisi dei rischi, piano di adeguamento, documentazione, formazione e assistenza continuativa."
+      "title": "Consulenza AI Act per Aziende: Adeguamento Tecnico | EMPV",
+      "description": "Consulenza AI Act per imprese: classificazione dei rischi, inventario dei sistemi AI, documentazione tecnica, governance dei dati e obblighi di trasparenza."
     },
     "en": {
-      "title": "AI Act consulting for businesses in Bergamo | EMPV",
-      "description": "AI Act consulting for businesses. Risk assessment, compliance action plans, documentation, training and ongoing support."
+      "title": "EU AI Act Consulting: Technical Compliance for Teams | EMPV",
+      "description": "EU AI Act consulting for businesses: risk classification, AI system inventories, technical documentation, data governance, and transparency readiness."
     }
   },
   "sections": {
