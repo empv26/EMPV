@@ -1426,7 +1426,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Il [rapporto tecnico](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) riguarda prevalentemente l'inferenza, ovvero l'esecuzione dei modelli, e copre poco più di un quarto della capacità infrastrutturale di inferenza di OpenAI.",
             "Le cifre principali non comprendono l'addestramento, la produzione dei chip, la costruzione dei data center e il traffico API.",
-            "Inoltre, una maggiore efficienza per singola richiesta non implica necessariamente una riduzione dei consumi complessivi, soprattutto quando aumenta il numero di attività affidate all'intelligenza artificiale."
+            "Inoltre, una maggiore efficienza per singola richiesta non implica necessariamente una riduzione dei consumi complessivi, soprattutto quando aumenta il numero di attività affidate all'intelligenza artificiale.",
+            "Quando si integrano modelli linguistici nei flussi operativi, la scelta del modello e della complessità dei prompt incide direttamente su costi e consumi; EMPV progetta architetture di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/) calibrate sui carichi di lavoro effettivi."
           ]
         }
       ],
@@ -1467,7 +1468,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "The [technical report](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) primarily examines inference and covers slightly more than a quarter of OpenAI's inference capacity.",
             "Its headline figures exclude model training, chip manufacturing, data centre construction and API traffic.",
-            "Lower consumption per query does not necessarily mean lower overall consumption, particularly as organisations delegate more work to AI systems."
+            "Lower consumption per query does not necessarily mean lower overall consumption, particularly as organisations delegate more work to AI systems.",
+            "When integrating language models into operational workflows, model selection and prompt complexity directly affect both cost and resource usage; EMPV designs [business process automation](https://empv.it/en/business-process-automation/) architectures calibrated to actual workload profiles."
           ]
         }
       ]
@@ -2044,7 +2046,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Le [linee guida NIST dell'ottobre 2026](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) descrivono una transizione che coinvolge anche la filiera dei fornitori. Prima di scegliere nuovi algoritmi conviene identificare dove si utilizzano certificati, VPN, TLS, firme di codice, backup cifrati e sistemi di autenticazione; distinguere i componenti gestiti internamente da quelli affidati a terzi.",
             "La priorità dipende dalla durata della riservatezza dei dati, dall'esposizione del sistema e dai tempi di aggiornamento. Il rischio di raccolta di dati cifrati oggi per decifrarli in futuro rende importante valutare i flussi che devono restare riservati per anni. Per esempio, un gestionale raggiungibile attraverso una VPN dipende anche dalle versioni e dalle capacità crittografiche dei dispositivi che terminano la connessione.",
-            "Un piano operativo dovrebbe prevedere verifiche di interoperabilità, aggiornamenti graduali e procedure di ripristino. La crypto-agility è la capacità di sostituire i meccanismi crittografici senza ricostruire l'intero sistema. Anche in un'infrastruttura [AI on-premise](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/), accessi e connessioni restano parte del problema. La scadenza annunciata dalle due aziende non è un obbligo normativo generalizzato per le PMI italiane."
+            "Un piano operativo dovrebbe prevedere verifiche di interoperabilità, aggiornamenti graduali e procedure di ripristino. La crypto-agility è la capacità di sostituire i meccanismi crittografici senza ricostruire l'intero sistema. Anche in un'infrastruttura [AI on-premise](https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/), accessi e connessioni restano parte del problema. La scadenza annunciata dalle due aziende non è un obbligo normativo generalizzato per le PMI italiane.",
+            "L'inventario delle dipendenze crittografiche e dei fornitori AI rientra nella gestione del rischio tecnico e normativo dei sistemi in produzione; EMPV supporta le imprese in questi censimenti attraverso percorsi di [consulenza AI Act](https://empv.it/it/consulenza-ai-act/)."
           ]
         }
       ],
@@ -2079,7 +2082,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "The [October 2026 NIST guidance](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) describes a transition involving the entire supply chain. Before choosing new algorithms, identify where certificates, VPNs, TLS, code signatures, encrypted backups and authentication systems are used, distinguishing internally managed components from those operated by suppliers.",
             "Priorities depend on how long data must remain confidential, system exposure and upgrade lead times. The risk of collecting encrypted data now and decrypting it later makes long-lived sensitive information particularly relevant. For example, an ERP accessed through a VPN also depends on the cryptographic capabilities and versions of the devices terminating that connection.",
-            "An operational plan should include interoperability checks, staged updates and recovery procedures. Crypto-agility means being able to replace cryptographic mechanisms without rebuilding the entire system. Even in [on-premise AI infrastructure](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/), access and connections remain part of the problem. The companies' announced schedule is not a general legal deadline for Italian SMEs."
+            "An operational plan should include interoperability checks, staged updates and recovery procedures. Crypto-agility means being able to replace cryptographic mechanisms without rebuilding the entire system. Even in [on-premise AI infrastructure](https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/), access and connections remain part of the problem. The companies' announced schedule is not a general legal deadline for Italian SMEs.",
+            "Inventorying cryptographic dependencies and AI vendors is part of managing technical and regulatory risk for production systems; EMPV supports organizations in this mapping through [AI Act consulting](https://empv.it/en/ai-act-consulting/)."
           ]
         }
       ]
@@ -2351,7 +2355,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "Il [repository del modello](https://github.com/OpenBMB/MiniCPM/#tool-usage--agentic-integration) documenta integrazioni con strumenti di coding e orchestrazione. Il modello può proporre chiamate a funzioni; è l'applicazione che deve eseguirle, controllare le autorizzazioni e restituire i risultati. La demo mobile non dimostra che tutte queste integrazioni funzionino direttamente su iOS.",
             "Un possibile utilizzo è preparare un riepilogo di intervento a partire dagli appunti testuali di un tecnico, anche senza connettività. Il salvataggio nel gestionale quando torna la rete richiederebbe un connettore dedicato, validazione dei campi e regole per evitare duplicazioni. È un esempio di architettura, non una funzionalità già collaudata da EMPV.",
-            "L'inferenza locale può evitare l'invio del testo a un servizio di modelli remoto. Eventuali strumenti web, sincronizzazioni, telemetria e API aziendali vanno però valutati separatamente. Prima di adottare MiniCPM5 occorre misurare qualità in italiano, correttezza delle chiamate, latenza completa, autonomia e temperatura del dispositivo, seguendo i criteri della nota [sulla valutazione degli LLM locali](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). EMPV non ha ancora effettuato questi test."
+            "L'inferenza locale può evitare l'invio del testo a un servizio di modelli remoto. Eventuali strumenti web, sincronizzazioni, telemetria e API aziendali vanno però valutati separatamente. Prima di adottare MiniCPM5 occorre misurare qualità in italiano, correttezza delle chiamate, latenza completa, autonomia e temperatura del dispositivo, seguendo i criteri della nota [sulla valutazione degli LLM locali](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). EMPV non ha ancora effettuato questi test.",
+            "Per portare modelli leggeri in esecuzione locale a interagire in modo sicuro con i gestionali, EMPV affianca valutazioni di [AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/) allo sviluppo del livello applicativo per l'[automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -2387,7 +2392,8 @@ export const researchNotes: ResearchNote[] = [
           "paragraphs": [
             "The [model repository](https://github.com/OpenBMB/MiniCPM/#tool-usage--agentic-integration) documents integrations with coding and orchestration tools. The model can request function calls; the surrounding application must execute them, enforce permissions and return results. The mobile demonstration does not establish that every integration works directly on iOS.",
             "One potential use is drafting a field-service report from a technician's text notes, even without connectivity. Writing the report to an ERP when the connection returns would require a dedicated connector, field validation and duplicate prevention. This is an architectural example, not a feature EMPV has tested.",
-            "Local inference can keep text away from a remote model service. Web tools, synchronization, telemetry and business APIs still require separate assessment. Before adopting MiniCPM5, measure Italian-language quality, tool-call accuracy, end-to-end latency, battery life and device temperature, following our [local LLM evaluation criteria](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). EMPV has not yet performed these tests."
+            "Local inference can keep text away from a remote model service. Web tools, synchronization, telemetry and business APIs still require separate assessment. Before adopting MiniCPM5, measure Italian-language quality, tool-call accuracy, end-to-end latency, battery life and device temperature, following our [local LLM evaluation criteria](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). EMPV has not yet performed these tests.",
+            "To connect lightweight local models reliably to enterprise tools, EMPV combines assessments for [on-premise AI for business](https://empv.it/en/on-premise-ai-business/) with the application layer required for [business process automation](https://empv.it/en/business-process-automation/)."
           ]
         }
       ]
