@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "google-ai-search-traffic-drop-admission": {
+        "it": {
+          "title": "Google ammette in un post poi rimosso che l'AI Search | EMPV",
+          "description": "In un post del 15 dicembre sul blog di Google Cloud poi rimosso con errore 404, due rappresentanti di Google hanno scritto che i motori di risposta AI."
+        },
+        "en": {
+          "title": "Google Admits in a Deleted Post That AI Search Sends | EMPV",
+          "description": "In a December 15 Google Cloud blog post later deleted with a 404 error, two Google representatives acknowledged that AI answer engines send \"far fewer."
+        }
+      },
       "cloudflare-ai-attacks-autonomous-waf": {
         "it": {
           "title": "Attacchi cyber guidati da agenti AI e Autonomous WAF | EMPV",
