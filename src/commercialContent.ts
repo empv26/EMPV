@@ -107,6 +107,10 @@ export const commercialCopy: Record<"it" | "en", Record<CommercialSlug, Commerci
           answer:
             "Procediamo per rilasci incrementali sul flusso prioritario, con test sui casi reali insieme agli utenti prima della messa in produzione. Questo riduce il rischio di rigetto interno e permette di calibrare il modulo successivo su evidenze operative concrete.",
         },
+        {
+          question: "È possibile collegare ChatGPT o altri modelli AI a un gestionale senza plugin nativi?",
+          answer: "Sì, attraverso un layer API intermedio o un server MCP (Model Context Protocol) sviluppato su misura. Il modello AI non accede mai direttamente al database del gestionale: interroga endpoint controllati con permessi granulari, validazione dei parametri e log di audit. Questo approccio permette di leggere dati, preparare bozze di ordini o preventivi e mantenere l'approvazione finale in capo agli operatori, senza sostituire l'ERP esistente.",
+        },
       ],
       cta: "Parliamo del tuo progetto",
       related: "Automazione dei processi aziendali",
@@ -346,6 +350,10 @@ export const commercialCopy: Record<"it" | "en", Record<CommercialSlug, Commerci
           question: "How are rollout and team adoption handled?",
           answer:
             "We deliver incrementally starting from one priority workflow, testing against real operational cases with end users before go-live. This lowers adoption risk and grounds the next module in real usage rather than guesswork.",
+        },
+        {
+          question: "Can ChatGPT or other AI models connect to an ERP that has no native plugin?",
+          answer: "Yes, through a custom API middleware layer or an MCP (Model Context Protocol) server. The AI model never queries the ERP database directly; instead, it calls scoped endpoints with role-based permissions, input validation, and audit logging. This architecture lets teams query records or draft quotes and orders while keeping final approvals under human control, without replacing the existing ERP.",
         },
       ],
       cta: "Discuss your project",
