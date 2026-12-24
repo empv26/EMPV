@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "google-deepmind-real-time-security-oversight-agents": {
+        "it": {
+          "title": "Supervisione di sicurezza in tempo reale per agenti AI | EMPV",
+          "description": "Google DeepMind ha pubblicato la prima valutazione del proprio agente integrato di supervisione della sicurezza, che combina regole deterministiche."
+        },
+        "en": {
+          "title": "Google DeepMind's Real-Time Security Oversight Agent | EMPV",
+          "description": "Google DeepMind has published an early assessment of its built-in security oversight agent, combining deterministic rules, external security tools."
+        }
+      },
       "google-ai-search-traffic-drop-admission": {
         "it": {
           "title": "Google ammette in un post poi rimosso che l'AI Search | EMPV",
