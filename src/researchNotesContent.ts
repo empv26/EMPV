@@ -26,6 +26,202 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "cloudflare-tepd-disaggregation-multimodal-llms",
+    "index": "051",
+    "slugs": {
+      "it": "cloudflare-tepd-disaggregazione-llm-multimodali",
+      "en": "cloudflare-tepd-disaggregation-multimodal-llms"
+    },
+    "title": {
+      "it": "Cloudflare TEPD: disaggregare tokenizer e vision encoder per scalare LLM multimodali open-weight",
+      "en": "Cloudflare TEPD: Disaggregating Tokenizers and Vision Encoders to Scale Multimodal Open-Weight LLMs"
+    },
+    "dek": {
+      "it": "Cloudflare ha pubblicato l'architettura TEPD, separando tokenizzazione ed encoding visivo dalla classica pipeline prefill-decode per LLM multimodali open-weight. Su DeepSeek-V4.1-Flash-1214 il p95 del TTFT cala del 51,9%, ma la complessità si sposta su routing e orchestrazione multi-pool.",
+      "en": "Cloudflare has detailed TEPD disaggregation, splitting tokenization and vision encoding out of prefill-decode pipelines for open-weight multimodal models. The architecture cuts p95 TTFT by 51.9% on DeepSeek-V4.1-Flash-1214, while shifting complexity toward routing and multi-pool orchestration."
+    },
+    "category": {
+      "it": "NEWS NOTE / INFRASTRUTTURA AI",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "Cloudflare",
+        "Workers AI",
+        "LLM Multimodali",
+        "Infrastruttura AI",
+        "Disaggregazione TEPD",
+        "KV Cache"
+      ],
+      "en": [
+        "Cloudflare",
+        "Workers AI",
+        "Multimodal LLMs",
+        "Inference Infrastructure",
+        "TEPD Disaggregation",
+        "KV Cache"
+      ]
+    },
+    "published": "2026-12-25",
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
+    "socialVersion": "20261225a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il fatto",
+          "title": "Perché la disaggregazione prefill-decode non basta sui carichi multimodali",
+          "paragraphs": [
+            "Il 23 dicembre 2026 [Cloudflare](https://blog.cloudflare.com/tepd-disaggregation) ha pubblicato un approfondimento tecnico firmato da Kaushik Chatterjee e Kevin Flansburg sulla propria architettura **TEPD (Tokenize-Encode-Prefill-Decode)**. Il sistema opera su Workers AI, dove Cloudflare espone endpoint serverless per modelli open-weight come `GLM 5.3`, `Inkling 2 Small`, `Gemma 4 26B` e `DeepSeek-V4.1-Flash-1214`.",
+            "La classica **disaggregazione prefill-decode (PD)** separa il prefill (limitato dal calcolo) dal decode (limitato dalla banda di memoria). Secondo Cloudflare, questa divisione a due stadi non basta più quando entrano in produzione carichi multimodali nativi su larga scala.",
+            "Il team ha implementato e misurato TEPD inizialmente sul deployment in produzione di `DeepSeek-V4.1-Flash-1214`, con l'obiettivo dichiarato di estendere la stessa architettura a tutti i modelli ospitati su Workers AI."
+          ],
+          "bullets": [
+            "**-51,9% sul p95 del TTFT in produzione:** il Time to First Token è sceso da 10,31 secondi a 4,96 secondi dopo la migrazione del traffico su TEPD.",
+            "**+24,2% di throughput sui token di prompt:** maggiore capacità di elaborazione dei prompt al secondo sul traffico reale.",
+            "**Fino a 4,2x di throughput richieste:** misurato con 32 richieste concorrenti su benchmark documentali (3,1x per GPU attiva) rispetto alla disaggregazione PD standard.",
+            "**Quattro repliche encoder su singola GPU:** bastano quattro pod `1xH200` per sostenere l'intero deployment in produzione di `DeepSeek-V4.1-Flash-1214`."
+          ]
+        },
+        {
+          "label": "02 / Come funziona TEPD",
+          "title": "Quattro pool scalabili indipendentemente e routing consapevole della cache",
+          "paragraphs": [
+            "Prima che il prefill possa iniziare, due fasi lavorano su profili hardware molto diversi. La tokenizzazione del testo gira su CPU e crea blocchi in coda quando richieste molto lunghe competono con richieste brevi, alzando il **Time to First Token (TTFT)**.",
+            "Allo stesso tempo, i vision encoder girano su GPU insieme al modello linguistico. Riservare memoria GPU al preprocessing visivo riduce lo spazio disponibile per la **KV cache** e aumenta il rischio di errori out-of-memory (OOM) in presenza di immagini o documenti pesanti.",
+            "Spostando tokenizzazione ed encoding visivo in pod separati, Cloudflare scala ogni livello in modo indipendente. Tokenizzare a monte espone inoltre i token ID esatti al load balancer, abilitando un **routing consapevole della KV cache** senza affinity hints ed evitando di ricodificare immagini già coperte dalla cache."
+          ],
+          "bullets": [
+            "**Tokenize (pool CPU):** repliche dedicate su sola CPU convertono il testo grezzo in token ID a monte, eliminando le code CPU dai worker GPU.",
+            "**Encode (pool GPU dedicato):** repliche leggere su singola GPU eseguono i vision encoder in modo isolato, evitando di sottrarre memoria alla KV cache del modello linguistico.",
+            "**Prefill (GPU compute-bound):** riceve token ID esatti ed embedding visivi senza competere con picchi di encoding o code di tokenizzazione.",
+            "**Decode (GPU memory-bound):** genera i token di output in modo autoregressivo a partire dallo stato KV trasferito."
+          ]
+        },
+        {
+          "label": "03 / Il contesto infrastrutturale",
+          "title": "L'inferenza modulare si sposta fuori dal motore centrale",
+          "paragraphs": [
+            "L'articolo di Cloudflare si inserisce in una tendenza più ampia verso stack di inferenza modulari. Su flotte GPU e TPU, i team stanno separando gestione delle richieste, preprocessing, routing ed esecuzione invece di trattare il motore di inferenza come un monolite.",
+            "Pochi giorni prima, [NVIDIA](https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo) ha introdotto un sidecar disaccoppiato in Rust per Dynamo 1.8.0, mentre [Google Developers](https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/) ha pubblicato i risultati del serving disaggregato di `GLM-5.3-Flash` su Ironwood TPU.",
+            "Nel complesso emerge un punto tecnico chiaro: la velocità dei kernel non è più l'unica leva. Quando gli acceleratori generano decine di migliaia di token al secondo, i colli di bottiglia reali si spostano su tokenizzazione CPU, loop Python, vision encoder e politiche di routing."
+          ],
+          "bullets": [
+            "**NVIDIA Dynamo 1.8.0 (18 dicembre 2026):** introduce un sidecar in Rust che comunica via gRPC versionato con container `vLLM`, `SGLang` e `TensorRT-LLM` non modificati. Su `GB200 NVL72` (benchmark AgentX), rimuovere il GIL Python dal percorso di richiesta produce +20% di token ad alta concorrenza con +2 ms di latenza aggiuntiva per richiesta.",
+            "**Google e RadixArk su Ironwood TPU (22 dicembre 2026):** il serving disaggregato P/D di `GLM-5.3-Flash` con `SGLang-TorchTPU` raggiunge 45.481 tok/s per chip a 71,6 di interattività p90 su 1P2D (12 chip), superando il setup collocato TP8/EP1 dal +15% al +62% di throughput per chip."
+          ]
+        },
+        {
+          "label": "04 / Limiti e compromessi",
+          "title": "Dove si sposta la complessità e cosa resta da verificare",
+          "paragraphs": [
+            "Tutti i dati su TEPD provengono dai benchmark interni di Cloudflare su Workers AI e non hanno ancora una verifica indipendente. Riflettono inoltre un ambiente serverless multi-tenant con traffico multimodale intenso e alta concorrenza.",
+            "Disaggregare su quattro livelli aumenta la complessità operativa. Occorre monitorare, scalare automaticamente e diagnosticare quattro pool distinti più un router cache-aware, introducendo nuove superfici di guasto rispetto a un deployment unificato.",
+            "Su cluster aziendali piccoli o medi con poche GPU, l'overhead di serializzazione in rete e la gestione di pod separati possono annullare facilmente il risparmio di memoria ottenuto isolando il vision encoder."
+          ],
+          "bullets": [
+            "**Dati finora su un solo modello:** i numeri pubblicati riguardano solo `DeepSeek-V4.1-Flash-1214`; mancano ancora benchmark pubblici su `Gemma 4`, `GLM 5.4` o `Inkling 2 Small`.",
+            "**Overhead di rete e orchestrazione:** spezzare una richiesta su quattro servizi aggiunge hop di rete, trasferimento di embedding e logica di routing che si ripagano solo con concorrenza sostenuta.",
+            "**Tassa da frammentazione cache su scala:** come mostra lo studio Google su Ironwood TPU per carichi agentici da 1M di token, scalare oltre un singolo host di prefill può comunque introdurre una penalità di circa il 20% legata allo split della cache.",
+            "**Nessun dettaglio completo sul TCO:** Cloudflare documenta latenza e throughput, ma non pubblica il costo complessivo includendo la flotta CPU per la tokenizzazione e la rete interna tra pod."
+          ]
+        },
+        {
+          "label": "05 / Cosa valutare in azienda",
+          "title": "Come applicare la lezione senza sovra-ingegnerizzare",
+          "paragraphs": [
+            "Per chi gestisce in casa modelli multimodali open-weight, la lezione principale è architetturale e non legata a un singolo provider. Le assunzioni del serving solo testo cedono quando documenti, schermate e immagini condividono la memoria GPU con KV cache a contesto lungo.",
+            "Non serve replicare integralmente la topologia a quattro pool di Cloudflare per trarne beneficio. Misurare dove si fermano le richieste prima del prefill — tra code CPU e vision encoder — permette di intervenire in modo mirato senza sovra-ingegnerizzare il cluster."
+          ],
+          "bullets": [
+            "**Profilare prima di separare:** verificare se i picchi di TTFT derivino da code CPU di tokenizzazione, OOM del vision encoder o saturazione del prefill prima di introdurre nuovi tier di servizio.",
+            "**Isolare prima il lavoro CPU:** anche senza adottare TEPD completo, spostare tokenizzazione o streaming fuori dai worker Python su GPU (come nel sidecar Rust di NVIDIA Dynamo) è spesso un primo passo meno rischioso.",
+            "**Allineare la disaggregazione alla taglia del cluster:** una pipeline TEPD a quattro stadi ha senso su cluster multi-nodo con carichi pesanti su immagini e documenti; su impianti aziendali più contenuti rendono spesso di più prefix caching e pool PD dimensionati bene."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / What happened",
+          "title": "Why prefill-decode disaggregation breaks down on multimodal traffic",
+          "paragraphs": [
+            "On December 23, 2026, [Cloudflare](https://blog.cloudflare.com/tepd-disaggregation) published a technical post by Kaushik Chatterjee and Kevin Flansburg detailing **TEPD (Tokenize-Encode-Prefill-Decode) disaggregation**. The architecture runs on Workers AI, which hosts serverless endpoints for open-weight models including `GLM 5.3`, `Inkling 2 Small`, `Gemma 4 26B`, and `DeepSeek-V4.1-Flash-1214`.",
+            "Standard **prefill-decode (PD) disaggregation** separates compute-bound prompt processing from memory-bound token generation. Cloudflare argues this two-stage split falls short once native multimodal inputs enter production at scale.",
+            "The team initially implemented and benchmarked TEPD on its production `DeepSeek-V4.1-Flash-1214` deployment, with plans to roll the same pattern out to all models hosted on Workers AI."
+          ],
+          "bullets": [
+            "**-51.9% production p95 TTFT:** Time to First Token dropped from 10.31 seconds to 4.96 seconds after migrating live traffic to TEPD.",
+            "**+24.2% prompt token throughput:** higher prompt tokens processed per second across production workloads.",
+            "**Up to 4.2x request throughput:** measured at 32 concurrent requests in document benchmarks (3.1x per active GPU) versus standard PD disaggregation.",
+            "**Four single-GPU encoder replicas:** four `1xH200` encoder pods suffice to support Cloudflare's entire production deployment of `DeepSeek-V4.1-Flash-1214`."
+          ]
+        },
+        {
+          "label": "02 / How TEPD works",
+          "title": "Four independently scalable pools and cache-aware routing",
+          "paragraphs": [
+            "Before prefill starts, two stages run on different hardware profiles. Text tokenization is CPU-bound and creates head-of-line blocking when large prompts queue ahead of smaller requests, inflating **Time to First Token (TTFT)**.",
+            "At the same time, vision encoders run on GPUs alongside the language model. Reserving GPU memory for multimodal preprocessing shrinks the pool available for **KV cache** and risks out-of-memory (OOM) errors during heavy image or document bursts.",
+            "By pulling tokenization and vision encoding into separate pods, Cloudflare scales each tier independently. Upstream tokenization also exposes exact token IDs to the load balancer before prefill, enabling **KV cache-aware routing** without session affinity hints and skipping re-encoding for images already covered by cached KV states."
+          ],
+          "bullets": [
+            "**Tokenize (CPU pool):** isolated CPU-only replicas convert raw text into token IDs upfront, removing CPU queue stalls from GPU workers.",
+            "**Encode (dedicated GPU pool):** lightweight single-GPU replicas run vision encoders independently, isolating image preprocessing from LLM KV cache memory.",
+            "**Prefill (compute-bound GPUs):** receives exact token IDs and visual embeddings without competing with encoder spikes or tokenizer backlogs.",
+            "**Decode (memory-bound GPUs):** generates output tokens autoregressively using transferred KV state."
+          ]
+        },
+        {
+          "label": "03 / The wider serving stack",
+          "title": "Modular inference is moving outside the core engine",
+          "paragraphs": [
+            "Cloudflare's post lands during a broader shift toward modular inference stacks. Across GPU and TPU fleets, teams are separating request handling, preprocessing, routing, and execution instead of treating the inference engine as a monolith.",
+            "Days earlier, [NVIDIA](https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo) announced a decoupled Rust sidecar for Dynamo 1.8.0, while [Google Developers](https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/) published end-to-end disaggregated P/D benchmarks for `GLM-5.3-Flash` on Ironwood TPU.",
+            "Together, these releases show that raw kernel speed is no longer the only lever. Once GPUs or TPUs generate tens of thousands of tokens per second, CPU tokenization, Python request loops, vision encoders, and cache routing become the real bottlenecks."
+          ],
+          "bullets": [
+            "**NVIDIA Dynamo 1.8.0 (Dec 18, 2026):** introduces a Rust sidecar container communicating with unmodified `vLLM`, `SGLang`, and `TensorRT-LLM` containers over versioned gRPC. In an AgentX benchmark on `GB200 NVL72`, removing the Python GIL from the request path delivered +20% tokens at high concurrency for +2 ms unique latency per request.",
+            "**Google & RadixArk on Ironwood TPU (Dec 22, 2026):** disaggregated P/D serving for `GLM-5.3-Flash` with `SGLang-TorchTPU` reached 45,481 tok/s/chip at 71.6 p90 interactivity on 1P2D (12 chips), outperforming colocated TP8/EP1 by +15% to +62% throughput per chip."
+          ]
+        },
+        {
+          "label": "04 / Limitations and trade-offs",
+          "title": "Where the complexity moves and what remains unverified",
+          "paragraphs": [
+            "All TEPD figures in the post come from Cloudflare's own benchmarks on Workers AI and have not been independently reproduced. They reflect a multi-tenant serverless platform with high concurrency and mixed multimodal traffic.",
+            "Disaggregating into four tiers also raises operational overhead. Teams must monitor, autoscale, and debug four distinct service pools plus a cache-aware router, which introduces new failure modes compared to a unified serving deployment.",
+            "For small or mid-size clusters running a handful of GPUs, the extra network serialization and pod management can easily outweigh the memory savings from isolating the vision encoder."
+          ],
+          "bullets": [
+            "**Single-model evidence so far:** published numbers cover `DeepSeek-V4.1-Flash-1214` only; Cloudflare has not yet shared production benchmarks for `Gemma 4`, `GLM 5.4`, or `Inkling 2 Small`.",
+            "**Cross-pod transfer and routing overhead:** splitting a request across four services adds network hops, embedding transfer, and orchestration logic that only pay off under sustained concurrency.",
+            "**Cache-split penalty at scale:** as Google's Ironwood TPU study illustrates on 1M-context agentic workloads, scaling past a single prefill host can still incur a ~20% cache-split tax that routing policy alone does not eliminate.",
+            "**No full TCO breakdown:** Cloudflare reports latency and throughput gains, but does not disclose total cluster cost including the CPU tokenizer fleet and interconnect requirements."
+          ]
+        },
+        {
+          "label": "05 / What teams should weigh",
+          "title": "How to apply the lesson without over-engineering",
+          "paragraphs": [
+            "For companies self-hosting open-weight multimodal models, the main takeaway is architectural rather than vendor-specific. Text-only serving assumptions break when documents, screenshots, and images share GPU memory with long-context KV caches.",
+            "Teams do not need to replicate Cloudflare's exact four-pool topology to benefit from the diagnosis. Inspecting where requests stall before prefill—on CPU queues or vision encoders—helps prioritize simpler fixes before taking on multi-pool orchestration."
+          ],
+          "bullets": [
+            "**Profile before splitting:** measure whether TTFT spikes come from CPU tokenization, vision encoding OOMs, or prefill compute saturation before adding new service tiers.",
+            "**Separate CPU work early:** even without full TEPD, moving tokenization or request streaming out of Python GPU workers (as in NVIDIA Dynamo's Rust sidecar) is often a lower-risk first step.",
+            "**Match disaggregation to fleet size:** full four-stage TEPD makes sense on multi-node clusters with heavy document or image workloads; smaller enterprise setups usually get better returns from prefix caching and right-sized PD pools."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "TEPD mostra che su scala multimodale separare solo prefill e decode non basta più: tokenizzazione su CPU ed encoding visivo su GPU vanno profilati e isolati prima che saturino la KV cache o gonfino il TTFT, ma l'orchestrazione a quattro stadi conviene solo su flotte multi-nodo ad alta concorrenza.",
+      "en": "TEPD shows that at multimodal scale, prefill-decode disaggregation is no longer enough: CPU tokenization and GPU vision encoding must be profiled and isolated before they starve KV cache or inflate TTFT, though four-tier orchestration only pays off on multi-node fleets with sustained concurrency."
+    }
+  },
+  {
     "id": "google-deepmind-real-time-security-oversight-agents",
     "index": "050",
     "slugs": {
