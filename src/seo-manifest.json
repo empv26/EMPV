@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "cloudflare-tepd-disaggregation-multimodal-llms": {
+        "it": {
+          "title": "Cloudflare TEPD: disaggregare tokenizer e vision | EMPV",
+          "description": "Cloudflare ha pubblicato l'architettura TEPD, separando tokenizzazione ed encoding visivo dalla classica pipeline prefill-decode per LLM multimodali."
+        },
+        "en": {
+          "title": "Cloudflare TEPD: Disaggregating Tokenizers and Vision | EMPV",
+          "description": "Cloudflare has detailed TEPD disaggregation, splitting tokenization and vision encoding out of prefill-decode pipelines for open-weight multimodal models."
+        }
+      },
       "google-deepmind-real-time-security-oversight-agents": {
         "it": {
           "title": "Supervisione di sicurezza in tempo reale per agenti AI | EMPV",
