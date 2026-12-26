@@ -111,6 +111,10 @@ export const commercialCopy: Record<"it" | "en", Record<CommercialSlug, Commerci
           question: "È possibile collegare ChatGPT o altri modelli AI a un gestionale senza plugin nativi?",
           answer: "Sì, attraverso un layer API intermedio o un server MCP (Model Context Protocol) sviluppato su misura. Il modello AI non accede mai direttamente al database del gestionale: interroga endpoint controllati con permessi granulari, validazione dei parametri e log di audit. Questo approccio permette di leggere dati, preparare bozze di ordini o preventivi e mantenere l'approvazione finale in capo agli operatori, senza sostituire l'ERP esistente.",
         },
+        {
+          question: "È possibile collegare ChatGPT o un modello AI a un gestionale ERP esistente?",
+          answer: "Sì, ma non tramite prompt generici o copia-incolla manuale. L'integrazione affidabile espone funzioni selezionate del gestionale tramite API o server MCP (Model Context Protocol) con permessi granulari, validazione degli input e log di audit. In questo modo il modello può interrogare dati o preparare bozze operative, mentre le scritture critiche restano governate da regole deterministiche e approvazione umana.",
+        },
       ],
       cta: "Parliamo del tuo progetto",
       related: "Automazione dei processi aziendali",
@@ -354,6 +358,10 @@ export const commercialCopy: Record<"it" | "en", Record<CommercialSlug, Commerci
         {
           question: "Can ChatGPT or other AI models connect to an ERP that has no native plugin?",
           answer: "Yes, through a custom API middleware layer or an MCP (Model Context Protocol) server. The AI model never queries the ERP database directly; instead, it calls scoped endpoints with role-based permissions, input validation, and audit logging. This architecture lets teams query records or draft quotes and orders while keeping final approvals under human control, without replacing the existing ERP.",
+        },
+        {
+          question: "Can you connect ChatGPT or an AI model to an existing ERP system?",
+          answer: "Yes, but not through ad-hoc prompts or manual copy-pasting. Reliable ERP integration exposes scoped read and write operations via APIs or an MCP (Model Context Protocol) server with role-based permissions, input validation, and audit logs. The model can query records or draft operational actions, while critical state changes remain governed by deterministic business rules and human approval.",
         },
       ],
       cta: "Discuss your project",
