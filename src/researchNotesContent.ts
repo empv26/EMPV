@@ -26,6 +26,200 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "google-adk-remote-mcp-supply-chain-deterministic-governance",
+    "index": "052",
+    "slugs": {
+      "it": "google-adk-remote-mcp-supply-chain-controllo-deterministico",
+      "en": "google-adk-remote-mcp-supply-chain-deterministic-governance"
+    },
+    "title": {
+      "it": "Google ADK e Remote MCP per la supply chain: controllo deterministico su 100+ fonti dati",
+      "en": "Google ADK and Remote MCP for Supply Chain: Deterministic Governance Across 100+ Data Sources"
+    },
+    "dek": {
+      "it": "Google ha dettagliato la piattaforma AI interna per la supply chain dei data center, costruita con ADK, Gemini 4 Hydrogen, Spanner, BigQuery e Remote MCP. Un unico layer semantico governato serve team operativi e agenti di coding, ma il modello poggia su uno stack cloud pesante e non pubblica metriche di costo o latenza.",
+      "en": "Google has detailed its internal data center supply chain AI platform built on ADK, Gemini 4 Hydrogen, Spanner, BigQuery, and Remote MCP. A single governed semantic layer serves both operations teams and IDE coding agents, though the blueprint relies on a heavy cloud stack and omits cost and latency metrics."
+    },
+    "category": {
+      "it": "NEWS NOTE / AGENTI AI",
+      "en": "NEWS NOTE / AI AGENTS"
+    },
+    "tags": {
+      "it": [
+        "Google",
+        "ADK",
+        "Remote MCP",
+        "Agenti AI",
+        "Supply Chain",
+        "Governance Dati"
+      ],
+      "en": [
+        "Google",
+        "ADK",
+        "Remote MCP",
+        "AI Agents",
+        "Supply Chain",
+        "Data Governance"
+      ]
+    },
+    "published": "2026-12-26",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261226a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il fatto",
+          "title": "Riconciliare oltre 100 fonti dati nella supply chain dei data center",
+          "paragraphs": [
+            "Il 22 dicembre 2026 il [Google Developers Blog](https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/) ha pubblicato un approfondimento tecnico firmato da Nick Roan e Nestor Trejo Gimenez sulla piattaforma AI interna per la supply chain dei data center. Il sistema riconcilia **oltre 100 fonti dati eterogenee** distribuite su più di una dozzina di sistemi operativi, di pianificazione e commerciali.",
+            "Google inquadra il problema in due colli di bottiglia paralleli. I team operativi faticano a rispondere a domande trasversali senza riconciliazioni manuali in cui piccoli disallineamenti passano inosservati. Gli sviluppatori interni, a loro volta, perdono tempo a cercare le tabelle autorevoli, chiedere accessi separati e tradurre regole di business non scritte nel codice.",
+            "Per affrontare entrambi i fronti, Google ha costruito su Google Cloud una piattaforma unica basata su [Agent Development Kit (ADK)](https://github.com/google/adk-python), Gemini 4 Hydrogen, BigQuery, Spanner, agent search in Gemini e [Model Context Protocol (MCP)](https://modelcontextprotocol.io)."
+          ],
+          "bullets": [
+            "**Asset fisici a lungo lead time:** chiller, generatori e trasformatori richiedono da 9 a oltre 12 mesi di produzione, quindi un singolo lotto mancante può ritardare l'avvio di una sala server.",
+            "**Dati frammentati:** oltre 100 fonti dati distribuite su più di una dozzina di sistemi tra ERP, portali fornitori, contratti quadro, distinte base (BOM) e cronoprogrammi di cantiere.",
+            "**Primo risultato documentato:** entro poche settimane dal lancio, la piattaforma ha individuato una carenza multi-unità di chiller non segnalata prima della costruzione di un grande campus."
+          ]
+        },
+        {
+          "label": "02 / Architettura e routing semantico",
+          "title": "Un solo layer semantico e routing per concetti invece degli schemi grezzi",
+          "paragraphs": [
+            "La scelta architetturale centrale è un **unico layer semantico governato** che serve sia le sessioni chat dei team operativi sia gli agenti di coding negli IDE. Ogni richiesta attraversa lo stesso guardrail IAM a due livelli sul confine di ingresso prima che l'orchestratore ADK risolva schemi o strumenti.",
+            "Google scarta esplicitamente l'approccio di passare interi schemi ERP o distinte base (BOM) dentro un prompt monolitico. Su basi dati aziendali ampie, questa pratica genera join inventati, filtri obbligatori omessi (come codici di organizzazione acquisti o flag di snapshot) e codice fragile.",
+            "Al suo posto entra il **Concept-First Semantic Routing**. Un router semantico mappa l'intento in linguaggio naturale verso un concetto di dominio versionato prima di generare qualsiasi query, ancorando l'agente alle definizioni di business invece che ai nomi grezzi delle tabelle."
+          ],
+          "bullets": [
+            "**Guardrail IAM a due livelli:** il controllo degli accessi avviene una sola volta sul perimetro di ingresso, prima che l'orchestratore ADK risolva schemi, concetti o tool.",
+            "**Concetti di business versionati:** domande ricorrenti come consegne multi-canale, riconciliazione delle date di fabbisogno o modelli di costo BOM diventano target di routing espliciti.",
+            "**Unico layer per due utenze:** le chat dei team operativi e gli agenti di coding negli IDE consumano la stessa semantica governata, evitando integrazioni duplicate."
+          ]
+        },
+        {
+          "label": "03 / Contratti deterministici e Remote MCP",
+          "title": "Separare ragionamento ed esecuzione con contratti deterministici",
+          "paragraphs": [
+            "Una volta instradata la richiesta sul concetto corretto, l'esecuzione è vincolata da **contratti deterministici**. L'architettura separa in modo netto il ragionamento flessibile (capire l'intento e mapparlo sul dominio) dall'esecuzione, che segue regole esplicite anziché l'improvvisazione del modello.",
+            "Questa separazione rende gestibile **Remote MCP** in produzione. Invece di configurazioni MCP locali frammentate o accessi diretti ai database, gli sviluppatori collegano gli agenti a un layer Remote MCP centralizzato che standardizza scoperta dei tool, autenticazione e policy di sicurezza.",
+            "Secondo Google, questo confine condiviso ha permesso ai team di ingegneria di rilasciare strumenti interni molto più rapidamente rispetto ai cicli tradizionali, mantenendo tracciabilità centralizzata."
+          ],
+          "bullets": [
+            "**Contratti deterministici:** codificano tabelle autorevoli, filtri `WHERE` obbligatori e regole di snapshot-pinning, bloccando l'esecuzione (fail-closed) se i vincoli non sono rispettati.",
+            "**Dorsale dati:** Spanner gestisce la consistenza transazionale dei record operativi e BigQuery i carichi analitici su larga scala, insieme a Gemini 4 Hydrogen e alla ricerca agentica in Gemini.",
+            "**Layer Remote MCP:** espone tool e schemi approvati tramite un confine remoto standardizzato, permettendo ai builder negli IDE di creare strumenti interni senza wrapper API ad hoc né accesso SQL diretto."
+          ]
+        },
+        {
+          "label": "04 / Cosa possono ricavarne le aziende",
+          "title": "Pattern replicabili per chi integra agenti AI su gestionali frammentati",
+          "paragraphs": [
+            "Il caso riguarda data center hyperscale, ma il problema è familiare a molte aziende manifatturiere e logistiche. Ordini nell'ERP, conferme fornitori su portali o fogli di calcolo e distinte base tecniche vivono spesso in silos separati con regole non documentate.",
+            "Il resoconto di Google conferma un principio ormai chiaro nei sistemi agentici in produzione: una finestra di contesto più ampia non risolve la frammentazione dei dati. L'affidabilità nasce dal **ridurre ciò che il modello può improvvisare**, spostando i vincoli di business fuori dall'LLM.",
+            "Anche se l'implementazione di Google usa Spanner e BigQuery, la separazione strutturale — IAM sul perimetro, routing per concetti, contratti deterministici e Remote MCP — è replicabile su PostgreSQL, data warehouse standard e orchestratori open-source."
+          ],
+          "bullets": [
+            "**Definire prima il contratto semantico:** prima di collegare agenti a ERP o magazzini, conviene fissare tabelle autorevoli, filtri obbligatori e regole di snapshot come artefatti versionati.",
+            "**Unificare operatori e sviluppatori:** esporre lo stesso layer Remote MCP a chat operative e agenti IDE evita che la logica di business diverga tra team diversi.",
+            "**Tenere IAM fuori dal prompt:** identità, permessi e verifiche fail-closed vanno applicati sul perimetro di ingresso e nei tool, mai affidati alle istruzioni testuali del modello."
+          ]
+        },
+        {
+          "label": "05 / Limiti e punti aperti",
+          "title": "Lock-in dello stack, metriche assenti e costi di gestione di Remote MCP",
+          "paragraphs": [
+            "Il post è un caso interno di un operatore hyperscale, non un kit pronto all'uso. Restano fuori dal racconto dettagli cruciali, come la frequenza con cui i contratti si rompono quando cambiano gli schemi ERP a monte e come venga misurata nel tempo l'accuratezza del routing.",
+            "C'è inoltre un **overhead operativo** concreto per organizzazioni più piccole. Gestire server Remote MCP sicuri, policy IAM a due livelli e un catalogo semantico versionato può costare più di alcune integrazioni tradizionali se le fonti dati sono poche.",
+            "Per chi valuta questo approccio, il nodo resta il punto di pareggio: sopra decine di sistemi scollegati e più tipologie di agenti un layer Remote MCP governato si ripaga; sotto quella soglia, API deterministiche convenzionali restano più semplici da mantenere."
+          ],
+          "bullets": [
+            "**Stack proprietario pesante:** il progetto si appoggia a Spanner, BigQuery, Gemini 4 Hydrogen e Google Cloud IAM; portarlo in una PMI o nel mid-market richiede di sostituire gran parte dell'infrastruttura.",
+            "**Assenza di metriche operative:** il post non pubblica tempi di risposta, costi per token, tassi di errore né misure quantitative della riduzione dei tempi di sviluppo dichiarata.",
+            "**Costo di manutenzione della governance:** mantenere aggiornati concetti versionati, contratti deterministici e server Remote MCP al cambiare degli schemi ERP richiede presidio continuo di data engineering."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / What happened",
+          "title": "Reconciling 100+ supply chain sources without manual sync gaps",
+          "paragraphs": [
+            "On December 22, 2026, [Google Developers Blog](https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/) published a technical post by Nick Roan and Nestor Trejo Gimenez detailing Google's internal AI platform for data center supply chain operations. The system reconciles **over 100 heterogeneous data sources** across more than a dozen operational, planning, and commercial tools.",
+            "Google frames the problem as two parallel bottlenecks. Operations teams struggle to answer cross-system readiness questions without manual reconciliation, where small sync gaps easily slip through. Engineering teams face the mirror problem when building internal dashboards or alerts: locating authoritative tables, securing access, and encoding unwritten business rules.",
+            "To address both tracks at once, Google built a single Google Cloud platform combining [Agent Development Kit (ADK)](https://github.com/google/adk-python), Gemini 4 Hydrogen, BigQuery, Spanner, agent search in Gemini, and [Model Context Protocol (MCP)](https://modelcontextprotocol.io)."
+          ],
+          "bullets": [
+            "**Long-lead physical assets:** chillers, generators, and transformers carry 9-to-12+ month manufacturing lead times, so a single missing batch can delay server hall readiness.",
+            "**Fragmented data estate:** over 100 data sources spread across more than a dozen ERP, procurement, supplier commit, BOM, and construction scheduling systems.",
+            "**First documented catch:** within weeks of launch, the platform flagged an unspotted, multi-unit chiller shortfall ahead of a major campus build."
+          ]
+        },
+        {
+          "label": "02 / Architecture and semantic routing",
+          "title": "One semantic layer and concept-first routing instead of raw schemas",
+          "paragraphs": [
+            "The core design choice is **one governed semantic layer** serving both human operators in chat and coding agents inside IDEs. Every request hits the same entry-boundary two-tier IAM guardrail before the ADK orchestrator inspects any schema or invokes a tool.",
+            "Google explicitly avoids dumping wide ERP or Bill of Materials (BOM) schemas into a monolithic prompt. In enterprise data estates, raw schema injection routinely produces hallucinated table joins, dropped mandatory filters such as purchasing organization codes or snapshot flags, and brittle generated code.",
+            "Instead, the platform uses **Concept-First Semantic Routing**. A semantic router maps natural-language intent to a versioned domain concept before any query generation or data retrieval begins, anchoring the agent to business definitions rather than raw table names."
+          ],
+          "bullets": [
+            "**Two-tier IAM entry boundary:** access control is enforced once at the perimeter before the ADK orchestrator resolves schemas, concepts, or tools.",
+            "**Versioned business concepts:** recurring questions such as multi-channel supplier deliveries, need-by date reconciliation, or BOM should-cost modeling become explicit routing targets.",
+            "**Shared consumer model:** operations chat sessions and IDE coding agents consume the exact same governed semantics rather than maintaining parallel integrations."
+          ]
+        },
+        {
+          "label": "03 / Deterministic contracts and Remote MCP",
+          "title": "Separating reasoning from execution with deterministic contracts",
+          "paragraphs": [
+            "Once a request is routed to a domain concept, execution is constrained by **deterministic contracts**. The architecture draws a hard line between flexible reasoning (interpreting user intent and mapping it to concepts) and execution, which follows explicit rules rather than model improvisation.",
+            "This separation is what makes **Remote MCP** practical in a production environment. Rather than running ad-hoc local MCP servers or granting coding agents direct SQL access, engineers connect to a centrally governed Remote MCP layer that standardizes tool discovery, authentication, and policy enforcement.",
+            "According to Google, this shared boundary allowed internal engineering teams to ship custom workflow tools significantly faster than traditional cycles while keeping auditability intact."
+          ],
+          "bullets": [
+            "**Deterministic contracts:** encode authoritative tables, mandatory `WHERE` filters, and snapshot-pinning rules so execution fails closed when constraints are missing.",
+            "**Data backbone:** Spanner handles transactional consistency for operational records while BigQuery serves large-scale analytical workloads, paired with Gemini 4 Hydrogen and agent search in Gemini.",
+            "**Remote MCP layer:** exposes approved tools and schemas over a standardized remote boundary, letting IDE builders ship internal tools without writing custom API wrappers or querying raw databases."
+          ]
+        },
+        {
+          "label": "04 / Implications for engineering teams",
+          "title": "What companies with fragmented ERPs can take from this pattern",
+          "paragraphs": [
+            "The pattern is relevant well beyond hyperscale data centers. Most mid-size manufacturing, logistics, and distribution companies face a smaller version of the same problem: orders in an ERP, supplier updates in portals or spreadsheets, and engineering BOMs living in separate silos.",
+            "Google's write-up confirms an architectural lesson that is becoming standard in production agent systems: larger context windows do not fix fragmented data. Reliability comes from **narrowing what the model is allowed to improvise** and encoding business invariants outside the LLM.",
+            "Although Google's implementation runs on Spanner and BigQuery, the structural split—entry-boundary IAM, concept-first routing, deterministic query contracts, and Remote MCP—can be replicated on PostgreSQL, standard cloud data warehouses, and open-source orchestrators."
+          ],
+          "bullets": [
+            "**Fix the semantic contract first:** before wiring agents to an ERP or warehouse, define authoritative tables, mandatory filters, and snapshot rules as versioned artifacts.",
+            "**Unify human and builder interfaces:** exposing the same Remote MCP layer to operations chat and IDE coding agents prevents business logic from drifting across teams.",
+            "**Keep IAM outside the prompt:** identity, permissions, and fail-closed checks belong at the entry boundary and tool layer, never inside model instructions."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "Stack lock-in, missing metrics, and Remote MCP maintenance cost",
+          "paragraphs": [
+            "The blog post is an internal case study from a company operating at hyperscale, not a turnkey reference kit. Several operational details remain undocumented, including how frequently contracts break when upstream ERP schemas change and how the team evaluates routing accuracy over time.",
+            "There is also a clear **operational overhead** for smaller organizations. Running and securing Remote MCP servers, maintaining two-tier IAM boundaries, and curating a semantic layer can cost more than building a few conventional integrations if the number of data sources is small.",
+            "For teams evaluating this approach, the main open question is where the break-even point sits: once a company crosses dozens of disconnected systems and multiple agent consumers, a governed Remote MCP layer pays off; below that threshold, simpler deterministic APIs remain easier to run."
+          ],
+          "bullets": [
+            "**Heavy cloud stack:** the reference design depends on Spanner, BigQuery, Gemini 4 Hydrogen, and Google Cloud IAM; adapting it to SMEs or mid-market stacks requires substituting core infrastructure.",
+            "**No operational benchmarks:** the post does not disclose query latency, token costs, error rates, or quantitative measurements of the claimed speedup for internal tool builders.",
+            "**Governance maintenance cost:** keeping versioned business concepts, deterministic contracts, and Remote MCP servers aligned with shifting ERP schemas requires dedicated data-engineering ownership."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "La piattaforma supply chain di Google mostra che gli agenti AI su dati aziendali frammentati reggono in produzione grazie a IAM sul perimetro, routing per concetti, contratti deterministici e un layer Remote MCP condiviso: principi replicabili anche fuori da Google Cloud, a patto di valutare il costo di manutenzione rispetto alla scala reale delle fonti dati.",
+      "en": "Google's supply chain platform shows that production AI agents over fragmented enterprise data rely less on raw model autonomy than on entry-boundary IAM, concept-first routing, deterministic query contracts, and a shared Remote MCP layer—an architecture whose principles are portable even if the underlying Google Cloud stack and maintenance overhead are not for every team."
+    }
+  },
+  {
     "id": "cloudflare-tepd-disaggregation-multimodal-llms",
     "index": "051",
     "slugs": {
