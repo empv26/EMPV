@@ -133,7 +133,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Come applicare la lezione senza sovra-ingegnerizzare",
           "paragraphs": [
             "Per chi gestisce in casa modelli multimodali open-weight, la lezione principale è architetturale e non legata a un singolo provider. Le assunzioni del serving solo testo cedono quando documenti, schermate e immagini condividono la memoria GPU con KV cache a contesto lungo.",
-            "Non serve replicare integralmente la topologia a quattro pool di Cloudflare per trarne beneficio. Misurare dove si fermano le richieste prima del prefill — tra code CPU e vision encoder — permette di intervenire in modo mirato senza sovra-ingegnerizzare il cluster."
+            "Non serve replicare integralmente la topologia a quattro pool di Cloudflare per trarne beneficio. Misurare dove si fermano le richieste prima del prefill — tra code CPU e vision encoder — permette di intervenire in modo mirato senza sovra-ingegnerizzare il cluster.",
+            "Per dimensionare pipeline multimodali open-weight senza sovra-ingegnerizzare il routing, EMPV affianca i team su architetture di [AI locale e on-premise](https://empv.it/it/intelligenza-artificiale-locale-aziende/) e progetti di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ],
           "bullets": [
             "**Profilare prima di separare:** verificare se i picchi di TTFT derivino da code CPU di tokenizzazione, OOM del vision encoder o saturazione del prefill prima di introdurre nuovi tier di servizio.",
@@ -206,7 +207,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "How to apply the lesson without over-engineering",
           "paragraphs": [
             "For companies self-hosting open-weight multimodal models, the main takeaway is architectural rather than vendor-specific. Text-only serving assumptions break when documents, screenshots, and images share GPU memory with long-context KV caches.",
-            "Teams do not need to replicate Cloudflare's exact four-pool topology to benefit from the diagnosis. Inspecting where requests stall before prefill—on CPU queues or vision encoders—helps prioritize simpler fixes before taking on multi-pool orchestration."
+            "Teams do not need to replicate Cloudflare's exact four-pool topology to benefit from the diagnosis. Inspecting where requests stall before prefill—on CPU queues or vision encoders—helps prioritize simpler fixes before taking on multi-pool orchestration.",
+            "To size open-weight multimodal serving pipelines without over-engineering routing or multi-pool orchestration, EMPV supports engineering teams with [on-premise AI for businesses](https://empv.it/en/on-premise-ai-business/) and [business process automation](https://empv.it/en/business-process-automation/)."
           ],
           "bullets": [
             "**Profile before splitting:** measure whether TTFT spikes come from CPU tokenization, vision encoding OOMs, or prefill compute saturation before adding new service tiers.",
@@ -323,7 +325,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Cosa resta da verificare fuori dall'ecosistema Google",
           "paragraphs": [
             "DeepMind stessa presenta questi risultati come una valutazione iniziale, e i numeri confermano che la prompt injection indiretta viene ridotta ma non azzerata. Anche un calo di 3x o 4x degli attacchi riusciti lascia un rischio residuo serio quando un agente ha permessi di scrittura su codice o API aziendali.",
-            "Per le aziende che progettano agenti oggi, il punto non è attendere un modello di oversight proprietario. Conviene prima blindare lo strato di esecuzione dei tool con credenziali a minimo privilegio, regole deterministiche in uscita e log di sessione esterni al contesto del modello."
+            "Per le aziende che progettano agenti oggi, il punto non è attendere un modello di oversight proprietario. Conviene prima blindare lo strato di esecuzione dei tool con credenziali a minimo privilegio, regole deterministiche in uscita e log di sessione esterni al contesto del modello.",
+            "Per separare i controlli deterministici in codice dalla supervisione basata su modelli negli agenti in produzione, EMPV offre [consulenza AI aziendale](https://empv.it/it/consulenza-intelligenza-artificiale/) e [formazione AI aziendale](https://empv.it/it/formazione-ai-aziendale/)."
           ],
           "bullets": [
             "**Metriche autodichiarate dal vendor:** la riduzione 4x e il tasso di interruzione intorno all'1% derivano dalla prima valutazione di DeepMind; non sono pubblici i tassi dettagliati di falsi positivi e falsi negativi per singola categoria di azione.",
@@ -391,7 +394,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "What remains unverified outside Google's ecosystem",
           "paragraphs": [
             "DeepMind frames this release as an early assessment, and the numbers confirm that indirect prompt injection is reduced rather than eliminated. Even a 3x to 4x drop in attack success still leaves residual risk when agents hold write permissions on production codebases or corporate APIs.",
-            "For companies building internal agents today, the takeaway is architectural rather than product-specific: do not wait for a vendor's built-in oversight model to solve perimeter security. Enforce least-privilege credentials, deterministic egress rules, and session-level audit logs at the tool execution layer first."
+            "For companies building internal agents today, the takeaway is architectural rather than product-specific: do not wait for a vendor's built-in oversight model to solve perimeter security. Enforce least-privilege credentials, deterministic egress rules, and session-level audit logs at the tool execution layer first.",
+            "To separate deterministic policy checks in code from model-based oversight in production agent workflows, EMPV supports engineering teams through [AI consulting](https://empv.it/en/ai-consulting/) and [AI training for businesses](https://empv.it/en/ai-training-businesses/)."
           ],
           "bullets": [
             "**Vendor-reported metrics:** the 4x reduction and ~1% interruption rate come from DeepMind's own early assessment; granular false-positive and false-negative breakdowns by action type are not publicly auditable yet.",
@@ -494,7 +498,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Cosa dimostra davvero il caso e cosa resta da verificare",
           "paragraphs": [
             "Usare un post promozionale rimosso come prova statistica di un crollo uniforme del traffico sarebbe scorretto. Gli autori scrivevano dalla prospettiva di Cloud Networking, non con accesso ai dati interni di traffico di Google Search.",
-            "Prima di modificare l'architettura web o riallocare il budget SEO conviene quindi tenere fermi quattro limiti verificati:"
+            "Prima di modificare l'architettura web o riallocare il budget SEO conviene quindi tenere fermi quattro limiti verificati:",
+            "Per misurare l'impatto reale delle risposte AI sul traffico organico e adeguare i flussi digitali di acquisizione, EMPV supporta le aziende con percorsi di [consulenza AI aziendale](https://empv.it/it/consulenza-intelligenza-artificiale/) e [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ],
           "bullets": [
             "**Testo primario non più online:** Poiché il post di Google Cloud del 15 dicembre restituisce `404`, l'analisi si basa sugli estratti documentati da Search Engine Roundtable e [The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites).",
@@ -547,7 +552,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "What the deleted post proves and what remains unverified",
           "paragraphs": [
             "Treating a retracted Cloud marketing post as hard proof of a universal traffic collapse would overstate the evidence. The authors wrote from a Cloud networking perspective, not with access to Google Search's internal traffic ledger.",
-            "Before changing web architecture or reallocating SEO budgets, four concrete boundaries remain open for verification:"
+            "Before changing web architecture or reallocating SEO budgets, four concrete boundaries remain open for verification:",
+            "To measure how AI answer engines affect referral traffic and adapt content and acquisition workflows accordingly, EMPV works with teams on [AI consulting](https://empv.it/en/ai-consulting/) and [business process automation](https://empv.it/en/business-process-automation/)."
           ],
           "bullets": [
             "**Deleted primary text:** Because the December 15 Google Cloud post now returns `404`, external analysis depends on excerpts archived and reported by Search Engine Roundtable and [The Verge](https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites).",
