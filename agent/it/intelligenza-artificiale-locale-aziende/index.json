@@ -1,0 +1,41 @@
+{
+  "url": "https://empv.it/it/intelligenza-artificiale-locale-aziende/",
+  "language": "it",
+  "type": "commercial",
+  "title": "AI locale e on-premise per documenti aziendali | EMPV",
+  "description": "Valutiamo e progettiamo sistemi AI on-premise con modelli open-weight: hardware, controllo dei dati aziendali e integrazione nei flussi.",
+  "updated": "2026-12-26",
+  "markdownUrl": "https://empv.it/agent/it/intelligenza-artificiale-locale-aziende/index.md",
+  "jsonUrl": "https://empv.it/agent/it/intelligenza-artificiale-locale-aziende/index.json",
+  "markdown": "EMPV / LOCAL AI\n\n# L'intelligenza artificiale, anche all'interno della tua azienda.\n\nL'AI locale permette di eseguire modelli open-weight su infrastrutture controllate dall'organizzazione. Prima di investire in server o GPU, valutiamo con test riproducibili se conviene davvero rispetto al cloud o a un'architettura ibrida.\n\n01\n\n## AI locale, cloud europeo o architettura ibrida?\n\nLa scelta dipende da sensibilità dei dati, qualità richiesta in italiano, volume di richieste, latenza e costi di gestione nel tempo. Locale non significa automaticamente più sicuro, più economico o conforme alle normative.\n\n- On-premise / locale: indicato quando segreti industriali, disegni tecnici, dati sanitari o vincoli contrattuali vietano l'invio a provider esterni o quando il volume continuativo ammortizza l'hardware.\n\n- Cloud dedicato (region UE): spesso più efficace nella fase iniziale o per compiti di ragionamento complesso dove i modelli proprietari offrono un margine qualitativo superiore.\n\n- Architettura ibrida con routing: elaborazione locale per documenti riservati o estrazioni ad alto volume, cloud controllato solo per attività non sensibili approvate.\n\n02\n\n## Documenti, manuali e sistemi aziendali\n\nProgettiamo sistemi di ricerca e assistenza su manuali tecnici, procedure interne, capitolati, listini e storici di commessa, rispettando sempre ruoli, permessi di reparto e tracciabilità delle fonti.\n\n- Retrieval documentale (RAG) con citazione esplicita del documento e della revisione consultata.\n\n- Capacità di astensione verificata: il sistema deve segnalare quando l'informazione manca invece di inventare una risposta.\n\n- Integrazione controllata con ERP, archivi documentali e flussi di approvazione umana.\n\n03\n\n## Hardware, modelli open-weight e memoria reale\n\nI benchmark pubblici in inglese non misurano come si comporta un modello sui documenti tecnici o amministrativi in italiano. Attraverso il metodo del nostro Local AI Capability Lab verifichiamo i requisiti reali prima di ogni acquisto.\n\n- Dimensionamento di VRAM/RAM, quantizzazione (FP8, INT4/GGUF), cache di contesto e tempi di risposta sotto richieste simultanee.\n\n- Valutazione di modelli compatti, MoE o specializzati su estrazione strutturata JSON, sintesi e classificazione.\n\n- Analisi di consumi, aggiornamenti, backup, monitoraggio e manutenzione del server di inferenza.\n\n04\n\n## Fattibilità prima dell'investimento hardware\n\nAnalizziamo workload, documenti campione, infrastruttura e integrazioni prima di proporre acquisti o sviluppi. La valutazione produce criteri oggettivi di qualità, latenza e costo totale: può indicare una soluzione locale, ibrida o cloud, oppure concludere che al momento non conviene procedere.\n\n05\n\n## Sicurezza, isolamento e governance AI Act\n\nEseguire un modello in rete locale riduce l'esposizione verso terzi, ma non elimina i rischi interni: servono controllo accessi sui documenti indicizzati, isolamento tra agenti o reparti che condividono lo stesso server di inferenza, logging e procedure coerenti con GDPR e AI Act.\n\nEMPV / FAQ\n\n## Domande frequenti sull'AI locale aziendale\n\nCriteri pratici su privacy, hardware, qualità dei modelli open-weight e costi di esercizio on-premise.\n\n### 01 Quando conviene davvero un sistema AI on-premise rispetto al cloud?\n\nConviene quando i documenti trattati contengono proprietà intellettuale o dati che non possono lasciare la rete aziendale, oppure quando l'uso è continuativo e ad alto volume tale da giustificare l'investimento in hardware dedicato e manutenzione rispetto ai costi API.\n\n### 02 Con l'AI locale i dati aziendali escono dalla nostra rete?\n\nNo, se l'intera catena (modello di inferenza, embedding, database vettoriale e interfaccia) è ospitata su server aziendali o infrastruttura dedicata isolata. In fase di progetto verifichiamo esplicitamente che nessun componente richiami API esterne o telemetrie non autorizzate.\n\n### 03 Che hardware serve per eseguire un LLM locale in azienda?\n\nDipende dalla dimensione del modello, dalla lunghezza dei documenti e dal numero di utenti simultanei. Per estrazioni mirate e ricerca documentale in piccole/medie squadre possono bastare workstation o server con singola GPU professionale; carichi concorrenti o modelli MoE estesi richiedono nodi multi-GPU. Dimensioniamo l'hardware solo dopo test sui vostri casi reali.\n\n### 04 Come verificate l'affidabilità di un modello open-weight sui documenti italiani?\n\nCostruiamo un set di test rappresentativo sui vostri documenti e compiti reali (estrazione campi, domande su manuali, casi limite) misurando accuratezza fattuale, fedeltà alle fonti, validità del formato JSON, capacità di astensione e latenza prima di decidere il passaggio in produzione.\n\n### 05 Installare un modello AI on-premise ci rende automaticamente conformi all'AI Act e al GDPR?\n\nNo. L'infrastruttura locale aiuta sulla sovranità del dato, ma restano necessari controllo accessi per ruolo, tracciabilità degli output, supervisione umana, alfabetizzazione del personale e valutazione dei rischi normativi in base all'uso concreto del sistema.\n\n[Automazione dei processi aziendali](<https://empv.it/it/automazione-processi-aziendali/>) [Consulenza AI per aziende](<https://empv.it/it/consulenza-intelligenza-artificiale/>) [AI Lab: Local AI Capability Lab](<https://empv.it/it/lab/local-ai/>) [Nota tecnica: AI on-premise vs cloud: quando conviene](<https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/>) [Nota tecnica: Come valutare un LLM locale prima della produzione](<https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/>)\n\n## Richiedi una valutazione AI locale\n\n[Scrivici](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Richiesta%20consulenza>) [WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/automazione-processi-aziendali/",
+      "label": "Automazione dei processi aziendali"
+    },
+    {
+      "url": "https://empv.it/it/consulenza-intelligenza-artificiale/",
+      "label": "Consulenza AI per aziende"
+    },
+    {
+      "url": "https://empv.it/it/lab/local-ai/",
+      "label": "AI Lab: Local AI Capability Lab"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/ai-on-premise-vs-cloud-quando-conviene/",
+      "label": "Nota tecnica: AI on-premise vs cloud: quando conviene"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/",
+      "label": "Nota tecnica: Come valutare un LLM locale prima della produzione"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Richiesta%20consulenza",
+      "label": "Scrivici"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

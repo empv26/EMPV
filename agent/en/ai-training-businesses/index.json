@@ -1,0 +1,37 @@
+{
+  "url": "https://empv.it/en/ai-training-businesses/",
+  "language": "en",
+  "type": "commercial",
+  "title": "Corporate AI Training for Operations Teams | EMPV",
+  "description": "Practical corporate AI training from Bergamo, Italy: real workflow use cases, LLM failure modes, data boundaries, and EU AI Act literacy.",
+  "updated": "2026-12-26",
+  "markdownUrl": "https://empv.it/agent/en/ai-training-businesses/index.md",
+  "jsonUrl": "https://empv.it/agent/en/ai-training-businesses/index.json",
+  "markdown": "EMPV / AI TRAINING\n\n# Artificial intelligence training for businesses\n\nPractical corporate AI training for leadership, managers and operational teams from Bergamo across Italy. Exercises focus on real departmental work, output verification, data boundaries and responsible use.\n\n01\n\n## From fundamentals to real departmental workflows\n\nWe explain clearly how language models work, why they fail and how to structure prompts and verification steps that produce dependable drafts in everyday business operations.\n\n- Sales and administration: summarizing tenders and inquiries, drafting replies and structuring data from emails and attachments.\n\n- Technical and operations teams: navigating technical documentation, verification checklists, revision comparisons and reporting.\n\n- Repeatable verification habits: spotting plausible errors, checking figures and sources, and keeping critical decisions human.\n\n02\n\n## Separate tracks for leadership, managers and operational teams\n\nOne-size-fits-all workshops rarely translate into daily habits. We tailor scope, duration and exercises to each group's role, approved company tools and starting familiarity.\n\n- Leadership and managers: where AI fits in business workflows, real limitations, cost trade-offs, priorities and governance.\n\n- Hands-on department labs: guided exercises built from real use cases gathered ahead of the session.\n\n- Delivered on-site in Bergamo and Lombardy or in interactive remote workshops for focused groups.\n\n03\n\n## Data confidentiality and approved tool boundaries\n\nUncontrolled use of personal AI accounts on confidential documents is one of the fastest-growing operational risks. Our training establishes clear rules on what can and cannot be entered, how to sanitize inputs and how approved enterprise environments reduce exposure.\n\n04\n\n## AI literacy and EU AI Act readiness\n\nSince 2 February 2025, Article 4 of the EU AI Act has required organizations deploying AI systems to ensure appropriate AI literacy for staff involved in their operation and use, proportionate to role and context.\n\n- Clear coverage of operational risks, model failure modes, bias, human oversight and role accountability.\n\n- Structured training outlines and internal usage guidelines your team can reference afterward.\n\n- Direct handover to our dedicated AI Act consulting service when formal inventories, risk classification and procedures are needed.\n\n05\n\n## Practical materials and post-workshop continuity\n\nEvery program starts with pre-session use-case collection and concludes with reusable checklists and verification patterns tailored to your industry. We do not issue formal certifications or promise unrealistic automation gains—the goal is disciplined, measurable adoption across teams.\n\nEMPV / FAQ\n\n## Frequently asked questions about corporate AI training\n\nPractical details on participants, prerequisites, data confidentiality, EU AI Act literacy and delivery formats.\n\n### 01 Who is EMPV's corporate AI training designed for?\n\nIt is built for executives, department managers and operational staff in SMEs and industrial businesses—including sales, administration, technical offices and operations. Sessions are split by role so every group works on relevant tasks.\n\n### 02 Do participants need technical skills or existing AI licenses?\n\nNo. We tailor sessions both for beginners and for teams already using ChatGPT, Copilot or other assistants who need consistent workflows, verification habits and shared rules. Classroom tools are agreed with the company beforehand.\n\n### 03 Does the training support the EU AI Act literacy obligation?\n\nYes. We cover how models work, failure modes, data boundaries and human oversight aligned with AI literacy expectations. For full organizational readiness—system inventories, risk classification and formal documentation—we offer our dedicated AI Act consulting service.\n\n### 04 Are confidential company documents uploaded to external services during exercises?\n\nNo. Exercises never require entering confidential data into unapproved tools: we use synthetic documents, anonymized cases or exclusively the enterprise environments already authorized by your company.\n\n### 05 Is training delivered on-site in Bergamo or remotely?\n\nBoth formats are available: on-site workshops for companies in Bergamo, Lombardy and Northern Italy, or interactive remote modules scheduled in short blocks so teams can participate without disrupting daily operations.\n\n[Business process automation](<https://empv.it/en/business-process-automation/>) [AI consulting for businesses](<https://empv.it/en/ai-consulting/>) [AI Act consulting and compliance](<https://empv.it/en/ai-act-consulting/>) [On-premise AI and local LLMs for business data](<https://empv.it/en/on-premise-ai-business/>)\n\n## Discuss training for your team\n\n[Email us](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request>) [WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "Business process automation"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "AI consulting for businesses"
+    },
+    {
+      "url": "https://empv.it/en/ai-act-consulting/",
+      "label": "AI Act consulting and compliance"
+    },
+    {
+      "url": "https://empv.it/en/on-premise-ai-business/",
+      "label": "On-premise AI and local LLMs for business data"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request",
+      "label": "Email us"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

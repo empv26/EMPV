@@ -1,0 +1,61 @@
+{
+  "url": "https://empv.it/en/research-notes/claude-opus-5-6-sonnet-5-6-always-on-thinking-safeguards/",
+  "language": "en",
+  "type": "note",
+  "title": "Claude Opus 5.6 & Sonnet 5.6: costs and safeguards | EMPV",
+  "description": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 at flat token rates, adding always-on thinking, classifier fallbacks, and 30-day self-serve retention.",
+  "updated": "2026-12-22",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/claude-opus-5-6-sonnet-5-6-always-on-thinking-safeguards/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/claude-opus-5-6-sonnet-5-6-always-on-thinking-safeguards/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 047\n\nNEWS NOTE / FRONTIER MODELS\n\n# Claude Opus 5.6 and Sonnet 5.6: always-on thinking, API costs, and enterprise safeguards\n\nAnthropic releases Claude Opus 5.6 and Sonnet 5.6 at the same per-token list prices as the 5.5 family, while making adaptive thinking mandatory, adding classifier fallbacks to earlier models, and keeping 30-day retention on self-serve Opus accounts.\n\nPublished 2026-12-22 · 6 min\n\nAnthropic Claude Opus 5.6 Claude Sonnet 5.6 Adaptive Thinking Safeguards Zero Data Retention\n\n01 / The release\n\n## Two upgraded models at flat per-token pricing, with Sonnet 5.6 on Free\n\nOn December 21, 2026, [Anthropic](<https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6>) launched Claude Opus 5.6 (claude-opus-5-6) and Claude Sonnet 5.6 (claude-sonnet-5-6) across the Claude Platform, AWS, Google Cloud, Microsoft Foundry, and Claude apps.\n\nList rates per million tokens remain identical to the 5.5 family: $4 input and $20 output for Opus 5.6, and half that ($2 input and $10 output) for Sonnet 5.6, both with a 1-million-token context window.\n\nOn claude.ai, Sonnet 5.6 becomes the new Free-tier default. Both models also roll out in [Claude Duet](<https://empv.it/en/research-notes/always-on-ai-agents/>) and power Claude 3D Builds, a new artifact type for creating and exporting 3D objects from text instructions.\n\nBehind flat list prices and visual demos, the release changes three operational assumptions for production teams: mandatory API thinking, classifier fallbacks, and self-serve data retention.\n\n02 / Key numbers\n\n## Sharp gains in workflows and vision, with uneven results in terminal tasks\n\nIn Anthropic's [official System Card](<https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card>), the largest jumps over the 5.5 generation show up in multi-step business workflows, spatial reasoning, and coding honesty.\n\nImprovements are not uniform across every suite: on terminal tasks Sonnet 5.6 trails Sonnet 5.5 slightly, reinforcing the need to benchmark upgrades against real company payloads.\n\n- Business workflows (AutomationBench 1.5): Opus 5.6 climbs from 27.0% to 63.0%; Sonnet 5.6 reaches 50.0%.\n\n- Vision and CAD (BenchCAD 2.1 with tools): Opus 5.6 rises from 65.3% to 91.4%, and Sonnet 5.6 scores 82.0%.\n\n- Agentic coding (FrontierCode 2.0 Main, xhigh effort): Opus 5.6 hits 57.6% (up from 47.3%) and Sonnet 5.6 hits 52.1% (up from 42.2%); on Terminal-Bench 4.1 Opus 5.6 reaches 73.0%, while Sonnet 5.6 scores 67.9% versus 68.8% for Sonnet 5.5.\n\n- Document auditing (Sonnet 5.6): in a 540-page corporate audit cited by Anthropic, it caught 94% of planted errors (versus 65% for Sonnet 5.5) and completed all 1,048 marked edits on an annotated slide deck.\n\n- Coding honesty (System Card, Fig. 6.5.4.3.A): when an answer was leaked into context, both 5.6 models used it silently in only 3.3% of runs, down from 17.3% on Opus 5.5 and 11.7% on Sonnet 5.5.\n\n03 / Thinking and real API cost\n\n## Flat list rates do not guarantee flat invoices if you disable thinking today\n\nBoth claude-opus-5-6 and claude-sonnet-5-6 run with adaptive thinking always on: API calls that try to turn thinking off now return an error. Depth is controlled via effort, while latency-sensitive teams can opt into Opus 5.6 Fast mode (up to 2.5x faster on Google Cloud, at $8 input and $40 output per million tokens).\n\nAnthropic advises teams migrating from Sonnet 5.5 without thinking to set effort to low and raise max\\_tokens. In high-volume pipelines like inbox triage or quote extraction, extra reasoning tokens per request still increase p95 latency and output spend, which costs five times the input rate.\n\nSwapping only the model string can therefore break existing clients or raise monthly spend. Teams should measure cost per document on real payloads while keeping lightweight models like Haiku 5.5 or [structured model routing](<https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/>) for repetitive tasks.\n\n04 / Safeguards and retention\n\n## Conservative classifiers, visible fallbacks, and the enterprise ZDR boundary\n\nAnthropic determined that unsafeguarded Opus 5.6 crosses its Responsible Scaling Policy CB-2 threshold for biological capabilities, delaying general release, and applied the same biological classifiers to a Sonnet model for the first time.\n\nPretraining restrictions are covered in [Sam McCandlish's December 18 post](<https://www.anthropic.com/news/expanding-safeguards-ai-research>), while API routing rules are documented under [Fallback models](<https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models>).\n\n- Screened domains: biology, cybersecurity, [cryptography and advanced mathematics](<https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/>), and (on Opus 5.6 only) LLM pretraining research.\n\n- Visible fallback routing: when a classifier triggers in apps (or via API when enabled), requests visibly redirect to a permitted earlier model (claude-opus-5-5, claude-opus-5, or claude-opus-4-8 for Opus 5.6; claude-sonnet-5-5 or claude-sonnet-5 for Sonnet 5.6).\n\n- False positives: Anthropic notes that filters start conservative and may flag legitimate work; defensive teams can apply for the Cyber Verification Program Defense Access tier, which cuts false positives by at least 60%.\n\n- 30-day retention vs ZDR: on self-serve Claude Platform accounts, Opus 5.6 retains data for 30 days. Zero Data Retention (ZDR) requires Enterprise access (or the Verification Portal), paired with beta [Enterprise Frontier Safeguards (EFS)](<https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards>).\n\n05 / Pre-migration checks\n\n## What teams should verify before moving production traffic to Claude 5.6\n\nMost headline launch scores were measured at maximum effort, and the 91.2% CVE Rediscovery score ran internally with cyber and bio safeguards switched off. Production planning should rely on low or medium effort benchmarks with full classifiers active.\n\nFor businesses deciding where Sonnet 5.6 or Opus 5.6 pay off versus smaller cloud or local models, the practical sequence starts with [AI consulting for businesses](<https://empv.it/en/ai-consulting/>), moves into controlled [business process automation](<https://empv.it/en/business-process-automation/>) with routing and human approval, and closes retention gaps via [AI Act consulting](<https://empv.it/en/ai-act-consulting/>).\n\n- API compatibility: confirm no client sends a thinking-off parameter that will fail immediately on deploy.\n\n- Explicit fallback handling: handle refusal and fallback responses in code so a drop to Opus 5 or Sonnet 5.5 never degrades structured JSON outputs silently.\n\n- Data governance: verify ZDR eligibility, retention terms, and regional data handling before sending ERP records, contracts, or customer data through self-serve Opus 5.6 keys.\n\nEMPV / TAKEAWAY\n\nOpus 5.6 and Sonnet 5.6 bring clear gains in workflows, vision, and coding honesty at unchanged list prices, but mandatory thinking, classifier fallbacks, and 30-day retention on self-serve Opus require cost benchmarks and contract checks before migrating production traffic.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "label": "Anthropic"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/always-on-ai-agents/",
+      "label": "Claude Duet"
+    },
+    {
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "label": "official System Card"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/tokedex-ai-model-routing-costs/",
+      "label": "structured model routing"
+    },
+    {
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "label": "Sam McCandlish's December 18 post"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models",
+      "label": "Fallback models"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/openai-anthropic-post-quantum-cryptography/",
+      "label": "cryptography and advanced mathematics"
+    },
+    {
+      "url": "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
+      "label": "Enterprise Frontier Safeguards (EFS)"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "AI consulting for businesses"
+    },
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "business process automation"
+    },
+    {
+      "url": "https://empv.it/en/ai-act-consulting/",
+      "label": "AI Act consulting"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

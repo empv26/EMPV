@@ -1,0 +1,77 @@
+{
+  "url": "https://empv.it/it/research-notes/page/2/",
+  "language": "it",
+  "type": "notesIndex",
+  "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 2",
+  "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 2.",
+  "updated": "2026-12-25",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/page/2/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/page/2/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Note su sistemi, AI e operazioni.\n\nAppunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto.\n\nNOTE / 041\n\nNEWS NOTE / AGENTS\n\n## [OpenAI Skydive: ChatGPT controlla il Mac in tempo reale tramite flusso video](<https://empv.it/it/research-notes/openai-skydive-chatgpt-controllo-mac-tempo-reale/>)\n\nBasata su GPT-6.1 Terra, la nuova interfaccia dell'app desktop ChatGPT sostituisce il ciclo a screenshot con lo streaming continuo dello schermo. Cosa cambia per l'automazione aziendale e quali rischi restano aperti.\n\n15/12/2026 4 min OpenAI Skydive GPT-6.1 Terra\n\nNOTE / 040\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## [Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua](<https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/>)\n\nUn nuovo studio quantifica i consumi di ChatGPT e Codex, evidenziando quanto la complessità delle richieste incida sull'utilizzo delle risorse.\n\n12/12/2026 3 min OpenAI ChatGPT Codex\n\nNOTE / 039\n\nTECH NOTE / AUTOMATION\n\n## [Come automatizzare un gestionale aziendale senza API](<https://empv.it/it/research-notes/automatizzare-gestionale-senza-api/>)\n\nLe novità di UiPath riportano l'attenzione sulle applicazioni già in uso nelle PMI. Quando manca un'API, importazione di file e automazione dell'interfaccia possono ridurre il lavoro manuale, con vincoli diversi di affidabilità e manutenzione.\n\n12/12/2026 5 min PMI Gestionale RPA\n\nNOTE / 038\n\nSYSTEMS NOTE / AI AGENTS\n\n## [Dots, Muse, Grok Bot e Claude Duet: la corsa agli agenti AI sempre attivi](<https://empv.it/it/research-notes/agenti-ai-sempre-attivi/>)\n\nOpenAI, Meta, Anthropic, Google e xAI stanno portando sul mercato assistenti capaci di lavorare anche quando l’utente non è collegato. OpenClaw e Hermes Agent propongono un’alternativa open source.\n\n11/12/2026 6 min Agenti AI Dots Muse\n\nNOTE / 037\n\nSYSTEMS NOTE / SECURITY\n\n## [OpenAI e Anthropic accelerano la transizione alla crittografia post-quantistica](<https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/>)\n\nLe due aziende anticipano la migrazione dei propri sistemi alla prima metà del 2027. Le debolezze segnalate non riguardano gli standard post-quantistici del NIST: per le imprese il primo passo è inventariare le dipendenze crittografiche.\n\n09/12/2026 4 min OpenAI Anthropic Crittografia post-quantistica\n\nNOTE / 036\n\nTECH NOTE / LOCAL AI\n\n## [MedGemma 2: l’AI sanitaria di Google può funzionare anche offline](<https://empv.it/it/research-notes/medgemma-2-ai-sanitaria-locale/>)\n\nDue modelli specializzati per sviluppare applicazioni sanitarie con strumenti software e inferenza locale.\n\n09/12/2026 4 min MedGemma 2 AI sanitaria AI locale\n\nNOTE / 035\n\nFIELD NOTE / BUSINESS OPERATIONS\n\n## [Rapportini di cantiere digitali: come collegare tecnici, ufficio e gestionale](<https://empv.it/it/research-notes/rapportini-cantiere-digitali/>)\n\nDalla raccolta delle ore lavorate alla registrazione dei materiali, delle fotografie e dei rilievi. Come digitalizzare gli interventi tecnici senza duplicare il lavoro amministrativo.\n\n07/12/2026 4 min Rapportini digitali Gestione cantieri Interventi tecnici\n\nNOTE / 034\n\nTECH NOTE / LOCAL AI\n\n## [MiniCPM5: agenti AI locali su smartphone e PC](<https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/>)\n\nOpenBMB pubblica un modello da 15 miliardi di parametri con 2,5 miliardi attivi. L'inferenza su iPhone usa la memoria flash per ridurre la RAM occupata; integrare strumenti aziendali richiede un livello applicativo separato.\n\n07/12/2026 4 min MiniCPM5 OpenBMB AI locale\n\nNOTE / 033\n\nTECH NOTE / LOCAL AI\n\n## [Qwen4-35B-A3B: quanta memoria serve per l’AI locale?](<https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/>)\n\nAlibaba apre i pesi di Qwen4. Tre miliardi di parametri attivi non equivalgono a tre miliardi da caricare: le tabelle di embedding cambiano il dimensionamento dell’hardware.\n\n05/12/2026 3 min Qwen4 AI locale Quantizzazione\n\nNOTE / 032\n\nTECH NOTE / AI INFRASTRUCTURE\n\n## [Tokedex: come scegliere il modello AI e controllare i costi](<https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/>)\n\nArtificial Analysis presenta un gateway open source che usa benchmark e prezzi per selezionare i modelli. La convenienza va misurata sul processo aziendale, non soltanto sui token.\n\n03/12/2026 3 min Tokedex Artificial Analysis Routing LLM\n\n[← Precedente](<https://empv.it/it/research-notes/>) [1](<https://empv.it/it/research-notes/>) [2](<https://empv.it/it/research-notes/page/2/>) [3](<https://empv.it/it/research-notes/page/3/>) [4](<https://empv.it/it/research-notes/page/4/>) [5](<https://empv.it/it/research-notes/page/5/>) [6](<https://empv.it/it/research-notes/page/6/>) [Successiva](<https://empv.it/it/research-notes/page/3/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/openai-skydive-chatgpt-controllo-mac-tempo-reale/",
+      "label": "OpenAI Skydive: ChatGPT controlla il Mac in tempo reale tramite flusso video"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/consumi-chatgpt-codex-energia-acqua/",
+      "label": "Quanto consuma davvero ChatGPT? I dati di OpenAI su energia e acqua"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/automatizzare-gestionale-senza-api/",
+      "label": "Come automatizzare un gestionale aziendale senza API"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/agenti-ai-sempre-attivi/",
+      "label": "Dots, Muse, Grok Bot e Claude Duet: la corsa agli agenti AI sempre attivi"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/openai-anthropic-crittografia-post-quantistica/",
+      "label": "OpenAI e Anthropic accelerano la transizione alla crittografia post-quantistica"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/medgemma-2-ai-sanitaria-locale/",
+      "label": "MedGemma 2: l’AI sanitaria di Google può funzionare anche offline"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/rapportini-cantiere-digitali/",
+      "label": "Rapportini di cantiere digitali: come collegare tecnici, ufficio e gestionale"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/minicpm5-agenti-ai-locali-smartphone-pc/",
+      "label": "MiniCPM5: agenti AI locali su smartphone e PC"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/qwen4-35b-a3b-ai-locale-requisiti-memoria/",
+      "label": "Qwen4-35B-A3B: quanta memoria serve per l’AI locale?"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/tokedex-router-modelli-ai-costi/",
+      "label": "Tokedex: come scegliere il modello AI e controllare i costi"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "← Precedente"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "label": "4"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/5/",
+      "label": "5"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/6/",
+      "label": "6"
+    }
+  ]
+}

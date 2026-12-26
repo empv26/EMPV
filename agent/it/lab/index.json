@@ -1,0 +1,33 @@
+{
+  "url": "https://empv.it/it/lab/",
+  "language": "it",
+  "type": "sectionIndex",
+  "title": "AI Lab — Ricerca applicata e sistemi AI verificabili | EMPV",
+  "description": "AI Lab EMPV: ricerca applicata, prototipi e sistemi AI verificabili sviluppati per testare idee tecniche e direzioni di prodotto.",
+  "updated": "2026-12-25",
+  "markdownUrl": "https://empv.it/agent/it/lab/index.md",
+  "jsonUrl": "https://empv.it/agent/it/lab/index.json",
+  "markdown": "EMPV / AI LAB\n\n# AI Lab: ipotesi trasformate in sistemi verificabili.\n\nLinee di ricerca e prototipi sviluppati per capire quali idee AI reggono tecnicamente, operativamente e come prodotto.\n\nA / Research / systems intelligence\n\n## [System Twin](<https://empv.it/it/lab/system-twin/>)\n\nPossiamo ricostruire ciò che un sistema fa senza confondere fatti osservati, dichiarazioni, derivazioni e inferenze?\n\nStato del repo\n\nResearch / model-definition · schema e stack non ancora congelati\n\nFocus corrente\n\nCross-source identity · evidence · time · reconciliation · projection\n\nEsplora la ricerca\n\nB / Applied R&D / local AI\n\n## [Local AI](<https://empv.it/it/lab/local-ai/>)\n\nCome dimostriamo cosa un modello locale sa fare prima di affidargli attività operative?\n\nStato del repo\n\nPublic Core 0.3.1 RC1 · schema 1.0.1\n\nFocus corrente\n\ndiscover → candidate → TEST → preflight → one-RUN authorization → bounded RUN → evidence → compare\n\nEsplora la ricerca\n\nC / MVP / agent orchestration\n\n## [Opportunity Engine](<https://empv.it/it/lab/opportunity-engine/>)\n\nPartire dai problemi invece che da liste di aziende produce prospect che un revisore umano può qualificare con evidenze più solide?\n\nStato del repo\n\nCurrent milestone: Problem Research → Prospect Research → Qualification\n\nFocus corrente\n\nEvidence ≠ interpretation ≠ hypothesis · human gate for external actions\n\nEsplora la ricerca\n\nD / Product direction / vertical SaaS\n\n## [Vertical Operations](<https://empv.it/it/lab/vertical-operations/>)\n\nQuanto del modello operativo può essere riutilizzato in altri verticali senza trasformarlo in un gestionale generico?\n\nStato del repo\n\nPrimo verticale completo costruito attorno alla pet hospitality\n\nFocus corrente\n\nBooking → capacità → servizio → attività staff · un unico dominio operativo\n\nEsplora la ricerca\n\nE / Research / epistemic AI\n\n## [Trustworthy Reasoning](<https://empv.it/it/lab/trustworthy-reasoning/>)\n\nPossiamo costruire un progetto scientifico difendibile su reasoning, abstraction e planning che preservi la storia dell'evidenza?\n\nStato del repo\n\nPhase 0 — Call decomposition and research governance\n\nFocus corrente\n\nNo novelty claim validated · evidence graphs · bitemporal knowledge · epistemic branching\n\nEsplora la ricerca\n\nEMPV / AI LAB\n\n## Ricerca e collaborazioni.\n\n### 01 I progetti dell'AI Lab possono diventare startup?\n\nAlcuni sì. Il Lab serve a separare un'idea interessante da una tesi che regge tecnicamente e come prodotto. Quando una direzione supera i test tecnici e di prodotto può evolvere in prodotto autonomo, spin-off o nuova iniziativa.\n\n### 02 Siete aperti a partnership o investimenti?\n\nSu alcune direzioni selezionate sì, soprattutto quando la controparte porta capitale, distribuzione, dati, competenza di dominio o capacità di validazione scientifica e industriale. Nel sito mostriamo la tesi e il problema; i dettagli che costituiscono vantaggio operativo restano non pubblici.",
+  "links": [
+    {
+      "url": "https://empv.it/it/lab/system-twin/",
+      "label": "System Twin"
+    },
+    {
+      "url": "https://empv.it/it/lab/local-ai/",
+      "label": "Local AI"
+    },
+    {
+      "url": "https://empv.it/it/lab/opportunity-engine/",
+      "label": "Opportunity Engine"
+    },
+    {
+      "url": "https://empv.it/it/lab/vertical-operations/",
+      "label": "Vertical Operations"
+    },
+    {
+      "url": "https://empv.it/it/lab/trustworthy-reasoning/",
+      "label": "Trustworthy Reasoning"
+    }
+  ]
+}

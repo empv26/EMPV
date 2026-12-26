@@ -1,0 +1,41 @@
+{
+  "url": "https://empv.it/it/research-notes/page/6/",
+  "language": "it",
+  "type": "notesIndex",
+  "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 6",
+  "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 6.",
+  "updated": "2026-12-25",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/page/6/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/page/6/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Note su sistemi, AI e operazioni.\n\nAppunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto.\n\nNOTE / 001\n\nTECH NOTE / LOCAL AI\n\n## [Come valutare un LLM locale prima di usarlo in produzione](<https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/>)\n\nIl nome del modello e il benchmark non bastano. Prima di affidare a un modello locale attività operative bisogna testare workload, runtime, vincoli e failure mode.\n\n29/09/2026 6 min LLM locale Evaluation On-premise\n\n[← Precedente](<https://empv.it/it/research-notes/page/5/>) [1](<https://empv.it/it/research-notes/>) [2](<https://empv.it/it/research-notes/page/2/>) [3](<https://empv.it/it/research-notes/page/3/>) [4](<https://empv.it/it/research-notes/page/4/>) [5](<https://empv.it/it/research-notes/page/5/>) [6](<https://empv.it/it/research-notes/page/6/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/",
+      "label": "Come valutare un LLM locale prima di usarlo in produzione"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/5/",
+      "label": "← Precedente"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "label": "4"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/6/",
+      "label": "6"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "url": "https://empv.it/en/custom-software-development/",
+  "language": "en",
+  "type": "commercial",
+  "title": "Custom Software & ERP Integration in Bergamo | EMPV",
+  "description": "We build custom software connected to existing ERPs, even without native APIs or plugins, to unify quotes, job orders, and production workflows.",
+  "updated": "2026-12-26",
+  "markdownUrl": "https://empv.it/agent/en/custom-software-development/index.md",
+  "jsonUrl": "https://empv.it/agent/en/custom-software-development/index.json",
+  "markdown": "EMPV / SOFTWARE\n\n# Software should fit your business. Not the other way around.\n\nWhen data and work are scattered across spreadsheets, email and business systems, operations slow down. From Bergamo, Italy, we design custom software and integration layers around the actual workflows of SMEs and industrial teams.\n\n01\n\n## Custom software and operational dashboards\n\nWe build web applications and internal tools to organize customers, quotes, jobs, field installations, workshop operations and administration, with role-based permissions matching how your teams actually work.\n\n- Job tracking, work progress, field service reports and documents linked to each order or project.\n\n- Structured request intake and quoting flows that keep commercial approvals firmly in human hands.\n\n- Operational dashboards for leadership, technical offices and production showing status, deadlines and variances.\n\n02\n\n## Integrate your existing ERP or build from scratch?\n\nReplacing a working legacy ERP often brings high migration costs, operational disruption and staff friction. Before recommending a rewrite, we evaluate whether a tailored operating layer around the existing ERP solves the bottleneck cleanly.\n\n- Integration first when accounting, invoicing and master data work reliably, while bottlenecks live between email, spreadsheets and departments.\n\n- Custom applications when core operations (custom job orders, installation scheduling, vertical workflows) are poorly served by off-the-shelf tools.\n\n- Clear system boundaries: the ERP stays authoritative for accounting records while the custom layer handles day-to-day operational handoffs.\n\n03\n\n## Integrating existing ERPs, even without native APIs\n\nBefore replacing an ERP, we review how to connect it to your surrounding tools to cut duplicate data entry and transcription errors. We inspect available APIs, authorized database views, validated import/export pipelines and ERP business rules.\n\n- Controlled integrations covering customer master data, price lists, orders, delivery notes and documents.\n\n- Deterministic validation rules and review queues before writing back to the ERP to prevent corrupted or duplicate records.\n\n- Documented, maintainable integration architecture without fragile hidden macros or undocumented manual workarounds.\n\n04\n\n## Discovery first, then phased delivery\n\nWe map workflows, constraints and goals directly with the people who execute the work before writing code. During discovery we separate automatable steps from human approvals and agree scope, priorities and acceptance criteria for the first release.\n\n- On-site workflow mapping in Bergamo and Lombardy or remote discovery across Italy and Europe.\n\n- Incremental first release focused on the highest-friction workflow, expandable step by step without halting operations.\n\n- Clean, documented source code and database ownership with no opaque vendor lock-in.\n\n05\n\n## Scope, limits and delivered projects\n\nWe do not resell packaged ERPs disguised as custom builds, nor promise percentage savings before inspecting real data and workflows. Our published case studies—covering job and installation operations, quote request qualification and vertical operating platforms—show this engineering approach in practice.\n\nEMPV / FAQ\n\n## Frequently asked questions about custom software\n\nDirect answers on ERP integration, discovery, code ownership and phased delivery from EMPV in Bergamo.\n\n### 01 When does custom software make more sense than replacing our ERP?\n\nIt makes sense when your current ERP handles accounting and master records reliably, but teams rely on spreadsheets, email threads and manual re-entry to coordinate quotes, jobs or production. An integrated custom module removes the friction without the cost and disruption of a full ERP migration.\n\n### 02 Can you integrate an older ERP that lacks native APIs?\n\nYes, subject to technical feasibility checks. When native REST APIs are unavailable, we evaluate authorized database access, validated CSV/XML exchange pipelines or controlled middleware layers with integrity checks, selecting the most stable option within your ERP vendor's constraints.\n\n### 03 What happens during the initial discovery phase?\n\nWe work with leadership and operational staff—on-site in Bergamo and Lombardy or remotely—to trace how requests, documents and approvals move today. The output is a clear technical scope with priorities, integration constraints, estimates and acceptance criteria before development begins.\n\n### 04 Who owns the custom software and operational data?\n\nCode ownership, usage rights, repository access and data hosting are defined contractually from the start. Operational data remains under your company's control with clean exportability and no opaque lock-in.\n\n### 05 How are rollout and team adoption handled?\n\nWe deliver incrementally starting from one priority workflow, testing against real operational cases with end users before go-live. This lowers adoption risk and grounds the next module in real usage rather than guesswork.\n\n### 06 Can ChatGPT or other AI models connect to an ERP that has no native plugin?\n\nYes, through a custom API middleware layer or an MCP (Model Context Protocol) server. The AI model never queries the ERP database directly; instead, it calls scoped endpoints with role-based permissions, input validation, and audit logging. This architecture lets teams query records or draft quotes and orders while keeping final approvals under human control, without replacing the existing ERP.\n\n### 07 Can you connect ChatGPT or an AI model to an existing ERP system?\n\nYes, but not through ad-hoc prompts or manual copy-pasting. Reliable ERP integration exposes scoped read and write operations via APIs or an MCP (Model Context Protocol) server with role-based permissions, input validation, and audit logs. The model can query records or draft operational actions, while critical state changes remain governed by deterministic business rules and human approval.\n\n[Business process automation](<https://empv.it/en/business-process-automation/>) [AI consulting for businesses](<https://empv.it/en/ai-consulting/>) [Project: Job and installation operating system](<https://empv.it/en/projects/commesse-posa/>) [Project: Request qualification and quoting system](<https://empv.it/en/projects/richieste-preventivi/>) [Research Note: When to integrate an ERP instead of replacing it](<https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/>)\n\n## Discuss your project\n\n[Email us](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request>) [WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "Business process automation"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "AI consulting for businesses"
+    },
+    {
+      "url": "https://empv.it/en/projects/commesse-posa/",
+      "label": "Project: Job and installation operating system"
+    },
+    {
+      "url": "https://empv.it/en/projects/richieste-preventivi/",
+      "label": "Project: Request qualification and quoting system"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/",
+      "label": "Research Note: When to integrate an ERP instead of replacing it"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request",
+      "label": "Email us"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

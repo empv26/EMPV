@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/it/progetti/",
+  "language": "it",
+  "type": "sectionIndex",
+  "title": "Progetti — Sistemi digitali costruiti sui processi reali | EMPV",
+  "description": "Progetti EMPV: sistemi digitali, automazioni e strumenti operativi costruiti intorno a processi, ruoli e vincoli reali delle organizzazioni.",
+  "updated": "2026-12-25",
+  "markdownUrl": "https://empv.it/agent/it/progetti/index.md",
+  "jsonUrl": "https://empv.it/agent/it/progetti/index.json",
+  "markdown": "EMPV / PROGETTI\n\n# Progetti costruiti sui processi reali.\n\nUna raccolta dei sistemi realizzati da EMPV partendo da flussi di lavoro, strumenti, ruoli e vincoli già presenti nelle organizzazioni.\n\n01 / Progetto / Serramenti\n\n## [Sistema operativo per commesse e posa](<https://empv.it/it/progetti/commesse-posa/>)\n\nDa informazioni distribuite tra cartelle, ufficio, officina e sopralluoghi a un unico sistema che accompagna la commessa dal rilievo alla posa.\n\nCommesse Campo → officina Dati condivisi Automazioni\n\nScopri il progetto\n\n02 / Progetto / Psicologia\n\n## [Gestione operativa per uno studio psicologico](<https://empv.it/it/progetti/psicologia-operations/>)\n\nUn unico sistema per coordinare pazienti, professionisti, appuntamenti, sedute e amministrazione, rispettando ruoli e responsabilità differenti.\n\nOperations Scheduling Ruoli Amministrazione\n\nScopri il progetto\n\n03 / Progetto / Pet hospitality\n\n## [Piattaforma operativa per una struttura pet](<https://empv.it/it/progetti/pet-resort-operations/>)\n\nPrenotazione cliente e lavoro quotidiano dello staff nello stesso sistema: soggiorni, disponibilità, attività, grooming, documenti e pagamenti.\n\nHospitality ops Booking Area cliente Daily operations\n\nScopri il progetto\n\n04 / Progetto / Audio & eventi\n\n## [Sistema di qualificazione richieste e preventivi](<https://empv.it/it/progetti/richieste-preventivi/>)\n\nDa richieste libere e difficili da valutare a un percorso guidato che raccoglie le informazioni necessarie prima della preparazione del preventivo.\n\nLead flow Richiesta guidata Website Human review\n\nScopri il progetto",
+  "links": [
+    {
+      "url": "https://empv.it/it/progetti/commesse-posa/",
+      "label": "Sistema operativo per commesse e posa"
+    },
+    {
+      "url": "https://empv.it/it/progetti/psicologia-operations/",
+      "label": "Gestione operativa per uno studio psicologico"
+    },
+    {
+      "url": "https://empv.it/it/progetti/pet-resort-operations/",
+      "label": "Piattaforma operativa per una struttura pet"
+    },
+    {
+      "url": "https://empv.it/it/progetti/richieste-preventivi/",
+      "label": "Sistema di qualificazione richieste e preventivi"
+    }
+  ]
+}

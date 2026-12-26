@@ -1,0 +1,77 @@
+{
+  "url": "https://empv.it/it/research-notes/",
+  "language": "it",
+  "type": "notesIndex",
+  "title": "Research Notes — Sistemi, AI e automazione | EMPV",
+  "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali.",
+  "updated": "2026-12-25",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Note su sistemi, AI e operazioni.\n\nAppunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto.\n\nNOTE / 051\n\nNEWS NOTE / INFRASTRUTTURA AI\n\n## [Cloudflare TEPD: disaggregare tokenizer e vision encoder per scalare LLM multimodali open-weight](<https://empv.it/it/research-notes/cloudflare-tepd-disaggregazione-llm-multimodali/>)\n\nCloudflare ha pubblicato l'architettura TEPD, separando tokenizzazione ed encoding visivo dalla classica pipeline prefill-decode per LLM multimodali open-weight. Su DeepSeek-V4.1-Flash-1214 il p95 del TTFT cala del 51,9%, ma la complessità si sposta su routing e orchestrazione multi-pool.\n\n25/12/2026 6 min Cloudflare Workers AI LLM Multimodali\n\nNOTE / 050\n\nNEWS NOTE / SICUREZZA AGENTI\n\n## [Supervisione di sicurezza in tempo reale per agenti AI: cosa mostra il modello ibrido di Google DeepMind](<https://empv.it/it/research-notes/google-deepmind-sicurezza-tempo-reale-agenti-ai/>)\n\nGoogle DeepMind ha pubblicato la prima valutazione del proprio agente integrato di supervisione della sicurezza, che combina regole deterministiche, strumenti di sicurezza e ragionamento AI selettivo per ispezionare le azioni prima dell'esecuzione. Per chi porta agenti in produzione, il nodo resta dividere bene i controlli in codice da quelli affidati a un modello.\n\n24/12/2026 6 min Google DeepMind Agenti AI Sicurezza Runtime\n\nNOTE / 049\n\nNEWS NOTE / AI SEARCH\n\n## [Google ammette in un post poi rimosso che l'AI Search porta «molte meno persone» sui siti web](<https://empv.it/it/research-notes/google-ai-search-calo-traffico-siti-web/>)\n\nIn un post del 15 dicembre sul blog di Google Cloud poi rimosso con errore 404, due rappresentanti di Google hanno scritto che i motori di risposta AI portano «molte meno persone» sui siti fonte. Google ha ritirato il testo parlando di «svista editoriale», ma il caso espone il divario tra la narrativa Search e le ricadute reali sul traffico aziendale.\n\n23/12/2026 5 min Google AI Search AI Overviews\n\nNOTE / 048\n\nNEWS NOTE / CYBERSECURITY\n\n## [Attacchi cyber guidati da agenti AI e Autonomous WAF di Cloudflare: perché contano staging e pattern di traffico](<https://empv.it/it/research-notes/cloudflare-attacchi-cyber-agenti-ai-autonomous-waf/>)\n\nCloudflare registra un aumento del 3.000% delle richieste di incident response dal 1° dicembre per attacchi guidati da framework offensivi agentici contro ambienti staging, API e logica applicativa, e introduce Autonomous WAF in beta chiusa Enterprise per rilevare pattern su finestre di circa 10 minuti.\n\n23/12/2026 6 min Cloudflare Autonomous WAF Attacchi Agentici\n\nNOTE / 047\n\nNEWS NOTE / FRONTIER MODELS\n\n## [Claude Opus 5.6 e Sonnet 5.6: ragionamento sempre attivo, costi API e safeguard aziendali](<https://empv.it/it/research-notes/claude-opus-5-6-sonnet-5-6-ragionamento-sempre-attivo-safeguard/>)\n\nAnthropic rilascia Claude Opus 5.6 e Sonnet 5.6 allo stesso listino per token della serie 5.5, ma rende obbligatorio il thinking adattivo, introduce classificatori con fallback verso modelli precedenti e mantiene 30 giorni di retention sui conti self-serve di Opus.\n\n22/12/2026 6 min Anthropic Claude Opus 5.6 Claude Sonnet 5.6\n\nNOTE / 046\n\nNEWS NOTE / MULTIMODAL SYSTEMS\n\n## [GPT-Live-1.2 con video full-duplex: supporto operativo, privacy in inquadratura e tracciabilità](<https://empv.it/it/research-notes/gpt-live-1-2-video-full-duplex-supporto-operativo/>)\n\nOpenAI rilascia GPT-Live-1.2 su ChatGPT e OpenAI API con video full-duplex nativo su WebRTC a 0,07 dollari al minuto. Portarlo in assistenza tecnica e affiancamento operativo richiede di separare il canale vocale dalla delega al backend, mascherare i dati in inquadratura e registrare un audit trail delle istruzioni.\n\n21/12/2026 5 min OpenAI GPT-Live-1.2 Video Full-Duplex\n\nNOTE / 045\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## [Mistral 5 Nano e Flash: modelli aperti MoE con contesto da 1 milione di token](<https://empv.it/it/research-notes/mistral-5-nano-flash-modelli-aperti-efficienza/>)\n\nMistral AI e NVIDIA pubblicano in anteprima Mistral 5 Nano (95B totali, 7B attivi) e Flash (422B totali, 24B attivi): due modelli MoE multimodali con finestra di contesto da 1 milione di token, risultati mirati nella difesa cyber e una licenza open-weight con soglia a 1 miliardo di dollari di fatturato.\n\n18/12/2026 5 min Mistral AI Mistral 5 NVIDIA\n\nNOTE / 044\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## [NVIDIA Auto-Ontology: dare contesto aziendale certificato agli agenti AI di analytics](<https://empv.it/it/research-notes/nvidia-auto-ontology-contesto-aziendale-agenti-ai/>)\n\nNVIDIA rilascia Auto-Ontology con licenza Apache 2.0: un framework open source che genera bozze di ontologie dai metadati dei database, le sottopone alla certificazione degli esperti di dominio e le espone agli agenti di analytics tramite MCP, REST e CLI.\n\n18/12/2026 5 min NVIDIA Auto-Ontology Agenti AI\n\nNOTE / 043\n\nTECH NOTE / AI INFRASTRUCTURE\n\n## [Gemini Decision 2: classificazione e micro-decisioni multimodali senza generare testo](<https://empv.it/it/research-notes/gemini-decision-2-decisioni-multimodali-senza-testo/>)\n\nIl nuovo decision model di Google DeepMind valuta fino a 1.000 domande tipizzate su testo, immagini, audio, video e PDF in un singolo passaggio fino a 262.144 token, restituendo probabilità calibrate a 0,10 dollari per milione di token di input.\n\n16/12/2026 5 min Google DeepMind Gemini Decision 2 Decision Models\n\nNOTE / 042\n\nNEWS NOTE / AI INFRASTRUCTURE\n\n## [NVIDIA Nemotron 3.5 Decision: un modello open da 8B per le micro-decisioni degli agenti AI in 18 ms](<https://empv.it/it/research-notes/nvidia-nemotron-3-5-decision-8b-micro-decisioni-agenti-ai/>)\n\nInvece di generare testo, il nuovo modello open-weight da 8B di NVIDIA valuta stato, domanda e opzioni chiuse in un singolo passaggio restituendo probabilità esplicite. Come funziona e cosa cambia per gli agenti in produzione.\n\n15/12/2026 4 min NVIDIA Nemotron 3.5 Decision Agenti AI\n\n[1](<https://empv.it/it/research-notes/>) [2](<https://empv.it/it/research-notes/page/2/>) [3](<https://empv.it/it/research-notes/page/3/>) [4](<https://empv.it/it/research-notes/page/4/>) [5](<https://empv.it/it/research-notes/page/5/>) [6](<https://empv.it/it/research-notes/page/6/>) [Successiva](<https://empv.it/it/research-notes/page/2/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/cloudflare-tepd-disaggregazione-llm-multimodali/",
+      "label": "Cloudflare TEPD: disaggregare tokenizer e vision encoder per scalare LLM multimodali open-weight"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-deepmind-sicurezza-tempo-reale-agenti-ai/",
+      "label": "Supervisione di sicurezza in tempo reale per agenti AI: cosa mostra il modello ibrido di Google DeepMind"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-ai-search-calo-traffico-siti-web/",
+      "label": "Google ammette in un post poi rimosso che l'AI Search porta «molte meno persone» sui siti web"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/cloudflare-attacchi-cyber-agenti-ai-autonomous-waf/",
+      "label": "Attacchi cyber guidati da agenti AI e Autonomous WAF di Cloudflare: perché contano staging e pattern di traffico"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/claude-opus-5-6-sonnet-5-6-ragionamento-sempre-attivo-safeguard/",
+      "label": "Claude Opus 5.6 e Sonnet 5.6: ragionamento sempre attivo, costi API e safeguard aziendali"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/gpt-live-1-2-video-full-duplex-supporto-operativo/",
+      "label": "GPT-Live-1.2 con video full-duplex: supporto operativo, privacy in inquadratura e tracciabilità"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/mistral-5-nano-flash-modelli-aperti-efficienza/",
+      "label": "Mistral 5 Nano e Flash: modelli aperti MoE con contesto da 1 milione di token"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/nvidia-auto-ontology-contesto-aziendale-agenti-ai/",
+      "label": "NVIDIA Auto-Ontology: dare contesto aziendale certificato agli agenti AI di analytics"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/gemini-decision-2-decisioni-multimodali-senza-testo/",
+      "label": "Gemini Decision 2: classificazione e micro-decisioni multimodali senza generare testo"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/nvidia-nemotron-3-5-decision-8b-micro-decisioni-agenti-ai/",
+      "label": "NVIDIA Nemotron 3.5 Decision: un modello open da 8B per le micro-decisioni degli agenti AI in 18 ms"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "label": "4"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/5/",
+      "label": "5"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/6/",
+      "label": "6"
+    }
+  ]
+}

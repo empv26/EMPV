@@ -1,0 +1,41 @@
+{
+  "url": "https://empv.it/en/on-premise-ai-business/",
+  "language": "en",
+  "type": "commercial",
+  "title": "On-Premise AI & Local LLMs for Business Data | EMPV",
+  "description": "Assess and design on-premise AI with open-weight models: hardware sizing, memory needs, data controls and business workflow integration.",
+  "updated": "2026-12-26",
+  "markdownUrl": "https://empv.it/agent/en/on-premise-ai-business/index.md",
+  "jsonUrl": "https://empv.it/agent/en/on-premise-ai-business/index.json",
+  "markdown": "EMPV / LOCAL AI\n\n# Artificial intelligence, also within your business.\n\nLocal AI runs selected open-weight models on infrastructure controlled by your organization. Before you buy servers or GPUs, we run reproducible feasibility checks to determine whether local, cloud or hybrid deployment actually fits.\n\n01\n\n## Local AI, EU cloud or hybrid architecture?\n\nThe right choice depends on data sensitivity, output quality in your business language, query volume, latency and long-term maintenance cost. On-premise is not automatically safer, cheaper or legally compliant.\n\n- On-premise / local: suited to industrial IP, technical drawings, sensitive records or strict contractual boundaries where data cannot leave your network, or sustained high-volume workloads that amortize hardware.\n\n- Dedicated EU cloud: often faster and stronger for initial pilots or complex reasoning where frontier hosted models retain a measurable quality advantage.\n\n- Hybrid routing: local inference for sensitive documents or high-volume extraction, paired with approved cloud APIs only for non-confidential workloads.\n\n02\n\n## Internal documents, manuals and business systems\n\nWe design retrieval and assistant workflows over technical manuals, internal procedures, specifications, price lists and job histories while preserving role permissions and source traceability.\n\n- Document retrieval (RAG) that cites the exact source document and revision used.\n\n- Tested abstention behavior so the model flags missing information instead of fabricating an answer.\n\n- Controlled integration with ERPs, document repositories and human approval checkpoints.\n\n03\n\n## Hardware sizing, open-weight models and real memory budgets\n\nGeneric English leaderboards do not predict how an open-weight model handles messy enterprise PDFs or domain terminology. Using the reproducible methodology of our Local AI Capability Lab, we measure actual requirements before hardware procurement.\n\n- VRAM/RAM sizing, quantization formats (FP8, INT4/GGUF), context-cache memory and latency under concurrent load.\n\n- Evaluation of compact, MoE or specialized models on structured JSON extraction, summarization and classification.\n\n- Assessment of power, updates, backups, monitoring and ongoing server operations.\n\n04\n\n## Feasibility before hardware investment\n\nWe evaluate workloads, representative documents, infrastructure and integration boundaries before recommending hardware purchases or full builds. The assessment yields concrete quality, latency and operating-cost evidence—and may recommend local, hybrid or cloud deployment, or conclude that proceeding is not worthwhile.\n\n05\n\n## Security, isolation and EU AI Act governance\n\nRunning weights on local servers reduces third-party exposure but does not solve internal security by itself. Production deployments still require role-based document permissions, isolation between agents or departments sharing an inference host, audit logs and governance aligned with GDPR and the EU AI Act.\n\nEMPV / FAQ\n\n## Frequently asked questions about on-premise AI\n\nPractical criteria on data boundaries, hardware sizing, open-weight evaluation and compliance.\n\n### 01 When does on-premise AI make sense compared with cloud APIs?\n\nIt makes sense when workflows process intellectual property or regulated records that cannot leave your network, or when sustained, high-volume processing makes dedicated hardware more predictable than per-token cloud bills.\n\n### 02 Does business data leave our network with local AI?\n\nNo, provided the entire stack—inference engine, embeddings, vector index and interface—runs on your own servers or isolated private infrastructure. During architecture design we explicitly verify that no component calls external APIs or unauthorized telemetry.\n\n### 03 What hardware is needed to run a local LLM in production?\n\nRequirements depend on model size, document context length and concurrent users. Focused extraction or internal document search for small teams may fit on a single professional GPU server, whereas higher concurrency or large MoE models require multi-GPU nodes. We size hardware only after benchmarking your real workloads.\n\n### 04 How do you verify whether an open-weight model is reliable on our documents?\n\nWe build a representative evaluation set from your actual tasks and documents—measuring factual accuracy, source grounding, valid JSON schema output, safe abstention and response latency before committing to production.\n\n### 05 Does running AI on-premise automatically make us compliant with GDPR and the EU AI Act?\n\nNo. Local hosting strengthens data control, but role-based permissions, logging, human oversight, staff AI literacy and risk classification under the EU AI Act still depend on how the system is governed and used.\n\n[Business process automation](<https://empv.it/en/business-process-automation/>) [AI consulting for businesses](<https://empv.it/en/ai-consulting/>) [AI Lab: Local AI Capability Lab](<https://empv.it/en/lab/local-ai/>) [Research Note: On-premise vs cloud AI: when each makes sense](<https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/>) [Research Note: How to evaluate a local LLM before production](<https://empv.it/en/research-notes/evaluating-local-llms-before-production/>)\n\n## Request a local AI assessment\n\n[Email us](<mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request>) [WhatsApp](<https://wa.me/393792438705>)",
+  "links": [
+    {
+      "url": "https://empv.it/en/business-process-automation/",
+      "label": "Business process automation"
+    },
+    {
+      "url": "https://empv.it/en/ai-consulting/",
+      "label": "AI consulting for businesses"
+    },
+    {
+      "url": "https://empv.it/en/lab/local-ai/",
+      "label": "AI Lab: Local AI Capability Lab"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/ai-on-premise-vs-cloud-when-it-makes-sense/",
+      "label": "Research Note: On-premise vs cloud AI: when each makes sense"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/evaluating-local-llms-before-production/",
+      "label": "Research Note: How to evaluate a local LLM before production"
+    },
+    {
+      "url": "mailto:hello@empv.it?subject=EMPV%20%E2%80%94%20Consultation%20request",
+      "label": "Email us"
+    },
+    {
+      "url": "https://wa.me/393792438705",
+      "label": "WhatsApp"
+    }
+  ]
+}

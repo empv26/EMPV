@@ -1,0 +1,77 @@
+{
+  "url": "https://empv.it/it/research-notes/page/3/",
+  "language": "it",
+  "type": "notesIndex",
+  "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 3",
+  "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 3.",
+  "updated": "2026-12-25",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/page/3/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/page/3/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Note su sistemi, AI e operazioni.\n\nAppunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto.\n\nNOTE / 031\n\nTECH NOTE / AI AGENTS\n\n## [Gemini 4 Live: tempi e costi per i centralini AI](<https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/>)\n\nGoogle aggiorna i modelli vocali in tempo reale. Le prestazioni dichiarate e i prezzi API aiutano a valutare un agente telefonico, ma non misurano il costo o la latenza del sistema completo.\n\n03/12/2026 3 min Gemini 4 Live Centralino AI Agenti vocali\n\nNOTE / 030\n\nTECH NOTE / AI INFRASTRUCTURE\n\n## [Amazon Ergo: 1.100 miliardi di parametri e pesi aperti](<https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/>)\n\nAmazon presenta un modello open-weight per lo sviluppo software e i flussi agentici, puntando sulla velocità di inferenza e sulla riduzione dei costi.\n\n02/12/2026 4 min Amazon Ergo Modelli open-weight Mixture of Experts\n\nNOTE / 029\n\nTECH NOTE / AI ENGINEERING\n\n## [DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati](<https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/>)\n\nAllenAI addestra un modello da 4 miliardi di parametri su ambienti simulati. Il metodo riduce la dipendenza dalle API di ricerca durante il training, ma restano i costi di calcolo.\n\n02/12/2026 3 min AllenAI DR Tulu 2 Agenti AI\n\nNOTE / 028\n\nTECH NOTE / AI ENGINEERING\n\n## [Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo](<https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/>)\n\nLa migrazione della Messages API da Python a Rust mostra perché una suite di test quasi interamente superata non basta a dimostrare l'equivalenza di due sistemi in produzione.\n\n30/11/2026 3 min Anthropic Claude Rust\n\nNOTE / 027\n\nTECH NOTE / AI SECURITY\n\n## [AI locale: quanto sono isolati due agenti che condividono lo stesso server?](<https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/>)\n\nDue ricercatori hanno osservato uno scambio di segnali fra modelli serviti dalla stessa istanza vLLM, anche senza accesso a file o messaggi condivisi. Il risultato mette in discussione i confini di isolamento dei sistemi multi-agente.\n\n28/11/2026 3 min AI locale vLLM Sicurezza AI\n\nNOTE / 026\n\nNEWS NOTE / AI MODELS\n\n## [Sakana Namazu Small: quando 30 miliardi di parametri competono con 120](<https://empv.it/it/research-notes/sakana-namazu-small-ai-locale/>)\n\nIl nuovo modello di Sakana AI supera mediamente NVIDIA Nemotron 3 Super nei benchmark pubblicati dall'azienda, con risultati particolarmente interessanti nella ricerca e nell'analisi documentale.\n\n26/11/2026 2 min Sakana AI Namazu Small AI locale\n\nNOTE / 025\n\nTECH NOTE / LOCAL AI\n\n## [Inkling 2 Mini: il modello AI locale che ripete i propri livelli](<https://empv.it/it/research-notes/inkling-2-mini-modello-ai-locale-looped-transformer/>)\n\nThinking Machines Lab pubblica un modello open-weight da 26,4 miliardi di parametri. La sua architettura riutilizza gli stessi livelli neurali per aumentare il calcolo interno, con un checkpoint da circa 20 GB pensato anche per l'esecuzione locale.\n\n23/11/2026 5 min Inkling 2 Mini Thinking Machines Lab AI locale\n\nNOTE / 024\n\nNEWS NOTE / AI MODELS\n\n## [Qwen4-Max: Alibaba punta su agenti AI più efficienti con 71 miliardi di parametri attivi](<https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/>)\n\nIl nuovo modello combina 2,4 trilioni di parametri totali, un contesto da un milione di token e strumenti per attività complesse. Alibaba dichiara un costo per attività inferiore del 58% rispetto a Qwen3.8-Max, ma il risultato proviene da benchmark proprietari. Il modello resta accessibile attraverso il cloud.\n\n19/11/2026 5 min Qwen4-Max Alibaba Agenti AI\n\nNOTE / 023\n\nSYSTEMS NOTE / OPERATIONS\n\n## [Commesse a basso margine: come controllare costi e variazioni durante i lavori](<https://empv.it/it/research-notes/commesse-basso-margine-controllo-costi-variazioni/>)\n\nAccettare un preventivo non garantisce che il lavoro sarà redditizio. Per le imprese che operano su commessa, collegare preventivi, acquisti, ore lavorate e variazioni permette di individuare gli scostamenti prima della chiusura del lavoro.\n\n17/11/2026 5 min PMI italiane Controllo commesse Margini\n\nNOTE / 022\n\nNEWS NOTE / AI COMMERCE\n\n## [ChatGPT Wallet: gli agenti AI possono acquistare, ma il pagamento resta sotto il controllo dell'utente](<https://empv.it/it/research-notes/chatgpt-wallet-pagamenti-agenti-ai/>)\n\nOpenAI introduce un sistema di pagamento per gli agenti AI sviluppato con Visa, Mastercard e American Express. Ogni transazione richiede ancora l'autorizzazione dell'utente, mentre le aziende devono adattare siti e sistemi antifrode per accettare acquisti avviati dagli agenti.\n\n16/11/2026 4 min OpenAI ChatGPT Wallet Agentic Commerce\n\n[← Precedente](<https://empv.it/it/research-notes/page/2/>) [1](<https://empv.it/it/research-notes/>) [2](<https://empv.it/it/research-notes/page/2/>) [3](<https://empv.it/it/research-notes/page/3/>) [4](<https://empv.it/it/research-notes/page/4/>) [5](<https://empv.it/it/research-notes/page/5/>) [6](<https://empv.it/it/research-notes/page/6/>) [Successiva](<https://empv.it/it/research-notes/page/4/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/gemini-4-live-centralino-ai-tempi-costi/",
+      "label": "Gemini 4 Live: tempi e costi per i centralini AI"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/amazon-ergo-modello-open-weight/",
+      "label": "Amazon Ergo: 1.100 miliardi di parametri e pesi aperti"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/dr-tulu-2-addestramento-agenti-ai-simulazione/",
+      "label": "DR Tulu 2: addestrare agenti AI in ambienti di ricerca simulati"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/anthropic-claude-migrazione-rust-verifica-software/",
+      "label": "Anthropic: quando scrivere software con l'AI diventa più facile che verificarlo"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/ai-locale-isolamento-agenti-server-inferenza/",
+      "label": "AI locale: quanto sono isolati due agenti che condividono lo stesso server?"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/sakana-namazu-small-ai-locale/",
+      "label": "Sakana Namazu Small: quando 30 miliardi di parametri competono con 120"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/inkling-2-mini-modello-ai-locale-looped-transformer/",
+      "label": "Inkling 2 Mini: il modello AI locale che ripete i propri livelli"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/qwen4-max-alibaba-agenti-ai-architettura-costi/",
+      "label": "Qwen4-Max: Alibaba punta su agenti AI più efficienti con 71 miliardi di parametri attivi"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/commesse-basso-margine-controllo-costi-variazioni/",
+      "label": "Commesse a basso margine: come controllare costi e variazioni durante i lavori"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/chatgpt-wallet-pagamenti-agenti-ai/",
+      "label": "ChatGPT Wallet: gli agenti AI possono acquistare, ma il pagamento resta sotto il controllo dell'utente"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "label": "← Precedente"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "label": "4"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/5/",
+      "label": "5"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/6/",
+      "label": "6"
+    }
+  ]
+}

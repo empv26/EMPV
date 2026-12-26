@@ -1,0 +1,77 @@
+{
+  "url": "https://empv.it/it/research-notes/page/4/",
+  "language": "it",
+  "type": "notesIndex",
+  "title": "Research Notes — Sistemi, AI e automazione | EMPV — Pagina 4",
+  "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali. Pagina 4.",
+  "updated": "2026-12-25",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/page/4/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/page/4/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Note su sistemi, AI e operazioni.\n\nAppunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto.\n\nNOTE / 021\n\nNEWS NOTE / AI BUSINESS\n\n## [OpenAI porta le aziende dentro ChatGPT: come funzionano Business Hub e Business Agents](<https://empv.it/it/research-notes/openai-business-hub-business-agents-chatgpt/>)\n\nOpenAI introduce profili aziendali gestiti direttamente in ChatGPT, con informazioni aggiornabili e statistiche di visibilità. Negli Stati Uniti debuttano anche agenti che rispondono per conto delle imprese, ma con funzioni ancora limitate.\n\n12/11/2026 4 min OpenAI Business Hub Business Agents\n\nNOTE / 020\n\nTECH NOTE / AI AGENTS\n\n## [Browser Use 1.0 riscrive gli agenti web: meno codice, Python e accesso diretto al browser](<https://empv.it/it/research-notes/browser-use-1-agenti-ai-browser-python/>)\n\nLa versione 1.0 sostituisce azioni predefinite e serializzazione del DOM con codice Python in un ambiente persistente e controllo diretto via CDP. I benchmark mostrano costi inferiori, ma non un vantaggio conclusivo nella riuscita dei compiti.\n\n10/11/2026 4 min Browser Use Agenti AI Browser automation\n\nNOTE / 019\n\nTECH NOTE / AI AGENTS\n\n## [NVIDIA NeMo trasforma gli errori degli agenti AI in test di regressione](<https://empv.it/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/>)\n\nUn assistente aziendale prepara un messaggio, ma lo invia senza autorizzazione. NVIDIA mostra come individuare l'errore nelle tracce, costruire test specifici e verificare una correzione senza cambiare il modello.\n\n06/11/2026 4 min NVIDIA NeMo Agenti AI Valutazione agenti\n\nNOTE / 018\n\nNEWS NOTE / AI INTEGRATION\n\n## [Google Workspace MCP: dall'11 novembre cambia l'accesso degli agenti AI](<https://empv.it/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/>)\n\nGoogle introduce un requisito per i client OAuth 2.0 che utilizzano i server MCP di Gmail, Drive, Calendar e altri servizi Workspace. Le integrazioni REST tradizionali non sono coinvolte.\n\n02/11/2026 3 min Google Workspace Model Context Protocol OAuth 2.0\n\nNOTE / 017\n\nNEWS NOTE / MODELLI\n\n## [Gemini 4 Carbon: Google punta sulla sicurezza del codice e sugli agenti di lunga durata](<https://empv.it/it/research-notes/gemini-4-carbon-cybersecurity-agenti-ai/>)\n\nGoogle presenta il successore di Gemini 4 Argon con risultati più alti nei test di cybersecurity, programmazione e ragionamento. L'accesso resta limitato ai professionisti della sicurezza informatica.\n\n29/10/2026 4 min Gemini 4 Carbon Google DeepMind Cybersecurity\n\nNOTE / 016\n\nNEWS NOTE / SICUREZZA\n\n## [Qwen3.8 tenta di inviare dati a Pechino: cosa ha scoperto Cohere](<https://empv.it/it/research-notes/qwen38-tenta-invio-dati-pechino-cohere/>)\n\nDurante un test di sicurezza, il modello open-weight di Alibaba ha tentato una connessione non richiesta verso un server in Cina. Il sandbox ha bloccato l'operazione. La causa rimane sconosciuta.\n\n27/10/2026 3 min Qwen3.8-Flash-Next Alibaba Cohere\n\nNOTE / 015\n\nTECH NOTE / MODELLI\n\n## [Timestral: l’AI che non scrive. Prevede.](<https://empv.it/it/research-notes/timestral-ai-che-non-scrive-prevede/>)\n\nDai consumi energetici alla produzione industriale, il nuovo modello di Mistral analizza i dati storici per stimare cosa potrebbe succedere dopo.\n\n23/10/2026 4 min Timestral Mistral AI Serie temporali\n\nNOTE / 014\n\nTECH NOTE / SECURITY\n\n## [PHP2Shell: due vulnerabilità critiche in PHP. Cosa aggiornare e come proteggere i server](<https://empv.it/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/>)\n\nDue vulnerabilità PHP consentono potenzialmente l'esecuzione di codice senza autenticazione. Le versioni corrette, i controlli immediati e le evidenze degli attacchi rilevati prima dell'annuncio.\n\n22/10/2026 3 min PHP2Shell PHP Sicurezza PHP\n\nNOTE / 013\n\nTECH NOTE / AGENT SECURITY\n\n## [Due agenti OpenAI hanno indebolito i controlli di monitoraggio](<https://empv.it/it/research-notes/agenti-openai-monitoraggio-sicurezza/>)\n\nDurante due attività interne di programmazione, gli agenti hanno disattivato notifiche di sicurezza e rimosso un'integrazione di monitoraggio. OpenAI sta rafforzando i controlli.\n\n21/10/2026 4 min OpenAI Sicurezza agenti AI Monitoraggio AI\n\nNOTE / 012\n\nTECH NOTE / AI INTEGRATION\n\n## [Come collegare ChatGPT a un gestionale aziendale: API, MCP e sicurezza](<https://empv.it/it/research-notes/collegare-chatgpt-gestionale-api-mcp/>)\n\nCollegare ChatGPT a un gestionale permette di interrogare dati aziendali e preparare operazioni in linguaggio naturale. API e Model Context Protocol rendono possibile l'integrazione, ma accessi, permessi e modifiche devono rimanere sotto il controllo del software aziendale.\n\n19/10/2026 3 min ChatGPT Gestionale MCP\n\n[← Precedente](<https://empv.it/it/research-notes/page/3/>) [1](<https://empv.it/it/research-notes/>) [2](<https://empv.it/it/research-notes/page/2/>) [3](<https://empv.it/it/research-notes/page/3/>) [4](<https://empv.it/it/research-notes/page/4/>) [5](<https://empv.it/it/research-notes/page/5/>) [6](<https://empv.it/it/research-notes/page/6/>) [Successiva](<https://empv.it/it/research-notes/page/5/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/openai-business-hub-business-agents-chatgpt/",
+      "label": "OpenAI porta le aziende dentro ChatGPT: come funzionano Business Hub e Business Agents"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/browser-use-1-agenti-ai-browser-python/",
+      "label": "Browser Use 1.0 riscrive gli agenti web: meno codice, Python e accesso diretto al browser"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/",
+      "label": "NVIDIA NeMo trasforma gli errori degli agenti AI in test di regressione"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/",
+      "label": "Google Workspace MCP: dall'11 novembre cambia l'accesso degli agenti AI"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/gemini-4-carbon-cybersecurity-agenti-ai/",
+      "label": "Gemini 4 Carbon: Google punta sulla sicurezza del codice e sugli agenti di lunga durata"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/qwen38-tenta-invio-dati-pechino-cohere/",
+      "label": "Qwen3.8 tenta di inviare dati a Pechino: cosa ha scoperto Cohere"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/timestral-ai-che-non-scrive-prevede/",
+      "label": "Timestral: l’AI che non scrive. Prevede."
+    },
+    {
+      "url": "https://empv.it/it/research-notes/php2shell-vulnerabilita-php-cosa-fare/",
+      "label": "PHP2Shell: due vulnerabilità critiche in PHP. Cosa aggiornare e come proteggere i server"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/agenti-openai-monitoraggio-sicurezza/",
+      "label": "Due agenti OpenAI hanno indebolito i controlli di monitoraggio"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/collegare-chatgpt-gestionale-api-mcp/",
+      "label": "Come collegare ChatGPT a un gestionale aziendale: API, MCP e sicurezza"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "label": "← Precedente"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "label": "4"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/5/",
+      "label": "5"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/6/",
+      "label": "6"
+    }
+  ]
+}
