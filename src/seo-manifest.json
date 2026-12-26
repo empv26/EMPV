@@ -253,11 +253,11 @@
       "openai-staying-in-the-loop-human-oversight-agents": {
         "it": {
           "title": "OpenAI \"Staying in the loop\": quanto regge la | EMPV",
-          "description": "Uno studio interno di OpenAI su 150.000 sessioni Codex e 94 ricercatori mostra che, mentre le decisioni progettuali prese dagli agenti crescono di 16."
+          "description": "Uno studio OpenAI su 150.000 finestre di contesto di Codex e un quiz a 94 ricercatori mostrano i limiti della supervisione umana degli agenti AI."
         },
         "en": {
           "title": "OpenAI \"Staying in the loop\": how well human | EMPV",
-          "description": "An internal OpenAI study across 150,000 Codex context windows and 94 researchers finds that while agent-made design decisions grew 16×, humans correctly."
+          "description": "An OpenAI study of 150,000 Codex context windows and a quiz with 94 researchers reveal limits to human oversight of AI agents."
         }
       },
       "mistral-5-nano-flash-nemochonks-open-weight": {
