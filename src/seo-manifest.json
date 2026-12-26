@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "google-adk-remote-mcp-supply-chain-deterministic-governance": {
+        "it": {
+          "title": "Google ADK e Remote MCP per la supply chain | EMPV",
+          "description": "Google ha dettagliato la piattaforma AI interna per la supply chain dei data center, costruita con ADK, Gemini 4 Hydrogen, Spanner, BigQuery e Remote MCP."
+        },
+        "en": {
+          "title": "Google ADK and Remote MCP for Supply Chain | EMPV",
+          "description": "Google has detailed its internal data center supply chain AI platform built on ADK, Gemini 4 Hydrogen, Spanner, BigQuery, and Remote MCP."
+        }
+      },
       "cloudflare-tepd-disaggregation-multimodal-llms": {
         "it": {
           "title": "Cloudflare TEPD: disaggregare tokenizer e vision | EMPV",
