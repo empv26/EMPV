@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "google-search-console-ai-overviews-ai-mode-clicks-ctr": {
+        "it": {
+          "title": "Google Search Console apre clic e CTR su AI Overviews | EMPV",
+          "description": "Dal 1° dicembre 2026 Google porta clic, CTR medio, query group e impression share delle risposte AI dentro Search Console e API."
+        },
+        "en": {
+          "title": "Google Search Console Adds Clicks and CTR for AI | EMPV",
+          "description": "Starting December 1, 2026, Google brings clicks, average CTR, query groups, and impression share for AI answers into Search Console and its API."
+        }
+      },
       "google-adk-remote-mcp-supply-chain-deterministic-governance": {
         "it": {
           "title": "Google ADK e Remote MCP per la supply chain | EMPV",

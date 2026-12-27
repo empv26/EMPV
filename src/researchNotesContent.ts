@@ -26,6 +26,178 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "google-search-console-ai-overviews-ai-mode-clicks-ctr",
+    "index": "053",
+    "slugs": {
+      "it": "google-search-console-clic-ctr-ai-overviews-ai-mode",
+      "en": "google-search-console-ai-overviews-ai-mode-clicks-ctr"
+    },
+    "title": {
+      "it": "Google Search Console apre clic e CTR su AI Overviews e AI Mode: cosa misura davvero",
+      "en": "Google Search Console Adds Clicks and CTR for AI Overviews and AI Mode: What It Actually Measures"
+    },
+    "dek": {
+      "it": "Dal 1° dicembre 2026 Google porta clic, CTR medio, query group e impression share delle risposte AI dentro Search Console e API, insieme a Favorites e Search Profiles globali. Il traffico AI diventa finalmente misurabile in prima parte, ma resta aggregato tra AI Overviews e AI Mode e privo di query puntuali.",
+      "en": "Starting December 1, 2026, Google brings clicks, average CTR, query groups, and impression share for AI answers into Search Console and its API, alongside global Favorites and Search Profiles. AI search traffic is finally measurable first-party, though AI Overviews and AI Mode remain bundled and individual queries stay hidden."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI SEARCH",
+      "en": "NEWS NOTE / AI SEARCH"
+    },
+    "tags": {
+      "it": [
+        "Google",
+        "Search Console",
+        "AI Overviews",
+        "AI Mode",
+        "SEO",
+        "Analytics"
+      ],
+      "en": [
+        "Google",
+        "Search Console",
+        "AI Overviews",
+        "AI Mode",
+        "SEO",
+        "Analytics"
+      ]
+    },
+    "published": "2026-12-27",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261227a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il fatto",
+          "title": "Dalle sole impression a clic e CTR nell'AI Search",
+          "paragraphs": [
+            "Il 1° dicembre 2026 [Google](https://blog.google/products-and-platforms/products/search/discovery-updates-insights/) ha annunciato un aggiornamento esteso di Google Search Console e degli strumenti di fidelizzazione in un post firmato da Mrinalini Loew, General Manager del Google Search Ecosystem. La novità centrale è l'introduzione di **clic e CTR medio** per le funzioni di AI generativa su Ricerca e Discover.",
+            "Fino a questo rilascio, i report dedicati all'AI generativa in Search Console (introdotti nei mesi precedenti del 2026) mostravano solo le impression. I proprietari dei siti sapevano di essere citati in AI Overviews o AI Mode, ma dovevano affidarsi a studi esterni o a stime indirette per capire se quelle citazioni portassero visite.",
+            "L'aggiornamento arriva a ridosso del dibattito sul calo del traffico da AI Search documentato nella nostra Research Note #049. Nello stesso pacchetto Google ha introdotto una dashboard consolidata tra web, social e video, ha lanciato **Favorites** e ha esteso globalmente i **Search Profiles**."
+          ],
+          "bullets": [
+            "**Clic e CTR per l'AI generativa:** Aggiunti ai report Rendimento di Search Console per Ricerca (AI Overviews e AI Mode) e Discover, superando i dati limitati alle sole impression.",
+            "**AI query group e impression share:** Introdotti in Search Console Insights per raggruppare richieste AI semanticamente simili e stimare la frequenza con cui il sito viene citato.",
+            "**Favorites e Search Profiles globali:** Preferred Sources e i Follow di Discover confluiscono in Favorites, mentre i Search Profiles si aprono a livello globale per editori e creator idonei."
+          ]
+        },
+        {
+          "label": "02 / Come funzionano i nuovi dati",
+          "title": "Filtri in interfaccia, parametro API e visibilità per temi",
+          "paragraphs": [
+            "Nell'interfaccia di Search Console i nuovi dati compaiono in Rendimento > Risultati di ricerca tramite il filtro **AI generativa**, con vista analoga per Discover. I team possono segmentare clic, impression e CTR per pagina, paese, dispositivo e data.",
+            "L'accesso programmatico è altrettanto rilevante per i team tecnici e di analytics. Usando `scope: \"generativeAi\"` nella Search Analytics API è possibile recuperare lo storico dal 18 maggio 2026 e alimentare direttamente BigQuery o dashboard BI interne senza esportazioni CSV manuali.",
+            "Per ragioni di privacy legate a richieste AI lunghe e conversazionali, Google non mostra le singole query nel report generativo. Al loro posto intervengono gli **AI query group** e l'**AI impression share** dentro Search Console Insights per offrire visibilità a livello di tema."
+          ],
+          "bullets": [
+            "**Regola anti doppio conteggio:** Clic e impression dell'AI generativa sono già inclusi nei totali Web complessivi. Sommarli gonfia il traffico: vanno letti come sottoinsieme e quota sul totale Web.",
+            "**Supporto Search Analytics API:** L'endpoint `searchanalytics.query` introduce il parametro opzionale `scope` (`overall` di default oppure `generativeAi`) per i tipi `web`, `webMultimodal` e `discover`, con storico disponibile dal **18 maggio 2026**.",
+            "**AI query group:** In Search Console Insights, una scheda dedicata all'AI generativa aggrega le query conversazionali in argomenti principali, in crescita e in calo, senza esporre le singole query.",
+            "**Impression share a cinque fasce:** Per i gruppi di query con oltre **100 impression**, Search Console indica la quota di risposte AI che includono almeno un link al sito in fasce da 20 punti (`0-20%`, `20-40%`, `40-60%`, `60-80%`, `80-100%`)."
+          ]
+        },
+        {
+          "label": "03 / Impatto operativo per B2B e PMI",
+          "title": "Misurazione di prima parte e nuovi KPI realistici",
+          "paragraphs": [
+            "L'arrivo di metriche ufficiali di prima parte coincide con nuove restrizioni allo scraping esterno. Come riportato nel [riepilogo di dicembre di GoEpps](https://www.goepps.com/blog/decembers-digital-marketing-must-knows-google-search-console-updates-ai-overview-insights-and-spam-prevention), dal 16 dicembre 2026 Google richiede il login agli utenti desktop per vedere risultati oltre la terza pagina, rendendo instabili i rank tracker di terze parti sulle posizioni 31-100.",
+            "Per aziende B2B e PMI questo riporta il baricentro sulla misurazione di prima parte in Search Console. Invece di attribuire a sensazione un calo organico a perdita di posizionamento o a sintesi AI, ora è possibile separare il traffico Web classico (`overall` meno `generativeAi`) dai clic mediati dall'AI pagina per pagina.",
+            "Le pagine con molte impression AI e clic quasi nulli segnalano che Google esaurisce la risposta in SERP senza spingere alla visita. Su questi URL conviene introdurre elementi non riassumibili — configuratori, schede tecniche scaricabili, benchmark proprietari — oppure riclassificarli come visibilità di marca anziché acquisizione lead."
+          ],
+          "bullets": [
+            "**Segnale di fedeltà unificato:** Favorites fonde Preferred Sources su Ricerca e i Follow di Discover in un'unica lista utente, migrando automaticamente le scelte esistenti tra Notizie principali, Discover e AI Search.",
+            "**Search Profiles globali:** Dopo test limitati a mercati come Stati Uniti, Canada, India e Brasile, i profili Search diventano disponibili a livello mondiale per creator ed editori idonei, raccogliendo articoli, video e post social.",
+            "**KPI separati per URL:** Confrontare il CTR Web classico con il CTR `generativeAi` sulla stessa landing page e incrociare il dato con le conversioni CRM, evitando di ottimizzare sulle sole impression."
+          ]
+        },
+        {
+          "label": "04 / Limiti e punti aperti",
+          "title": "Superfici aggregate, fasce larghe e benchmark da verificare",
+          "paragraphs": [
+            "L'aggiornamento colma una lacuna operativa evidente, ma il modello dati lascia aperti diversi limiti tecnici. Il principale è l'aggregazione di **AI Overviews** e **AI Mode** sotto un'unica etichetta, nonostante l'intento di ricerca e la propensione al clic cambino sensibilmente tra un box sintetico in SERP e una chat multi-turno.",
+            "Anche il dato citato da Google — metà dei siti con impression AI giornaliere avrebbe un CTR superiore alla media tradizionale — va trattato come affermazione aggregata della fonte, non come benchmark valido per ogni dominio. Editori generalisti e brand commerciali rispondono in modo molto diverso dai blog informativi B2B, più esposti alle risposte zero-click.",
+            "Prima di costruire report direzionali stabili in Italia, conviene verificare proprietà per proprietà l'effettiva attivazione dei query group in Search Console Insights e i requisiti di idoneità per i Search Profiles, tenendo separati i KPI di visibilità AI da quelli di conversione."
+          ],
+          "bullets": [
+            "**AI Overviews e AI Mode restano uniti:** Né l'interfaccia né `scope: \"generativeAi\"` separano un clic proveniente da un box AI Overview in SERP da un clic generato dentro una sessione conversazionale in AI Mode.",
+            "**Niente query puntuali né posizione media:** Con il filtro AI generativa non sono disponibili le righe per singola query né la posizione media; le dimensioni restano limitate a pagina, paese, dispositivo e data.",
+            "**Soglie e fasce larghe per le nicchie:** La soglia di 100 impression e le fasce da 20 punti percentuali dell'impression share riducono la sensibilità per siti B2B verticali con volumi contenuti.",
+            "**Benchmark CTR non segmentato:** Google dichiara che circa il 50% dei siti con impression AI giornaliere registra un CTR più alto dall'AI rispetto alla ricerca tradizionale, ma è un dato aggregato privo di spaccato per settore o intento.",
+            "**Rollout graduale e idoneità in Italia:** I query group vengono attivati progressivamente dal 1° dicembre 2026 e i Search Profiles sono rivolti a editori e creator idonei, lasciando aperto il reale beneficio per siti aziendali B2B tradizionali."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / What happened",
+          "title": "From impressions-only to clicks and CTR in AI Search",
+          "paragraphs": [
+            "On December 1, 2026, [Google](https://blog.google/products-and-platforms/products/search/discovery-updates-insights/) announced a broad update to Google Search Console and its audience tools in a post signed by Mrinalini Loew, General Manager of the Google Search Ecosystem. The headline change is the addition of **clicks and average click-through rate (CTR)** for generative AI features across Search and Discover.",
+            "Until this release, Search Console's generative AI reporting (introduced earlier in 2026) exposed impressions only. Site owners could see that their pages were cited inside AI Overviews or AI Mode, but had to rely on third-party panels or indirect traffic drops to guess whether those citations produced visits.",
+            "The release arrives shortly after the broader traffic debate we covered in Research Note #049. Alongside measurement, Google also introduced a consolidated cross-platform performance dashboard (web, social, and video), launched **Favorites**, and opened **Search Profiles** globally."
+          ],
+          "bullets": [
+            "**Generative AI clicks and CTR:** Added to Search Console Performance reports for Search (AI Overviews and AI Mode) and Discover, moving beyond impressions-only visibility.",
+            "**AI query groups and impression share:** Introduced inside Search Console Insights to cluster semantically similar AI prompts and estimate how often a site is linked.",
+            "**Favorites and global Search Profiles:** Preferred Sources and Discover Follows merge into Favorites, while Search Profiles expand worldwide for eligible publishers and creators."
+          ]
+        },
+        {
+          "label": "02 / How the new metrics work",
+          "title": "UI filters, API scope, and topic-level visibility",
+          "paragraphs": [
+            "In the Search Console interface, the new metrics appear under Performance > Search results via the **Generative AI** filter, with a parallel view for Discover. Teams can slice clicks, impressions, and CTR by page, country, device, and date.",
+            "Programmatic access matters just as much for engineering and analytics teams. With `scope: \"generativeAi\"` in the Search Analytics API, organizations can backfill data from May 18, 2026 directly into BigQuery or internal BI tables without manual CSV exports.",
+            "To address privacy constraints on long, conversational AI prompts, Google withholds individual query strings in the generative AI view. Instead, **AI query groups** and **AI impression share** provide topic-level visibility inside Search Console Insights."
+          ],
+          "bullets": [
+            "**No double-counting:** Generative AI clicks and impressions are already included in overall Web totals. Treating them as additive inflates traffic; they must be read as a subtotal or share of Web performance.",
+            "**Search Analytics API support:** The `searchanalytics.query` endpoint adds an optional `scope` parameter (`overall` by default, or `generativeAi`) across `web`, `webMultimodal`, and `discover` search types, with historical data back to **May 18, 2026**.",
+            "**AI query groups:** Inside Search Console Insights, a dedicated Generative AI card groups conversational prompts into top, trending up, and trending down topics instead of listing individual queries.",
+            "**Five-band impression share:** For query groups above **100 impressions**, Search Console shows the share of eligible AI responses linking to the site in 20-point bands (`0-20%`, `20-40%`, `40-60%`, `60-80%`, `80-100%`)."
+          ]
+        },
+        {
+          "label": "03 / Operational impact for B2B and SMEs",
+          "title": "First-party measurement and audience retention",
+          "paragraphs": [
+            "The timing of first-party AI metrics coincides with tighter limits on external scraping. As noted in the [GoEpps December roundup](https://www.goepps.com/blog/decembers-digital-marketing-must-knows-google-search-console-updates-ai-overview-insights-and-spam-prevention), on December 16, 2026 Google began requiring signed-out desktop users to log in to view results beyond page three, disrupting third-party rank trackers on positions 31-100.",
+            "For B2B companies and SMEs, this shifts reporting priority back to first-party Search Console data. Instead of debating whether an organic dip comes from ranking losses or SERP synthesis, teams can now separate classic Web traffic (`overall` minus `generativeAi`) from AI-mediated clicks at the URL level.",
+            "Pages with high AI impressions and near-zero AI clicks indicate that Google is extracting the answer directly without prompting a visit. Those pages either need stronger conversion hooks—such as calculators, downloadable specs, or proprietary benchmarks—or should be reclassified as brand awareness rather than lead generation."
+          ],
+          "bullets": [
+            "**Unified loyalty signal:** Favorites merges Search Preferred Sources and Discover Follows into one user list, migrating existing choices automatically across Top Stories, Discover, and AI Search.",
+            "**Global Search Profiles:** Previously limited to test markets such as the US, Canada, India, and Brazil, Search Profiles now roll out worldwide for eligible creators and publishers to showcase articles, videos, and social posts.",
+            "**Page-level KPI split:** Compare classic Web CTR against `generativeAi` CTR on the same landing page, then pair that with CRM or analytics conversions rather than optimizing for raw impressions."
+          ]
+        },
+        {
+          "label": "04 / Limitations and open questions",
+          "title": "Bundled surfaces, coarse bands, and unverified benchmarks",
+          "paragraphs": [
+            "While the update closes a major blind spot, the data model still leaves key analytical questions unanswered. Most importantly, **AI Overviews** and **AI Mode** are merged under a single generative AI umbrella, even though user intent and click behavior differ sharply between a quick SERP summary and a multi-turn chat.",
+            "Similarly, Google's claim that half of sites with daily AI impressions achieve a higher CTR in AI features should be read as an aggregate source claim, not a baseline for every site. High-volume publishers or commercial brands behave differently from informational B2B blogs, which remain exposed to zero-click summaries.",
+            "Finally, teams in Italy should verify property-by-property when Search Console Insights query groups activate and whether their domains meet Search Profiles eligibility criteria before building recurring executive reports around them."
+          ],
+          "bullets": [
+            "**AI Overviews and AI Mode remain bundled:** Neither the UI nor `scope: \"generativeAi\"` distinguishes a click from a standard SERP AI Overview box from a click inside an interactive AI Mode session.",
+            "**No individual queries or average position:** Under the generative AI scope, query-level breakdowns and average position are unavailable; reporting is restricted to page, country, device, and date.",
+            "**Low-volume blind spots:** The >100 impressions threshold and coarse 20-point impression share bands reduce usefulness for niche B2B domains with modest search demand.",
+            "**Unsegmented CTR claim:** Google states that roughly 50% of sites with daily AI impressions see higher CTR from AI features than from traditional search overall, but provides no breakdown by vertical or query intent.",
+            "**Rollout and eligibility gaps:** Query groups are rolling out gradually from December 1, 2026, and Search Profiles target eligible publishers and creators, leaving unclear how much practical value they offer standard corporate sites in Italy and Europe."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Google Search Console trasforma il traffico da AI Search da stima indiretta a telemetria di prima parte, con accesso API (`scope: \"generativeAi\"`) retroattivo al 18 maggio 2026. Per i team B2B la mossa concreta è leggere i clic AI come sottoinsieme del traffico Web, analizzare gli URL con molte impression e pochi clic e tenere conto che AI Overviews e AI Mode restano uniti e senza dettaglio per singola query.",
+      "en": "Google Search Console finally turns AI Search traffic from guesswork into first-party telemetry, complete with API access (`scope: \"generativeAi\"`) back to May 18, 2026. The practical move for B2B teams is to treat AI clicks as a subtotal of Web traffic, audit high-impression/low-click URLs, and account for the fact that AI Overviews and AI Mode remain bundled without query-level detail."
+    }
+  },
+  {
     "id": "google-adk-remote-mcp-supply-chain-deterministic-governance",
     "index": "052",
     "slugs": {
