@@ -3589,7 +3589,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Prima il carico di lavoro, poi il server",
           "paragraphs": [
             "Un possibile impiego aziendale è l’estrazione di dati da immagini di documenti, con controllo dei campi prima di trasferirli al gestionale. Occorre misurare accuratezza, latenza e memoria su documenti rappresentativi, anche al crescere delle richieste simultanee. Il contesto massimo dichiarato non garantisce prestazioni adeguate a quella lunghezza su qualsiasi hardware.",
-            "EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su [come valutare un LLM locale prima della produzione](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente. La scelta dell’hardware rientra in una più ampia [valutazione di fattibilità AI locale](https://empv.it/it/intelligenza-artificiale-locale-aziende/), che comprende anche integrazione, manutenzione e costi di esercizio."
+            "EMPV non ha ancora eseguito benchmark indipendenti di Qwen4-35B-A3B. Per decidere se adottarlo, applichiamo i criteri descritti nella nota su [come valutare un LLM locale prima della produzione](https://empv.it/it/research-notes/valutare-llm-locale-prima-produzione/). L’esecuzione locale permette di controllare il percorso dei dati, ma accessi, log e strumenti esterni vanno configurati separatamente. La scelta dell’hardware rientra in una più ampia [valutazione di fattibilità AI locale](https://empv.it/it/intelligenza-artificiale-locale-aziende/), che comprende anche integrazione, manutenzione e costi di esercizio.",
+            "Prima di dimensionare server e memoria per modelli MoE in locale, EMPV affianca i team tecnici nell'integrare l'inferenza nei flussi di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/) e in percorsi mirati di [formazione AI aziendale](https://empv.it/it/formazione-ai-aziendale/)."
           ]
         }
       ],
@@ -3623,7 +3624,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Start with the workload, then size the server",
           "paragraphs": [
             "One possible business application is extracting fields from document images and validating them before sending the results to an ERP. Accuracy, latency and memory use need to be measured with representative documents and increasing concurrency. The advertised maximum context does not guarantee suitable performance at that length on arbitrary hardware.",
-            "EMPV has not yet independently benchmarked Qwen4-35B-A3B. Adoption should follow the criteria in our note on [evaluating local LLMs before production](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). Local inference gives teams control over the data path, but access, logs and external tools require separate configuration. Hardware selection belongs within a broader [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/) that also covers integration, maintenance and operating costs."
+            "EMPV has not yet independently benchmarked Qwen4-35B-A3B. Adoption should follow the criteria in our note on [evaluating local LLMs before production](https://empv.it/en/research-notes/evaluating-local-llms-before-production/). Local inference gives teams control over the data path, but access, logs and external tools require separate configuration. Hardware selection belongs within a broader [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/) that also covers integration, maintenance and operating costs.",
+            "Before sizing servers and memory for local MoE workloads, EMPV helps engineering teams connect inference to [business process automation](https://empv.it/en/business-process-automation/) pipelines and build operational skills through [AI training for businesses](https://empv.it/en/ai-training-businesses/)."
           ]
         }
       ]
@@ -4618,7 +4620,8 @@ export const researchNotes: ResearchNote[] = [
             "Per le aziende interessate all'AI locale, Inkling 2 Mini offre una nuova opzione da provare in attività come assistenza alla programmazione, consultazione documentale e agenti che utilizzano strumenti software.",
             "La [model card](https://thinkingmachines.ai/model-card/inkling-2-mini/) segnala però rischi operativi precisi: il modello può produrre informazioni errate, perdere affidabilità in conversazioni lunghe ed eseguire operazioni distruttive sui file senza richiedere conferma.",
             "Prima di impiegarlo su sistemi aziendali, una valutazione dovrebbe quindi misurare accuratezza sui dati del proprio settore, latenza sull'hardware disponibile e comportamento nelle attività composte da più passaggi. Per agenti che modificano dati o utilizzano strumenti sono necessari ambienti isolati, autorizzazioni limitate e conferme umane per le operazioni irreversibili.",
-            "Inkling 2 Mini rende accessibile una particolare architettura di calcolo a chi sviluppa sistemi AI locali. La sua utilità concreta dipenderà soprattutto dai risultati ottenuti nei processi in cui verrà effettivamente impiegato. Questi sono anche i criteri di partenza di uno [studio di fattibilità AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/)."
+            "Inkling 2 Mini rende accessibile una particolare architettura di calcolo a chi sviluppa sistemi AI locali. La sua utilità concreta dipenderà soprattutto dai risultati ottenuti nei processi in cui verrà effettivamente impiegato. Questi sono anche i criteri di partenza di uno [studio di fattibilità AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/).",
+            "Per verificare se un modello locale da 20 GB con architettura ricorsiva regge latenza e qualità sui propri flussi operativi, EMPV supporta le aziende con [consulenza AI aziendale](https://empv.it/it/consulenza-intelligenza-artificiale/) e progetti di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -4682,7 +4685,8 @@ export const researchNotes: ResearchNote[] = [
             "For organizations considering local AI, Inkling 2 Mini offers another option for tasks such as coding assistance, document retrieval and agents interacting with software tools.",
             "The [official model card](https://thinkingmachines.ai/model-card/inkling-2-mini/) identifies several operational risks. The model may generate incorrect information, become less reliable during long conversations and perform destructive file operations without asking for confirmation.",
             "Before using it with enterprise systems, developers should evaluate accuracy on domain-specific data, latency on their actual hardware and performance across multi-step workflows. Agents capable of modifying data or operating software should run in isolated environments, with restricted permissions and human confirmation for irreversible actions.",
-            "Inkling 2 Mini makes a different approach to model computation available to developers building local AI systems. Its practical value will depend on how well it performs in the specific processes where it is deployed. These are also starting criteria for an [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/)."
+            "Inkling 2 Mini makes a different approach to model computation available to developers building local AI systems. Its practical value will depend on how well it performs in the specific processes where it is deployed. These are also starting criteria for an [on-premise AI feasibility assessment](https://empv.it/en/on-premise-ai-business/).",
+            "To test whether a 20 GB looped-layer model meets latency and accuracy requirements on real workloads, EMPV supports technical teams through [AI consulting](https://empv.it/en/ai-consulting/) and targeted [business process automation](https://empv.it/en/business-process-automation/) deployments."
           ]
         }
       ]
@@ -6208,7 +6212,8 @@ export const researchNotes: ResearchNote[] = [
             "Prima di sviluppare il collegamento bisogna accertare quali API siano disponibili, quali dati possano essere esposti, chi sia autorizzato a utilizzarli e come vengano gestiti errori e duplicati.",
             "Se il gestionale non dispone di interfacce adeguate, MCP non risolve automaticamente il problema.",
             "Abbiamo già affrontato questa distinzione nella Research Note su [quando conviene integrare un gestionale invece di sostituirlo](https://empv.it/it/research-notes/integrare-gestionale-senza-sostituirlo/).",
-            "L'obiettivo di un'integrazione ben progettata è consentire all'AI di utilizzare funzioni aziendali specifiche, lasciando al gestionale la responsabilità dei dati e delle regole operative. La verifica delle interfacce è quindi una parte essenziale dello [sviluppo software e delle integrazioni su misura](https://empv.it/it/sviluppo-software-su-misura/)."
+            "L'obiettivo di un'integrazione ben progettata è consentire all'AI di utilizzare funzioni aziendali specifiche, lasciando al gestionale la responsabilità dei dati e delle regole operative. La verifica delle interfacce è quindi una parte essenziale dello [sviluppo software e delle integrazioni su misura](https://empv.it/it/sviluppo-software-su-misura/).",
+            "Per definire il perimetro di un primo caso d'uso su gestionale, separando query in lettura e azioni controllate tramite API o MCP, EMPV progetta interventi di [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/) integrati con le regole di permesso esistenti."
           ]
         }
       ],
@@ -6256,7 +6261,8 @@ export const researchNotes: ResearchNote[] = [
             "Before implementation, the team should verify available APIs, data exposure, access controls and the handling of errors and duplicate requests.",
             "If the existing ERP lacks suitable interfaces, MCP alone will not solve that limitation.",
             "We explored this boundary in our Research Note on [when to integrate an ERP instead of replacing it](https://empv.it/en/research-notes/integrating-an-erp-without-replacing-it/).",
-            "A carefully designed integration gives AI access to specific business functions while keeping the ERP responsible for authoritative data and operational rules. Reviewing available interfaces is therefore a key step in [custom software development and integration](https://empv.it/en/custom-software-development/)."
+            "A carefully designed integration gives AI access to specific business functions while keeping the ERP responsible for authoritative data and operational rules. Reviewing available interfaces is therefore a key step in [custom software development and integration](https://empv.it/en/custom-software-development/).",
+            "To scope a first ERP workflow—separating read-only queries from permissioned actions over APIs or MCP—EMPV designs [business process automation](https://empv.it/en/business-process-automation/) integrations that keep authorization and audit controls inside the existing system."
           ]
         }
       ]
