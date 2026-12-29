@@ -83,7 +83,20 @@ export const processPageContent: Record<SiteLang, ProcessPageContent> = {
           "Prima dell'intervento scegliamo una misura comprensibile: quanti reinserimenti richiede una pratica, quanto tempo passa tra richiesta e presa in carico, quante verifiche manuali sono necessarie o quante informazioni mancano alla prima raccolta.",
           "Confrontiamo lo stesso processo prima e dopo, tenendo conto delle eccezioni. Non promettiamo percentuali di risparmio senza una base reale. Se il risultato non è misurabile o il cambiamento complica il lavoro, va rivisto. Per una prima valutazione bastano un caso rappresentativo, gli strumenti coinvolti e le eccezioni più frequenti; la fattibilità tecnica va poi verificata."
         ]
-      }
+      },
+      {
+        label: "06 / Architettura di integrazione",
+        title: "Come integrare il gestionale esistente senza sostituirlo",
+        paragraphs: [
+          "Prima di cambiare ERP, conviene valutare se il collo di bottiglia dipende dal gestionale o dai passaggi manuali tra email, fogli di calcolo, CRM e magazzino. Scegliere il livello di integrazione adatto riduce rischi operativi e fermo macchina, mantenendo il controllo umano su ordini, preventivi e ciclo passivo.",
+        ],
+        bullets: [
+          "API native e webhook: ideali per ERP moderni quando serve sincronizzare ordini, anagrafiche clienti e giacenze in tempo reale.",
+          "Middleware e connettori SQL: indicati per gestionali on-premise con database accessibile ma privi di API complete per commesse o produzione.",
+          "Orchestrazione workflow e OCR controllato: utili per acquisire DDT, fatture fornitori e richieste preventivo con validazione umana prima della scrittura.",
+          "Quando invece valutare un modulo su misura: se il gestionale attuale impone doppi inserimenti cronici su sopralluoghi, cantieri o avanzamento lavori.",
+        ],
+      },
     ],
     relatedLabel: "Approfondimenti e progetti",
     relatedTitle: "Quattro percorsi per entrare nel dettaglio.",
@@ -156,7 +169,20 @@ export const processPageContent: Record<SiteLang, ProcessPageContent> = {
           "Before implementation, we agree on a measure people can understand: repeated data entries per request, elapsed time until a case is taken up, manual checks or the information missing at first contact.",
           "We compare the same workflow before and after, including exceptions. We do not claim savings percentages without a measured baseline. If a change makes the work more complicated, it needs revision. A representative case, the tools involved and common exceptions are enough to begin the discussion; technical feasibility must still be checked."
         ]
-      }
+      },
+      {
+        label: "06 / Integration Architecture",
+        title: "How to integrate an existing ERP without replacing it",
+        paragraphs: [
+          "Before replacing an ERP, verify whether the bottleneck is the core system or manual handoffs across email, spreadsheets, CRM, and warehouse operations. Choosing the right integration layer limits operational risk and downtime while keeping human approval over quotes, orders, and accounts payable.",
+        ],
+        bullets: [
+          "Native APIs and webhooks: best for modern ERPs that need real-time synchronization of orders, customer records, and inventory levels.",
+          "Custom middleware and SQL connectors: suited to on-premise ERPs with accessible databases that lack complete APIs for jobs or production.",
+          "Workflow orchestration and supervised OCR: effective for supplier invoices, delivery notes, and quote intake with human sign-off before posting.",
+          "When to build a custom operational module: if the current ERP forces recurring double entry across site surveys, job costing, or shop-floor tracking.",
+        ],
+      },
     ],
     relatedLabel: "Further reading and projects",
     relatedTitle: "Four ways to explore the details.",
