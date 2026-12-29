@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "github-qubot-season-2-between-request-learning": {
+        "it": {
+          "title": "GitHub Qubot Season 2: come un agente di data | EMPV",
+          "description": "Il 22 dicembre 2026 GitHub ha descritto due cicli di apprendimento asincroni per Qubot, il proprio agente interno di data analytics basato su Copilot."
+        },
+        "en": {
+          "title": "GitHub Qubot Season 2: How an Analytics Agent Learns | EMPV",
+          "description": "On December 22, 2026, GitHub detailed two offline learning loops for Qubot, its internal Copilot-based analytics agent."
+        }
+      },
       "google-search-console-ai-overviews-ai-mode-clicks-ctr": {
         "it": {
           "title": "Google Search Console apre clic e CTR su AI Overviews | EMPV",
