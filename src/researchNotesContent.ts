@@ -26,6 +26,210 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "github-qubot-season-2-between-request-learning",
+    "index": "054",
+    "slugs": {
+      "it": "github-qubot-season-2-agenti-analytics-apprendimento-asincrono",
+      "en": "github-qubot-season-2-analytics-agent-between-request-learning"
+    },
+    "title": {
+      "it": "GitHub Qubot Season 2: come un agente di data analytics apprende tra una richiesta e l'altra senza gonfiare il contesto",
+      "en": "GitHub Qubot Season 2: How an Analytics Agent Learns Between Requests Without Context Bloat"
+    },
+    "dek": {
+      "it": "Il 22 dicembre 2026 GitHub ha descritto due cicli di apprendimento asincroni per Qubot, il proprio agente interno di data analytics basato su Copilot: una libreria notturna di query indicizzata per intento (+20 punti percentuali dichiarati su domande complesse) e una revisione settimanale che apre pull request per correggere cataloghi e istruzioni. Il dato è interno e i costi restano non pubblici, ma l'architettura è concreta e replicabile.",
+      "en": "On December 22, 2026, GitHub detailed two offline learning loops for Qubot, its internal Copilot-based analytics agent: a nightly query library indexed by business intent (+20 percentage points reported on hard internal questions) and a weekly session review that opens pull requests to patch catalogs and instructions. The gain is self-reported and operating costs remain undisclosed, but the architecture is concrete and replicable."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI AGENTS",
+      "en": "NEWS NOTE / AI AGENTS"
+    },
+    "tags": {
+      "it": [
+        "GitHub",
+        "Qubot",
+        "Agenti AI",
+        "Data Analytics",
+        "Context Engineering",
+        "GitHub Copilot"
+      ],
+      "en": [
+        "GitHub",
+        "Qubot",
+        "AI Agents",
+        "Data Analytics",
+        "Context Engineering",
+        "GitHub Copilot"
+      ]
+    },
+    "published": "2026-12-29",
+    "readingTime": {
+      "it": "5 min",
+      "en": "5 min"
+    },
+    "socialVersion": "20261229a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il fatto",
+          "title": "Spostare il contesto analitico fuori dal prompt live",
+          "paragraphs": [
+            "Il 22 dicembre 2026 [GitHub](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) ha pubblicato un articolo tecnico firmato da Tobias Tschuemperlin sulla seconda fase di **Qubot**, il proprio agente interno di data analytics basato su GitHub Copilot. Qubot permette ai dipendenti di interrogare in linguaggio naturale motori dati interni come Trino (SQL) e Kusto (KQL).",
+            "Nelle prime versioni, Qubot si appoggiava soprattutto a un catalogo dati curato manualmente. Il team ha però riscontrato un collo di bottiglia ricorrente: gran parte del contesto operativo reale non vive nei cataloghi statici, ma nelle query ad hoc scritte ogni giorno dagli analisti e nei log delle sessioni passate dell'agente.",
+            "Cercare in mesi di query grezze e log durante ogni richiesta live avrebbe introdotto latenza e costi in token insostenibili. GitHub ha quindi spostato l'apprendimento offline, introducendo due cicli asincroni che girano tra una richiesta e l'altra e producono artefatti distillati."
+          ],
+          "bullets": [
+            "**Libreria notturna di query:** Filtra lo storico SQL/KQL, rimuove le pipeline automatiche, deduplica tramite fingerprint e indicizza le query di riferimento per intento di business.",
+            "**Revisione settimanale delle sessioni:** Analizza passaggi di ragionamento, chiamate ai tool, retry e correzioni degli utenti per individuare errori ricorrenti e aprire pull request di correzione su cataloghi e istruzioni.",
+            "**Impatto dichiarato:** Circa +20 punti percentuali di accuratezza sulle domande analitiche complesse nelle valutazioni offline interne, con impatto trascurabile sulla latenza live."
+          ]
+        },
+        {
+          "label": "02 / I due cicli asincroni",
+          "title": "Come funzionano la libreria notturna e le PR settimanali",
+          "paragraphs": [
+            "Il primo ciclo è una **libreria notturna di query** che apprende dal lavoro quotidiano dei dipendenti. Il job estrae lo storico delle query da Trino e Kusto su una finestra mobile e applica filtri rigidi per escludere il traffico automatico.",
+            "Nelle valutazioni offline di GitHub, questa libreria indicizzata per intento ha aumentato l'accuratezza di Qubot sulle domande complesse di circa **20 punti percentuali**, senza degradare i tempi di risposta. Anziché ricostruire da zero join articolati, l'agente parte da pattern interni già validati.",
+            "Il secondo ciclo è una **revisione settimanale delle sessioni** dedicata agli errori che gli utenti spesso non segnalano. Qubot riesce frequentemente a recuperare un errore durante la sessione (per esempio aggirando una voce di catalogo obsoleta), ma il problema di fondo resta aperto per la richiesta successiva.",
+            "Analizzando in aggregato tracce di ragionamento, chiamate ai tool, tentativi falliti e correzioni degli utenti, il job settimanale trasforma gli attriti ripetuti in **pull request** concrete. Gli ingegneri mantengono il controllo approvando o respingendo le modifiche prima che tocchino cataloghi o istruzioni."
+          ],
+          "bullets": [
+            "**Rimozione del rumore:** Scarta dashboard schedulate e traffico di orchestrazione (come le pipeline Airflow) per conservare solo query ad hoc avviate da umani con join, CTE, window function e raggruppamenti.",
+            "**Fingerprint e ranking:** Elimina date, valori letterali e formattazione per accorpare i quasi-duplicati, poi classifica le query per adozione tra più utenti, freschezza, costo e ricchezza analitica, con tetti per utente per evitare distorsioni.",
+            "**Indicizzazione per intento:** Un agente scrive descrizioni in linguaggio naturale per le query selezionate, così Qubot può cercare pattern SQL e KQL collaudati per intento di business e non per sintassi grezza.",
+            "**Dagli errori alle pull request:** Ogni settimana un flusso Copilot esamina i log storici di Qubot per intercettare attriti ricorrenti (come percorsi tabella obsoleti o tipi colonna KQL diversi tra database) e apre pull request per la revisione umana."
+          ]
+        },
+        {
+          "label": "03 / I filtri anti-rumore e il parallelo enterprise",
+          "title": "Tre regole contro il rumore e una convergenza architetturale",
+          "paragraphs": [
+            "I cicli automatici in background hanno un rischio noto: accumulare note obsolete, istruzioni contraddittorie e rumore che degrada le risposte. Per contrastare questo fenomeno (\"context rot\"), GitHub impone tre criteri espliciti a ogni artefatto generato prima di ammetterlo nel sistema.",
+            "Tutto ciò che non supera i tre filtri viene scartato invece di essere accodato ai prompt o alla documentazione. L'obiettivo è mantenere leggera la finestra di contesto live migliorando progressivamente la base di riferimento sottostante.",
+            "Questa architettura riflette un pattern enterprise più ampio descritto quattro giorni prima sul [Google Developers Blog](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/) (18 dicembre 2026). Lo schema di Google per agenti che evolvono in modo governato separa l'**agente runtime** da un ciclo offline che propone modifiche, le valuta contro verifiche rigide e promuove solo miglioramenti verificati.",
+            "L'approccio è inoltre complementare a quanto analizzato nella nostra Research Note #044 su NVIDIA Auto-Ontology. Se la certificazione dello strato semantico serve a definire a monte il dizionario aziendale, i cicli di Qubot mostrano come tenerlo vivo mentre schemi, tabelle e abitudini degli analisti cambiano nel tempo."
+          ],
+          "bullets": [
+            "**Actionable:** L'artefatto deve migliorare in modo concreto il comportamento futuro dell'agente o l'accuratezza delle query.",
+            "**Generalizable:** Deve applicarsi a una classe più ampia di attività future e non memorizzare un singolo caso isolato.",
+            "**Non-obvious:** Deve aggiungere informazioni realmente nuove rispetto a quanto il catalogo base o il modello già conoscono."
+          ]
+        },
+        {
+          "label": "04 / Cosa implica per aziende e PMI",
+          "title": "Migliorare agenti su ERP e data warehouse senza addestrare modelli custom",
+          "paragraphs": [
+            "Per team tecnici e PMI che costruiscono assistenti di analytics sopra un ERP o un data warehouse, l'indicazione operativa di Qubot è chiara: migliorare l'affidabilità richiede raramente di addestrare un modello custom. La maggior parte degli errori nasce da conoscenza implicita mancante, join non documentati e derive silenziose degli schemi.",
+            "Replicare il nucleo dell'architettura non richiede la scala di GitHub. Qualsiasi azienda che dispone dei log delle query su PostgreSQL, SQL Server, BigQuery o Snowflake e di una cartella Git con descrizioni Markdown può schedulare uno script offline per estrarre le query ricorrenti e rivedere i log di errore una volta a settimana.",
+            "Mantenere l'approvazione umana tramite pull request è ancora più prezioso nelle organizzazioni medio-piccole. Evita che un ciclo automatico fissi silenziosamente nelle istruzioni di produzione una formula di margine errata o una tabella dismessa."
+          ],
+          "bullets": [
+            "**Separare esecuzione live e apprendimento:** Mantenere l'agente runtime rapido con una superficie di recupero ridotta, spostando distillazione delle query e audit dei log su job notturni o settimanali.",
+            "**Valorizzare le query umane esistenti:** Anche in una PMI, report ERP, viste BI e script SQL salvati contengono già regole di business che raramente finiscono nella documentazione ufficiale.",
+            "**Passare sempre dal versionamento:** Richiedere pull request o approvazione umana esplicita prima che un agente modifichi descrizioni di catalogo, definizioni di metriche o istruzioni di sistema.",
+            "**Partire da un dominio ristretto:** Avviare il ciclo su un'area ben tracciata (come ordini, magazzino o marginalità) prima di estenderlo a database legacy con nomenclature incoerenti."
+          ]
+        },
+        {
+          "label": "05 / Limiti e punti aperti",
+          "title": "Cosa resta da verificare fuori dallo stack di GitHub",
+          "paragraphs": [
+            "Il post di GitHub chiarisce bene la logica architetturale, ma diversi aspetti operativi restano impossibili da verificare dall'esterno. Trattare il +20 punti percentuali come un guadagno garantito in altri contesti sarebbe fuorviante.",
+            "Restano aperti soprattutto l'economia di scala e il carico di governance dei cicli in background. Se la revisione settimanale apre troppe pull request rumorose, i revisori umani rischiano di affaticarsi e iniziare ad approvare meccanicamente o ignorare le correzioni.",
+            "Infine, la libreria notturna eredita la qualità delle query umane da cui apprende. In aziende dove gli analisti copiano spesso SQL legacy imperfetti, una pipeline di distillazione poco selettiva rischia di promuovere cattive abitudini a esempi ufficiali."
+          ],
+          "bullets": [
+            "**Benchmark autodichiarato:** Il guadagno di circa 20 punti percentuali deriva da valutazioni offline interne di GitHub su domande complesse; non sono stati pubblicati dataset, tipologie di query né baseline riproducibili.",
+            "**Costi operativi non pubblici:** L'articolo non riporta il consumo di token, il costo computazionale né lo sforzo di manutenzione dei job notturni e settimanali su larga scala.",
+            "**Tasso di accettazione delle PR assente:** GitHub non indica quante pull request aperte dall'agente vengano approvate rispetto a quelle scartate, né il carico di revisione aggiunto ai data engineer.",
+            "**Prerequisiti infrastrutturali elevati:** GitHub opera su telemetria strutturata (Trino e Kusto), flussi Git maturi e cataloghi già curati; aziende con ERP legacy poco documentati devono affrontare prima un lavoro di pulizia significativo."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / What happened",
+          "title": "Moving analytics context out of the live prompt",
+          "paragraphs": [
+            "On December 22, 2026, [GitHub](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) published an engineering post by Tobias Tschuemperlin detailing the second phase of **Qubot**, its internal data analytics agent built on GitHub Copilot. Qubot helps employees query internal data engines such as Trino (SQL) and Kusto (KQL) in natural language.",
+            "In earlier deployments, Qubot relied primarily on a curated data catalog. The team found a recurring structural bottleneck: much of the real operational context does not live in static catalog descriptions, but in the ad hoc queries engineers write every day and in Qubot's own past session logs.",
+            "Searching months of raw query history and session traces during every live request was impractical because of latency and token costs. GitHub instead moved learning offline, introducing two asynchronous loops that run between user requests and feed distilled artifacts back into the agent."
+          ],
+          "bullets": [
+            "**Nightly Query Library:** Filters raw SQL/KQL history, removes automated pipelines, fingerprints duplicates, and indexes reference queries by business intent.",
+            "**Weekly Session Review:** Scans past reasoning steps, tool calls, retries, and user corrections to spot recurring failure modes and open pull requests for catalog or instruction fixes.",
+            "**Reported impact:** About +20 percentage points in accuracy on hard internal analytics questions in offline evaluations, with negligible latency impact during live requests."
+          ]
+        },
+        {
+          "label": "02 / The two asynchronous loops",
+          "title": "How the nightly library and weekly PR review work",
+          "paragraphs": [
+            "The first loop is a **nightly query library** that learns from how employees already analyze company data. It pulls raw query history over a rolling window from Trino and Kusto and filters aggressively so automated traffic does not pollute the index.",
+            "In GitHub's offline evaluations, giving Qubot access to this intent-indexed library raised accuracy on hard analytics questions by roughly **20 percentage points** without adding noticeable response latency. Instead of rediscovering complex table joins from scratch, the agent starts from verified internal patterns.",
+            "The second loop is a **weekly session review** focused on failures that users may never report. Qubot often recovers silently mid-session after hitting an outdated catalog entry or wrong schema assumption, but the underlying documentation stays broken for the next run.",
+            "By inspecting reasoning traces, tool calls, retries, and user corrections in aggregate, the weekly job turns repeated friction into concrete **pull requests**. Human reviewers stay in the loop to approve or reject changes before they touch the data catalog or agent instructions."
+          ],
+          "bullets": [
+            "**Noise removal:** Drops scheduled dashboards and orchestration jobs (such as Airflow traffic) to keep successful, human-initiated ad hoc queries containing joins, CTEs, window functions, and groupings.",
+            "**Fingerprinting and ranking:** Strips volatile dates, literals, and formatting to collapse near-duplicates, then ranks queries by multi-user adoption, recency, cost, and analytical richness, with per-user caps so power users do not skew the index.",
+            "**Intent indexing:** An agent generates plain-language descriptions for the top queries, allowing Qubot to retrieve proven SQL and KQL patterns by business intent rather than raw syntax.",
+            "**Failure-to-PR pipeline:** Each week, a Copilot workflow reviews Qubot's historical logs to catch recurring friction, such as stale table paths or KQL column types that differ across databases, and opens pull requests for engineers to review and merge."
+          ]
+        },
+        {
+          "label": "03 / Context hygiene and the enterprise pattern",
+          "title": "Three rules against context rot and a wider convergence",
+          "paragraphs": [
+            "Autonomous background loops carry an obvious risk: accumulating stale notes, contradictory instructions, and token-wasting noise. GitHub addresses this \"context rot\" by requiring every generated artifact to pass three explicit rules before admission.",
+            "Any candidate that fails those checks is discarded rather than appended to prompts or documentation. The goal is to keep the live context window lean while steadily upgrading the underlying reference layer.",
+            "This architecture mirrors a broader enterprise pattern documented four days earlier on the [Google Developers Blog](https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/) (December 18, 2026). Google's blueprint for governed self-evolving agents separates the **runtime agent** from an offline loop that proposes edits, evaluates them against strict checks, and promotes only verified changes.",
+            "It also complements the approach we examined in Research Note #044 on NVIDIA Auto-Ontology. While semantic-layer certification aims to structure business definitions up front, Qubot's loops show how to keep that operational context current as schemas, tables, and analyst habits drift over time."
+          ],
+          "bullets": [
+            "**Actionable:** The artifact must meaningfully improve future agent behavior or query accuracy.",
+            "**Generalizable:** It must apply to a broader class of future tasks rather than memorizing a single one-off query.",
+            "**Non-obvious:** It must introduce genuinely new information beyond what the base catalog or model already knows."
+          ]
+        },
+        {
+          "label": "04 / What this implies for companies and SMEs",
+          "title": "Improving ERP and warehouse agents without custom training",
+          "paragraphs": [
+            "For engineering teams and SMEs building analytics assistants over an ERP or data warehouse, the main lesson from Qubot is practical: better accuracy rarely requires fine-tuning a custom model. Most failures stem from missing tribal knowledge, undocumented table joins, and silent schema drift.",
+            "Replicating the core pattern does not require GitHub's scale. Any team with query logs from PostgreSQL, SQL Server, BigQuery, or Snowflake and a Git-versioned folder of Markdown descriptions can schedule an offline script to extract recurring queries and review agent error logs once a week.",
+            "Keeping human approval via pull requests is especially valuable for smaller organizations. It prevents an automated loop from silently encoding a wrong margin formula or deprecated table into production guidance."
+          ],
+          "bullets": [
+            "**Separate live execution from learning:** Keep the runtime agent fast with a small retrieval surface, and run query distillation or log audits on nightly or weekly schedules.",
+            "**Mine existing human queries:** Even in a mid-sized company, ERP reports, BI views, and saved SQL scripts already encode business rules that rarely make it into documentation.",
+            "**Gate every update behind version control:** Require pull requests or explicit human sign-off before an agent modifies catalog descriptions, metric definitions, or system instructions.",
+            "**Start with a narrow domain:** Pilot the loop on one well-logged area (such as orders, inventory, or margin reporting) before wiring it across legacy databases with inconsistent naming."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open questions",
+          "title": "What remains unproven outside GitHub's stack",
+          "paragraphs": [
+            "GitHub's post is transparent about the architectural motivation, yet several operational details remain unverified from the outside. Treating the reported +20 percentage point jump as a universal benchmark would be a mistake.",
+            "In particular, the long-term economics and governance overhead of background agent loops are still open questions. If a weekly review opens too many noisy pull requests, human reviewers can quickly suffer from alert fatigue and start rubber-stamping or ignoring fixes.",
+            "Finally, the nightly query library only works as well as the human queries it learns from. In organizations where analysts frequently copy flawed legacy SQL, an uncritical distillation pipeline risks turning bad habits into authoritative reference examples."
+          ],
+          "bullets": [
+            "**Self-reported benchmark:** The ~20 percentage point gain comes from GitHub's internal offline evaluations on hard questions; no public dataset, task breakdown, or reproducible baseline was released.",
+            "**Undisclosed operating costs:** The post does not report token spend, compute overhead, or engineering maintenance required to run nightly summarization and weekly log analysis at scale.",
+            "**No PR acceptance metrics:** GitHub does not publish how many agent-generated pull requests are merged versus rejected, nor how much review load they add for data engineers.",
+            "**High infrastructure prerequisites:** GitHub operates with structured query telemetry (Trino and Kusto), mature Git workflows, and an existing data catalog; companies with undocumented legacy ERPs face substantial cleanup work first."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "L'aggiornamento di Qubot mostra che gli agenti di analytics aziendali raramente hanno bisogno di modelli addestrati su misura: servono piuttosto cicli asincroni che distillino query reali ed errori passati in artefatti versionati e approvati da umani, mantenendo snello il prompt live.",
+      "en": "GitHub's Qubot update shows that enterprise analytics agents rarely need custom model training to improve; they need an asynchronous loop that distills real queries and past failures into versioned, human-reviewed artifacts while keeping the live prompt small."
+    }
+  },
+  {
     "id": "google-search-console-ai-overviews-ai-mode-clicks-ctr",
     "index": "053",
     "slugs": {
