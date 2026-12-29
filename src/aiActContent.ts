@@ -63,6 +63,10 @@ export const aiActContent = {
       [
         "Cosa include una consulenza tecnica per l'adeguamento all'EU AI Act in azienda?",
         "Una consulenza tecnica sull'AI Act parte dalla mappatura dei sistemi AI usati o sviluppati in azienda, inclusi strumenti di terze parti e modelli interni. Si classificano i casi d'uso per livello di rischio, si definiscono i requisiti di documentazione tecnica, tracciabilità dei dati e supervisione umana, e si impostano policy operative per ridurre l'uso non governato di strumenti AI, affiancando i consulenti legali sulla parte architetturale."
+      ],
+      [
+        "Un'azienda che usa strumenti AI di terze parti rientra negli obblighi dell'AI Act?",
+        "Sì: nel Regolamento UE 2024/1689 chi adotta strumenti esterni come ChatGPT, Copilot o funzioni AI integrate in CRM ed ERP opera di norma come deployer, non come provider. Restano comunque obblighi concreti: mappare gli strumenti usati anche in modalità Shadow AI, formare il personale secondo l'Articolo 4 (AI Literacy), definire supervisione umana e verificare eventuali casi d'uso ad alto rischio, integrando il presidio tecnico con il supporto legale o del DPO."
       ]
     ],
     "contactTitle": "Parliamo della tua azienda",
@@ -138,6 +142,10 @@ export const aiActContent = {
       [
         "What does technical EU AI Act consulting cover for a business?",
         "Technical EU AI Act consulting starts with an inventory of all AI systems built or used across the company, including third-party tools and internal models. It covers risk-tier classification, technical documentation requirements, data lineage, human-oversight controls, and internal usage policies. The goal is to align software architecture and operational workflows with regulatory obligations alongside your legal counsel."
+      ],
+      [
+        "Does a company using third-party AI tools still have EU AI Act obligations?",
+        "Yes. Under Regulation (EU) 2024/1689, organizations using external tools such as ChatGPT, Copilot, or AI features embedded in CRM and ERP platforms generally act as deployers rather than providers. Concrete duties still apply: inventorying active and Shadow AI tools, ensuring staff AI literacy under Article 4, setting human-oversight rules, and checking whether any workflow falls into high-risk categories, pairing technical architecture review with legal or DPO counsel."
       ]
     ],
     "contactTitle": "Let's talk about your business",
