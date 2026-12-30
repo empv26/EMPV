@@ -50,19 +50,19 @@ export const aiActContent = {
       ],
       [
         "Se i dipendenti utilizzano ChatGPT, dobbiamo occuparci dell'AI Act?",
-        "L'utilizzo professionale di strumenti di intelligenza artificiale richiede una valutazione delle modalità di utilizzo, dei rischi e degli obblighi applicabili."
+        "Occorre valutare il contesto professionale, le misure di alfabetizzazione AI richieste dall'Articolo 4, le regole sui dati aziendali e gli eventuali altri obblighi applicabili. Non tutti gli utilizzi rientrano nell'alto rischio."
       ],
       [
-        "Vi occupate anche della formazione dei dipendenti?",
-        "Sì. Organizziamo percorsi formativi sulla base delle esigenze aziendali e degli strumenti utilizzati dal personale."
+        "È obbligatorio ottenere una certificazione AI Act?",
+        "Non esiste un obbligo generalizzato di certificazione per ogni azienda che usa l'AI. Gli obblighi e le eventuali valutazioni di conformità dipendono dalla categoria del sistema e dal ruolo dell'organizzazione."
       ],
       [
-        "Ci seguite anche dopo la valutazione iniziale?",
-        "Sì. Il servizio può comprendere assistenza continuativa, aggiornamento della documentazione e valutazione dei nuovi strumenti introdotti in azienda."
+        "Ci seguite anche con formazione e supporto dopo la valutazione iniziale?",
+        "Sì. Oltre all'assessment iniziale, il percorso può comprendere formazione pratica del personale (AI literacy), implementazione tecnica delle regole di controllo e aggiornamento delle procedure quando cambiano gli strumenti."
       ],
       [
         "Cosa include una consulenza tecnica per l'adeguamento all'EU AI Act in azienda?",
-        "Una consulenza tecnica sull'AI Act parte dalla mappatura dei sistemi AI usati o sviluppati in azienda, inclusi strumenti di terze parti e modelli interni. Si classificano i casi d'uso per livello di rischio, si definiscono i requisiti di documentazione tecnica, tracciabilità dei dati e supervisione umana, e si impostano policy operative per ridurre l'uso non governato di strumenti AI, affiancando i consulenti legali sulla parte architetturale."
+        "Una consulenza tecnica sull'AI Act parte dall'inventario dei sistemi AI usati o sviluppati in azienda, inclusi strumenti di terze parti e modelli interni. Classifichiamo i casi d'uso per livello di rischio, definiamo i requisiti di tracciabilità, documentazione tecnica e supervisione umana in coerenza con il Regolamento (UE) 2024/1689 e il quadro normativo italiano (Legge 132/2025), lavorando a fianco di avvocato o DPO sulla parte architetturale e operativa."
       ],
       [
         "Un'azienda che usa strumenti AI di terze parti rientra negli obblighi dell'AI Act?",
@@ -129,19 +129,19 @@ export const aiActContent = {
       ],
       [
         "If employees use ChatGPT, do we need to consider the AI Act?",
-        "Professional use of AI tools calls for an assessment of how they are used, the risks and applicable obligations."
+        "Yes. You need to evaluate the business context, appropriate AI literacy measures under Article 4, internal data rules and any other applicable obligations. Not every use is high-risk."
       ],
       [
-        "Do you also train employees?",
-        "Yes. We organise training based on business needs and the tools used by staff."
+        "Is AI Act certification mandatory?",
+        "There is no general certification requirement for every company using AI. Obligations and any conformity assessments depend on the system category and the organisation's role."
       ],
       [
-        "Do you provide support after the initial assessment?",
-        "Yes. The service can include ongoing support, documentation updates and assessment of new tools introduced into the business."
+        "Do you also provide training and support after the initial assessment?",
+        "Yes. Alongside the initial assessment, the service can cover practical staff AI literacy training, technical implementation of controls and procedure updates as tools evolve."
       ],
       [
         "What does technical EU AI Act consulting cover for a business?",
-        "Technical EU AI Act consulting starts with an inventory of all AI systems built or used across the company, including third-party tools and internal models. It covers risk-tier classification, technical documentation requirements, data lineage, human-oversight controls, and internal usage policies. The goal is to align software architecture and operational workflows with regulatory obligations alongside your legal counsel."
+        "Technical EU AI Act consulting starts with an inventory of all AI systems built or used across the company, including third-party tools and internal models. It covers risk-tier classification, technical documentation requirements, data lineage, human-oversight controls and internal usage policies under Regulation (EU) 2024/1689 and Italian Law 132/2025, pairing architectural work with your legal counsel or DPO."
       ],
       [
         "Does a company using third-party AI tools still have EU AI Act obligations?",

@@ -6,6 +6,7 @@ import { initializeInternalTraffic } from "./analytics";
 import "./styles.css";
 import "./editorial.css";
 import "./consultation.css";
+import "./quick-contact.css";
 import "./business-card.css";
 
 initializeInternalTraffic();

@@ -1,0 +1,443 @@
+/* EMPV Quick Contact Form & Commercial Hero CRO Strip — matches EMPV optical editorial tokens. */
+
+.quick-contact-section {
+  width: var(--empv-content-width);
+  margin-inline: auto;
+  padding-block: clamp(48px, 5vw, 76px);
+  scroll-margin-top: 96px;
+  border-top: 1px solid var(--hairline);
+}
+
+.quick-contact-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  padding: clamp(26px, 3.6vw, 48px);
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--paper) 92%, #ffffff);
+  box-shadow: 0 12px 34px rgba(17, 25, 40, 0.055);
+}
+
+.quick-contact-info,
+.quick-contact-form {
+  min-width: 0;
+}
+
+.quick-contact-eyebrow {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: var(--empv-type-meta, 0.75rem);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: var(--empv-label-color, var(--signal));
+  margin-bottom: 14px;
+}
+
+.quick-contact-info h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.quick-contact-lead {
+  margin: 0 0 22px;
+  color: var(--text-soft);
+  font-size: var(--empv-type-body, 1rem);
+  line-height: 1.65;
+}
+
+.quick-contact-highlights {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: 10px;
+}
+
+.quick-contact-highlights li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.quick-contact-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--empv-editorial-accent, var(--signal));
+}
+
+.quick-contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quick-contact-direct a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.65);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.quick-contact-direct a:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.quick-contact-form {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.quick-contact-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.quick-contact-field {
+  display: grid;
+  gap: 7px;
+}
+
+.quick-contact-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.quick-contact-field input,
+.quick-contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.quick-contact-field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.quick-contact-field input:focus-visible,
+.quick-contact-field textarea:focus-visible {
+  outline: none;
+  border-color: var(--empv-editorial-accent, var(--signal));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--empv-editorial-accent, #345e9c) 18%, transparent);
+}
+
+.quick-contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 6px 6px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+.quick-contact-submit:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+}
+
+.quick-contact-submit:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+.quick-contact-submit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  flex: none;
+}
+
+.quick-contact-privacy {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.quick-contact-privacy a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quick-contact-result {
+  padding: 18px;
+  border-radius: 16px;
+  background: #202a39;
+  color: #f3f5f8;
+  display: grid;
+  gap: 12px;
+}
+
+.quick-contact-result-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #f3f5f8;
+}
+
+.quick-contact-dispatch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-contact-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f5f8;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.quick-contact-channel.is-primary {
+  background: #ecebe5;
+  border-color: #ecebe5;
+  color: #11110f;
+}
+
+.quick-contact-channel:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.quick-contact-channel.is-primary:is(:hover, :focus-visible) {
+  background: #ffffff;
+}
+
+/* Above-the-fold CTA strip for CommercialPage and ProcessPage */
+.commercial-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.commercial-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, color 180ms ease;
+}
+
+.commercial-hero-pill.is-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.commercial-hero-pill-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  flex: none;
+}
+
+.commercial-hero-pill.is-primary .commercial-hero-pill-icon {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.commercial-hero-pill:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+}
+
+.commercial-hero-pill:not(.is-primary):is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.commercial-hero-pill:not(.is-primary):is(:hover, :focus-visible) .commercial-hero-pill-icon {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.commercial-trust-bar {
+  margin-top: 18px;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+/* Tactile bottom contact action buttons on CommercialPage & ProcessPage */
+.process-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.process-contact-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, color 180ms ease;
+}
+
+.process-contact-actions a:first-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.process-contact-actions a:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+}
+
+.process-contact-actions a:not(:first-child):is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Direct hero channel links on Consultation pages (AI Consulting & AI Act) */
+.empv-consultation .hero-direct-channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.empv-consultation .hero-direct-channels a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.empv-consultation .calc-cta {
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .quick-contact-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .commercial-hero-actions,
+  .process-contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .commercial-hero-pill,
+  .process-contact-actions a,
+  .quick-contact-channel {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quick-contact-channel {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-contact-direct a,
+  .quick-contact-submit,
+  .quick-contact-channel,
+  .commercial-hero-pill,
+  .process-contact-actions a {
+    transition: none !important;
+    transform: none !important;
+  }
+}

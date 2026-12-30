@@ -1594,7 +1594,7 @@ footer {
   font-size: var(--empv-type-meta);
   text-transform: uppercase;
   letter-spacing: 0.045em;
-  color: var(--muted);
+  color: var(--text-soft);
   transition: color 180ms ease;
 }
 
@@ -1924,11 +1924,25 @@ footer {
 
 @media (max-width: 900px) {
   .detail-topbar {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
   }
 
   .detail-nav-back {
-    display: none;
+    display: inline-flex;
+    justify-self: center;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    gap: 5px;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+  }
+
+  .detail-nav-back svg {
+    flex: none;
   }
 
   .detail-hero {

@@ -172,7 +172,44 @@ for (const lang of ["it", "en"]) {
   assert.match(feed, /<item>[\s\S]*?<guid isPermaLink="true">/, lang + "/feed.xml: missing RSS items");
 }
 
-console.log("SEO/GEO crawl-readiness checks PASS: discoverable localized pages, crawler robots groups, canonical/hreflang, HTML text, sitemap lastmod, og:image, RSS, llms-full and Organization context.");
+// Verify dynamic FAQPage JSON-LD and visible DOM parity across all commercial service pages.
+for (const [path, minFaqs] of [
+  ["it/consulenza-ai-act/", 6],
+  ["en/ai-act-consulting/", 6],
+  ["it/consulenza-intelligenza-artificiale/", 5],
+  ["en/ai-consulting/", 5],
+  ["it/automazione-processi-aziendali/", 5],
+  ["en/business-process-automation/", 5],
+  ["it/sviluppo-software-su-misura/", 7],
+  ["en/custom-software-development/", 7],
+  ["it/intelligenza-artificiale-locale-aziende/", 5],
+  ["en/on-premise-ai-business/", 5],
+  ["it/formazione-ai-aziendale/", 5],
+  ["en/ai-training-businesses/", 5],
+]) {
+  const html = await read(path + "index.html");
+  const summaryCount = (html.match(/<summary\b/g) || []).length;
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+  const faqNode = graph.find(node => node["@type"] === "FAQPage");
+  assert.ok(faqNode, path + ": missing FAQPage JSON-LD");
+  assert.ok(faqNode.mainEntity.length >= minFaqs, path + ": expected >= " + minFaqs + " FAQPage entries, got " + faqNode.mainEntity.length);
+  assert.equal(summaryCount, faqNode.mainEntity.length, path + ": visible <summary> count must match FAQPage JSON-LD");
+}
+
+// Verify alias redirects for observed 404 traffic paths.
+for (const [from, targetSuffix] of [
+  ["it/michele/index.html", "/michele/"],
+  ["en/michele/index.html", "/michele/"],
+  ["it/enrico/index.html", "/enrico/"],
+  ["en/enrico/index.html", "/enrico/"],
+  ["acaademy/index.html", "/it/formazione-ai-aziendale/"],
+]) {
+  const redirectHtml = await read(from);
+  assert.match(redirectHtml, /name="robots" content="noindex,follow"/, from + ": missing noindex");
+  assert.ok(redirectHtml.includes(targetSuffix), from + ": missing redirect target " + targetSuffix);
+}
+
+console.log("SEO/GEO crawl-readiness checks PASS: discoverable localized pages, crawler robots groups, canonical/hreflang, HTML text, sitemap lastmod, og:image, RSS, llms-full, FAQ parity, redirects and Organization context.");
 
 // Verify the new static agent export in existing production-like gates.
 await import("./check-agent-export.mjs");

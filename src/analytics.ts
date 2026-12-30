@@ -1,4 +1,8 @@
 export const GA_MEASUREMENT_ID = "G-TFK8ZN8CDW";
+const GOOGLE_ADS_ID =
+  typeof import.meta.env.VITE_GOOGLE_ADS_ID === "string"
+    ? import.meta.env.VITE_GOOGLE_ADS_ID.trim()
+    : "";
 
 export type AnalyticsConsent = "granted" | "denied";
 
@@ -238,6 +242,11 @@ export function enableAnalytics() {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
+    if (GOOGLE_ADS_ID) {
+      window.gtag?.("config", GOOGLE_ADS_ID, {
+        allow_enhanced_conversions: false,
+      });
+    }
     analyticsConfigured = true;
   }
 

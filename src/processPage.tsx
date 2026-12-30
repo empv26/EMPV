@@ -1,19 +1,28 @@
 import { useEffect } from "react";
-import { ArrowLeft, ArrowUpRight, Languages } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight, Languages, Phone } from "lucide-react";
 import * as motion from "motion/react-m";
 import type { SiteLang } from "./detailContent";
 import { processPageContent } from "./processPageContent";
 import { siteHref } from "./seo";
 import SiteFooter from "./SiteFooter";
+import QuickContactForm from "./QuickContactForm";
 
 export default function ProcessPage({ lang }: { lang: SiteLang }) {
   const copy = processPageContent[lang];
+  const isIt = lang === "it";
   const homeHref = siteHref({ kind: "home", lang });
   const notesHref = siteHref({ kind: "notesIndex", lang });
   const servicesHref = siteHref({ kind: "servicesPage", lang });
-  const alternateLang = lang === "it" ? "en" : "it";
-  const emailSubject = lang === "it" ? "EMPV — Parliamo di un processo aziendale" : "EMPV — Let's discuss a business workflow";
+  const alternateLang = isIt ? "en" : "it";
+  const emailSubject = isIt ? "EMPV — Parliamo di un processo aziendale" : "EMPV — Let's discuss a business workflow";
   const emailHref = "mailto:hello@empv.it?subject=" + encodeURIComponent(emailSubject);
+  const whatsappHeroHref =
+    "https://wa.me/393792438705?text=" +
+    encodeURIComponent(
+      isIt
+        ? "Buongiorno, vorrei informazioni sull'automazione dei processi aziendali."
+        : "Hello, I would like information about business process automation.",
+    );
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -25,7 +34,7 @@ export default function ProcessPage({ lang }: { lang: SiteLang }) {
       <header className="topbar detail-topbar">
         <a className="wordmark" href={homeHref} aria-label="EMPV home">EMPV</a>
         <a className="detail-nav-back" href={notesHref}><ArrowLeft size={15} strokeWidth={1.5} /> Research Notes</a>
-        <a className="lang-switch" href={siteHref({ kind: "processPage", lang: alternateLang })} hrefLang={alternateLang} aria-label={lang === "it" ? "View in English" : "Leggi in italiano"}>
+        <a className="lang-switch" href={siteHref({ kind: "processPage", lang: alternateLang })} hrefLang={alternateLang} aria-label={isIt ? "View in English" : "Leggi in italiano"}>
           <Languages size={15} strokeWidth={1.6} /> {alternateLang.toUpperCase()}
         </a>
       </header>
@@ -37,7 +46,7 @@ export default function ProcessPage({ lang }: { lang: SiteLang }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
             <div className="detail-kicker-row">
-              <span className="eyebrow">EMPV / {lang === "it" ? "Processi aziendali" : "Business workflows"}</span>
+              <span className="eyebrow">EMPV / {isIt ? "Processi aziendali" : "Business workflows"}</span>
               <span className="detail-index">EMPV / BERGAMO</span>
             </div>
             <div className="detail-title-wrap detail-title-project">
@@ -49,6 +58,41 @@ export default function ProcessPage({ lang }: { lang: SiteLang }) {
               <div className="detail-status"><span>{copy.principleLabel}</span><strong>{copy.principle}</strong></div>
             </div>
             <div className="tags detail-tags">{copy.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+            <div className="commercial-hero-actions">
+              <a className="commercial-hero-pill is-primary" href="#richiedi-contatto">
+                <span>{isIt ? "Prenota call gratuita 30 min" : "Book a free 30-min call"}</span>
+                <span className="commercial-hero-pill-icon" aria-hidden="true">
+                  <ArrowDown size={16} strokeWidth={1.8} />
+                </span>
+              </a>
+              <a
+                className="commercial-hero-pill"
+                href={whatsappHeroHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-contact-placement="process_page_hero"
+              >
+                <span>WhatsApp</span>
+                <span className="commercial-hero-pill-icon" aria-hidden="true">
+                  <ArrowUpRight size={16} strokeWidth={1.8} />
+                </span>
+              </a>
+              <a
+                className="commercial-hero-pill"
+                href="tel:+393792438705"
+                data-contact-placement="process_page_hero"
+              >
+                <span>{isIt ? "Chiama +39 379 243 8705" : "Call +39 379 243 8705"}</span>
+                <span className="commercial-hero-pill-icon" aria-hidden="true">
+                  <Phone size={15} strokeWidth={1.8} />
+                </span>
+              </a>
+            </div>
+            <div className="commercial-trust-bar">
+              {isIt
+                ? "Bergamo e Lombardia · Prima call tecnica di 30 min senza impegno · Risposta entro 1 giorno lavorativo"
+                : "Bergamo & Lombardy · Free 30-min technical call · Reply within 1 business day"}
+            </div>
           </motion.div>
         </section>
 
@@ -68,6 +112,39 @@ export default function ProcessPage({ lang }: { lang: SiteLang }) {
             </motion.article>
           ))}
         </section>
+
+        <section className="faq section-pad" id="process-faq" aria-labelledby="process-faq-title">
+          <div className="faq-layout">
+            <div className="faq-intro">
+              <div className="eyebrow">EMPV / FAQ</div>
+              <h2 id="process-faq-title">{copy.faqTitle}</h2>
+              <p>{copy.faqIntro}</p>
+            </div>
+            <div className="faq-list">
+              {copy.faqs.map((item, index) => (
+                <details className="faq-item" key={item.question}>
+                  <summary>
+                    <span className="faq-index">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="faq-question">{item.question}</span>
+                    <span className="faq-toggle" aria-hidden="true">+</span>
+                  </summary>
+                  <div className="faq-answer">
+                    <p>{item.answer}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <QuickContactForm
+          lang={lang}
+          id="richiedi-contatto"
+          placement="process_page"
+          serviceName={isIt ? "Automazione processi aziendali" : "Business process automation"}
+          title={copy.contactTitle}
+          intro={copy.contactBody}
+        />
 
         <section className="process-related section-pad" aria-labelledby="process-related-title">
           <div className="section-code">EMPV / {copy.relatedLabel}</div>
@@ -96,6 +173,7 @@ export default function ProcessPage({ lang }: { lang: SiteLang }) {
             <div className="process-contact-actions">
               <a href={emailHref} data-contact-placement="process_page">{copy.emailLabel}<ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" /></a>
               <a href="https://wa.me/393792438705" data-contact-placement="process_page">{copy.whatsappLabel}<ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" /></a>
+              <a href="tel:+393792438705" data-contact-placement="process_page">{isIt ? "Chiamaci" : "Call us"}<Phone size={16} strokeWidth={1.5} aria-hidden="true" /></a>
             </div>
           </div>
         </section>

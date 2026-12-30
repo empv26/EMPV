@@ -1779,6 +1779,35 @@ function processPageMarkup(route) {
       : hrefFor({ kind: "detail", lang, detailKind: "project", slug: item.id });
     return '<a class="process-related-item" href="' + esc(href) + '"><span><strong>' + esc(item.title) + '</strong><small>' + esc(item.description) + '</small></span><span aria-hidden="true">↗</span></a>';
   }).join("");
+  const whatsappHeroHref =
+    "https://wa.me/393792438705?text=" +
+    encodeURIComponent(
+      isIt
+        ? "Buongiorno, vorrei informazioni sull'automazione dei processi aziendali."
+        : "Hello, I would like information about business process automation."
+    );
+  const faqHtml =
+    c.faqs && c.faqs.length
+      ? '<section class="faq section-pad" id="process-faq" aria-labelledby="process-faq-title">' +
+        '<div class="faq-layout"><div class="faq-intro"><div class="eyebrow">EMPV / FAQ</div><h2 id="process-faq-title">' +
+        esc(c.faqTitle) +
+        "</h2><p>" +
+        esc(c.faqIntro) +
+        '</p></div><div class="faq-list">' +
+        c.faqs
+          .map(
+            (item, idx) =>
+              '<details class="faq-item"><summary><span class="faq-index">' +
+              String(idx + 1).padStart(2, "0") +
+              '</span><span class="faq-question">' +
+              esc(item.question) +
+              '</span><span class="faq-toggle" aria-hidden="true">+</span></summary><div class="faq-answer"><p>' +
+              esc(item.answer) +
+              "</p></div></details>"
+          )
+          .join("") +
+        "</div></div></section>"
+      : "";
   return [
     '<div class="detail-shell process-page" data-prerendered="true">',
     '<header class="topbar detail-topbar">',
@@ -1792,18 +1821,26 @@ function processPageMarkup(route) {
     '<div class="detail-hero-bottom"><p class="detail-lead">', esc(c.lead), '</p><div class="detail-status"><span>', esc(c.principleLabel),
     '</span><strong>', esc(c.principle), '</strong></div></div>',
     '<div class="tags detail-tags">', c.tags.map(tag => '<span>' + esc(tag) + '</span>').join(""), '</div>',
+    '<div class="commercial-hero-actions">',
+    '<a class="commercial-hero-pill is-primary" href="#richiedi-contatto"><span>', isIt ? "Prenota call gratuita 30 min" : "Book a free 30-min call", '</span><span class="commercial-hero-pill-icon" aria-hidden="true">↓</span></a>',
+    '<a class="commercial-hero-pill" href="', esc(whatsappHeroHref), '" data-contact-placement="process_page_hero"><span>WhatsApp</span><span class="commercial-hero-pill-icon" aria-hidden="true">↗</span></a>',
+    '<a class="commercial-hero-pill" href="tel:+393792438705" data-contact-placement="process_page_hero"><span>', isIt ? "Chiama +39 379 243 8705" : "Call +39 379 243 8705", '</span><span class="commercial-hero-pill-icon" aria-hidden="true">☎</span></a>',
+    '</div>',
+    '<div class="commercial-trust-bar">', isIt ? "Bergamo e Lombardia · Prima call tecnica di 30 min senza impegno · Risposta entro 1 giorno lavorativo" : "Bergamo &amp; Lombardy · Free 30-min technical call · Reply within 1 business day", '</div>',
     '</div></section>',
     '<section class="detail-blocks section-pad research-note-blocks">', blocks, '</section>',
+    faqHtml,
     '<section class="process-related section-pad" aria-labelledby="process-related-title"><div class="section-code">EMPV / ', esc(c.relatedLabel),
     '</div><h2 id="process-related-title">', esc(c.relatedTitle), '</h2><p class="process-related-intro">', esc(c.relatedIntro),
     ' <a href="', esc(hrefFor({ kind: "servicesPage", lang })), '">', esc(c.servicesLinkLabel), '</a></p>',
     '<div class="process-related-list">', related, '</div></section>',
-    '<section class="process-contact section-pad" aria-labelledby="process-contact-title"><div class="section-code">EMPV / ', esc(c.contactLabel),
+    '<section class="process-contact section-pad" id="richiedi-contatto" aria-labelledby="process-contact-title"><div class="section-code">EMPV / ', esc(c.contactLabel),
     '</div><div class="process-contact-main"><h2 id="process-contact-title">', esc(c.contactTitle), '</h2><p>', esc(c.contactBody), '</p>',
     '<div class="process-contact-actions"><a href="', esc(emailHref), '" data-contact-placement="process_page">', esc(c.emailLabel), ' ↗</a>',
-    '<a href="https://wa.me/393792438705" data-contact-placement="process_page">', esc(c.whatsappLabel), ' ↗</a></div></div></section>',
+    '<a href="https://wa.me/393792438705" data-contact-placement="process_page">', esc(c.whatsappLabel), ' ↗</a>',
+    '<a href="tel:+393792438705" data-contact-placement="process_page">', isIt ? "Chiamaci" : "Call us", ' ↗</a></div></div></section>',
     '<section class="detail-end section-pad"><a href="', esc(notesHref), '">', esc(c.backLabel), '</a></section>',
-    '</main></div>'
+    '</main>', footerMarkup(lang), '</div>'
   ].join("");
 }
 
@@ -1906,7 +1943,7 @@ function aiActPageMarkup(route) {
  '<a class="wordmark" href="', esc(hrefFor({kind:"home",lang})), '" aria-label="EMPV home">EMPV</a>',
  '<a class="detail-nav-back" href="', esc(hrefFor({kind:"servicesPage",lang})+"#consulenza-ai-act"), '">', esc(c.back), '</a>',
  '<a class="lang-switch" href="', esc(hrefFor({kind:"aiActPage",lang:other})), '" hreflang="',other,'">',other.toUpperCase(),'</a></header>',
- '<main class="empv-consultation">',consultationMarkup("act",lang,basePath),'</main>',footerMarkup(lang),'</div>'].join("");
+ '<main class="empv-consultation">',consultationMarkup("act",lang,basePath,c.faq),'</main>',footerMarkup(lang),'</div>'].join("");
 }
 function aiConsultingPageMarkup(route) {
  const lang = route.lang;
@@ -1916,7 +1953,7 @@ function aiConsultingPageMarkup(route) {
  '<a class="wordmark" href="', esc(hrefFor({kind:"home",lang})), '" aria-label="EMPV home">EMPV</a>',
  '<a class="detail-nav-back" href="', esc(hrefFor({kind:"servicesPage",lang})+"#empv-discovery"), '">', esc(c.back), '</a>',
  '<a class="lang-switch" href="', esc(hrefFor({kind:"aiConsultingPage",lang:other})), '" hreflang="',other,'">',other.toUpperCase(),'</a></header>',
- '<main class="empv-consultation">',consultationMarkup("ai",lang,basePath),'</main>',footerMarkup(lang),'</div>'].join("");
+ '<main class="empv-consultation">',consultationMarkup("ai",lang,basePath,c.faq),'</main>',footerMarkup(lang),'</div>'].join("");
 }
 function commercialPageMarkup(route) {
   const { lang, slug } = route;
@@ -1976,21 +2013,39 @@ function commercialPageMarkup(route) {
           .join("") +
         "</div></div></section>"
       : "";
+  const isIt = lang === "it";
   const extraRelated = (c.relatedLinks || []).map(relatedFromItem).join("");
+  const commServiceLabel = isIt
+    ? { software: "Sviluppo software su misura", "local-ai": "AI locale e on-premise", training: "Formazione AI aziendale" }[slug]
+    : { software: "Custom software development", "local-ai": "On-premise AI for businesses", training: "Corporate AI training" }[slug];
+  const commWaHero =
+    "https://wa.me/393792438705?text=" +
+    encodeURIComponent(
+      isIt
+        ? "Buongiorno, vorrei informazioni su " + commServiceLabel + "."
+        : "Hello, I would like information about " + commServiceLabel + "."
+    );
   return [
     '<div class="detail-shell services-page" data-prerendered="true"><header class="topbar detail-topbar">',
     '<a class="wordmark" href="', esc(hrefFor({ kind: "home", lang })), '">EMPV</a>',
-    '<a class="detail-nav-back" href="', esc(hrefFor({ kind: "servicesPage", lang })), '">', lang === "it" ? "Cosa facciamo" : "What we do", '</a>',
+    '<a class="detail-nav-back" href="', esc(hrefFor({ kind: "servicesPage", lang })), '">', isIt ? "Cosa facciamo" : "What we do", '</a>',
     '<a class="lang-switch" href="', esc(hrefFor({ kind: "commercial", lang: other, slug })), '" hreflang="', other, '">', other.toUpperCase(), '</a></header><main>',
-    '<section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / ', slug === "software" ? "SOFTWARE" : slug === "training" ? "AI TRAINING" : "LOCAL AI", '</div><h1>', esc(c.title), '</h1><p>', esc(c.intro), '</p></div></section>',
+    '<section class="notes-index-hero"><div class="notes-index-hero-inner"><div class="eyebrow">EMPV / ', slug === "software" ? "SOFTWARE" : slug === "training" ? "AI TRAINING" : "LOCAL AI", '</div><h1>', esc(c.title), '</h1><p>', esc(c.intro), '</p>',
+    '<div class="commercial-hero-actions">',
+    '<a class="commercial-hero-pill is-primary" href="#richiedi-contatto"><span>', isIt ? "Prenota call gratuita 30 min" : "Book a free 30-min call", '</span><span class="commercial-hero-pill-icon" aria-hidden="true">↓</span></a>',
+    '<a class="commercial-hero-pill" href="', esc(commWaHero), '" data-contact-placement="commercial_', esc(slug), '_hero"><span>WhatsApp</span><span class="commercial-hero-pill-icon" aria-hidden="true">↗</span></a>',
+    '<a class="commercial-hero-pill" href="tel:+393792438705" data-contact-placement="commercial_', esc(slug), '_hero"><span>', isIt ? "Chiama +39 379 243 8705" : "Call +39 379 243 8705", '</span><span class="commercial-hero-pill-icon" aria-hidden="true">☎</span></a>',
+    '</div>',
+    '<div class="commercial-trust-bar">', isIt ? "Bergamo e Lombardia · Prima call tecnica di 30 min senza impegno · Risposta entro 1 giorno lavorativo" : "Bergamo &amp; Lombardy · Free 30-min technical call · Reply within 1 business day", '</div>',
+    '</div></section>',
     '<section class="detail-blocks section-pad">', blocksHtml, '</section>',
     faqHtml,
     '<section class="process-related section-pad"><div class="process-related-list">',
     related({ kind: "processPage", lang }, c.related),
-    related({ kind: "aiConsultingPage", lang }, lang === "it" ? "Consulenza AI per aziende" : "AI consulting for businesses"),
+    related({ kind: "aiConsultingPage", lang }, isIt ? "Consulenza AI per aziende" : "AI consulting for businesses"),
     extraRelated,
     '</div></section>',
-    '<section class="process-contact section-pad"><div class="process-contact-main"><h2>', esc(c.cta), '</h2><div class="process-contact-actions"><a data-contact-placement="commercial_page" href="mailto:hello@empv.it?subject=', esc(encodeURIComponent(lang === "it" ? "EMPV — Richiesta consulenza" : "EMPV — Consultation request")), '">', lang === "it" ? "Scrivici" : "Email us", ' ↗</a><a data-contact-placement="commercial_page" href="https://wa.me/393792438705">WhatsApp ↗</a></div></div></section></main>',
+    '<section class="process-contact section-pad" id="richiedi-contatto"><div class="process-contact-main"><h2>', esc(c.cta), '</h2><div class="process-contact-actions"><a data-contact-placement="commercial_page" href="mailto:hello@empv.it?subject=', esc(encodeURIComponent(isIt ? "EMPV — Richiesta consulenza" : "EMPV — Consultation request")), '">', isIt ? "Scrivici" : "Email us", ' ↗</a><a data-contact-placement="commercial_page" href="https://wa.me/393792438705">WhatsApp ↗</a><a data-contact-placement="commercial_page" href="tel:+393792438705">', isIt ? "Chiamaci" : "Call us", ' ↗</a></div></div></section></main>',
     footerMarkup(lang),
     '</div>'
   ].join("");
@@ -2283,6 +2338,18 @@ function structuredData(route) {
   if (route.kind === "processPage") {
     const serviceName = route.lang === "it" ? "Automazione processi aziendali" : "Business process automation";
     graph.push({ "@type": "Service", "@id": url + "#service", name: serviceName, description: pageCopy.description, serviceType: serviceName, url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
+    const procFaqs = processPageContent[route.lang]?.faqs || [];
+    if (procFaqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        mainEntity: procFaqs.map(item => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer }
+        }))
+      });
+    }
     pushBreadcrumb([
       { name: "EMPV", item: homeUrl },
       { name: servicesHubLabel, item: servicesHubUrl },
@@ -2292,7 +2359,7 @@ function structuredData(route) {
   if (route.kind === "aiConsultingPage") {
     const c = aiConsultingContent[route.lang];
     graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI consulting", url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
-    const visibleFaqs = extractVisibleFaqItems(consultationMarkup("ai", route.lang, basePath));
+    const visibleFaqs = extractVisibleFaqItems(consultationMarkup("ai", route.lang, basePath, c.faq));
     if (visibleFaqs.length > 0) {
       graph.push({
         "@type": "FAQPage",
@@ -2314,7 +2381,7 @@ function structuredData(route) {
   if (route.kind === "aiActPage") {
     const c = aiActContent[route.lang];
     graph.push({ "@type": "Service", "@id": url + "#service", name: c.title, description: pageCopy.description, serviceType: "AI Act consulting", url, provider: { "@id": orgId }, areaServed: serviceAreaServed });
-    const visibleFaqs = extractVisibleFaqItems(consultationMarkup("act", route.lang, basePath));
+    const visibleFaqs = extractVisibleFaqItems(consultationMarkup("act", route.lang, basePath, c.faq));
     if (visibleFaqs.length > 0) {
       graph.push({
         "@type": "FAQPage",
@@ -2648,6 +2715,34 @@ const rootRedirectHtml = [
 ].join("\n");
 await writeFile(new URL("../dist/index.html", import.meta.url), rootRedirectHtml, "utf8");
 
+// Static canonical redirects for observed 404 URLs receiving real traffic
+// (e.g. /it/michele -> /michele/, /acaademy -> /it/formazione-ai-aziendale/).
+const aliasRedirects = [
+  { from: "it/michele", to: { kind: "businessCard", lang: "it", person: "michele" }, title: "Michele Valleri — EMPV" },
+  { from: "en/michele", to: { kind: "businessCard", lang: "it", person: "michele" }, title: "Michele Valleri — EMPV" },
+  { from: "it/enrico", to: { kind: "businessCard", lang: "it", person: "enrico" }, title: "Enrico Peruffo — EMPV" },
+  { from: "en/enrico", to: { kind: "businessCard", lang: "it", person: "enrico" }, title: "Enrico Peruffo — EMPV" },
+  { from: "acaademy", to: { kind: "commercial", lang: "it", slug: "training" }, title: "Formazione AI Aziendale — EMPV" },
+];
+for (const entry of aliasRedirects) {
+  const destPath = withBase(routePath(entry.to));
+  const destCanonical = canonical(entry.to);
+  const redirectDir = join(fileURLToPath(new URL("../dist/", import.meta.url)), entry.from);
+  await mkdir(redirectDir, { recursive: true });
+  const redirectHtml = [
+    '<!doctype html><html lang="it"><head>',
+    '<meta charset="UTF-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+    '<meta name="robots" content="noindex,follow">',
+    '<link rel="canonical" href="' + esc(destCanonical) + '">',
+    '<title>' + esc(entry.title) + '</title>',
+    '<script>location.replace(' + JSON.stringify(destPath) + ' + location.search + location.hash);</script>',
+    '<meta http-equiv="refresh" content="0; url=' + esc(destPath) + '">',
+    '</head><body><main><p>Reindirizzamento a <a href="' + esc(destPath) + '">' + esc(entry.title) + '</a>.</p></main></body></html>'
+  ].join("\n");
+  await writeFile(join(redirectDir, "index.html"), redirectHtml, "utf8");
+}
+
 const indexable = routes.filter(route => route.kind !== "legal");
 
 const latestResearchNoteDate = researchNotes
@@ -2676,20 +2771,83 @@ function gitLastmod(files) {
   return date;
 }
 
+function maxIsoDate(...dates) {
+  return dates.filter(d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().at(-1) || null;
+}
+
+const manifestSectionLastmod = new Map();
+(() => {
+  const extractSections = (obj) => ({
+    home: JSON.stringify(obj?.home ?? null),
+    servicesPage: JSON.stringify(obj?.servicesPage ?? null),
+    processPage: JSON.stringify(obj?.processPage ?? null),
+    aiConsultingPage: JSON.stringify(obj?.aiConsultingPage ?? null),
+    aiActPage: JSON.stringify(obj?.aiActPage ?? null),
+    "commercial:software": JSON.stringify(obj?.commercial?.software ?? null),
+    "commercial:local-ai": JSON.stringify(obj?.commercial?.["local-ai"] ?? null),
+    "commercial:training": JSON.stringify(obj?.commercial?.training ?? null),
+    "sectionIndex:projects": JSON.stringify(obj?.sections?.projects ?? null),
+    "sectionIndex:lab": JSON.stringify(obj?.sections?.lab ?? null),
+  });
+  try {
+    const logOut = execFileSync("git", ["log", "-n", "40", "--format=%H|%cs", "--", "src/seo-manifest.json"], {
+      cwd: repoRootDir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+    const commits = logOut
+      .split(/\r?\n/)
+      .map(line => line.split("|"))
+      .filter(([sha, date]) => sha && /^\d{4}-\d{2}-\d{2}$/.test(date));
+    if (!commits.length) return;
+    const current = extractSections(manifest);
+    const pending = new Set(Object.keys(current));
+    let lastCheckedDate = commits[0][1];
+    for (const [sha, date] of commits) {
+      if (!pending.size) break;
+      let parsed = null;
+      try {
+        const raw = execFileSync("git", ["show", `${sha}:src/seo-manifest.json`], {
+          cwd: repoRootDir,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "ignore"]
+        });
+        parsed = JSON.parse(raw);
+      } catch {
+        continue;
+      }
+      const snap = extractSections(parsed);
+      for (const key of [...pending]) {
+        if (snap[key] !== current[key]) {
+          manifestSectionLastmod.set(key, lastCheckedDate);
+          pending.delete(key);
+        }
+      }
+      lastCheckedDate = date;
+    }
+    for (const key of pending) {
+      manifestSectionLastmod.set(key, lastCheckedDate);
+    }
+  } catch {
+    // Graceful fallback if git history is unavailable.
+  }
+})();
+
 function contentLastmod(route) {
   if (route.kind === "note") {
     const note = getResearchNoteById(route.noteId);
     return note?.updated || note?.published || latestResearchNoteDate;
   }
   if (route.kind === "notesIndex") return latestResearchNoteDate || gitLastmod(["src/researchNotesContent.ts"]);
-  if (route.kind === "home") return gitLastmod(["src/homeContent.ts", "src/servicesContent.ts", "src/seo-manifest.json"]);
-  if (route.kind === "servicesPage") return gitLastmod(["src/servicesContent.ts", "src/seo-manifest.json"]);
-  if (route.kind === "processPage") return gitLastmod(["src/processPageContent.ts", "src/seo-manifest.json"]);
-  if (route.kind === "aiConsultingPage") return gitLastmod(["src/aiConsultingContent.ts", "src/consultationMarkup.ts", "src/seo-manifest.json"]);
-  if (route.kind === "aiActPage") return gitLastmod(["src/aiActContent.ts", "src/consultationMarkup.ts", "src/seo-manifest.json"]);
-  if (route.kind === "commercial") return gitLastmod(["src/commercialContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "home") return maxIsoDate(gitLastmod(["src/homeContent.ts", "src/servicesContent.ts"]), manifestSectionLastmod.get("home"));
+  if (route.kind === "servicesPage") return maxIsoDate(gitLastmod(["src/servicesContent.ts"]), manifestSectionLastmod.get("servicesPage"));
+  if (route.kind === "processPage") return maxIsoDate(gitLastmod(["src/processPageContent.ts", "src/processPage.tsx"]), manifestSectionLastmod.get("processPage"));
+  if (route.kind === "aiConsultingPage") return maxIsoDate(gitLastmod(["src/aiConsultingContent.ts", "src/consultationMarkup.ts"]), manifestSectionLastmod.get("aiConsultingPage"));
+  if (route.kind === "aiActPage") return maxIsoDate(gitLastmod(["src/aiActContent.ts", "src/consultationMarkup.ts"]), manifestSectionLastmod.get("aiActPage"));
+  if (route.kind === "commercial") return maxIsoDate(gitLastmod(["src/commercialContent.ts", "src/CommercialPage.tsx"]), manifestSectionLastmod.get("commercial:" + route.slug));
   if (route.kind === "businessCard") return gitLastmod(["src/businessCardData.ts"]);
-  return gitLastmod(["src/detailContent.ts", "src/homeContent.ts", "src/seo-manifest.json"]);
+  if (route.kind === "sectionIndex") return maxIsoDate(gitLastmod(["src/homeContent.ts", "src/detailContent.ts"]), manifestSectionLastmod.get("sectionIndex:" + route.section));
+  return gitLastmod(["src/detailContent.ts", "src/homeContent.ts"]);
 }
 
 // Use the same source dates for the catalog and sitemap. An export without Git
