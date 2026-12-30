@@ -46,16 +46,20 @@ export const aiConsultingContent = {
         "No. Possiamo partire da un'analisi dei processi e delle esigenze, anche senza strumenti AI già adottati."
       ],
       [
+        "Come capiamo se l'investimento conviene?",
+        "Concordiamo indicatori come tempo per attività, errori e costi operativi, poi confrontiamo i risultati di eventuali sperimentazioni con la situazione iniziale e con i costi del progetto."
+      ],
+      [
         "Dobbiamo cambiare il gestionale?",
         "Non necessariamente. Valutiamo prima le possibilità di integrazione e i vincoli del sistema attuale."
       ],
       [
-        "Come valutate i benefici?",
-        "Concordiamo indicatori come tempo per attività, errori e costi operativi, poi confrontiamo i risultati di eventuali sperimentazioni con la situazione iniziale."
+        "Come si avvia la consulenza AI e cosa include la prima fase?",
+        "Partiamo da una call conoscitiva gratuita di 30 minuti su un processo concreto. Se ci sono margini reali, proponiamo una discovery mirata nei reparti con roadmap di priorità, scelta tra AI locale, cloud o automazione deterministica e un eventuale prototipo delimitato con costi e criteri di verifica chiari prima di estendere l'investimento."
       ],
       [
-        "Vi occupate anche di AI Act?",
-        "Sì, con un servizio dedicato di supporto tecnico e organizzativo, distinto dalla consulenza per l'adozione dell'AI."
+        "Vi occupate anche di formazione e AI Act?",
+        "Sì. Organizziamo percorsi pratici per dipendenti, responsabili e direzione, e offriamo un servizio dedicato di supporto tecnico e organizzativo per l'adeguamento all'AI Act."
       ]
     ],
     "contactTitle": "Parliamo della tua azienda",
@@ -113,16 +117,20 @@ export const aiConsultingContent = {
         "No. We can start by assessing workflows and needs before any AI tools are adopted."
       ],
       [
+        "How do we know if the investment makes sense?",
+        "We agree measures such as time per task, errors and operating costs, then compare pilot results against the baseline and total project cost."
+      ],
+      [
         "Do we need to replace our ERP?",
         "Not necessarily. We first assess integration options and existing system constraints."
       ],
       [
-        "How do you assess benefits?",
-        "We agree measures such as time per task, errors and operating costs, then compare any pilot results with the baseline."
+        "How does AI consulting start and what does the first phase include?",
+        "We start with a free 30-minute technical call around one concrete workflow. If the business case holds, we run a scoped department discovery delivering a prioritized roadmap, architecture choice (local AI, EU cloud or deterministic automation) and an optional delimited pilot with clear cost and acceptance criteria before scaling."
       ],
       [
-        "Do you also provide AI Act consulting?",
-        "Yes. We offer a dedicated technical and organisational support service, distinct from AI adoption consulting."
+        "Do you also cover training and AI Act readiness?",
+        "Yes. We deliver practical training for staff, managers and leadership, alongside a dedicated technical and organisational consulting service for EU AI Act readiness."
       ]
     ],
     "contactTitle": "Let's discuss your business",

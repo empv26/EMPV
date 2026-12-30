@@ -1,4 +1,12 @@
-import { Suspense, lazy, useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentType,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { ArrowDownRight, ArrowUpRight, Languages, SlidersHorizontal } from "lucide-react";
 import * as motion from "motion/react-m";
 import {
@@ -50,35 +58,47 @@ const LegalPage = lazy(loadLegalPage);
 const ResearchNotes = lazy(loadResearchNotes);
 const SectionIndex = lazy(loadSectionIndex);
 
+// Synchronously resolved component cache populated by preloadCurrentRouteChunk()
+// so createRoot().render(<App />) commits immediately without a blank Suspense flash.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const resolvedChunks = new Map<string, ComponentType<any>>();
+
+function cacheChunk<T extends { default: ComponentType<any> }>(key: string, loader: () => Promise<T>): Promise<T> {
+  return loader().then((mod) => {
+    resolvedChunks.set(key, mod.default);
+    return mod;
+  });
+}
+
 export function preloadCurrentRouteChunk(): Promise<unknown> {
   const normalizedPath = window.location.pathname.replace(/\/$/, "");
   const backgroundLabEnabled = import.meta.env.VITE_ENABLE_BACKGROUND_LAB === "true";
   if (backgroundLabEnabled && normalizedPath.endsWith("/background-lab")) {
-    return loadBackgroundLab();
+    return cacheChunk("backgroundLab", loadBackgroundLab);
   }
   const route = parseCurrentRoute();
   switch (route.kind) {
     case "businessCard":
-      return loadBusinessCard();
+      return cacheChunk("businessCard", loadBusinessCard);
     case "legal":
-      return loadLegalPage();
+      return cacheChunk("legal", loadLegalPage);
     case "detail":
-      return loadProjectDetail();
+      return cacheChunk("detail", loadProjectDetail);
     case "processPage":
-      return loadProcessPage();
+      return cacheChunk("processPage", loadProcessPage);
     case "commercial":
-      return loadCommercialPage();
+      return cacheChunk("commercial", loadCommercialPage);
     case "aiConsultingPage":
-      return loadAiConsultingPage();
+      return cacheChunk("aiConsultingPage", loadAiConsultingPage);
     case "aiActPage":
-      return loadAiActPage();
+      return cacheChunk("aiActPage", loadAiActPage);
     case "servicesPage":
-      return loadServicesPage();
+      return cacheChunk("servicesPage", loadServicesPage);
     case "sectionIndex":
-      return loadSectionIndex();
+      return cacheChunk("sectionIndex", loadSectionIndex);
     case "notesIndex":
     case "note":
-      return loadResearchNotes();
+      return cacheChunk("researchNotes", loadResearchNotes);
     default:
       return Promise.resolve();
   }
@@ -839,29 +859,41 @@ function App() {
 
   let page;
   if (isBackgroundLab) {
-    page = <BackgroundLab />;
+    const Comp = resolvedChunks.get("backgroundLab") ?? BackgroundLab;
+    page = <Comp />;
   } else if (route.kind === "businessCard") {
-    page = <BusinessCard person={route.person} />;
+    const Comp = resolvedChunks.get("businessCard") ?? BusinessCard;
+    page = <Comp person={route.person} />;
   } else if (route.kind === "legal") {
-    page = <LegalPage slug={route.slug} initialLang={initialLang} />;
+    const Comp = resolvedChunks.get("legal") ?? LegalPage;
+    page = <Comp slug={route.slug} initialLang={initialLang} />;
   } else if (route.kind === "detail") {
-    page = <ProjectDetail slug={route.slug} initialLang={initialLang} />;
+    const Comp = resolvedChunks.get("detail") ?? ProjectDetail;
+    page = <Comp slug={route.slug} initialLang={initialLang} />;
   } else if (route.kind === "processPage") {
-    page = <ProcessPage lang={route.lang} />;
+    const Comp = resolvedChunks.get("processPage") ?? ProcessPage;
+    page = <Comp lang={route.lang} />;
   } else if (route.kind === "commercial") {
-    page = <CommercialPage lang={route.lang} slug={route.slug}/>;
+    const Comp = resolvedChunks.get("commercial") ?? CommercialPage;
+    page = <Comp lang={route.lang} slug={route.slug} />;
   } else if (route.kind === "aiConsultingPage") {
-    page = <AiConsultingPage lang={route.lang} />;
+    const Comp = resolvedChunks.get("aiConsultingPage") ?? AiConsultingPage;
+    page = <Comp lang={route.lang} />;
   } else if (route.kind === "aiActPage") {
-    page = <AiActPage lang={route.lang} />;
+    const Comp = resolvedChunks.get("aiActPage") ?? AiActPage;
+    page = <Comp lang={route.lang} />;
   } else if (route.kind === "servicesPage") {
-    page = <ServicesPage lang={route.lang} />;
+    const Comp = resolvedChunks.get("servicesPage") ?? ServicesPage;
+    page = <Comp lang={route.lang} />;
   } else if (route.kind === "sectionIndex") {
-    page = <SectionIndex section={route.section} initialLang={initialLang} />;
+    const Comp = resolvedChunks.get("sectionIndex") ?? SectionIndex;
+    page = <Comp section={route.section} initialLang={initialLang} />;
   } else if (route.kind === "notesIndex") {
-    page = <ResearchNotes initialLang={initialLang} page={route.page} />;
+    const Comp = resolvedChunks.get("researchNotes") ?? ResearchNotes;
+    page = <Comp initialLang={initialLang} page={route.page} />;
   } else if (route.kind === "note") {
-    page = <ResearchNotes initialLang={initialLang} noteId={route.noteId} />;
+    const Comp = resolvedChunks.get("researchNotes") ?? ResearchNotes;
+    page = <Comp initialLang={initialLang} noteId={route.noteId} />;
   } else {
     page = (
       <PortfolioApp

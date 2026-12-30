@@ -7,6 +7,11 @@ export type ProcessPageSection = {
   bullets?: string[];
 };
 
+export type ProcessPageFaq = {
+  question: string;
+  answer: string;
+};
+
 export type ProcessPageContent = {
   kicker: string;
   title: string;
@@ -15,6 +20,9 @@ export type ProcessPageContent = {
   principle: string;
   tags: string[];
   sections: ProcessPageSection[];
+  faqTitle: string;
+  faqIntro: string;
+  faqs: ProcessPageFaq[];
   relatedLabel: string;
   relatedTitle: string;
   relatedIntro: string;
@@ -97,6 +105,30 @@ export const processPageContent: Record<SiteLang, ProcessPageContent> = {
           "Quando invece valutare un modulo su misura: se il gestionale attuale impone doppi inserimenti cronici su sopralluoghi, cantieri o avanzamento lavori.",
         ],
       },
+    ],
+    faqTitle: "Domande frequenti sull'automazione dei processi",
+    faqIntro: "Risposte concrete su integrazione gestionale, documenti, scelta degli strumenti e tempi di avvio.",
+    faqs: [
+      {
+        question: "Possiamo automatizzare i processi senza sostituire il nostro gestionale ERP?",
+        answer: "Sì, nella maggior parte dei casi è la scelta più sensata. Colleghiamo il gestionale tramite API, connettori autorizzati o middleware dedicato per eliminare i reinserimenti da email e fogli Excel, lasciando contabilità e anagrafiche sull'ERP attuale."
+      },
+      {
+        question: "Si possono automatizzare DDT, fatture fornitori e richieste di preventivo ricevute via email?",
+        answer: "Sì. Progettiamo flussi che estraggono i dati da PDF, email e allegati, controllano codici articolo, importi e anagrafiche rispetto al gestionale e portano in coda di conferma umana solo le eccezioni o le approvazioni finali."
+      },
+      {
+        question: "Quando conviene usare orchestratori come n8n o Make rispetto a un'integrazione su misura?",
+        answer: "Workflow come n8n sono rapidi ed efficaci per sincronizzazioni lineari tra servizi cloud con API stabili. Quando entrano in gioco regole di commessa complesse, permessi multi-reparto, ERP on-premise senza API complete o audit rigoroso, un modulo su misura risulta più stabile e manutenibile."
+      },
+      {
+        question: "Quanto tempo serve per vedere il primo flusso automatizzato in funzione?",
+        answer: "Si parte sempre da un singolo collo di bottiglia ben delimitato invece di bloccare l'intera azienda. Dopo la mappatura iniziale (AS-IS/TO-BE) e la verifica tecnica dei connettori, il primo rilascio operativo viene collaudato sui casi reali in poche settimane."
+      },
+      {
+        question: "Chi controlla che l'automazione non inserisca errori nel gestionale?",
+        answer: "Ogni flusso include validazioni deterministiche su formati, codici e soglie, log completi di ogni passaggio e punti di approvazione espliciti prima delle scritture critiche su ordini, preventivi o contabilità."
+      }
     ],
     relatedLabel: "Approfondimenti e progetti",
     relatedTitle: "Quattro percorsi per entrare nel dettaglio.",
@@ -183,6 +215,30 @@ export const processPageContent: Record<SiteLang, ProcessPageContent> = {
           "When to build a custom operational module: if the current ERP forces recurring double entry across site surveys, job costing, or shop-floor tracking.",
         ],
       },
+    ],
+    faqTitle: "Frequently asked questions about process automation",
+    faqIntro: "Direct answers on ERP integration, document workflows, tool selection and phased rollout.",
+    faqs: [
+      {
+        question: "Can we automate workflows without replacing our current ERP?",
+        answer: "Yes, and in most cases keeping a working ERP is the lower-risk option. We connect the ERP via APIs, authorized database connectors or dedicated middleware to cut manual re-entry from email and spreadsheets while keeping core accounting intact."
+      },
+      {
+        question: "Can you automate delivery notes, supplier invoices and email quote requests?",
+        answer: "Yes. We build intake pipelines that extract structured fields from PDFs, emails and attachments, validate SKUs, amounts and customer records against your ERP, and route exceptions or final sign-offs to staff before writing records."
+      },
+      {
+        question: "When should we use workflow tools like n8n or Make versus a custom integration?",
+        answer: "Orchestrators such as n8n work well for straightforward syncs between cloud tools with stable APIs. When workflows involve custom job rules, department permissions, on-premise ERPs without full APIs or strict audit trails, a custom middleware module is more resilient."
+      },
+      {
+        question: "How quickly can the first automated workflow go live?",
+        answer: "We scope one high-friction bottleneck first rather than freezing daily operations. After AS-IS/TO-BE mapping and technical connector verification, the first production release is tested on real cases within weeks."
+      },
+      {
+        question: "How do you prevent automations from writing bad data into the ERP?",
+        answer: "Every pipeline enforces deterministic validation on formats, codes and thresholds, records audit logs for each run, and places explicit human approval gates before critical writes on orders, quotes or accounting entries."
+      }
     ],
     relatedLabel: "Further reading and projects",
     relatedTitle: "Four ways to explore the details.",

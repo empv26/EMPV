@@ -353,6 +353,9 @@ try {
       assert.equal(await page.locator("section[aria-labelledby='ai-consulting-steps'] .item").count(),4);
       assert.equal(await page.locator(".empv-consultation .dept").count(),6);
       assert.equal(await page.locator(".empv-consultation .intro a[href^='mailto:']").count(),1);
+      assert.ok(await page.locator("section[aria-labelledby='ai-consulting-faq'] details").count() >= 5, lang + ": AI consulting dynamic FAQs");
+      assert.equal(await page.locator("#calc-to-form").count(), 1, lang + ": ROI calculator CTA");
+      assert.equal(await page.locator("form.quick-contact-form").count(), 1, lang + ": AI consulting quick contact form");
       assert.match(await page.locator("#ai-calculator .controls").evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/);
       assert.equal(await page.locator("#hours-result").innerText(),lang==="it"?"1.100":"1,100");
       await page.locator("#people").fill("20");
@@ -371,6 +374,7 @@ try {
         const response=await page.goto(base+"/"+lang+"/"+segment+"/",{waitUntil:"networkidle"});
         assert.equal(response.status(),200);
         assert.equal(await page.locator("main h1").count(),1);
+        assert.equal(await page.locator("form.quick-contact-form").count(),1,lang+"/"+width+": "+segment+" quick contact form");
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3 && document.body.scrollWidth<=innerWidth+3),lang+"/"+width+": "+segment+" overflow");
         await page.screenshot({path:join(folder,lang+"-"+width+"-"+segment+".png"),fullPage:true});
       }
@@ -385,7 +389,8 @@ try {
       assert.ok((await page.locator("#check-text").innerText()).includes(lang==="it"?"mappatura degli utilizzi":"inventory of AI uses"));
       await page.locator("#check-reset").click();
       assert.equal(await page.locator("#checklist input:checked").count(),0);
-      assert.equal(await page.locator("section[aria-labelledby='ai-act-faq'] details").count(),4);
+      assert.ok(await page.locator("section[aria-labelledby='ai-act-faq'] details").count() >= 6, lang + ": AI Act dynamic FAQs");
+      assert.equal(await page.locator("form.quick-contact-form").count(), 1, lang + ": AI Act quick contact form");
       const dossierImage=page.locator(".act-dossier-image");
       assert.equal(await dossierImage.count(),1);
       await dossierImage.scrollIntoViewIfNeeded();
