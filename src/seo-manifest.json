@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "eu-ai-act-legge-132-2025-technical-checklist-sme-deployers": {
+        "it": {
+          "title": "EU AI Act e Legge 132/2025 | EMPV",
+          "description": "Checklist AI Act per PMI: alfabetizzazione, trasparenza e controllo umano sul lavoro. Obblighi attuali in Italia e scadenze UE."
+        },
+        "en": {
+          "title": "EU AI Act and Italy's Law 132/2025 | EMPV",
+          "description": "AI Act checklist for SMEs: literacy, transparency and human employment decisions. Current Italian duties and upcoming EU deadlines."
+        }
+      },
       "github-qubot-season-2-between-request-learning": {
         "it": {
           "title": "GitHub Qubot Season 2: come un agente di data | EMPV",
