@@ -36,6 +36,8 @@ jobs:
           VITE_SITE_ORIGIN: "https://empv.it"
           VITE_SITE_BASE_PATH: ""
           VITE_ENABLE_BACKGROUND_LAB: "false"
+          VITE_GOOGLE_ADS_ID: ${{ vars.VITE_GOOGLE_ADS_ID }}
+          VITE_LEAD_ENDPOINT: ${{ vars.VITE_LEAD_ENDPOINT }}
         run: |
           npx tsc -b
           npx vite build --base=/

@@ -196,13 +196,15 @@ for (const [path, minFaqs] of [
   assert.equal(summaryCount, faqNode.mainEntity.length, path + ": visible <summary> count must match FAQPage JSON-LD");
 }
 
-// Verify alias redirects for observed 404 traffic paths.
+// Verify alias redirects for observed 404 traffic paths and legacy external slugs.
 for (const [from, targetSuffix] of [
   ["it/michele/index.html", "/michele/"],
   ["en/michele/index.html", "/michele/"],
   ["it/enrico/index.html", "/enrico/"],
   ["en/enrico/index.html", "/enrico/"],
   ["acaademy/index.html", "/it/formazione-ai-aziendale/"],
+  ["en/local-ai-for-businesses/index.html", "/en/on-premise-ai-business/"],
+  ["en/corporate-ai-training/index.html", "/en/ai-training-businesses/"],
 ]) {
   const redirectHtml = await read(from);
   assert.match(redirectHtml, /name="robots" content="noindex,follow"/, from + ": missing noindex");
