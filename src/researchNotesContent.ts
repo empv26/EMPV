@@ -26,6 +26,208 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "eu-ai-act-legge-132-2025-technical-checklist-sme-deployers",
+    "index": "055",
+    "slugs": {
+      "it": "checklist-tecnica-pmi-deployer-eu-ai-act-legge-132-2025",
+      "en": "sme-deployer-technical-checklist-eu-ai-act-italy-law-132-2025"
+    },
+    "title": {
+      "it": "EU AI Act e Legge 132/2025: checklist tecnica per le PMI che usano sistemi AI",
+      "en": "EU AI Act and Italy's Law 132/2025: A Technical Checklist for SME Deployers"
+    },
+    "dek": {
+      "it": "Tra Regolamento (UE) 2024/1689, correttivi del Digital Omnibus 2026 e Legge italiana 132/2025 con i decreti attuativi, le PMI che adottano strumenti AI hanno già obblighi attivi su alfabetizzazione, informativa sul lavoro e trasparenza. Le policy legali da sole non costruiscono inventari, mappe dei dati o log di audit: ecco i quattro artefatti tecnici che servono a IT manager, titolari e DPO.",
+      "en": "With Regulation (EU) 2024/1689, the 2026 Digital Omnibus adjustments, and Italy's Law 132/2025 now in force alongside implementing decrees, SMEs using third-party AI tools face active obligations on literacy, workplace notice, and transparency. Legal memos alone do not produce an AI inventory, data-flow map, or audit trail: here is the four-artifact engineering checklist that supports counsel and DPOs."
+    },
+    "category": {
+      "it": "FIELD NOTE / AI GOVERNANCE",
+      "en": "FIELD NOTE / AI GOVERNANCE"
+    },
+    "tags": {
+      "it": [
+        "EU AI Act",
+        "Legge 132/2025",
+        "AI Governance",
+        "Shadow AI",
+        "PMI",
+        "AgID e ACN"
+      ],
+      "en": [
+        "EU AI Act",
+        "Law 132/2025",
+        "AI Governance",
+        "Shadow AI",
+        "SMEs",
+        "AgID & ACN"
+      ]
+    },
+    "published": "2026-12-31",
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
+    "socialVersion": "20261231a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il quadro a fine 2026",
+          "title": "Cosa è già in vigore e cosa è slittato a dicembre 2027",
+          "paragraphs": [
+            "A fine 2026 le PMI italiane che usano strumenti AI lavorano dentro due livelli normativi sovrapposti: il [Regolamento (UE) 2024/1689 (AI Act)](https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689) e la [Legge 23 settembre 2025, n. 132](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025;132), pubblicata in Gazzetta Ufficiale il 25 settembre 2025 ed entrata in vigore il 10 ottobre 2025.",
+            "Nel luglio 2026 l'Unione Europea ha inoltre adottato il [Regolamento (UE) 2026/1744](https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32026R1744) (Digital Omnibus sull'AI), che ha spostato al 2 dicembre 2027 la scadenza per i sistemi ad alto rischio standalone. Il rinvio non ha sospeso gli obblighi già attivi su alfabetizzazione, usi vietati e trasparenza.",
+            "Sul piano nazionale, l'Art. 20 della Legge 132/2025 e i decreti attuativi del 2026 dividono i ruoli tra **AgID** (promozione, notifica organismi di conformità, sandbox) e **ACN** (vigilanza di mercato, ispezioni, sanzioni e cybersicurezza), ferme restando le competenze di Garante Privacy e autorità di settore."
+          ],
+          "bullets": [
+            "**2 febbraio 2025 (attivo):** Sono entrati in applicazione i divieti sulle pratiche AI a rischio inaccettabile (Art. 5) e l'obbligo di alfabetizzazione AI per fornitori e deployer (Art. 4).",
+            "**10 ottobre 2025 (attivo):** È entrata in vigore la Legge 132/2025, con obblighi di informativa ai lavoratori (Artt. 11-12), trasparenza nelle professioni intellettuali (Art. 13), reato di diffusione illecita di deepfake (Art. 612-quater c.p.) e designazione delle autorità nazionali (Art. 20).",
+            "**2 agosto 2026 (attivo):** Sono diventati applicabili gli obblighi di trasparenza dell'Art. 50 dell'AI Act per chatbot, sistemi interattivi e contenuti sintetici, insieme alla vigilanza nazionale sul mercato.",
+            "**Autunno 2026 (attivo):** Il Governo ha emanato i decreti legislativi attuativi della Legge 132/2025, tra cui il D.Lgs. 160/2026 e il D.Lgs. 179/2026 su poteri di AgID e ACN e raccordi settoriali.",
+            "**2 dicembre 2027 (in arrivo):** Applicazione degli obblighi per i sistemi AI ad alto rischio dell'Allegato III (incluso l'Art. 26 per i deployer), rinviata dal Regolamento (UE) 2026/1744; i prodotti regolamentati dell'Allegato I seguono il 2 agosto 2028."
+          ]
+        },
+        {
+          "label": "02 / Il perimetro del deployer",
+          "title": "Perché l'adeguamento delle PMI fallisce senza artefatti tecnici",
+          "paragraphs": [
+            "La maggior parte delle PMI non addestra modelli fondativi: per l'AI Act agisce come **deployer**, cioè soggetto che utilizza sistemi AI sotto la propria autorità in ambito professionale. Gran parte delle guide italiane è però scritta da studi legali e si ferma ai principi giuridici.",
+            "Nella pratica, una policy legale non regge se IT e direzione non hanno osservabilità sui software davvero in uso. Non si può scrivere un'informativa valida per i lavoratori ex Legge 132/2025 o applicare l'Art. 50 se nessuno sa quali reparti usano strumenti AI.",
+            "Trattare l'adeguamento come un puro esercizio documentale crea uno scollamento tra quanto dichiara la carta e come transitano i dati tra browser, connettori SaaS e script interni. Per colmarlo servono artefatti tecnici concreti."
+          ],
+          "bullets": [
+            "**AI nascosta nei SaaS esistenti:** CRM, ERP, helpdesk e suite d'ufficio attivano funzioni generative tramite aggiornamenti automatici, senza passare da un nuovo contratto o da un ticket IT.",
+            "**Shadow AI dal browser:** Dipendenti e collaboratori incollano dati clienti, contratti o codice sorgente in account personali su web app esterne mai censite dall'azienda.",
+            "**Retention opaca dei dati:** I piani gratuiti o prosumer differiscono in modo netto dai piani API enterprise su conservazione dei prompt e uso dei dati per addestrare i modelli.",
+            "**Assenza di prove operative:** Senza log, tracciamento delle versioni o punti di approvazione umana registrati, l'azienda non può dimostrare la conformità in caso di verifica o incidente."
+          ]
+        },
+        {
+          "label": "03 / La checklist tecnica",
+          "title": "Quattro artefatti tecnici da costruire e tenere aggiornati",
+          "paragraphs": [
+            "Senza costruire portali di governance sovradimensionati, una PMI può coprire il lato ingegneristico di EU AI Act e Legge 132/2025 con **quattro artefatti essenziali**, mantenuti accanto alla documentazione IT ordinaria.",
+            "Ogni artefatto corrisponde a un controllo operativo che IT manager, CTO o partner tecnici possono aggiornare con cadenza trimestrale, man mano che i fornitori introducono nuove funzioni.",
+            "I primi tre artefatti coprono obblighi già esigibili oggi; il quarto prepara per tempo i processi più sensibili in vista della scadenza di dicembre 2027."
+          ],
+          "bullets": [
+            "**1. Registro tecnico AI e Shadow AI:** Incrociare log SSO, fatture SaaS, estensioni browser e traffico DNS/proxy per censire ogni strumento AI. Per ciascuna voce registrare referente, reparto, fornitore, modello o funzione attiva, scopo d'uso ed eventuale impatto su HR, credito o clienti.",
+            "**2. Mappa dei flussi dati e clausole API:** Documentare quali dati entrano nello strumento (prompt, PDF, ticket, dati personali) e dove vengono elaborati. Verificare impostazioni enterprise come `zero-data-retention`, residenza UE e opt-out dal training, fornendo dati reali alla DPIA GDPR.",
+            "**3. Controlli di trasparenza e informativa:** Collegare ogni chatbot, agente vocale o flusso di contenuti sintetici verso l'esterno ai banner e marcatori previsti dall'Art. 50. Per strumenti interni su lavoro o produttività, allineare il registro tecnico alle informative obbligatorie ai dipendenti (Artt. 11-12 L. 132/2025).",
+            "**4. Log di audit e punti di controllo umano:** Per processi che potrebbero ricadere nell'alto rischio Allegato III entro dicembre 2027 (es. screening CV o valutazione del credito), predisporre log immutabili di prompt/output, blocco versione modello e passaggi espliciti di convalida umana con procedura di override."
+          ]
+        },
+        {
+          "label": "04 / Divisione dei compiti",
+          "title": "Dove finisce il lavoro tecnico e inizia quello legale",
+          "paragraphs": [
+            "Un errore frequente nelle PMI è chiedere all'IT manager di interpretare eccezioni normative, oppure chiedere a un avvocato di verificare flag di retention API e traffico browser. I due ruoli non si sostituiscono.",
+            "Nel lavoro di [consulenza tecnica AI Act](https://empv.it/it/consulenza-ai-act/) i tempi si riducono quando l'ingegneria consegna prima evidenze pulite sui sistemi attivi, permettendo ad avvocati e DPO di qualificare flussi reali invece di ipotesi astratte.",
+            "Separare l'accertamento tecnico dal parere legale rende anche i costi più prevedibili: i tecnici sistemano perimetro dati e log una volta sola, e i legali lavorano su uno stato di fatto verificato."
+          ],
+          "bullets": [
+            "**Perimetro tecnico e IT:** Censimento sistemi, rilevazione Shadow AI, configurazione API e SaaS, gestione accessi, minimizzazione PII, logging tecnico, tracciamento versioni dei modelli e sessioni pratiche sugli strumenti per l'alfabetizzazione Art. 4.",
+            "**Perimetro legale e DPO:** Classificazione formale del rischio AI Act, basi giuridiche GDPR e DPIA, clausole contrattuali con i fornitori, informative sindacali e ai lavoratori ex Legge 132/2025, interlocuzione formale con ACN, AgID o Garante.",
+            "**Artefatto di raccordo:** Un unico registro strutturato (foglio condiviso o file YAML/CSV versionato) in cui l'IT aggiorna i fatti tecnici e il legale registra classe di rischio, informative dovute e date di approvazione."
+          ]
+        },
+        {
+          "label": "05 / Limiti e punti aperti",
+          "title": "Cosa resta da verificare nei prossimi mesi",
+          "paragraphs": [
+            "La conformità in ambito AI resta un quadro in evoluzione anche dopo l'entrata in vigore delle norme principali. A fine 2026 diversi dettagli attuativi restano aperti e vanno monitorati prima di sovrastrutturare i controlli interni.",
+            "Per una PMI ha senso investire subito sull'igiene ingegneristica di base: sapere cosa gira, controllare dove vanno i dati e tracciare le decisioni critiche. Sono misure utili a prescindere da come evolveranno le linee guida secondarie."
+          ],
+          "bullets": [
+            "**Standard armonizzati ancora in maturazione:** Le norme tecniche europee (CEN-CENELEC) di dettaglio per i sistemi ad alto rischio sono ancora in consolidamento in vista del 2 dicembre 2027.",
+            "**Prassi ispettiva nazionale in avvio:** Sebbene il D.Lgs. 179/2026 abbia definito i poteri di AgID e ACN, le checklist ispettive operative e le linee guida settoriali per le PMI private sono ancora in fase di rodaggio applicativo.",
+            "**Semplificazioni PMI da verificare caso per caso:** Il Regolamento (UE) 2026/1744 ha esteso alcune agevolazioni amministrative alle small mid-cap, ma l'applicabilità a un singolo processo richiede sempre conferma legale.",
+            "**Perimetro di questa nota:** Questa Field Note riguarda esclusivamente il supporto tecnico-architetturale e non costituisce consulenza legale formale, che resta basata sui testi ufficiali su [Normattiva](https://www.normattiva.it) ed EUR-Lex."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / Where the rules stand",
+          "title": "What is already active and what moved to December 2027",
+          "paragraphs": [
+            "By the end of 2026, Italian SMEs using AI tools operate under two overlapping layers: the European [AI Act (Regulation (EU) 2024/1689)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689) and Italy's [Law 23 September 2025, n. 132](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025;132), published in the Official Gazette on 25 September 2025 and in force since 10 October 2025.",
+            "In July 2026, the EU also enacted [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744) (the Digital Omnibus on AI), which postponed standalone high-risk AI deadlines to 2 December 2027. That delay did not pause the rules already affecting everyday business software, such as AI literacy, prohibited uses, and transparency disclosures.",
+            "On the national side, Article 20 of Law 132/2025 and the 2026 implementing decrees split governance between **AgID** (innovation promotion, conformity assessment notifications, sandboxes) and **ACN** (market surveillance, inspections, sanctions, and cybersecurity), while keeping sectoral authorities and the Italian Data Protection Authority in their domains."
+          ],
+          "bullets": [
+            "**2 February 2025 (active):** Prohibited AI practices (Art. 5) and AI literacy obligations for providers and deployers (Art. 4) took effect across the EU.",
+            "**10 October 2025 (active):** Italy's Law 132/2025 entered into force, setting workplace disclosure rules (Arts. 11-12), professional-services notice (Art. 13), criminal provisions on illicit deepfakes (Art. 612-quater c.p.), and national authorities (Art. 20).",
+            "**2 August 2026 (active):** EU AI Act transparency obligations (Art. 50) for chatbots, interactive systems, and synthetic content became applicable, alongside national market surveillance.",
+            "**Autumn 2026 (active):** Italy adopted implementing decrees under Law 132/2025, including Legislative Decree 160/2026 and Legislative Decree 179/2026 on AgID and ACN powers and sectoral alignment.",
+            "**2 December 2027 (upcoming):** Standalone high-risk AI obligations under Annex III (including Art. 26 deployer duties) apply after the postponement introduced by Regulation (EU) 2026/1744; Annex I embedded high-risk products follow on 2 August 2028."
+          ]
+        },
+        {
+          "label": "02 / The deployer perimeter",
+          "title": "Why SME compliance breaks down without engineering artifacts",
+          "paragraphs": [
+            "Most SMEs do not train foundation models; under the AI Act they act as **deployers**, meaning organizations using AI systems under their authority in a professional context. Most guides available in Italy come from law firms and stop at high-level principles.",
+            "In practice, a legal policy cannot work until engineering and IT establish basic observability over what software is actually running. You cannot draft a valid employee notice under Law 132/2025 or verify Art. 50 disclosures if nobody knows which departments use AI tools.",
+            "Treating compliance as a pure document exercise leaves a gap between what the policy states and how data moves through browsers, SaaS connectors, and internal scripts. Closing that gap requires concrete technical artifacts."
+          ],
+          "bullets": [
+            "**Hidden AI inside existing SaaS:** CRM, ERP, helpdesk, and office suites regularly enable generative features through silent updates without a new procurement ticket.",
+            "**Shadow AI at the browser edge:** Staff paste customer data, contracts, or source code into personal accounts on external web apps that IT never approved.",
+            "**Opaque data retention:** Free and prosumer plans often differ sharply from enterprise API tiers on whether prompts and outputs are retained or used for model training.",
+            "**Missing operational evidence:** Without logs, version records, or documented human approval steps, a company cannot substantiate compliance during an audit or incident review."
+          ]
+        },
+        {
+          "label": "03 / The technical checklist",
+          "title": "Four technical artifacts to build and keep updated",
+          "paragraphs": [
+            "Rather than building heavy governance portals, an SME can cover the engineering side of both the EU AI Act and Law 132/2025 with **four lightweight artifacts** maintained alongside existing IT documentation.",
+            "Each artifact maps directly to an operational control that IT managers, CTOs, or external systems integrators can inspect and update quarterly as vendors ship new features.",
+            "Starting with the first three artifacts addresses obligations that are already enforceable today, while the fourth prepares high-risk workflows well ahead of the December 2027 deadline."
+          ],
+          "bullets": [
+            "**1. AI and Shadow AI registry:** Cross-check SSO logs, SaaS billing, browser extensions, and DNS/proxy egress to list every AI tool in use. For each entry, record owner, department, vendor, model or feature name, business purpose, and whether it touches HR, finance, or customer decisions.",
+            "**2. Data-flow and contract-tier map:** Document what enters each tool (prompts, PDFs, tickets, PII) and where it is processed. Verify enterprise API settings such as `zero-data-retention`, EU data residency where required, and opt-out from model training, feeding concrete inputs into the GDPR DPIA.",
+            "**3. Transparency and disclosure controls:** Map every customer-facing chatbot, voice agent, or synthetic media pipeline to Art. 50 notice banners or machine-readable markers. For internal HR, monitoring, or productivity tools, align technical inventory records with the mandatory worker notices under Arts. 11-12 of Law 132/2025.",
+            "**4. Audit logging and human-oversight gates:** For workflows that may fall under Annex III high-risk rules by December 2027 (such as recruitment screening or credit scoring), implement immutable prompt/output logging, model version pinning, and explicit human-approval checkpoints with a documented override path."
+          ]
+        },
+        {
+          "label": "04 / Division of labor",
+          "title": "Where technical work stops and legal counsel begins",
+          "paragraphs": [
+            "A common mistake in SMEs is asking an IT manager to interpret statutory exceptions, or asking a lawyer to audit API retention flags and browser traffic. Neither role can replace the other.",
+            "In our work on [AI Act technical advisory](https://empv.it/it/consulenza-ai-act/), the fastest progress comes when engineering delivers clean system evidence first, so legal counsel and the DPO can classify real workflows instead of hypothetical ones.",
+            "Separating technical fact-finding from legal opinion also keeps costs predictable: engineers fix data boundaries and logging once, and lawyers review a verified perimeter."
+          ],
+          "bullets": [
+            "**Engineering and IT own:** System discovery, Shadow AI detection, API and SaaS configuration, access control, PII minimization, technical logging, model version tracking, and practical tool-specific training sessions for Art. 4 AI literacy.",
+            "**Legal counsel and DPO own:** Formal risk classification under the AI Act, GDPR legal bases and DPIAs, contractual addenda with vendors, employee and union disclosures under Law 132/2025, and formal responses to ACN, AgID, or the Garante.",
+            "**Shared handoff artifact:** A single structured inventory sheet (spreadsheet or Git-tracked YAML/CSV) where IT updates technical facts and legal counsel records risk tier, required notices, and sign-off dates."
+          ]
+        },
+        {
+          "label": "05 / Limitations",
+          "title": "What remains uncertain and what to verify next",
+          "paragraphs": [
+            "Regulatory compliance in AI is a moving target even after the main statutes are enacted. Several implementation details remain open at the end of 2026 and should be tracked before over-engineering internal controls.",
+            "SMEs should focus now on durable engineering hygiene—knowing what runs, controlling where data goes, and logging critical decisions—because those fundamentals hold regardless of how secondary guidelines evolve."
+          ],
+          "bullets": [
+            "**Harmonized standards still in flight:** Detailed European technical standards (CEN-CENELEC) for high-risk systems are still maturing ahead of the 2 December 2027 Annex III deadline.",
+            "**National enforcement still taking shape:** While D.Lgs. 179/2026 clarified AgID and ACN powers, operational inspection checklists and sector-specific guidelines for private SMEs remain sparse in public practice.",
+            "**SME relief scope requires legal check:** Regulation (EU) 2026/1744 extended some administrative simplifications to small mid-caps, but whether a specific workflow qualifies for reduced obligations must be confirmed with legal counsel.",
+            "**Scope of this note:** This Field Note covers technical and architectural preparation only; it is not legal advice and does not substitute formal review against official texts on [Normattiva](https://www.normattiva.it) and EUR-Lex."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Anche con il rinvio al 2 dicembre 2027 degli obblighi alto rischio dell'Allegato III (Reg. 2026/1744), le PMI deployer italiane hanno già doveri attivi su alfabetizzazione AI, trasparenza Art. 50 e informativa sul lavoro ex Legge 132/2025. Quattro artefatti tecnici — registro AI e Shadow AI, mappa flussi dati e retention, controlli di trasparenza e log con supervisione umana — danno ad avvocati e DPO una base concreta su cui operare.",
+      "en": "Even with standalone high-risk AI obligations postponed to 2 December 2027 under Regulation (EU) 2026/1744, SME deployers in Italy already face active duties on AI literacy, Art. 50 transparency, and workplace disclosures under Law 132/2025. Four concrete engineering artifacts—an AI/Shadow AI registry, a data-flow and retention map, disclosure controls, and audit logging with human-override gates—give legal counsel and DPOs a factual base to work from."
+    }
+  },
+  {
     "id": "github-qubot-season-2-between-request-learning",
     "index": "054",
     "slugs": {

@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "eu-ai-act-legge-132-2025-technical-checklist-sme-deployers": {
+        "it": {
+          "title": "EU AI Act e Legge 132/2025 | EMPV",
+          "description": "Tra Regolamento (UE) 2024/1689, correttivi del Digital Omnibus 2026 e Legge italiana 132/2025 con i decreti attuativi."
+        },
+        "en": {
+          "title": "EU AI Act and Italy's Law 132/2025 | EMPV",
+          "description": "With Regulation (EU) 2024/1689, the 2026 Digital Omnibus adjustments, and Italy's Law 132/2025 now in force alongside implementing decrees."
+        }
+      },
       "github-qubot-season-2-between-request-learning": {
         "it": {
           "title": "GitHub Qubot Season 2: come un agente di data | EMPV",
