@@ -2723,6 +2723,8 @@ const aliasRedirects = [
   { from: "it/enrico", to: { kind: "businessCard", lang: "it", person: "enrico" }, title: "Enrico Peruffo — EMPV" },
   { from: "en/enrico", to: { kind: "businessCard", lang: "it", person: "enrico" }, title: "Enrico Peruffo — EMPV" },
   { from: "acaademy", to: { kind: "commercial", lang: "it", slug: "training" }, title: "Formazione AI Aziendale — EMPV" },
+  { from: "en/local-ai-for-businesses", to: { kind: "commercial", lang: "en", slug: "local-ai" }, title: "On-Premise AI & Local LLMs — EMPV" },
+  { from: "en/corporate-ai-training", to: { kind: "commercial", lang: "en", slug: "training" }, title: "Corporate AI Training — EMPV" },
 ];
 for (const entry of aliasRedirects) {
   const destPath = withBase(routePath(entry.to));
