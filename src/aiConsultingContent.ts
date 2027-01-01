@@ -60,6 +60,10 @@ export const aiConsultingContent = {
       [
         "Vi occupate anche di formazione e AI Act?",
         "Sì. Organizziamo percorsi pratici per dipendenti, responsabili e direzione, e offriamo un servizio dedicato di supporto tecnico e organizzativo per l'adeguamento all'AI Act."
+      ],
+      [
+        "Come si struttura un percorso di consulenza AI per una PMI a Bergamo senza rischi?",
+        "Un percorso di consulenza AI a basso rischio procede in quattro fasi: mappatura tecnica dei processi e dei dati disponibili, selezione di un caso d'uso prioritario collegato a ERP o CRM, realizzazione di un pilota delimitato con criteri di valutazione chiari e successivo passaggio in produzione con formazione del team. Per le PMI di Bergamo e Lombardia lavoriamo sia in sede sia da remoto, integrando fin dall'inizio vincoli di sicurezza e governance AI Act."
       ]
     ],
     "contactTitle": "Parliamo della tua azienda",
@@ -131,6 +135,10 @@ export const aiConsultingContent = {
       [
         "Do you also cover training and AI Act readiness?",
         "Yes. We deliver practical training for staff, managers and leadership, alongside a dedicated technical and organisational consulting service for EU AI Act readiness."
+      ],
+      [
+        "How is a low-risk AI consulting engagement structured for an SME?",
+        "A low-risk AI consulting engagement follows four phases: technical mapping of workflows and available data, selection of one priority use case linked to existing ERP or CRM systems, a bounded pilot with clear evaluation criteria, and controlled production rollout with team training. For SMEs in Bergamo, Lombardy, and beyond, EMPV works on-site or remotely while addressing data security, integration boundaries, and EU AI Act governance from day one."
       ]
     ],
     "contactTitle": "Let's discuss your business",
