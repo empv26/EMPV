@@ -1445,7 +1445,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Cosa non dimostrano ancora i dati su Autonomous WAF",
           "paragraphs": [
             "I due post di Cloudflare offrono evidenze concrete su come gli agenti cambino ricognizione e sfruttamento sul web, ma diversi aspetti operativi restano aperti. Distinguere tra quanto già osservato sul campo e ciò che appartiene alla roadmap del fornitore è necessario prima di considerare risolto il problema.",
-            "Prima di fare affidamento su mitigazioni autonome basate su pattern, i team tecnici dovrebbero considerare quattro limiti:"
+            "Prima di fare affidamento su mitigazioni autonome basate su pattern, i team tecnici dovrebbero considerare quattro limiti:",
+            "Per governare i rischi operativi dei sistemi agentici su API, ambienti di staging e flussi esposti, EMPV affianca le organizzazioni con la [consulenza AI Act](https://empv.it/it/consulenza-ai-act/) e l'[automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ],
           "bullets": [
             "**Base assoluta del +3.000% non pubblicata:** Cloudflare comunica la crescita percentuale delle richieste a REACT dal 1° dicembre, ma non indica il volume assoluto di partenza, rendendo difficile stimare la scala complessiva oltre il proprio perimetro clienti.",
@@ -1513,7 +1514,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "What the data does not yet prove about Autonomous WAF",
           "paragraphs": [
             "Cloudflare's two posts provide concrete field evidence of how agentic tooling changes web reconnaissance and exploitation, yet several operational details remain open. Separating confirmed observations from vendor roadmap claims is necessary before treating stateful AI WAFs as a complete fix.",
-            "Before relying on automated pattern-based mitigation, engineering and security teams should keep four limits in view:"
+            "Before relying on automated pattern-based mitigation, engineering and security teams should keep four limits in view:",
+            "To govern the operational risks of agentic systems across APIs, staging environments, and exposed workflows, EMPV supports organizations with [AI Act consulting](https://empv.it/en/ai-act-consulting/) and [business process automation](https://empv.it/en/business-process-automation/)."
           ],
           "bullets": [
             "**Undisclosed baseline for the +3,000% figure:** Cloudflare reports the relative jump in REACT incident response calls since December 1, but does not publish the absolute starting volume, which makes it harder to gauge total market scale beyond Cloudflare's customer base.",
@@ -4161,7 +4163,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Disponibilità globale e localizzazione",
           "paragraphs": [
             "AWS dichiara che Ergo su Bedrock opera senza conservazione di prompt e output e senza accesso degli operatori. La [documentazione regionale](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) indica però soltanto profili di inferenza globale e geografico USA al lancio: da Milano è disponibile il profilo globale, non uno esclusivamente europeo.",
-            "L’esecuzione autonoma rimane un’alternativa per le organizzazioni con requisiti specifici di localizzazione dei dati, purché dispongano dell’infrastruttura necessaria."
+            "L’esecuzione autonoma rimane un’alternativa per le organizzazioni con requisiti specifici di localizzazione dei dati, purché dispongano dell’infrastruttura necessaria.",
+            "Per valutare residenza dei dati, costi di inferenza e uso di modelli open-weight nei flussi agentici, EMPV affianca le imprese con [AI locale per aziende](https://empv.it/it/intelligenza-artificiale-locale-aziende/) e [automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
           ]
         }
       ],
@@ -4213,7 +4216,8 @@ export const researchNotes: ResearchNote[] = [
           "title": "Global availability and data residency",
           "paragraphs": [
             "AWS states that Ergo on Bedrock operates without retaining prompts or outputs and without operator access. However, the [regional documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) lists only global and US geographic inference profiles at launch. Milan supports global inference, not an EU-exclusive profile.",
-            "Self-hosting remains an alternative for organizations with specific data residency requirements and sufficient computing infrastructure."
+            "Self-hosting remains an alternative for organizations with specific data residency requirements and sufficient computing infrastructure.",
+            "To assess data residency, inference costs, and open-weight model integration in agentic workflows, EMPV supports engineering teams with [on-premise AI for business](https://empv.it/en/on-premise-ai-business/) and [business process automation](https://empv.it/en/business-process-automation/)."
           ]
         }
       ]
@@ -8211,7 +8215,8 @@ export const researchNotes: ResearchNote[] = [
             "Il costo della manodopera deve seguire criteri condivisi; le spese devono essere attribuite alla commessa corretta; i materiali acquistati ma non ancora utilizzati devono essere distinti dai consumi effettivi. Anche le variazioni richieste dal cliente devono avere uno stato chiaro, soprattutto quando comportano un nuovo prezzo.",
             "Una prima verifica può essere condotta su un numero limitato di commesse, confrontando i risultati del sistema con quelli ricostruiti dall'amministrazione.",
             "Le misure utili sono la completezza dei costi registrati, il tempo necessario per aggiornare un consuntivo, il numero di scostamenti individuati durante il lavoro e la differenza fra margine previsto e risultato finale.",
-            "Il controllo dei margini non elimina aumenti dei prezzi, imprevisti o ritardi. Permette di identificarne prima l'effetto economico, a condizione che i dati vengano registrati e che qualcuno abbia la responsabilità di intervenire. Per un esempio puramente illustrativo, un preventivo di 10.000 euro con costo stimato di 8.000 euro ha un margine previsto del 20% sui ricavi; se il costo a completamento sale a 9.000 euro, a ricavi invariati il margine scende al 10%. La tempestività dei dati è uno degli obiettivi dell'[automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/)."
+            "Il controllo dei margini non elimina aumenti dei prezzi, imprevisti o ritardi. Permette di identificarne prima l'effetto economico, a condizione che i dati vengano registrati e che qualcuno abbia la responsabilità di intervenire. Per un esempio puramente illustrativo, un preventivo di 10.000 euro con costo stimato di 8.000 euro ha un margine previsto del 20% sui ricavi; se il costo a completamento sale a 9.000 euro, a ricavi invariati il margine scende al 10%. La tempestività dei dati è uno degli obiettivi dell'[automazione dei processi aziendali](https://empv.it/it/automazione-processi-aziendali/).",
+            "Per collegare preventivi, ordini di acquisto, ore di cantiere e varianti in un unico flusso di controllo prima di scrivere codice, EMPV progetta strumenti operativi attraverso il servizio di [sviluppo software su misura](https://empv.it/it/sviluppo-software-su-misura/), calibrati sui processi reali della commessa."
           ]
         }
       ],
@@ -8272,7 +8277,8 @@ export const researchNotes: ResearchNote[] = [
             "Labour cost rates must be defined consistently. Expenses must be assigned to the right contracts. Purchased materials should not automatically be treated as consumed materials. Customer-requested changes need clear ownership and approval status.",
             "An initial pilot can compare a small sample of jobs against financial results reconstructed by the company's administrative team.",
             "Useful measures include cost-record completeness, time spent preparing job reports, variances detected before completion and differences between projected and final margins.",
-            "Software cannot eliminate price increases or unexpected work. Its value depends on making the financial impact visible early enough for the business to respond. As a purely illustrative example, a EUR 10,000 quote with EUR 8,000 estimated costs has a projected margin of 20% of revenue; if projected cost at completion rises to EUR 9,000 and revenue stays unchanged, the margin falls to 10%. Timely records are one objective of [business process automation](https://empv.it/en/business-process-automation/)."
+            "Software cannot eliminate price increases or unexpected work. Its value depends on making the financial impact visible early enough for the business to respond. As a purely illustrative example, a EUR 10,000 quote with EUR 8,000 estimated costs has a projected margin of 20% of revenue; if projected cost at completion rises to EUR 9,000 and revenue stays unchanged, the margin falls to 10%. Timely records are one objective of [business process automation](https://empv.it/en/business-process-automation/).",
+            "To connect estimates, purchase orders, labour hours, and scope changes into a single tracking workflow before committing to a build, EMPV designs operational tools through its [custom software development](https://empv.it/en/custom-software-development/) service, grounded in how each job is actually delivered."
           ]
         }
       ]
