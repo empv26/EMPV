@@ -67,6 +67,10 @@ export const aiActContent = {
       [
         "Un'azienda che usa strumenti AI di terze parti rientra negli obblighi dell'AI Act?",
         "Sì: nel Regolamento UE 2024/1689 chi adotta strumenti esterni come ChatGPT, Copilot o funzioni AI integrate in CRM ed ERP opera di norma come deployer, non come provider. Restano comunque obblighi concreti: mappare gli strumenti usati anche in modalità Shadow AI, formare il personale secondo l'Articolo 4 (AI Literacy), definire supervisione umana e verificare eventuali casi d'uso ad alto rischio, integrando il presidio tecnico con il supporto legale o del DPO."
+      ],
+      [
+        "Qual è la differenza tra Provider e Deployer nell'AI Act per una PMI?",
+        "Nell'EU AI Act (Regolamento UE 2024/1689), una PMI è Deployer quando adotta strumenti AI di terze parti come ChatGPT, Copilot o funzioni AI nel CRM, mentre diventa Provider se sviluppa e rilascia un proprio sistema AI. I Deployer devono censire gli strumenti attivi, inclusa la Shadow AI, assicurare l'AI Literacy (Art. 4) e integrare gli obblighi della Legge 132/2025. EMPV svolge l'audit tecnico-architetturale accanto al vostro legale o DPO."
       ]
     ],
     "contactTitle": "Parliamo della tua azienda",
@@ -146,6 +150,10 @@ export const aiActContent = {
       [
         "Does a company using third-party AI tools still have EU AI Act obligations?",
         "Yes. Under Regulation (EU) 2024/1689, organizations using external tools such as ChatGPT, Copilot, or AI features embedded in CRM and ERP platforms generally act as deployers rather than providers. Concrete duties still apply: inventorying active and Shadow AI tools, ensuring staff AI literacy under Article 4, setting human-oversight rules, and checking whether any workflow falls into high-risk categories, pairing technical architecture review with legal or DPO counsel."
+      ],
+      [
+        "What is the difference between a Provider and a Deployer under the EU AI Act?",
+        "Under the EU AI Act (Regulation EU 2024/1689), an SME is a Deployer when using third-party tools like ChatGPT, Copilot, or CRM AI features, and a Provider only when developing or marketing its own AI system. Deployers must inventory active tools including Shadow AI, ensure AI Literacy (Art. 4), set human oversight, and align with Italy's Law 132/2025. EMPV delivers the technical architecture audit alongside your legal counsel or DPO."
       ]
     ],
     "contactTitle": "Let's talk about your business",
