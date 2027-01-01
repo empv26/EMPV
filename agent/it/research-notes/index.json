@@ -1,0 +1,77 @@
+{
+  "url": "https://empv.it/it/research-notes/",
+  "language": "it",
+  "type": "notesIndex",
+  "title": "Research Notes — Sistemi, AI e automazione | EMPV",
+  "description": "Note tecniche EMPV su sistemi digitali, automazione, AI locale, integrazioni e operazioni aziendali.",
+  "updated": "2026-12-31",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/index.json",
+  "markdown": "EMPV / RESEARCH NOTES\n\n# Note su sistemi, AI e operazioni.\n\nAppunti tecnici e operativi su ciò che costruiamo, testiamo e impariamo: architetture, automazioni, AI locale, integrazioni e decisioni di prodotto.\n\nNOTE / 055\n\nFIELD NOTE / AI GOVERNANCE\n\n## [EU AI Act e Legge 132/2025: checklist tecnica per le PMI che usano sistemi AI](<https://empv.it/it/research-notes/checklist-tecnica-pmi-deployer-eu-ai-act-legge-132-2025/>)\n\nAI Act, Digital Omnibus 2026 e Legge italiana 132/2025: l'alfabetizzazione AI richiede misure adeguate, mentre trasparenza, informativa e controllo umano dipendono da ruolo e uso. Quattro strumenti tecnici aiutano le PMI a documentare i processi, distinguendo gli obblighi già attivi dalle scadenze future.\n\n31/12/2026 6 min EU AI Act Legge 132/2025 AI Governance\n\nNOTE / 054\n\nNEWS NOTE / AI AGENTS\n\n## [GitHub Qubot Season 2: come un agente di data analytics apprende tra una richiesta e l'altra senza gonfiare il contesto](<https://empv.it/it/research-notes/github-qubot-season-2-agenti-analytics-apprendimento-asincrono/>)\n\nIl 22 dicembre 2026 GitHub ha descritto due cicli di apprendimento asincroni per Qubot, il proprio agente interno di data analytics basato su Copilot: una libreria notturna di query indicizzata per intento (+20 punti percentuali dichiarati su domande complesse) e una revisione settimanale che apre pull request per correggere cataloghi e istruzioni. Il dato è interno e i costi restano non pubblici, ma l'architettura è concreta e replicabile.\n\n29/12/2026 5 min GitHub Qubot Agenti AI\n\nNOTE / 053\n\nNEWS NOTE / AI SEARCH\n\n## [Google Search Console apre clic e CTR su AI Overviews e AI Mode: cosa misura davvero](<https://empv.it/it/research-notes/google-search-console-clic-ctr-ai-overviews-ai-mode/>)\n\nDal 1° dicembre 2026 Google porta clic, CTR medio, query group e impression share delle risposte AI dentro Search Console e API, insieme a Favorites e Search Profiles globali. Il traffico AI diventa finalmente misurabile in prima parte, ma resta aggregato tra AI Overviews e AI Mode e privo di query puntuali.\n\n27/12/2026 5 min Google Search Console AI Overviews\n\nNOTE / 052\n\nNEWS NOTE / AGENTI AI\n\n## [Google ADK e Remote MCP per la supply chain: controllo deterministico su 100+ fonti dati](<https://empv.it/it/research-notes/google-adk-remote-mcp-supply-chain-controllo-deterministico/>)\n\nGoogle ha dettagliato la piattaforma AI interna per la supply chain dei data center, costruita con ADK, Gemini 4 Hydrogen, Spanner, BigQuery e Remote MCP. Un unico layer semantico governato serve team operativi e agenti di coding, ma il modello poggia su uno stack cloud pesante e non pubblica metriche di costo o latenza.\n\n26/12/2026 5 min Google ADK Remote MCP\n\nNOTE / 051\n\nNEWS NOTE / INFRASTRUTTURA AI\n\n## [Cloudflare TEPD: disaggregare tokenizer e vision encoder per scalare LLM multimodali open-weight](<https://empv.it/it/research-notes/cloudflare-tepd-disaggregazione-llm-multimodali/>)\n\nCloudflare ha pubblicato l'architettura TEPD, separando tokenizzazione ed encoding visivo dalla classica pipeline prefill-decode per LLM multimodali open-weight. Su DeepSeek-V4.1-Flash-1214 il p95 del TTFT cala del 51,9%, ma la complessità si sposta su routing e orchestrazione multi-pool.\n\n25/12/2026 6 min Cloudflare Workers AI LLM Multimodali\n\nNOTE / 050\n\nNEWS NOTE / SICUREZZA AGENTI\n\n## [Supervisione di sicurezza in tempo reale per agenti AI: cosa mostra il modello ibrido di Google DeepMind](<https://empv.it/it/research-notes/google-deepmind-sicurezza-tempo-reale-agenti-ai/>)\n\nGoogle DeepMind ha pubblicato la prima valutazione del proprio agente integrato di supervisione della sicurezza, che combina regole deterministiche, strumenti di sicurezza e ragionamento AI selettivo per ispezionare le azioni prima dell'esecuzione. Per chi porta agenti in produzione, il nodo resta dividere bene i controlli in codice da quelli affidati a un modello.\n\n24/12/2026 6 min Google DeepMind Agenti AI Sicurezza Runtime\n\nNOTE / 049\n\nNEWS NOTE / AI SEARCH\n\n## [Google ammette in un post poi rimosso che l'AI Search porta «molte meno persone» sui siti web](<https://empv.it/it/research-notes/google-ai-search-calo-traffico-siti-web/>)\n\nIn un post del 15 dicembre sul blog di Google Cloud poi rimosso con errore 404, due rappresentanti di Google hanno scritto che i motori di risposta AI portano «molte meno persone» sui siti fonte. Google ha ritirato il testo parlando di «svista editoriale», ma il caso espone il divario tra la narrativa Search e le ricadute reali sul traffico aziendale.\n\n23/12/2026 5 min Google AI Search AI Overviews\n\nNOTE / 048\n\nNEWS NOTE / CYBERSECURITY\n\n## [Attacchi cyber guidati da agenti AI e Autonomous WAF di Cloudflare: perché contano staging e pattern di traffico](<https://empv.it/it/research-notes/cloudflare-attacchi-cyber-agenti-ai-autonomous-waf/>)\n\nCloudflare registra un aumento del 3.000% delle richieste di incident response dal 1° dicembre per attacchi guidati da framework offensivi agentici contro ambienti staging, API e logica applicativa, e introduce Autonomous WAF in beta chiusa Enterprise per rilevare pattern su finestre di circa 10 minuti.\n\n23/12/2026 6 min Cloudflare Autonomous WAF Attacchi Agentici\n\nNOTE / 047\n\nNEWS NOTE / FRONTIER MODELS\n\n## [Claude Opus 5.6 e Sonnet 5.6: ragionamento sempre attivo, costi API e safeguard aziendali](<https://empv.it/it/research-notes/claude-opus-5-6-sonnet-5-6-ragionamento-sempre-attivo-safeguard/>)\n\nAnthropic rilascia Claude Opus 5.6 e Sonnet 5.6 allo stesso listino per token della serie 5.5, ma rende obbligatorio il thinking adattivo, introduce classificatori con fallback verso modelli precedenti e mantiene 30 giorni di retention sui conti self-serve di Opus.\n\n22/12/2026 6 min Anthropic Claude Opus 5.6 Claude Sonnet 5.6\n\nNOTE / 046\n\nNEWS NOTE / MULTIMODAL SYSTEMS\n\n## [GPT-Live-1.2 con video full-duplex: supporto operativo, privacy in inquadratura e tracciabilità](<https://empv.it/it/research-notes/gpt-live-1-2-video-full-duplex-supporto-operativo/>)\n\nOpenAI rilascia GPT-Live-1.2 su ChatGPT e OpenAI API con video full-duplex nativo su WebRTC a 0,07 dollari al minuto. Portarlo in assistenza tecnica e affiancamento operativo richiede di separare il canale vocale dalla delega al backend, mascherare i dati in inquadratura e registrare un audit trail delle istruzioni.\n\n21/12/2026 5 min OpenAI GPT-Live-1.2 Video Full-Duplex\n\n[1](<https://empv.it/it/research-notes/>) [2](<https://empv.it/it/research-notes/page/2/>) [3](<https://empv.it/it/research-notes/page/3/>) [4](<https://empv.it/it/research-notes/page/4/>) [5](<https://empv.it/it/research-notes/page/5/>) [6](<https://empv.it/it/research-notes/page/6/>) [Successiva](<https://empv.it/it/research-notes/page/2/>)",
+  "links": [
+    {
+      "url": "https://empv.it/it/research-notes/checklist-tecnica-pmi-deployer-eu-ai-act-legge-132-2025/",
+      "label": "EU AI Act e Legge 132/2025: checklist tecnica per le PMI che usano sistemi AI"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/github-qubot-season-2-agenti-analytics-apprendimento-asincrono/",
+      "label": "GitHub Qubot Season 2: come un agente di data analytics apprende tra una richiesta e l'altra senza gonfiare il contesto"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-search-console-clic-ctr-ai-overviews-ai-mode/",
+      "label": "Google Search Console apre clic e CTR su AI Overviews e AI Mode: cosa misura davvero"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-adk-remote-mcp-supply-chain-controllo-deterministico/",
+      "label": "Google ADK e Remote MCP per la supply chain: controllo deterministico su 100+ fonti dati"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/cloudflare-tepd-disaggregazione-llm-multimodali/",
+      "label": "Cloudflare TEPD: disaggregare tokenizer e vision encoder per scalare LLM multimodali open-weight"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-deepmind-sicurezza-tempo-reale-agenti-ai/",
+      "label": "Supervisione di sicurezza in tempo reale per agenti AI: cosa mostra il modello ibrido di Google DeepMind"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/google-ai-search-calo-traffico-siti-web/",
+      "label": "Google ammette in un post poi rimosso che l'AI Search porta «molte meno persone» sui siti web"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/cloudflare-attacchi-cyber-agenti-ai-autonomous-waf/",
+      "label": "Attacchi cyber guidati da agenti AI e Autonomous WAF di Cloudflare: perché contano staging e pattern di traffico"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/claude-opus-5-6-sonnet-5-6-ragionamento-sempre-attivo-safeguard/",
+      "label": "Claude Opus 5.6 e Sonnet 5.6: ragionamento sempre attivo, costi API e safeguard aziendali"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/gpt-live-1-2-video-full-duplex-supporto-operativo/",
+      "label": "GPT-Live-1.2 con video full-duplex: supporto operativo, privacy in inquadratura e tracciabilità"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "1"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/2/",
+      "label": "2"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/3/",
+      "label": "3"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/4/",
+      "label": "4"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/5/",
+      "label": "5"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/page/6/",
+      "label": "6"
+    }
+  ]
+}

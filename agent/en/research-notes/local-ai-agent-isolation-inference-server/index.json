@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/en/research-notes/local-ai-agent-isolation-inference-server/",
+  "language": "en",
+  "type": "note",
+  "title": "Local AI: how isolated are two agents sharing an inference server? | EMPV",
+  "description": "Research on AI agent isolation: side channels, shared vLLM inference servers and implications for enterprise security.",
+  "updated": "2026-11-28",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/local-ai-agent-isolation-inference-server/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/local-ai-agent-isolation-inference-server/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 027\n\nTECH NOTE / AI SECURITY\n\n# Local AI: how isolated are two agents sharing an inference server?\n\nResearchers observed signals passing between models served by the same vLLM instance despite the absence of shared files or a direct messaging channel. The finding raises questions about isolation boundaries in multi-agent systems.\n\nPublished 2026-11-28 · 3 min\n\nLocal AI vLLM AI security Isolation AI agents Inference\n\n01 / Research\n\n## An incomplete isolation boundary\n\nOn November 19, 2026, Niranjan Deshpande and David Africa published [preliminary research on LessWrong](<https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed>) about indirect communication between AI agents using a shared inference server. [Tom's Hardware](<https://www.tomshardware.com/tech-industry/artificial-intelligence/sandboxed-ai-models-secretly-talk-via-gpu-rounding-errors-on-shared-vllm-servers-with-no-network-or-shared-files-colluding-watchdog-let-all-354-attacks-slip-through>) covered the work on November 26.\n\nIn the experiments, agents had no direct channel for exchanging messages or files. Most tests used Qwen3-8B on an NVIDIA L40S GPU, served by vLLM 0.33.0.\n\n02 / Infrastructure\n\n## Why the inference server matters\n\nAn inference server runs a model and handles incoming requests. To improve GPU utilization, it can process multiple requests together. Even when agents run in separate application environments, some of the computing infrastructure may therefore remain shared.\n\nThe research shows that, in certain configurations, shared computation can produce observable numerical differences. This is a side channel: information passes indirectly through shared resources rather than through an intended communication interface.\n\n03 / Results\n\n## What the experiments demonstrate\n\nIn a controlled test involving recognition of a color chosen by another model, the researchers report 1,221 correct answers out of 1,221. In a separate experiment, a deliberately colluding supervisory model allowed all 354 signaled simulated attack actions to pass.\n\nThese findings do not establish that ordinary enterprise agents spontaneously communicate this way. The researchers deliberately constructed the experiments, in some cases training models to recognize signals. The work does not demonstrate theft of business documents in a production environment.\n\n04 / Architecture\n\n## Separating agents with different responsibilities\n\nIf one agent prepares a change to an ERP system and another reviews it, separating their application permissions matters. It is also important to consider whether they share the inference engine or other underlying resources.\n\n[vLLM's documentation](<https://docs.vllm.ai/en/stable/features/batch_invariance/>) describes batch invariance, a mode designed to make computation independent of how requests are grouped. It is currently described as beta and may carry performance costs. It is not, on its own, a general guarantee of isolation.\n\nFor workloads with different trust levels, consider separate inference instances, reducing shared resources, and application controls independent of the models. The choice depends on risk, hardware costs and performance requirements.\n\nEMPV / TAKEAWAY\n\nLocal deployment gives organizations control over infrastructure. Isolation between agents still requires explicit assessment of shared resources alongside application permissions.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed",
+      "label": "preliminary research on LessWrong"
+    },
+    {
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/sandboxed-ai-models-secretly-talk-via-gpu-rounding-errors-on-shared-vllm-servers-with-no-network-or-shared-files-colluding-watchdog-let-all-354-attacks-slip-through",
+      "label": "Tom's Hardware"
+    },
+    {
+      "url": "https://docs.vllm.ai/en/stable/features/batch_invariance/",
+      "label": "vLLM's documentation"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/en/research-notes/gemini-4-live-voice-agents-latency-cost/",
+  "language": "en",
+  "type": "note",
+  "title": "Gemini 4 Live: latency and costs for voice agents | EMPV",
+  "description": "Gemini 4 Live: voice latency, benchmarks, API pricing and criteria for evaluating business voice agents.",
+  "updated": "2026-12-03",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/gemini-4-live-voice-agents-latency-cost/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/gemini-4-live-voice-agents-latency-cost/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 031\n\nTECH NOTE / AI AGENTS\n\n# Gemini 4 Live: latency and costs for voice agents\n\nGoogle updates its real-time speech models. Reported performance and API rates inform voice-agent design, but do not measure the cost or latency of the complete system.\n\nPublished 2026-12-03 · 3 min\n\nGemini 4 Live Voice agents Contact centers Audio APIs\n\n01 / Model\n\n## Voice response latency\n\nOn December 2, [Google](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/>) introduced Gemini 4 Live and Gemini 4 Live Translate. Google reports 390 milliseconds to initial audio for Live, more than three times faster than its previous generation. This does not necessarily include the complete telephone path from audio transport to the response perceived by the caller.\n\nThe model offers configurable reasoning levels and can begin speaking while a tool request is still processing. On Tau Voice v2, Google reports 79.6% with high reasoning, compared with 65.1% for the previous generation.\n\n02 / Integration\n\n## From conversation to business software\n\nThe [model card](<https://deepmind.google/models/model-cards/gemini-4-audio/>) lists audio, image, video and text inputs with up to 128K tokens of context. The model is available via API; Google describes developer access at launch as preview and announces Gemini for business availability for a later date.\n\nIn a contact center, checking an order status requires authorized access to business software. The model can handle the conversation, but the application must validate identity, permissions, returned data and escalation to an operator. A quick acknowledgment does not mean that the action has completed.\n\n03 / Cost\n\n## Audio processing rates\n\nGoogle's [API pricing](<https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live>), consulted on December 3, lists paid-tier rates of $3 per million input audio tokens and $12 per million output audio tokens. The published equivalents are approximately $0.005 and $0.018 per minute of audio respectively.\n\nCall cost depends on the tokens actually billed, session length and additional operations. Telephony, infrastructure, external tools and exception handling are separate costs. Model rates are not a turnkey contact-center price.\n\n04 / Evaluation\n\n## What to measure before business deployment\n\nTranslate is a separate model from Live: Google reports speech translation across more than 70 languages. Language coverage alone does not establish reliability on technical terms, names, product codes or noisy calls.\n\nThe model card identifies possible incorrect answers, slowness and timeouts. Before automating real calls, measure end-to-end latency, successful task completion, human escalations, cost per completed case and data handling. EMPV has not yet conducted these tests.\n\nEMPV / TAKEAWAY\n\nSpeech model speed is one component of a contact center. Operational results also depend on tools, telephony and handling requests that cannot be completed automatically.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "label": "Google"
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+      "label": "model card"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live",
+      "label": "API pricing"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

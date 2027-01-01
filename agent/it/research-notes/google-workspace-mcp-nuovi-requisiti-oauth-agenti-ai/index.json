@@ -1,0 +1,29 @@
+{
+  "url": "https://empv.it/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/",
+  "language": "it",
+  "type": "note",
+  "title": "Google Workspace MCP: dall'11 novembre cambiano le regole OAuth per gli agenti AI | EMPV",
+  "description": "Dall'11 novembre 2026, gli agenti AI sui server MCP di Google Workspace richiedono client OAuth dedicati. Requisiti, esclusioni e verifiche.",
+  "updated": "2026-11-02",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/google-workspace-mcp-nuovi-requisiti-oauth-agenti-ai/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 018\n\nNEWS NOTE / AI INTEGRATION\n\n# Google Workspace MCP: dall'11 novembre cambia l'accesso degli agenti AI\n\nGoogle introduce un requisito per i client OAuth 2.0 che utilizzano i server MCP di Gmail, Drive, Calendar e altri servizi Workspace. Le integrazioni REST tradizionali non sono coinvolte.\n\nPubblicata 2026-11-02 · 3 min\n\nGoogle Workspace Model Context Protocol OAuth 2.0 Agenti AI Sicurezza\n\n01 / La modifica\n\n## Una scadenza per le integrazioni AI\n\nDall'11 novembre 2026, gli agenti AI che utilizzano i server Model Context Protocol (MCP) di Google Workspace dovranno collegarsi attraverso client OAuth 2.0 identificati esplicitamente come destinati ad agenti AI.\n\nLa modifica è stata [annunciata da Google il 12 ottobre](<https://developers.google.com/workspace/release-notes>) e riguarda i server MCP di Gmail, Google Drive, Calendar, Docs, Sheets, Slides e Chat.\n\nMCP permette agli assistenti AI di utilizzare strumenti esterni per consultare informazioni ed eseguire operazioni. Nel caso di Workspace, un agente può utilizzare questi strumenti per cercare documenti, leggere informazioni o interagire con altri servizi, nei limiti delle autorizzazioni concesse.\n\nDal giorno indicato, i server MCP rifiuteranno le richieste provenienti da client OAuth non contrassegnati come agenti AI.\n\n02 / Autenticazione\n\n## Cosa cambia nell'autenticazione\n\nIn Google Auth Platform, nella sezione dedicata ai client OAuth, è disponibile l'opzione «Use this client for an AI-powered agent». Google richiede che questa impostazione sia attiva sui client utilizzati per chiamare i suoi server MCP.\n\nLa documentazione precisa anche una seconda scadenza: dal 12 novembre, i client rimasti non classificati come agenti non potranno essere utilizzati per accedere ai server MCP. Per ripristinare l'integrazione sarà necessario creare un nuovo client OAuth identificato come agente AI e aggiornare l'applicazione.\n\nIl cambiamento non riguarda indistintamente tutte le applicazioni che utilizzano Google Workspace. Un software gestionale che consulta Google Drive tramite le normali API REST, per esempio, non è interessato da questo requisito.\n\nSe invece un'applicazione utilizza lo stesso client OAuth sia per funzionalità tradizionali sia per un agente MCP, Google raccomanda di separare le due integrazioni utilizzando client distinti.\n\n03 / Controlli\n\n## Cosa verificare prima dell'11 novembre\n\nPer chi gestisce integrazioni AI con Workspace, il controllo parte dai client OAuth effettivamente utilizzati.\n\nOccorre identificare le applicazioni che chiamano i server MCP, verificare la relativa configurazione in Google Auth Platform e, dove necessario, predisporre un client dedicato all'agente.\n\nÈ utile anche effettuare un test delle operazioni realmente utilizzate dall'applicazione, verificando che la connessione continui a funzionare con le autorizzazioni previste.\n\nEsistono casi particolari. La [documentazione tecnica di Google](<https://developers.google.com/workspace/guides/configure-mcp-servers>) chiarisce, per esempio, che i service account con delega a livello di dominio seguono un meccanismo differente e non vengono rifiutati per la mancanza di questa specifica impostazione.\n\nI server MCP di Workspace descritti nell'annuncio sono attualmente disponibili attraverso il Developer Preview Program.\n\n04 / Implicazioni\n\n## L'identità dell'agente diventa parte dell'integrazione\n\nLa modifica rende esplicita una distinzione tecnica: un'applicazione che chiama un'API e un agente AI che utilizza strumenti attraverso MCP possono richiedere configurazioni di accesso differenti.\n\nContrassegnare un client come agente AI, da solo, non significa restringere automaticamente le informazioni accessibili o stabilire quali azioni l'agente possa eseguire. Autorizzazioni e controlli applicativi continuano a essere necessari.\n\nÈ una distinzione importante quando gli agenti vengono collegati a documenti, comunicazioni e sistemi aziendali.\n\nNe abbiamo già discusso nella [Research Note sulle integrazioni tra ChatGPT, API e MCP](<https://empv.it/it/research-notes/collegare-chatgpt-gestionale-api-mcp/>): la possibilità tecnica di utilizzare uno strumento deve rimanere separata dal diritto di accedere ai suoi dati e di modificarli.\n\nEMPV / TAKEAWAY\n\nDall'11 novembre, gli agenti che utilizzano i server MCP di Google Workspace devono essere identificati anche nella configurazione OAuth.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://developers.google.com/workspace/release-notes",
+      "label": "annunciata da Google il 12 ottobre"
+    },
+    {
+      "url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "label": "documentazione tecnica di Google"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/collegare-chatgpt-gestionale-api-mcp/",
+      "label": "Research Note sulle integrazioni tra ChatGPT, API e MCP"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

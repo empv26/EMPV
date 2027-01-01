@@ -1,0 +1,21 @@
+{
+  "url": "https://empv.it/en/research-notes/sakana-namazu-small-local-ai/",
+  "language": "en",
+  "type": "note",
+  "title": "Sakana Namazu Small: when 30 billion parameters compete with 120 | EMPV",
+  "description": "Namazu Small: benchmarks, document research and planned on-premises deployment of Sakana AI's 30-billion-parameter model.",
+  "updated": "2026-11-26",
+  "markdownUrl": "https://empv.it/agent/en/research-notes/sakana-namazu-small-local-ai/index.md",
+  "jsonUrl": "https://empv.it/agent/en/research-notes/sakana-namazu-small-local-ai/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 026\n\nNEWS NOTE / AI MODELS\n\n# Sakana Namazu Small: when 30 billion parameters compete with 120\n\nSakana AI's new model outperforms NVIDIA Nemotron 3 Super on average in the company's published benchmarks, showing particular strengths in research and document analysis.\n\nPublished 2026-11-26 · 2 min\n\nSakana AI Namazu Small Local AI Nemotron 30B LLM On-premise AI\n\n01 / Release\n\n## Namazu Small\n\nOn November 25, 2026, Japanese AI laboratory [Sakana AI](<https://sakana.ai/namazu-small/>) introduced Namazu Small, a 30-billion-parameter reasoning model built on NVIDIA Nemotron 3 Nano.\n\nThrough additional training stages, Sakana focused on capabilities required for research, document comprehension and instruction following.\n\n02 / Performance\n\n## Performance\n\nAcross the 25 benchmarks published by the company, Namazu Small achieves a higher average score than Nemotron 3 Super, a model with four times as many total parameters.\n\nOn BrowseComp, a benchmark designed to evaluate web research capabilities, it scores 73.5 compared with Nemotron 3 Super's 36.1.\n\nThe advantage is not universal. Namazu Small is less competitive on tasks that rely exclusively on the model's internal knowledge.\n\n03 / Applications\n\n## Enterprise applications\n\nAn AI system designed to work with technical documentation, internal procedures or product specifications primarily needs to retrieve relevant information and produce answers grounded in its sources.\n\nFor these applications, a specialized model could offer a better balance between performance and hardware requirements than a larger general-purpose model.\n\n04 / Infrastructure\n\n## On-premises deployment\n\nSakana AI plans to make Namazu Small available for deployment on customers' own infrastructure.\n\nFurther details are expected in the first half of December 2026. Hardware requirements, licensing terms and performance on local configurations remain to be established.\n\nEMPV / TAKEAWAY\n\nThe published results suggest that model size alone is insufficient when selecting an enterprise AI system. Evaluation should start with the tasks the model is expected to perform.\n\n[Research Notes](<https://empv.it/en/research-notes/>)",
+  "links": [
+    {
+      "url": "https://sakana.ai/namazu-small/",
+      "label": "Sakana AI"
+    },
+    {
+      "url": "https://empv.it/en/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}

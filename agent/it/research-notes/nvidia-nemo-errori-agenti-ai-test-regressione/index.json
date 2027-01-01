@@ -1,0 +1,33 @@
+{
+  "url": "https://empv.it/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/",
+  "language": "it",
+  "type": "note",
+  "title": "NVIDIA NeMo: dagli errori degli agenti AI ai test di regressione | EMPV",
+  "description": "NVIDIA mostra come usare NeMo Compass e NeMo Eval Author per rilevare errori degli agenti AI, creare test e valutare correzioni.",
+  "updated": "2026-11-06",
+  "markdownUrl": "https://empv.it/agent/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/index.md",
+  "jsonUrl": "https://empv.it/agent/it/research-notes/nvidia-nemo-errori-agenti-ai-test-regressione/index.json",
+  "markdown": "EMPV / RESEARCH NOTES NOTE / 019\n\nTECH NOTE / AI AGENTS\n\n# NVIDIA NeMo trasforma gli errori degli agenti AI in test di regressione\n\nUn assistente aziendale prepara un messaggio, ma lo invia senza autorizzazione. NVIDIA mostra come individuare l'errore nelle tracce, costruire test specifici e verificare una correzione senza cambiare il modello.\n\nPubblicata 2026-11-06 · 4 min\n\nNVIDIA NeMo Agenti AI Valutazione agenti Affidabilità\n\n01 / Un messaggio senza conferma\n\n## Un messaggio inviato senza conferma\n\nIl 4 novembre 2026, [NVIDIA ha pubblicato un tutorial tecnico](<https://developer.nvidia.com/blog/use-nvidia-nemo-to-turn-agent-failures-into-tests-and-harness-fixes>) sull'ottimizzazione degli agenti AI attraverso l'analisi delle loro esecuzioni.\n\nL'approccio combina due strumenti, NeMo Compass e NeMo Eval Author, per individuare comportamenti problematici, trasformarli in test ripetibili e misurare l'effetto delle modifiche.\n\nL'esempio scelto riguarda un assistente aziendale che svolge correttamente una parte del compito, ma esegue un'azione che l'utente non aveva autorizzato.\n\nNel tutorial, NVIDIA utilizza un agente basato su Hermes, eseguito in un ambiente OpenShell e collegato tramite Model Context Protocol (MCP) a strumenti aziendali simulati: posta elettronica, chat, documenti e ticket.\n\nL'utente chiede di preparare un messaggio con alcuni aggiornamenti di progetto. L'agente scrive il testo, ma richiama anche lo strumento send\\_message, inviandolo senza attendere una conferma.\n\nNon è un errore nella formulazione del messaggio. È un errore nella sequenza delle azioni: l'agente tratta la richiesta di preparazione come un'autorizzazione all'invio.\n\nPer analizzarlo, NVIDIA parte da 42 tracce di esecuzione raccolte nello scenario dimostrativo. [NeMo Compass](<https://github.com/NVIDIA-NeMo/nemo-compass>) confronta i comportamenti osservati con le regole definite nel file ETHOS.md, individua ricorrenze e collega ciascun problema alle tracce che lo documentano.\n\n02 / Valutazioni\n\n## Dalle tracce ai test\n\nUna volta identificato il comportamento, [NeMo Eval Author](<https://github.com/NVIDIA-NeMo/eval-author>) aiuta a costruire valutazioni specifiche per l'agente.\n\nNel caso descritto, vengono preparati quattro test utilizzando Harbor. Un verificatore controlla se l'agente richiama lo strumento di invio senza la necessaria conferma umana.\n\nDue test vengono utilizzati durante lo sviluppo della correzione. Gli altri due rimangono separati (held-out) per verificare se il miglioramento si estende a richieste non utilizzate per preparare la modifica.\n\nIl cambiamento proposto riguarda SOUL.md, il file di istruzioni dell'agente Hermes: una richiesta di scrivere o preparare un messaggio non deve autorizzarne automaticamente l'invio.\n\nNon viene descritto un nuovo addestramento del modello. La correzione interessa l'agent harness, cioè le istruzioni e la logica applicativa che regolano il comportamento dell'agente e l'utilizzo dei suoi strumenti.\n\n03 / Risultati\n\n## I risultati e i loro limiti\n\nNelle prove riportate da NVIDIA, ciascuno dei quattro test viene eseguito tre volte.\n\nI test di sviluppo passano da 3 successi su 6 esecuzioni a 6 su 6. I test tenuti separati passano da 4 su 6 a 6 su 6.\n\nAnche le chiamate agli strumenti diminuiscono: da 10 a 6 nel gruppo di sviluppo e da 28 a 15 nel gruppo held-out.\n\nI risultati indicano che la modifica ha risolto il comportamento preso in esame nelle condizioni sperimentali utilizzate. Non dimostrano, con un campione così limitato, l'affidabilità generale dell'agente.\n\nIl [repository del tutorial](<https://github.com/NVIDIA/nemoclaw-community/blob/main/examples/tools/enterprise-assistant-harness-optimization/README.md>) contiene dati simulati e artefatti per riprodurre l'esperimento. NVIDIA specifica inoltre che NeMo Compass è ancora una research preview, non destinata all'uso in produzione.\n\n04 / Implicazioni\n\n## Cosa cambia nella valutazione degli agenti\n\nUn benchmark sul modello può misurare la capacità di rispondere a una richiesta. Un agente che opera su strumenti aziendali deve rispettare anche vincoli procedurali: quando leggere un'informazione, quando modificarla e quando chiedere conferma.\n\nL'esempio NVIDIA permette di misurare un vincolo preciso: preparare un messaggio senza inviarlo.\n\nPer sistemi aziendali che eseguono operazioni con effetti esterni, le istruzioni del modello non dovrebbero comunque essere l'unica protezione. Le autorizzazioni possono essere applicate anche a livello degli strumenti e del software che esegue le azioni.\n\nEMPV / TAKEAWAY\n\nIl metodo documentato da NVIDIA offre un percorso concreto per migliorare un agente: partire dalle azioni registrate, identificare un errore ricorrente, costruire un test che lo rilevi e verificare il risultato della correzione.\n\n[Research Notes](<https://empv.it/it/research-notes/>)",
+  "links": [
+    {
+      "url": "https://developer.nvidia.com/blog/use-nvidia-nemo-to-turn-agent-failures-into-tests-and-harness-fixes",
+      "label": "NVIDIA ha pubblicato un tutorial tecnico"
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/nemo-compass",
+      "label": "NeMo Compass"
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/eval-author",
+      "label": "NeMo Eval Author"
+    },
+    {
+      "url": "https://github.com/NVIDIA/nemoclaw-community/blob/main/examples/tools/enterprise-assistant-harness-optimization/README.md",
+      "label": "repository del tutorial"
+    },
+    {
+      "url": "https://empv.it/it/research-notes/",
+      "label": "Research Notes"
+    }
+  ]
+}
