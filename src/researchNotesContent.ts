@@ -26,6 +26,200 @@ export type ResearchNote = {
 
 export const researchNotes: ResearchNote[] = [
   {
+    "id": "zizkadb-agent-native-compliance-database-ai-act-dora-gdpr",
+    "index": "056",
+    "slugs": {
+      "it": "zizkadb-database-compliance-agenti-ai-act-dora-gdpr",
+      "en": "zizkadb-agent-native-compliance-database-ai-act-dora-gdpr"
+    },
+    "title": {
+      "it": "ZizkaDB: conciliare log immutabili (AI Act, DORA) e cancellazione GDPR per agenti AI",
+      "en": "ZizkaDB: Reconciling Tamper-Evident Logs (AI Act, DORA) and GDPR Erasure for AI Agents"
+    },
+    "dek": {
+      "it": "Un preprint su arXiv (2612.49247) testa ZizkaDB con 11 esperimenti su log anti-manomissione, cancellazione GDPR Art. 17 e blocchi immediati degli agenti. I numeri mostrano perché i tool standard di osservabilità LLM non bastano per l'audit e quali pattern applicare già oggi su PostgreSQL.",
+      "en": "A new arXiv preprint (2612.49247) tests ZizkaDB across 11 experiments on tamper-evident agent logs, GDPR Art. 17 erasure, and human kill-switches. The numbers expose why standard LLM observability tools fail compliance audits and what engineering teams can apply today on PostgreSQL."
+    },
+    "category": {
+      "it": "NEWS NOTE / AI INFRASTRUCTURE",
+      "en": "NEWS NOTE / AI INFRASTRUCTURE"
+    },
+    "tags": {
+      "it": [
+        "ZizkaDB",
+        "EU AI Act",
+        "DORA",
+        "GDPR",
+        "Agenti AI",
+        "Audit Trail"
+      ],
+      "en": [
+        "ZizkaDB",
+        "EU AI Act",
+        "DORA",
+        "GDPR",
+        "AI Agents",
+        "Audit Trail"
+      ]
+    },
+    "published": "2027-01-02",
+    "readingTime": {
+      "it": "6 min",
+      "en": "6 min"
+    },
+    "socialVersion": "20270102a",
+    "sections": {
+      "it": [
+        {
+          "label": "01 / Il nodo tecnico",
+          "title": "Perché i log degli agenti AI confliggono con le norme europee",
+          "paragraphs": [
+            "Un preprint pubblicato su [arXiv (2612.49247)](https://arxiv.org/abs/2612.49247) il 30 dicembre 2026 da Mir Arshad Ali Talpur valuta [ZizkaDB](https://github.com/ZIZKA-AI-SL/ZizkaDB), un database open source progettato per la compliance degli agenti AI. Il lavoro mette alla prova il software rispetto a tre normative europee sovrapposte: [EU AI Act](https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689), [DORA](https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32022R2554) e [GDPR](https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32016R0679).",
+            "Chi porta agenti AI in produzione nei settori regolati europei affronta una contraddizione architetturale precisa. I log di audit devono restare integri per ricostruire cosa ha letto e deciso l'agente, ma spesso contengono dati personali che vanno cancellati se l'interessato lo richiede.",
+            "Invece di trattare il logging come un accessorio di debug, ZizkaDB modella le azioni come un **registro concatenato crittograficamente** con collegamenti causali (`parent_id`) su PostgreSQL e `pgvector`. Il paper sottopone il software rilasciato a 11 esperimenti e pubblica script e risultati grezzi."
+          ],
+          "bullets": [
+            "**EU AI Act Art. 12 e Art. 14:** Impongono la registrazione automatica degli eventi lungo il ciclo di vita dei sistemi ad alto rischio e una supervisione umana effettiva, inclusa la capacità di fermare o correggere l'agente.",
+            "**DORA (Regolamento (UE) 2022/2554):** Richiede agli operatori finanziari di proteggere i log ICT da manomissioni o cancellazioni indebite e di notificare gli incidenti rispettando scadenze rigide.",
+            "**GDPR Art. 17:** Riconosce il diritto alla cancellazione dei dati personali su richiesta, entrando in rotta di collisione con i log append-only quando prompt o payload dei tool contengono dati di clienti o dipendenti."
+          ]
+        },
+        {
+          "label": "02 / I numeri degli 11 test",
+          "title": "Cosa hanno misurato gli 11 esperimenti su ZizkaDB",
+          "paragraphs": [
+            "Il contributo più concreto del paper è la misura empirica di ciò che un sistema anti-manomissione riesce davvero a intercettare. Affidare la verifica solo al server del database resta debole quando chi altera i dati possiede già privilegi di scrittura.",
+            "Solo quando un auditor esterno conserva export periodici il rilevamento sale da 7 a **15 classi su 17**. I test mettono anche in chiaro il divario tra un registro di compliance e le piattaforme di osservabilità LLM più diffuse, come Arize Phoenix e Langfuse."
+          ],
+          "bullets": [
+            "**Rilevamento manomissioni (17 classi):** Contro un writer ostile con accesso al database, il controllo lato server ha individuato 7 classi di alterazione, il verificatore offline 9 e il verificatore offline con un export conservato dall'auditor 15. Due classi di attacco restano non rilevabili da alcun controllo, e il paper spiega perché.",
+            "**Scalabilità della verifica offline:** Lo storico di un agente con 10 milioni di eventi è stato verificato offline in 189 secondi usando 58 MB di memoria.",
+            "**Supervisione umana e revoca accessi:** Un agente sospeso non ha avviato alcuna nuova azione in 50 prove, fermandosi con una mediana di 5 ms. La revoca tramite identity provider ha chiuso gli accessi entro 8 ms.",
+            "**Ricostruzione causale:** Le catene causali e gli stati passati dell'agente sono stati ricostruiti senza discrepanze in tutti i casi campionati.",
+            "**Confronto con l'osservabilità standard:** Arize Phoenix e Langfuse non hanno segnalato né tracce modificate né tracce cancellate, e non offrono meccanismi indipendenti di controllo dell'integrità."
+          ]
+        },
+        {
+          "label": "03 / Cancellazione GDPR vs log",
+          "title": "Dove restano i byte cancellati dentro PostgreSQL",
+          "paragraphs": [
+            "Conciliare GDPR Art. 17 e audit trail anti-manomissione richiede di separare la prova strutturale dell'evento dai dati personali. ZizkaDB riunisce log, metadati e vettori dentro PostgreSQL con `pgvector`, così la cancellazione avviene in una singola transazione ACID evitando disallineamenti con database vettoriali esterni.",
+            "L'aspetto più onesto dello studio è non confondere cancellazione logica e scomparsa fisica immediata. Quantificare i residui nei file dati, nei segmenti WAL e nei backup riporta l'attenzione su compiti operativi—finestre di compattazione, rotazione WAL e scadenza dei backup—spesso ignorati nelle valutazioni privacy."
+          ],
+          "bullets": [
+            "**Cancellazione logica su tutte le superfici attive:** La rimozione elimina i dati dell'interessato da righe di tabella, indici, vettori, cache, log applicativi ed export successivi.",
+            "**Tombstone per non spezzare la catena:** Al posto del payload eliminato restano un segnaposto privo di contenuto (tombstone) e una ricevuta di cancellazione, preservando la continuità crittografica dell'audit trail.",
+            "**Persistenza fisica su disco:** Il paper quantifica esplicitamente che i byte grezzi restano nei file del database fino a `VACUUM FULL`, nel write-ahead log (WAL) e nei backup precedenti."
+          ]
+        },
+        {
+          "label": "04 / Cosa applicare oggi",
+          "title": "Pattern architetturali applicabili su database standard",
+          "paragraphs": [
+            "PMI e team IT di aziende regolate non devono sostituire subito il proprio stack con un database specialistico per mettere in sicurezza i log degli agenti. Le evidenze principali dello studio su ZizkaDB si traducono in pattern applicabili già oggi su **PostgreSQL** standard.",
+            "Conviene mantenere separati i ruoli: gli strumenti di osservabilità LLM servono per debug, costi e qualità dei prompt, non come registro probatorio. Quando un agente opera su dati di clienti, finanza o risorse umane, l'audit trail va isolato e sottoposto a controlli esterni al server che scrive."
+          ],
+          "bullets": [
+            "**Separare i dati personali dalla catena di hash:** Salvare i PII in una tabella dedicata o con cifratura a busta per soggetto, lasciando nella tabella append-only solo hash, timestamp, ID causali e tombstone.",
+            "**Ancorare checkpoint fuori dal database:** Esportare periodicamente le teste della catena o snapshot firmati su storage immutabile esterno (es. object storage WORM) non modificabile dal writer applicativo.",
+            "**Legare il kill-switch all'identity layer:** Applicare la sospensione dell'agente e la revoca dei token nel gateway di esecuzione o nell'identity provider, puntando a blocchi nell'ordine dei millisecondi senza attendere la fine del loop LLM.",
+            "**Pianificare la retention fisica:** Documentare finestre di `VACUUM FULL` o riscrittura tabelle, rotazione WAL e scadenza dei backup cifrati, allineando team IT e referente privacy sulla stessa definizione di cancellazione."
+          ]
+        },
+        {
+          "label": "05 / Limiti e cosa verificare",
+          "title": "Cosa resta da verificare prima della produzione",
+          "paragraphs": [
+            "Trattandosi di un preprint appena pubblicato, i numeri vanno letti come base tecnica solida ma non come certificazione pronta all'uso. Aver documentato cinque bug scoperti durante i test e le due classi di manomissione non rilevabili rafforza la trasparenza, ma ricorda quanto siano facili gli errori sottili nei sistemi di compliance.",
+            "Prima di adottare ZizkaDB o replicarne l'architettura internamente, è prudente misurare la latenza in scrittura sul proprio carico multi-agente, ispezionare gli script di verifica pubblicati e validare con il DPO le procedure di pulizia di WAL e backup."
+          ],
+          "bullets": [
+            "**Preprint e autovalutazione:** Il lavoro è stato sottomesso il 30 dicembre 2026 e non ha ancora superato una peer review; l'autore è il fondatore del progetto (ZIZKA AI S.L.), quindi serviranno verifiche indipendenti.",
+            "**Cinque difetti emersi nei test:** Gli esperimenti hanno trovato 5 bug, tutti corretti prima della pubblicazione, tra cui un timer incidenti in ritardo rispetto alle scadenze DORA finali nell'8,2% dei casi e un verificatore cieco agli eventi nascosti come cancellati.",
+            "**Overhead in scrittura non misurato nell'abstract:** I dati coprono verifica offline (189 s per 10M eventi) e latenza di stop (5 ms), ma non quantificano l'impatto sul throughput in scrittura o sui lock con molti agenti concorrenti.",
+            "**Licenza e adozione aziendale:** L'edizione self-hosted su GitHub adotta la licenza AGPL-3.0, aspetto da valutare con il team legale prima di integrare o modificare il codice in servizi SaaS proprietari."
+          ]
+        }
+      ],
+      "en": [
+        {
+          "label": "01 / The core tension",
+          "title": "Why AI agent logs collide with European rules",
+          "paragraphs": [
+            "A preprint submitted to [arXiv (2612.49247)](https://arxiv.org/abs/2612.49247) on December 30, 2026 by Mir Arshad Ali Talpur evaluates [ZizkaDB](https://github.com/ZIZKA-AI-SL/ZizkaDB), an open-source compliance database built for AI agents. The paper tests its core mechanisms against three overlapping European frameworks: the [EU AI Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689), [DORA](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2554), and the [GDPR](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679).",
+            "Teams deploying agents in regulated European workflows run into an architectural contradiction. Audit logs must stay intact to prove what an agent read, decided, and executed, yet those same traces often carry customer or employee personal data that must be removable on request.",
+            "Rather than treating logging as a debugging add-on, ZizkaDB models agent actions as a **cryptographically hash-chained ledger** with causal links (`parent_id`) stored on PostgreSQL and `pgvector`. The paper puts that design through 11 experiments on the released software and publishes the scripts and raw outputs."
+          ],
+          "bullets": [
+            "**EU AI Act Art. 12 and Art. 14:** Mandate automatic event logging across the lifecycle of high-risk systems and effective human oversight, including the ability to stop or override an agent.",
+            "**DORA (Regulation (EU) 2022/2554):** Requires financial entities to protect ICT logs from tampering or unauthorized deletion and to file incident reports on fixed regulatory clocks.",
+            "**GDPR Art. 17:** Grants data subjects the right to erase personal data on request, which directly collides with append-only audit logs whenever prompts or tool payloads store PII."
+          ]
+        },
+        {
+          "label": "02 / Experimental findings",
+          "title": "What the 11 experiments on ZizkaDB measured",
+          "paragraphs": [
+            "The most useful part of the paper is its empirical breakdown of what tamper detection can and cannot prove. Checking integrity only inside the database server is weak when the attacker already holds write credentials.",
+            "Once an external auditor retains periodic exports, detection jumps from 7 to **15 out of 17** tampering classes. The numbers also highlight a sharp gap between compliance ledgers and standard LLM tracing platforms such as Arize Phoenix and Langfuse."
+          ],
+          "bullets": [
+            "**Tampering detection (17 classes):** Against a hostile database writer, the server's internal check caught 7 classes, the offline verifier caught 9, and the offline verifier combined with an auditor-held export caught 15. Two attack classes remain undetectable by any check, and the paper explains why.",
+            "**Offline audit scalability:** One agent's history of 10 million events was verified offline in 189 seconds using 58 MB of memory, keeping independent audit costs low.",
+            "**Human oversight and revocation:** A suspended agent started zero further actions across 50 trials, stopping in 5 ms at the median. Access ended within 8 ms of an identity provider's deprovisioning call.",
+            "**Causal reconstruction:** Causal chains and historical agent states were rebuilt without discrepancies across all sampled cases.",
+            "**Standard observability comparison:** Arize Phoenix and Langfuse reported neither edited nor deleted traces and provide no independent way to verify record integrity."
+          ]
+        },
+        {
+          "label": "03 / GDPR erasure vs audit logs",
+          "title": "Where erased bytes still live in PostgreSQL",
+          "paragraphs": [
+            "Reconciling GDPR Art. 17 with tamper-evident logging requires separating structural proof from personal payloads. ZizkaDB consolidates event logs, metadata, and vectors inside PostgreSQL with `pgvector` so erasure runs inside a single ACID transaction rather than drifting across separate vector stores.",
+            "Crucially, the paper does not pretend logical deletion equals immediate physical disappearance. By documenting the exact residual footprint in data files, WAL segments, and backups, it surfaces operational duties—compaction schedules, WAL rotation, and backup retention policies—that teams often overlook during DPIA reviews."
+          ],
+          "bullets": [
+            "**Logical erasure across active surfaces:** Calling erasure routines removes the person's data from table rows, secondary indexes, vector embeddings, caches, application logs, and subsequent exports.",
+            "**Tombstones preserve chain integrity:** Instead of breaking the hash chain, the erased payload is replaced by a content-free tombstone and erasure receipt so auditors can still verify sequence continuity.",
+            "**Physical bytes persist on disk:** The paper explicitly quantifies that raw bytes remain inside PostgreSQL data files until `VACUUM FULL`, inside the write-ahead log (WAL), and inside earlier backups."
+          ]
+        },
+        {
+          "label": "04 / Patterns usable today",
+          "title": "Architectural patterns for teams on standard databases",
+          "paragraphs": [
+            "Most SMEs and regulated IT teams do not need to adopt a specialized database overnight to fix their agent logging architecture. The strongest findings in the ZizkaDB evaluation translate directly into design patterns on standard **PostgreSQL** deployments.",
+            "Treat LLM observability tools as debugging and quality-monitoring layers, not as legal evidence. If an agent touches customer data, financial workflows, or HR records, compliance logging belongs in an isolated, access-controlled store with independent verification."
+          ],
+          "bullets": [
+            "**Separate PII from the hash chain:** Store personal identifiers in a dedicated encrypted payload table or envelope-encrypted column, keeping only hashes, timestamps, causal IDs, and tombstones in the append-only audit table.",
+            "**Anchor checkpoints outside the database:** Periodically export signed chain heads or snapshots to immutable external storage (such as WORM object storage) that the application's database writer cannot modify.",
+            "**Bind kill-switches to the identity layer:** Enforce agent suspension and token revocation in the execution gateway or identity provider, aiming for millisecond-level cutoffs rather than waiting for an LLM loop to finish.",
+            "**Plan physical retention explicitly:** Document `VACUUM FULL` or table-rewrite windows, WAL retention limits, and encrypted backup expiry so legal and engineering teams share the same definition of erasure."
+          ]
+        },
+        {
+          "label": "05 / Limitations and open checks",
+          "title": "What remains unverified before production use",
+          "paragraphs": [
+            "Because the paper is a fresh preprint, engineering teams should read its benchmarks as a solid starting point rather than a final certification. The fact that the author disclosed five defects caught during his own evaluation—and explicitly stated the two tampering classes no check can detect—adds technical credibility, yet also shows how easy it is for subtle compliance bugs to slip into production.",
+            "Before adopting ZizkaDB or reproducing its architecture in-house, teams should benchmark write latency under their own concurrency profile, inspect the published verification scripts, and validate backup-erasure procedures with their Data Protection Officer."
+          ],
+          "bullets": [
+            "**Preprint and self-evaluation:** The paper was submitted on December 30, 2026 and has not yet undergone peer review; it is authored by ZizkaDB's creator (ZIZKA AI S.L.), so independent replication is still needed.",
+            "**Defects found during testing:** The 11 experiments uncovered 5 bugs, all fixed before publication, including an incident clock that missed DORA final-report deadlines in 8.2% of cases and a verifier blind to events hidden as erased.",
+            "**Unverified production overhead:** The abstract reports offline verification speed (189 s for 10M events) and kill-switch latency (5 ms), but does not quantify write-throughput overhead or lock contention under heavy multi-agent concurrency.",
+            "**Licensing and operational scope:** The self-hosted edition on GitHub uses the AGPL-3.0 license, which legal teams must review before embedding or modifying it in proprietary SaaS products."
+          ]
+        }
+      ]
+    },
+    "takeaway": {
+      "it": "Conciliare audit trail anti-manomissione e cancellazione GDPR non impone di adottare subito un nuovo database: su PostgreSQL è già possibile separare i dati personali dallo scheletro concatenato degli eventi, esportando checkpoint periodici fuori dal controllo di chi scrive nel DB. Le piattaforme di osservabilità LLM restano strumenti di debug, non registri di compliance.",
+      "en": "Tamper-evident logs and GDPR erasure do not require waiting for specialized databases: teams can separate PII payloads from hash-chained event skeletons on PostgreSQL today, while exporting periodic checkpoints outside the database writer's reach. Standard LLM tracing platforms remain debugging tools, not compliance ledgers."
+    }
+  },
+  {
     "id": "eu-ai-act-legge-132-2025-technical-checklist-sme-deployers",
     "index": "055",
     "slugs": {

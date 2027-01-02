@@ -250,6 +250,16 @@
       }
     },
     "notes": {
+      "zizkadb-agent-native-compliance-database-ai-act-dora-gdpr": {
+        "it": {
+          "title": "ZizkaDB: conciliare log immutabili (AI Act | EMPV",
+          "description": "Un preprint su arXiv (2612.49247) testa ZizkaDB con 11 esperimenti su log anti-manomissione, cancellazione GDPR Art. 17 e blocchi immediati degli agenti."
+        },
+        "en": {
+          "title": "ZizkaDB: Reconciling Tamper-Evident Logs (AI Act | EMPV",
+          "description": "A new arXiv preprint (2612.49247) tests ZizkaDB across 11 experiments on tamper-evident agent logs, GDPR Art. 17 erasure, and human kill-switches."
+        }
+      },
       "eu-ai-act-legge-132-2025-technical-checklist-sme-deployers": {
         "it": {
           "title": "EU AI Act e Legge 132/2025 | EMPV",
